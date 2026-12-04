@@ -18,15 +18,15 @@ export async function verifyTrace(dir,map,pinned){
  const receipt={kind:'federal-source-control-trace',entries,sourceCount:8,expertApproval:false,legalApplicability:'UNDETERMINED',iscEvidenceCredited:false,limitations:map.limitations};
  return {trace:{...receipt,receiptHash:contentHash(receipt)},register:buffers.get('GC_AI_REGISTER_MVP')};
 }
-function rowsFrom(bytes){const [header,...rows]=parseCsv(bytes.toString('utf8'));if(rows.some(x=>x.length!==header.length))throw Error('Malformed inventory');return rows.map(x=>Object.fromEntries(header.map((h,i)=>[h,x[i].trim()])))}
+export function rowsFrom(bytes){const [header,...rows]=parseCsv(bytes.toString('utf8'));if(rows.some(x=>x.length!==header.length))throw Error('Malformed inventory');return rows.map(x=>Object.fromEntries(header.map((h,i)=>[h,x[i].trim()])))}
 const phases={'in production':'COMPLETED','in development':'IN_PROGRESS'};
 const c0={id:'C-LAB-NOTICE-METADATA',kind:'data',metric:'missingRate',field:'notification',operator:'<=',threshold:1},c1={...c0,threshold:0};
-function prepare(rows){
+export function prepare(rows){
  const source=rows.map(x=>({id:x.ai_register_id,status:x.ai_system_status_en.toLowerCase(),personal:x.involves_personal_information,notification:x.notification_ai}));
  if(new Set(source.map(x=>x.id)).size!==source.length||source.some(x=>!x.id))throw Error('Missing/duplicate register identifiers');return source;
 }
 // This is a hypothetical metadata-review policy, not a federal legal applicability determination.
-function runIntegrated(rows,sourceDigest){
+export function runIntegrated(rows,sourceDigest){
  const receipts=[],out=[];
  for(let off=0;off<rows.length;off+=40){
   const group=rows.slice(off,off+40),scenarioId='register-lab-'+off;
@@ -45,7 +45,7 @@ function runIntegrated(rows,sourceDigest){
 }
 // Independently coded plain row-wise spreadsheet-equivalent reference rules.
 // No native engine or impact compiler used here. Not a timed human analyst.
-function manualEquivalent(rows,sourceDigest){const out=[];for(const x of rows){const active=x.status==='in production',development=x.status==='in development';let affected=false,finding=null,action=null;if((active||development)&&x.personal==='Y'){affected=true;if(active){finding=x.notification===''?'NOT_MET':'MET';action='SCHEDULE_HISTORICAL_NATIVE_REPLAY'}else action='REBASE_AND_REASSESS_BEFORE_APPROVAL'}out.push({id:x.id,affected,finding,action,sourceDigest,inputHash:contentHash(x),traceHash:null})}return {rows:out}}
+export function manualEquivalent(rows,sourceDigest){const out=[];for(const x of rows){const active=x.status==='in production',development=x.status==='in development';let affected=false,finding=null,action=null;if((active||development)&&x.personal==='Y'){affected=true;if(active){finding=x.notification===''?'NOT_MET':'MET';action='SCHEDULE_HISTORICAL_NATIVE_REPLAY'}else action='REBASE_AND_REASSESS_BEFORE_APPROVAL'}out.push({id:x.id,affected,finding,action,sourceDigest,inputHash:contentHash(x),traceHash:null})}return {rows:out}}
 export function compareRegister(bytes){
  const sourceDigest=digest(bytes),rows=prepare(rowsFrom(bytes));const observations=[];
  let engine,reference;

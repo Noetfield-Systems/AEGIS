@@ -1,7 +1,7 @@
 name: Federal source trace and register integrated qualification
 on:
   pull_request:
-    paths: ['ops/policy-mappings/FEDERAL_trace_v1.json', 'scripts/qualify-federal-register.mjs', '.github/workflows/federal-register-qualification.yml']
+    paths: ['ops/policy-mappings/FEDERAL_trace_v1.json', 'scripts/qualify-federal-register.mjs', 'scripts/equivalent-output-q3b.mjs', '.github/workflows/federal-register-qualification.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +25,7 @@ jobs:
         run: |
           mkdir -p /tmp/aegis-qualification
           node scripts/qualify-federal-register.mjs /tmp/aegis-original /tmp/aegis-qualification
+          node scripts/equivalent-output-q3b.mjs /tmp/aegis-original /tmp/aegis-qualification
       - uses: actions/upload-artifact@v4
         with:
           name: federal-register-integrated-qualification
