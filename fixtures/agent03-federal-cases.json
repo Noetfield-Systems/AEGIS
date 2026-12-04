@@ -1,0 +1,283 @@
+{
+  "schema": "aegis.agent03.reference-cases.v1",
+  "sources": {
+    "TFWP": {
+      "publisher": "Employment and Social Development Canada",
+      "title": "Temporary Foreign Worker Program Case Selection Algorithm",
+      "catalogue": "https://open.canada.ca/data/en/info/b3dc23b6-8c06-4c45-bc65-4cb4ec30bf80",
+      "en_json": "https://open.canada.ca/data/dataset/b3dc23b6-8c06-4c45-bc65-4cb4ec30bf80/resource/324b202e-6160-43bd-a54f-7721b173c1f9/download/tfwp_opengovernmentportal_en.json",
+      "fr_json": "https://open.canada.ca/data/dataset/b3dc23b6-8c06-4c45-bc65-4cb4ec30bf80/resource/c73e91b6-804d-4dad-8f41-9fe3cf87bb9c/download/tfwp_opengovernmentportal_fr.json"
+    },
+    "EI": {
+      "publisher": "Employment and Social Development Canada",
+      "title": "Employment Insurance Machine Learning Workload",
+      "catalogue": "https://open.canada.ca/data/en/info/6b429c8e-ee5b-451a-883f-b6180ada9286",
+      "en_json": "https://open.canada.ca/data/dataset/6b429c8e-ee5b-451a-883f-b6180ada9286/resource/19182fb2-ae7a-4775-a7c7-7b8c010d84b9/download/aia-results_json.json"
+    },
+    "STAFF": {
+      "publisher": "Treasury Board of Canada Secretariat",
+      "title": "Using AI to automate candidate evaluations in the staffing process assessment phase",
+      "catalogue": "https://open.canada.ca/data/dataset/52b8574d-5c95-463b-b375-8edd092cea30",
+      "en_json": "https://open.canada.ca/data/dataset/52b8574d-5c95-463b-b375-8edd092cea30/resource/4baa87d0-0123-4d51-8de9-271607dd060f/download/algorithmic-impact-assessment-using-artificial-intelligence-ai-to-automate-candidate-evaluation.json"
+    }
+  },
+  "source_bytes_status": "PENDING_CAPTURE; public catalogues verified only",
+  "cases": [
+    {
+      "id": "F01",
+      "public_context": "TFWP",
+      "stage": "completed",
+      "change": "modified",
+      "applicable": true,
+      "approved_mapping": true,
+      "evidence": "valid",
+      "checks": [
+        true,
+        true
+      ],
+      "expected": {
+        "finding": "MET",
+        "affected": true
+      },
+      "rationale": "All simulated required evidence checks pass."
+    },
+    {
+      "id": "F02",
+      "public_context": "TFWP",
+      "stage": "completed",
+      "change": "modified",
+      "applicable": true,
+      "approved_mapping": true,
+      "evidence": "valid",
+      "checks": [
+        true,
+        false
+      ],
+      "expected": {
+        "finding": "PARTIALLY_MET",
+        "affected": true
+      },
+      "rationale": "One of two explicitly separable simulated controls passes."
+    },
+    {
+      "id": "F03",
+      "public_context": "EI",
+      "stage": "completed",
+      "change": "modified",
+      "applicable": true,
+      "approved_mapping": true,
+      "evidence": "valid",
+      "checks": [
+        false,
+        false
+      ],
+      "expected": {
+        "finding": "NOT_MET",
+        "affected": true
+      },
+      "rationale": "Both explicit required tests fail."
+    },
+    {
+      "id": "F04",
+      "public_context": "EI",
+      "stage": "active",
+      "change": "modified",
+      "applicable": true,
+      "approved_mapping": true,
+      "evidence": "missing",
+      "checks": [],
+      "expected": {
+        "finding": "UNABLE_TO_DETERMINE",
+        "affected": true
+      },
+      "rationale": "No raw evidence; queue without treating absence as failure or compliance."
+    },
+    {
+      "id": "F05",
+      "public_context": "STAFF",
+      "stage": "future",
+      "change": "added",
+      "applicable": true,
+      "approved_mapping": true,
+      "evidence": "valid",
+      "checks": [
+        true
+      ],
+      "expected": {
+        "finding": "MET",
+        "affected": true
+      },
+      "rationale": "Updated approved test is applied to future assessment."
+    },
+    {
+      "id": "F06",
+      "public_context": "STAFF",
+      "stage": "completed",
+      "change": "added",
+      "applicable": false,
+      "approved_mapping": true,
+      "evidence": "valid",
+      "checks": [
+        true
+      ],
+      "expected": {
+        "finding": "NOT_APPLICABLE",
+        "affected": false
+      },
+      "rationale": "Explicit approved scope excludes this synthetic record; never infer real legal exemption."
+    },
+    {
+      "id": "F07",
+      "public_context": "TFWP",
+      "stage": "completed",
+      "change": "modified",
+      "applicable": true,
+      "approved_mapping": false,
+      "evidence": "valid",
+      "checks": [
+        true
+      ],
+      "expected": {
+        "finding": "UNABLE_TO_DETERMINE",
+        "affected": true
+      },
+      "rationale": "Interpretation pending or revoked; do not activate an unapproved candidate mapping."
+    },
+    {
+      "id": "F08",
+      "public_context": "EI",
+      "stage": "completed",
+      "change": "modified",
+      "applicable": true,
+      "approved_mapping": true,
+      "evidence": "revoked",
+      "checks": [
+        true
+      ],
+      "expected": {
+        "finding": "UNABLE_TO_DETERMINE",
+        "affected": true
+      },
+      "rationale": "Revoked evidence cannot support a new positive finding."
+    },
+    {
+      "id": "F09",
+      "public_context": "STAFF",
+      "stage": "active",
+      "change": "modified",
+      "applicable": true,
+      "approved_mapping": true,
+      "evidence": "stale",
+      "checks": [
+        true
+      ],
+      "expected": {
+        "finding": "UNABLE_TO_DETERMINE",
+        "affected": true
+      },
+      "rationale": "Staleness exceeds laboratory freshness threshold."
+    },
+    {
+      "id": "F10",
+      "public_context": "TFWP",
+      "stage": "completed",
+      "change": "replaced",
+      "applicable": true,
+      "approved_mapping": true,
+      "evidence": "conflicting",
+      "checks": [
+        true,
+        false
+      ],
+      "expected": {
+        "finding": "UNABLE_TO_DETERMINE",
+        "affected": true
+      },
+      "rationale": "Conflicting evidence requires review, not averaging into partial compliance."
+    },
+    {
+      "id": "F11",
+      "public_context": "EI",
+      "stage": "completed",
+      "change": "retired",
+      "applicable": false,
+      "approved_mapping": true,
+      "evidence": "valid",
+      "checks": [
+        true
+      ],
+      "expected": {
+        "finding": "NOT_APPLICABLE",
+        "affected": true
+      },
+      "rationale": "Retirement removes current applicability; original record remains unchanged."
+    },
+    {
+      "id": "F12",
+      "public_context": "STAFF",
+      "stage": "completed",
+      "change": "unchanged",
+      "applicable": true,
+      "approved_mapping": true,
+      "evidence": "valid",
+      "checks": [
+        true
+      ],
+      "expected": {
+        "finding": "MET",
+        "affected": false
+      },
+      "rationale": "No modified control dependency, do not schedule reassessment."
+    }
+  ],
+  "authorization_cases": [
+    {
+      "role": "analyst",
+      "operation": "propose",
+      "same_tenant": true,
+      "expected_allow": true
+    },
+    {
+      "role": "analyst",
+      "operation": "approve",
+      "same_tenant": true,
+      "expected_allow": false
+    },
+    {
+      "role": "reviewer",
+      "operation": "approve",
+      "same_tenant": true,
+      "expected_allow": true
+    },
+    {
+      "role": "viewer",
+      "operation": "propose",
+      "same_tenant": true,
+      "expected_allow": false
+    },
+    {
+      "role": "reviewer",
+      "operation": "approve",
+      "same_tenant": false,
+      "expected_allow": false
+    },
+    {
+      "role": "viewer",
+      "operation": "read",
+      "same_tenant": true,
+      "expected_allow": true
+    },
+    {
+      "role": "viewer",
+      "operation": "read",
+      "same_tenant": false,
+      "expected_allow": false
+    },
+    {
+      "role": "revoked",
+      "operation": "read",
+      "same_tenant": true,
+      "expected_allow": false
+    }
+  ]
+}
