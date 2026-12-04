@@ -1,6 +1,6 @@
 # Noetfield AEGIS — English/French Evidence Operations + Experimental AI Assurance
 
-**Official product source: `Noetfield-Systems/AEGIS`**. Public product console: https://aegis-isc-web-production.up.railway.app/ · Private login: https://aegis-isc-web-production.up.railway.app/login · Assurance Workbench: https://aegis-isc-web-production.up.railway.app/workbench.
+**Official product source: `Noetfield-Systems/AEGIS`**. Official public product: https://aegis.noetfield.com/ · Public console: https://aegis.noetfield.com/tour · Private login: https://aegis-isc-web-production.up.railway.app/login · Assurance Workbench: https://aegis-isc-web-production.up.railway.app/workbench.
 
 Dedicated EN/FR premium, private, evidence-gated operational application for **EN578-24ISC4/100**, with a separate experimental native AI evaluation lab and venture Company OS operating context. It is an internal estimate, **not a federal ISC assessment**. Scenario values 43/102/120 are analytical hypotheticals and do not seed real evidence.
 

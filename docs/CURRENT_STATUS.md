@@ -20,3 +20,6 @@
 
 ## Execution ownership
 Existing Founder OS → Company OS → worker → independent verification → GitHub → Railway → receipt chain is the intended control plane, not a newly built duplicate runtime. Authenticated dispatch to Sina OS and a completed autonomous coding cycle remain unverified. The next critical WorkPacket is independently archived federal-policy source and human-approved control mapping, plus labelled blind benchmark for [AEGIS-105](../ops/backlog.json).
+
+## Public release — December 3, 2026
+Canonical public hostname: https://aegis.noetfield.com/ (verify live HTTPS and receipt before external submission). Public console /tour, read-only MCP /mcp, privacy /privacy, terms /terms, trust /trust and developer guide /developers. Existing Railway origin and private workspace retained. The public release does not resolve independent scientific acceptance, TRL or eligibility evidence gaps listed above.
