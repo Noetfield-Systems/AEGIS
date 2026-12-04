@@ -281,3 +281,7 @@ html[data-aegis-theme="light"] .signin,html[data-aegis-theme="light"] .preview-n
 
 /* Consistent finishing pass across all six operational stages. */
 .stage-nav button.selected{box-shadow:inset 2px 0 var(--a-brand)}.heading h1{font-weight:700;letter-spacing:-.045em}.card{border-radius:10px}.stage-nav button,.btn{transition:background .15s,border-color .15s,color .15s}.card .card-title{font-weight:680}.table td,.table th{vertical-align:middle}.table-responsive{max-width:100%}@media(prefers-reduced-motion:reduce){.stage-nav button,.btn{transition:none}}
+
+/* Keep keyboard and pointer targets outside the sticky navigation hit area. */
+html{scroll-padding-top:100px}
+.stage,.stage button,.stage a,.stage input,.stage select{scroll-margin-top:16px}
