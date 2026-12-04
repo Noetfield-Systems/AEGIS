@@ -47,7 +47,7 @@ The endpoint `GET /api/public/demo` returns **only** the fixed synthetic result 
 
 ## Premium Guided Assurance Workbench — pre-ISC submission update
 
-Access the private guided flow at `/workbench` after logging in via `/`. The page preserves the deployed Obsidian/Champagne institutional style and is fully separate from the public fixed-input demonstration at `/tour`.
+Access the private guided flow at `/workbench` after logging in via `/login`. The page preserves the deployed Obsidian/Champagne institutional style and is fully separate from the public fixed-input demonstration at `/tour`.
 
 ### Working paths
 
@@ -71,7 +71,7 @@ The private Workbench's **ISC coverage** stage now includes Benchmark Studio. Th
 
 ## Enterprise command-center experience (19 November 2026)
 
-The public homepage **`/`** (also `/tour`) is now a genuine, EN/FR-only, interactive, dark enterprise assurance console — not a text-heavy landing or an image of a dashboard. The legacy authenticated ISC workspace is retained at **`/login`**, and the six-stage authenticated advanced assurance workbench remains at **`/workbench`**. The protected API and case/evidence storage are unchanged.
+The flagship homepage **`/`** (also `/commercial`, French `/commercial/fr`) includes an interactive native-derived lineage graph and leads to the seven-view command center at **`/tour`**. The public **`/mcp`** Streamable HTTP endpoint exposes two read-only synthetic evidence tools using the official MCP SDK; no credentials or private records are exposed. Discovery is available at `/llms.txt`. The legacy authenticated ISC workspace is retained at **`/login`**, and the six-stage authenticated advanced assurance workbench remains at **`/workbench`**. The protected API and case/evidence storage are unchanged.
 
 ### Visible, interactive public functions
 
