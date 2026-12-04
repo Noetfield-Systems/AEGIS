@@ -140,9 +140,9 @@ input::placeholder,textarea::placeholder{color:var(--a-subtle)!important}
 .btn.secondary,.btn.btn-outline-primary.secondary,.btn.quiet,.btn.btn-outline-secondary.quiet{color:var(--a-brand)!important;background:transparent!important;border:1px solid rgba(var(--a-brand-rgb),.55)!important}
 .btn.quiet,.btn.btn-outline-secondary.quiet{color:var(--a-muted)!important;border-color:var(--a-line)!important}
 .btn:hover:not(:disabled){transform:none}
-.ribbon{background:var(--a-panel)!important;border:1px solid var(--a-line)!important;border-radius:9px;color:var(--a-text)}
-.ribbon strong{color:var(--a-text)}
-.ribbon small{color:var(--a-subtle)}
+.evaluation-action-bar{background:var(--a-panel)!important;border:1px solid var(--a-line)!important;border-radius:9px;color:var(--a-text)}
+.evaluation-action-bar strong{color:var(--a-text)}
+.evaluation-action-bar small{color:var(--a-subtle)}
 .empty{background:var(--a-well)!important;border:1px dashed var(--a-strongline);border-radius:10px;color:var(--a-text)}
 .metrics{gap:10px}
 .metrics>div{background:var(--a-panel)!important;border:1px solid var(--a-line)!important;border-radius:8px;color:var(--a-text)!important}
@@ -247,7 +247,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:600px){
  .heading h1 br{display:initial}
  .content.page-body,.main.page-wrapper{width:100%;max-width:100%;min-width:0;overflow-wrap:break-word}
- .pane,.lineage,.ribbon,.scenario-chooser,.metrics,.workbench-stats{min-width:0;max-width:100%}
+ .pane,.lineage,.evaluation-action-bar,.scenario-chooser,.metrics,.workbench-stats{min-width:0;max-width:100%}
  .workbench-stats strong,.hashbox code{overflow-wrap:anywhere}
 }
 
@@ -286,6 +286,7 @@ html[data-aegis-theme="light"] .signin,html[data-aegis-theme="light"] .preview-n
 html{scroll-padding-top:100px}
 .stage,.stage button,.stage a,.stage input,.stage select{scroll-margin-top:16px}
 
-/* Header stays in normal document flow: it must never cover an action after stage navigation. */
-.topbar.navbar{position:relative!important;top:auto!important;inset-block-start:auto!important}
 html,body{scroll-behavior:auto}
+
+/* Tabler reserves .ribbon for an absolutely positioned decoration. The action bar is a normal flow component. */
+.evaluation-action-bar{position:static;inset:auto;transform:none;max-width:100%;width:auto}
