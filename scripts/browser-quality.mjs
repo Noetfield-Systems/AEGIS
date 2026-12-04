@@ -247,6 +247,35 @@ try{
  const widthTour=await evaluate('({viewport:innerWidth,document:document.documentElement.scrollWidth})');
  assert(widthTour.document<=widthTour.viewport+3,'Mobile public tour horizontal overflow: '+JSON.stringify(widthTour));
  await screenshot('07b-command-center-mobile-evidence.png');
+
+ // Public product front door: real engine data, interactive steps, EN/FR, shared theme and viewport geometry.
+ for(const width of [1440,1024,768,390,320]){
+  await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<900});
+  await navigate('/commercial');
+  await wait(async()=>await evaluate('document.querySelector("#metric-3")?.textContent==="2"'),'Commercial live native findings did not render');
+  const geom=await evaluate('({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth})');
+  assert(geom.document<=geom.viewport+3&&geom.body<=geom.viewport+3,'Commercial overflow at '+width+': '+JSON.stringify(geom));
+  await evaluate('document.querySelector("[data-step=\\\"2\\\"]").click()');
+  assert(await evaluate('document.querySelector("#preview-link").getAttribute("href")==="/tour#evaluation"'),'Commercial replay navigation failed');
+  await evaluate('document.querySelector("[data-step=\\\"3\\\"]").click()');
+  assert(await evaluate('document.querySelector("#preview-value").textContent.length>12'),'Commercial evidence receipt unavailable');
+  await evaluate('document.querySelector("[data-step=\\\"0\\\"]").click()');
+  if(width===1440||width===390){
+   await screenshot('08-commercial-'+width+'-dark.png');
+   await evaluate('window.AegisTheme.set("light")');
+   assert(await evaluate('document.documentElement.dataset.bsTheme')==='light','Commercial light appearance failed');
+   await screenshot('08-commercial-'+width+'-light.png');
+   await evaluate('window.AegisTheme.set("dark")');
+  }
+ }
+ await navigate('/commercial/fr');
+ await wait(async()=>await evaluate('document.documentElement.lang==="fr-CA"&&document.querySelector("#metric-3")?.textContent==="2"'),'French commercial native preview unavailable');
+ assert(!(await evaluate('document.body.innerText')).match(/[\u0600-\u06FF]/),'French commercial rendered Persian');
+ await screenshot('08-commercial-320-fr.png');
+ await command('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ await navigate('/tour#evaluation');
+ await wait(async()=>await evaluate('document.querySelector(\'[data-screen="evaluation"]\')?.classList.contains("active")'),'Deep-linked evaluation did not activate');
+ console.log('COMMERCIAL_FRONT_DOOR_BROWSER_PASS 1440/1024/768/390/320 EN/FR dark/light native data interactive steps and deep links');
  console.log('CHROMIUM_QA_PASS EN/FR legacy login, private auth, native evidence, interactive lineage, 390px mobile and public tour');
  console.log('Browser evidence screenshots saved to '+screenshots);
 }finally{
