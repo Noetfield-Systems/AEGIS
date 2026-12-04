@@ -28,10 +28,11 @@ The app remains the existing small HTML/JavaScript/Node native assurance service
 
 Theme controller: `public/theme.js`; storage key `aegis_color_mode_v1`; user selection **Dark / Light / System**. Follow system preference in System mode; all pages must respect the same preference. Set `data-bs-theme` and `data-aegis-theme` before CSS first paint. No theme-dependent changes to evidence measurements or stored case data.
 
-## Three application surfaces, one system
+## Four application surfaces, one system
 
-1. **Public seven-view Command Center** `/` and `/tour`: preserves real native-derived metrics, policy impact, AI systems, evaluation, provenance and public synthetic JSON export. Theme bridge: `public/tour-system.css`.
-2. **Private ISC Readiness login** `/login`: responsive Tabler-style split-auth layout, compact explanatory journey, accessible EN/FR password form, production-safe authenticated session. Theme bridge: `public/login-system.css`. No purple oversized half-page Hero, no controls overflowing a card.
+0. **Flagship product entrance** `/` and `/commercial` (French `/commercial/fr`): editorial identity, interactive native-derived lineage, public read-only MCP and API access, and commercial engagement after product proof.
+1. **Public seven-view Command Center** `/tour`: preserves real native-derived metrics, policy impact, AI systems, evaluation, provenance and public synthetic JSON export. Theme bridge: `public/tour-system.css`.
+2. **Private ISC Readiness login** `/login`: responsive Tabler-style split-auth layout, compact explanatory journey, accessible EN/FR password form, production-safe authenticated session. Theme bridges: `public/login-system.css` for sign-in and `public/isc-system.css` for the authenticated ISC cockpit and all 13 existing modules. No purple oversized half-page Hero, no controls overflowing a card. The private overview prioritizes the actual next-work queue and does not alter scores or evidence.
 3. **Private six-stage Assurance Workbench** `/workbench`: original authenticated system→policy→evaluation→review→report→E1–E6/benchmark flow retained. Canonical Tabler components `card`, `btn`, `form-control`, `form-select`, `navbar`, `page-wrapper`, and the fixed token layer `public/workbench-system.css`; mobile offcanvas sidebar and stage navigation. Engine stays unchanged.
 
 ## Rules for every new UI feature
