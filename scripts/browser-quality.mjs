@@ -93,8 +93,10 @@ try{
   return data.result?.value;
  }
  async function clickPointer(selector){
-  const pos=await evaluate('(()=>{const e=document.querySelector('+JSON.stringify(selector)+');if(!e)return null;e.scrollIntoView({block:"center",behavior:"instant"});const r=e.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;return {x,y,hit:e.contains(document.elementFromPoint(x,y))}})()');
-  assert(pos?.hit,'Pointer target obstructed: '+selector);
+  let pos;
+  await wait(async()=>{
+   pos=await evaluate('(()=>{const e=document.querySelector('+JSON.stringify(selector)+');if(!e)return null;e.scrollIntoView({block:"center",behavior:"instant"});const r=e.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const h=document.elementFromPoint(x,y);return {x,y,w:r.width,h:r.height,hit:e.contains(h),obstruction:h?.outerHTML?.slice(0,220),scroll:scrollY,screen:document.querySelector(".stage:not([hidden])")?.dataset.screen,view:[innerWidth,innerHeight]}})()');return pos?.hit;
+  },'Pointer target obstructed: '+selector,4500).catch(e=>{throw Error(e.message+' '+JSON.stringify(pos))});
   await command('Input.dispatchMouseEvent',{type:'mousePressed',x:pos.x,y:pos.y,button:'left',clickCount:1});
   await command('Input.dispatchMouseEvent',{type:'mouseReleased',x:pos.x,y:pos.y,button:'left',clickCount:1});
  }
@@ -139,6 +141,7 @@ try{
  assert(await evaluate('document.querySelectorAll("[data-screen]").length')===6,'Public six-stage preview navigation missing');
  await screenshot('00e-public-workbench-preview-1300px.png');
  await clickPointer('[data-step="evaluate"]');
+ await wait(async()=>await evaluate('!document.querySelector(\'[data-screen="evaluate"]\').hidden'),'Actual pointer navigation did not select native evaluation');
  await clickPointer('#run');
  await wait(async()=>await evaluate('!document.querySelector("#eval-results").hidden && document.querySelector("#m-changed").textContent==="2"'),'Public precomputed native evaluation must work');
  assert(await evaluate('document.querySelector("#record").disabled'),'Public case mutation must be disabled');
