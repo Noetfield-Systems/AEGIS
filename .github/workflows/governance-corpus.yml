@@ -1,0 +1,37 @@
+name: Governance corpus and candidate retrieval comparison
+on:
+  pull_request:
+    paths:
+      - scripts/build-governance-corpus.py
+      - scripts/capture-french-governance.mjs
+      - scripts/benchmark-governance-corpus.py
+      - .github/workflows/governance-corpus.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: federal-reference-capture
+          run-id: 47401542615
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/aegis-original
+      - run: node scripts/capture-french-governance.mjs /tmp/aegis-fr
+      - run: python3 scripts/build-governance-corpus.py /tmp/aegis-original /tmp/aegis-fr /tmp/aegis-corpus
+      - run: python3 scripts/benchmark-governance-corpus.py /tmp/aegis-corpus/governance-corpus.json /tmp/aegis-corpus/comparator.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: canadian-governance-corpus-v1
+          path: |
+            /tmp/aegis-corpus/
+            /tmp/aegis-fr/
+          retention-days: 30
