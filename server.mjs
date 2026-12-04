@@ -198,7 +198,31 @@ const server=http.createServer(async(req,res)=>{
     if(url.pathname==='/api/tenant/session'&&req.method==='GET')return respond(res,200,{principal,identityMode:'NAMED_SCOPED_API_KEY'});
     if(url.pathname==='/api/tenant/cases'&&req.method==='GET'){const journal=persistence.journal(principal,emptyReviewJournal);verifyReviewJournal(journal);return respond(res,200,{cases:journal.cases,events:journal.events});}
     if(url.pathname==='/api/tenant/run'&&req.method==='POST'){if(!allowed)return respond(res,403,{error:'Analyst role required.'});const input=await body(req);return respond(res,200,{evidenceCredited:false,result:runNative(input)});}
-    if(url.pathname==='/api/tenant/cases'&&req.method==='POST'){if(!allowed)return respond(res,403,{error:'Analyst role required.'});const p=await body(req);const result=runNative({mode:'integrated',input:p.input});const saved=persistence.updateTenant(principal,emptyReviewJournal,j=>appendCase(j,result,new Date().toISOString()),['analyst'],'record-case');return respond(res,200,{created:saved.created,case:saved.entry,result,evidenceCredited:false});}
+    if(url.pathname==='/api/tenant/cases'&&req.method==='POST'){if(!allowed)return respond(res,403,{error:'Analyst role required.'});const p=await body(req);const result=runNative({mode:'integrated',input:p.input});const saved=persistence.updateTenant(principal,emptyReviewJournal,j=>{
+      const linked=p.input.interpretationReceipt;
+      if(linked!==undefined){
+       const status=interpretationStatus(j,linked,userId=>persistence.activeReviewer(userId,principal.tenantId));
+       if(status.approvalStatus!=='AUTHORIZED_TECHNICAL_APPROVAL')throw TypeError('Active authorized interpretation required');
+       const source=status.proposal.source,policy=p.input.policy;
+       if(policy.sourceId!==source.id||policy.after.sourceDigest!==source.digest)throw TypeError('Interpretation source digest mismatch');
+       const clause=policy.after.clauses.find(c=>c.section===source.section&&c.text.trim()===source.text);
+       if(!clause||!policy.mappings.length||policy.mappings.some(m=>m.clauseId!==clause.id||!status.proposal.candidateControlIds.includes(m.id)))throw TypeError('Interpretation clause and candidate control mismatch');
+       // Technical approval is not a legal determination or approval of caller-selected metric thresholds.
+      }
+      return appendCase(j,result,new Date().toISOString(),linked);
+     },['analyst'],'record-case');return respond(res,200,{created:saved.created,case:saved.entry,result,evidenceCredited:false});}
+    if(url.pathname==='/api/tenant/report-detail'&&req.method==='POST'){
+     const payload=await body(req),lang=payload.lang??'en';
+     if(!['en','fr'].includes(lang))throw TypeError('Only en and fr are available');
+     const result=runNative({mode:'integrated',input:payload.input});
+     const journal=persistence.journal(principal,emptyReviewJournal);verifyReviewJournal(journal);
+     const entry=journal.cases.find(c=>c.receiptHash===result.receiptHash);
+     if(!entry)throw TypeError('Recorded tenant case required');
+     const review=journal.events.filter(e=>e.caseReceiptHash===result.receiptHash).at(-1)??null;
+     const html=renderIntegratedReport(result,{lang,review,generatedAt:entry.createdAt});
+     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Disposition':'attachment; filename="aegis-tenant-technical-'+lang+'.html"','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"});
+     return res.end(html);
+    }
     if(url.pathname==='/api/tenant/reviews'&&req.method==='POST'){if(principal.role!=='reviewer')return respond(res,403,{error:'Reviewer role required.'});const p=await body(req);const saved=persistence.updateTenant(principal,emptyReviewJournal,j=>appendReview(j,{...p,reviewerDisplayName:principal.userId},{userId:principal.userId,role:'reviewer'},new Date().toISOString()),['reviewer'],'review-case');return respond(res,200,{event:saved.event,independentReviewer:false});}
     return respond(res,404,{error:'Unknown tenant route.'});
    }catch(e){if(e instanceof TypeError||e instanceof RangeError)return respond(res,400,{error:e.message});throw e;}

@@ -1,0 +1,74 @@
+/** Representative simulated institutional journey against existing HTTP interfaces and SQLite restart.
+ * Official captured bytes and public inventory context; hypothetical thresholds and reviewer roles.
+ */
+import assert from 'node:assert/strict';
+import {readFile,writeFile,mkdtemp,rm,mkdir} from 'node:fs/promises';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {randomBytes} from 'node:crypto';
+import net from 'node:net';
+import {digest} from './capture-federal-sources.mjs';
+import {contentHash} from '../assurance/replay.mjs';
+import {proposeObligation} from '../assurance/obligations.mjs';
+import {registerRoleFixture,registerDigest} from '../fixtures/register-role-qualification.mjs';
+import {verifyReviewJournal} from '../assurance/review-journal.mjs';
+import {rowsFrom,prepare} from './qualify-federal-register.mjs';
+const [original,versions,out]=process.argv.slice(2);
+await mkdir(out,{recursive:true});
+const json=async p=>JSON.parse(await readFile(p,'utf8'));
+const captured=await json(join(original,'manifest.json'));
+const pinned=await json('ops/policy-snapshots/FEDERAL_REFERENCE_2026-12-04.manifest.json');
+async function capturedBytes(id){const r=captured.records.find(x=>x.id===id),p=pinned.records.find(x=>x.id===id);assert.equal(r.sourceDigest,p.sourceDigest);const b=await readFile(join(original,r.filename));assert.equal(digest(b),p.sourceDigest);return b}
+const bytes=await capturedBytes('DIRECTIVE_ADM'),register=await capturedBytes('GC_AI_REGISTER_MVP');assert.equal(digest(register),registerDigest);
+const pair=(await json(join(versions,'policy-version-pairs.json'))).pairs.find(p=>p.locale==='en');
+assert.equal(pair.after.sourceDigest,digest(bytes));assert.equal(pair.before.sourceDigest,'sha256:b7ffc2e90a0d46323a47bdc18d36596d759a88fc6a019e01f1bc1efffaa24e4e');
+const archived=await json(join(versions,'archive','manifest.json')),old=archived.records.find(x=>x.locale==='en'&&x.status==='CAPTURED_ARCHIVED_PUBLICATION');assert.equal(digest(await readFile(join(versions,'archive',old.filename))),pair.before.sourceDigest);
+const candidates=pair.after.clauses.filter(c=>pair.before.clauses.some(o=>o.id===c.id&&o.text!==c.text)).map(c=>({c,input:{sourceId:'DIRECTIVE_ADM',sourceDigest:pair.after.sourceDigest,section:c.section,locale:'en',kind:'DIRECTIVE_REQUIREMENT',text:c.text}})).filter(x=>proposeObligation(x.input).disposition==='PROPOSED');
+assert(candidates.length,'No changed clause with single candidate');
+const selected=candidates[0],candidate=proposeObligation(selected.input).candidateControlIds[0];
+const fixture=registerRoleFixture(),oldControl=fixture.replay.before.controls[0].id;
+const observed=prepare(rowsFrom(register));
+for(let i=0;i<fixture.replay.systems.length;i++){const system=fixture.replay.systems[i];const id=['2526-ATSSC-SCDATA-002','2526-AAFC-AAC-002','2526-CBSA-ASFC-004','2526-CBSA-ASFC-005'][i];assert.equal(system.inputs.data.records[0].notification,observed.find(x=>x.id===id).notification)}
+fixture.policy.before=pair.before;fixture.policy.after=pair.after;
+fixture.policy.mappings[0]={...fixture.policy.mappings[0],id:candidate,clauseId:selected.c.id};
+for(const phase of ['before','after']){fixture.replay[phase].version=pair[phase].version;fixture.replay[phase].controls[0].id=candidate}
+for(const system of fixture.replay.systems){system.controlIds=[candidate];system.evidence[candidate]=system.evidence[oldControl];delete system.evidence[oldControl]}
+for(const system of fixture.policy.systems)system.controlIds=[candidate];
+for(const a of fixture.replay.assessments){a.policyVersion=pair.before.version;a.findings={[candidate]:a.findings[oldControl]}}
+const dir=await mkdtemp(join(tmpdir(),'aegis-institutional-')),password=randomBytes(24).toString('hex'),secret=randomBytes(32).toString('hex');
+const port=await new Promise(resolve=>{const s=net.createServer();s.listen(0,'127.0.0.1',()=>{const p=s.address().port;s.close(()=>resolve(p))})});
+const base='http://127.0.0.1:'+port;let child,admin;
+const steps=[];
+async function start(){child=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:String(port),DATA_DIR:dir,ADMIN_PASSWORD:password,SESSION_SECRET:secret,AEGIS_QUALIFY_ON_START:'0'},stdio:['ignore','ignore','inherit']});for(let i=0;i<100;i++){try{const r=await fetch(base+'/api/auth/status');if(r.ok)return}catch{}await new Promise(r=>setTimeout(r,50))}throw Error('Server not ready')}
+async function stop(signal='SIGTERM'){if(child&&child.exitCode===null&&child.signalCode===null){const exited=once(child,'exit');child.kill(signal);await exited}child=null}
+async function request(path,token,body){const headers={'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(path.startsWith('/api/admin/')?{Cookie:admin}:{})};return fetch(base+path,{method:body===undefined?'GET':'POST',headers,...(body===undefined?{}:{body:JSON.stringify(body)})})}
+async function expect(path,token,body,status=200){const r=await request(path,token,body);assert.equal(r.status,status,path+' '+await r.clone().text());return r}
+const tenant=(route,token,body,status)=>expect('/api/tenant/'+route,token,body,status);
+const verifyResult=result=>{const {receiptHash,...body}=result;assert.equal(contentHash(body),receiptHash);return receiptHash};
+try{
+ await start();
+ const login=await expect('/api/auth/login',null,{password});admin=login.headers.get('set-cookie').split(';')[0];
+ async function provision(userId,role,tenantId='lab-department'){return (await (await expect('/api/admin/principals',null,{userId,role,tenantId},201)).json()).token}
+ const analyst=await provision('lab-analyst','analyst'),reviewer=await provision('lab-reviewer','reviewer'),viewer=await provision('lab-viewer','viewer'),other=await provision('lab-other','viewer','lab-other-department');
+ const proposal=(await (await tenant('interpretations',analyst,selected.input)).json()).proposal;const proposalHash=verifyResult(proposal);fixture.interpretationReceipt=proposalHash;
+ await tenant('cases',analyst,{input:fixture},400);steps.push('unapproved-interpretation-denied');
+ const approval={caseReceiptHash:proposalHash,decision:'APPROVE',reason:'Simulated reviewer authorizes technical candidate review only'};
+ await tenant('reviews',analyst,approval,403);await tenant('reviews',reviewer,approval);
+ const status=await (await tenant('interpretations?receipt='+encodeURIComponent(proposalHash),viewer)).json();assert.equal(status.approvalStatus,'AUTHORIZED_TECHNICAL_APPROVAL');assert.equal(status.legalApplicability,'UNDETERMINED');steps.push('source-linked-named-review');
+ const tampered=structuredClone(fixture);tampered.policy.after.sourceDigest=contentHash('unrelated source');await tenant('cases',analyst,{input:tampered},400);steps.push('unrelated-source-denied');
+ const saved=await (await tenant('cases',analyst,{input:fixture})).json();const resultHash=verifyResult(saved.result);assert.equal(saved.case.interpretationReceipt,proposalHash);assert.equal(saved.result.summary.historicalAssessmentsReexecuted,2);assert.equal(saved.result.summary.changedTechnicalFindings,1);assert.equal(saved.result.summary.pendingActiveOrPlanned,2);steps.push('integrated-native-replay');
+ const repeat=await (await tenant('run',analyst,{mode:'integrated',input:fixture})).json();assert.equal(verifyResult(repeat.result),resultHash);steps.push('deterministic-reconstruction');
+ const review={caseReceiptHash:resultHash,decision:'REQUEST_CHANGES',reason:'Simulated technical reviewer requests correction of missing notification metadata'};
+ await tenant('reviews',reviewer,review);
+ await tenant('report-detail',other,{input:fixture,lang:'en'},400);steps.push('cross-tenant-report-denied');
+ const before=await (await tenant('cases',viewer)).json();assert(verifyReviewJournal({schema:1,...before}));
+ const reportHashes={};for(const lang of ['en','fr']){const r=await tenant('report-detail',viewer,{input:fixture,lang});const html=await r.text();assert(html.includes(resultHash)&&html.includes(review.reason));assert(html.includes('lang="'+lang+'-CA"'));reportHashes[lang]=contentHash(html);await writeFile(join(out,'tenant-report-'+lang+'.html'),html)}
+ steps.push('bilingual-reviewed-reports');
+ await stop('SIGKILL');await start();const after=await (await tenant('cases',viewer)).json();assert.deepEqual(after,before);assert(verifyReviewJournal({schema:1,...after}));
+ for(const lang of ['en','fr'])assert.equal(contentHash(await (await tenant('report-detail',viewer,{input:fixture,lang})).text()),reportHashes[lang]);steps.push('abrupt-process-restart-and-report-readback');
+ await tenant('reviews',reviewer,{...approval,decision:'REVOKE'});await tenant('cases',analyst,{input:fixture},400);steps.push('revoked-interpretation-denies-reassessment');
+ const result={schema:'aegis.institutional-source-replay.v1',sourceDigests:[pair.before.sourceDigest,pair.after.sourceDigest,registerDigest],section:selected.c.section,candidate,proposalHash,resultHash,reportHashes,steps,technicalSummary:saved.result.summary,limitations:['Simulated departmental roles and hypothetical metadata threshold; not legally approved or actual departmental model evaluation.','No accountable remediation assignment or closure endpoint exercised; no external sovereign/vendor integration.','Captured current/archive comparison is not complete semantic or effective-date adjudication.'],trl6Established:false};
+ await writeFile(join(out,'institutional-receipt.json'),JSON.stringify({...result,receiptHash:contentHash(result)},null,2)+'\n');console.log('AEGIS_INSTITUTIONAL_RECEIPT '+JSON.stringify(result));
+}finally{await stop();await rm(dir,{recursive:true,force:true})}
