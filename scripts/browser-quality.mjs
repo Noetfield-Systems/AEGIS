@@ -45,23 +45,30 @@ let browser=null,ws=null;
 try{
  await wait(async()=>{const r=await fetch(base+'/api/health');return r.ok},'Server did not become ready: '+serverErr);
  const browserDir=path.join(root,'chrome');
+ await mkdir(browserDir,{recursive:true});
+ const active=await port();
  browser=spawn(chrome,[
   '--headless=new','--no-sandbox','--disable-dev-shm-usage',
   '--disable-gpu','--disable-background-networking','--no-first-run',
-  '--hide-scrollbars','--remote-debugging-port=0',
+  '--hide-scrollbars','--remote-debugging-address=127.0.0.1','--remote-debugging-port='+active,
   '--user-data-dir='+browserDir,'about:blank'
  ],{stdio:['ignore','pipe','pipe']});
- let browserError='';browser.stderr.on('data',x=>browserError+=x.toString().slice(-2000));
- const active=await wait(async()=>{
-  const f=path.join(browserDir,'DevToolsActivePort');
-  if(!existsSync(f))return null;
-  const lines=(await readFile(f,'utf8')).split('\n');
-  return lines[0]&&/^\d+$/.test(lines[0])?Number(lines[0]):null;
- },'Chrome remote debugging did not start: '+browserError);
- const target=await wait(async()=>{
-  const response=await fetch('http://127.0.0.1:'+active+'/json/list');
-  const items=await response.json();return items.find(x=>x.type==='page')?.webSocketDebuggerUrl||null;
- },'Chrome page target unavailable');
+ let browserError='',launchError=null;
+ browser.stdout.resume();
+ browser.stderr.on('data',x=>browserError=(browserError+x.toString()).slice(-4000));
+ browser.on('error',e=>{launchError=e.message});
+ let target;
+ try{
+  target=await wait(async()=>{
+   if(launchError||browser.exitCode!==null||browser.signalCode!==null)throw Error('Browser process exited');
+   const response=await fetch('http://127.0.0.1:'+active+'/json/list',{signal:AbortSignal.timeout(1000)});
+   if(!response.ok)return null;
+   const items=await response.json();return items.find(x=>x.type==='page')?.webSocketDebuggerUrl||null;
+  },'Chrome remote debugging did not start',30000);
+ }catch(e){
+  throw Error(e.message+'; executable='+chrome+'; exit='+browser.exitCode+'; signal='+browser.signalCode+'; spawn error='+(launchError||'none')+'; stderr='+browserError);
+ }
+ console.log('AEGIS_CHROMIUM_CDP_READY',chrome);
  ws=new WebSocket(target);
  await new Promise((resolve,reject)=>{
   ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true});
