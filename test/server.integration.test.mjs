@@ -7,7 +7,8 @@ import net from 'node:net';
 import {fileURLToPath} from 'node:url';
 import {spawn} from 'node:child_process';
 import {setTimeout as sleep} from 'node:timers/promises';
-import {randomBytes} from 'node:crypto';
+import {randomBytes,generateKeyPairSync,sign,randomUUID} from 'node:crypto';
+import {reviewStatement} from '../assurance/signed-review.mjs';
 import {createGoldenFixture} from '../fixtures/golden.mjs';
 import {policyImpactFixture} from '../fixtures/policy-impact.mjs';
 import {integratedFixture} from '../fixtures/integrated.mjs';
@@ -26,7 +27,9 @@ test('E2E: private bilingual web application, static assets and evidence gate', 
  const base='http://127.0.0.1:'+port;
  const password='test-password-'+randomBytes(10).toString('hex');
  const secret=randomBytes(32).toString('hex');
- const proc=spawn(process.execPath,['server.mjs'],{cwd:path.join(path.dirname(fileURLToPath(import.meta.url)),'..'),env:{...process.env,PORT:String(port),ADMIN_PASSWORD:password,SESSION_SECRET:secret,DATA_DIR:temp},stdio:['ignore','pipe','pipe']});
+ const reviewer=generateKeyPairSync('ed25519');
+ const reviewKeys=[{id:'ci-reviewer',publicKeyPem:reviewer.publicKey.export({type:'spki',format:'pem'}),reviewerDisplayName:'CI test key',allowAssuranceReviews:true,allowedCaseScenarioIds:['synthetic-integrated-001']}];
+ const proc=spawn(process.execPath,['server.mjs'],{cwd:path.join(path.dirname(fileURLToPath(import.meta.url)),'..'),env:{...process.env,PORT:String(port),ADMIN_PASSWORD:password,SESSION_SECRET:secret,DATA_DIR:temp,AEGIS_TRUSTED_REVIEW_KEYS_JSON:JSON.stringify(reviewKeys)},stdio:['ignore','pipe','pipe']});
  let stderr='';proc.stderr.on('data',x=>{stderr+=x.toString()});
  t.after(async()=>{proc.kill('SIGTERM');await rm(temp,{recursive:true,force:true})});
  let ready=false;
@@ -370,6 +373,18 @@ test('E2E: private bilingual web application, static assets and evidence gate', 
 
 
 
+ // Separately signed reviewer evidence is relayed by the operator, not self-certified.
+ const signed={caseReceiptHash:receipt,decision:'REJECT',reason:'Test review of bounded technical measurements',issuedAt:new Date().toISOString(),nonce:randomUUID(),reviewerKeyId:'ci-reviewer'};
+ signed.signature=sign(null,Buffer.from(JSON.stringify(reviewStatement(signed))),reviewer.privateKey).toString('base64');
+ const relay=payload=>fetch(base+'/api/assurance/reviews/signed',{method:'POST',headers,body:JSON.stringify(payload)});
+ assert.equal((await relay({...signed,decision:'APPROVE'})).status,400);
+ assert.equal((await fetch(base+'/api/assurance/reviews/signed',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(signed)})).status,401);
+ const accepted=await relay(signed);assert.equal(accepted.status,200);
+ const attestation=await accepted.json();assert.equal(attestation.independentReviewer,false);assert.equal(attestation.event.identityMode,'ED25519_REVIEWER_KEY_VERIFIED');
+ assert.equal(attestation.event.signedStatement.caseReceiptHash,receipt);
+ assert.equal((await relay(signed)).status,400,'replayed reviewer nonce must be rejected');
+ const savedSigned=await (await fetch(base+'/api/assurance/cases',{headers})).json();assert.equal(savedSigned.events.length,2);assert.equal(savedSigned.events[1].signature,signed.signature);
+ const signedReport=await fetch(base+'/api/assurance/report-detail',{method:'POST',headers,body:JSON.stringify({lang:'en',input:integratedFixture()})});assert.match(await signedReport.text(),/Configured reviewer-key signature verified/);
  const invalid=await fetch(base+'/api/assurance/run',{method:'POST',headers,body:JSON.stringify({mode:'classifier',input:{labels:[1],predictions:[1,0]}})});
  assert.equal(invalid.status,400);
  const afterNative=await (await fetch(base+'/api/state',{headers})).json();

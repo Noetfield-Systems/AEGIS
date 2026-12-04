@@ -3,6 +3,7 @@
  * This is NOT an independent or multi-tenant federal reviewer identity system.
  */
 import {contentHash} from './replay.mjs';
+import {reviewStatement,verifySignedReview} from './signed-review.mjs';
 const bad=s=>{throw new TypeError(s)};
 const sha=s=>typeof s==='string'&&/^sha256:[0-9a-f]{64}$/.test(s);
 export const emptyReviewJournal=()=>({schema:1,cases:[],events:[]});
@@ -68,6 +69,28 @@ export function appendReview(journal,payload,actor,at){
  const record={...event,eventHash:contentHash(event)};
  return {journal:{...journal,events:[...journal.events,record]},event:record};
 }
+/** Only a configured reviewer key, scoped to a recorded case, may append this event.
+ * The existing journal mutex makes nonce validation and persistence atomic.
+ * Keep exact signed payload for later independent signature verification.
+ */
+export function appendSignedReview(journal,payload,trustedKeys,at){
+ verifyReviewJournal(journal);
+ if(journal.events.length>=5000)bad('review journal event capacity exhausted');
+ if(typeof at!=='string'||!Number.isFinite(Date.parse(at)))bad('review timestamp invalid');
+ const statement=reviewStatement(payload);
+ const identity=verifySignedReview(payload,{trustedKeys,journal,clock:()=>Date.parse(at)});
+ const event={
+  id:'REVIEW-'+String(journal.events.length+1).padStart(6,'0'),
+  caseReceiptHash:statement.caseReceiptHash,decision:statement.decision,reason:statement.reason,
+  reviewerDisplayName:identity.reviewerDisplayName,authenticatedSessionRole:'local-admin-relay',
+  reviewerKeyId:identity.id,reviewerNonce:identity.reviewerNonce,identityMode:identity.identityMode,
+  signedStatement:statement,signature:payload.signature,signatureEvidenceHash:identity.signatureEvidenceHash,
+  identityIndependentlyVerified:false,independentReviewClaimed:false,legalApprovalClaimed:false,
+  scope:'TECHNICAL_MEASUREMENT_ONLY',recordedAt:at,prevHash:journal.events.at(-1)?.eventHash??null
+ };
+ const record={...event,eventHash:contentHash(event)};
+ return {journal:{...journal,events:[...journal.events,record]},event:record};
+}
 const htmlEscape=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 export function renderReviewReport(journal,lang='en'){
  verifyReviewJournal(journal);
@@ -76,13 +99,13 @@ export function renderReviewReport(journal,lang='en'){
  const t=(en,french)=>fr?french:en;
  const rows=journal.cases.map(c=>{
   const latest=journal.events.filter(x=>x.caseReceiptHash===c.receiptHash).at(-1);
-  return '<tr><td>'+htmlEscape(c.caseId)+'</td><td>'+htmlEscape(c.scenarioId)+'</td><td><code>'+htmlEscape(c.receiptHash)+'</code></td><td>'+htmlEscape(latest?.decision??'PENDING')+'</td><td>'+htmlEscape(latest?.reviewerDisplayName??'—')+'</td><td>'+htmlEscape(latest?.reason??'—')+'</td></tr>';
+  return '<tr><td>'+htmlEscape(c.caseId)+'</td><td>'+htmlEscape(c.scenarioId)+'</td><td><code>'+htmlEscape(c.receiptHash)+'</code></td><td>'+htmlEscape(latest?.decision??'PENDING')+'</td><td>'+htmlEscape(latest?.reviewerDisplayName??'—')+'</td><td>'+htmlEscape(latest?.reason??'—')+'<br><small>'+htmlEscape(latest?.identityMode??'INTERNAL_OPERATOR_COMMENT_ONLY')+'</small></td></tr>';
  }).join('');
  return '<!doctype html><html lang="'+(fr?'fr-CA':'en-CA')+'" dir="ltr"><head><meta charset="utf-8">'+
   '<meta name="viewport" content="width=device-width,initial-scale=1"><title>AEGIS | '+t('Internal review report','Rapport de révision interne')+'</title>'+
   '<style>body{font:15px/1.6 system-ui,Arial,sans-serif;max-width:1080px;margin:40px auto;padding:0 22px;color:#142638}h1{font-size:28px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccd7dc;padding:10px;text-align:left;overflow-wrap:anywhere}code{font-size:11px}small{color:#526476}</style></head><body>'+
   '<h1>AEGIS — '+t('Internal assurance review','Révision interne de l’assurance')+'</h1>'+
   '<p>'+t('Synthetic technical simulations only. This document is not independent review, an official government determination or TRL evidence.','Simulations techniques uniquement. Ce document ne constitue ni une révision indépendante, ni une décision officielle du gouvernement, ni une preuve du NMT.')+'</p>'+
-  '<table><thead><tr><th>'+t('Case','Dossier')+'</th><th>'+t('Scenario','Scénario')+'</th><th>'+t('Receipt hash','Empreinte du reçu')+'</th><th>'+t('Operator decision','Décision interne')+'</th><th>'+t('Display name','Nom affiché')+'</th><th>'+t('Reason','Motif')+'</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-  '<p><small>'+t('Integrity check: each record and event includes a content hash, but no external signature or person-level authentication is asserted.','Contrôle d’intégrité : chaque dossier et événement possède une empreinte, sans signature externe ni authentification individuelle certifiée.')+'</small></p></body></html>';
+  '<table><thead><tr><th>'+t('Case','Dossier')+'</th><th>'+t('Scenario','Scénario')+'</th><th>'+t('Receipt hash','Empreinte du reçu')+'</th><th>'+t('Technical decision','Décision technique')+'</th><th>'+t('Display name','Nom affiché')+'</th><th>'+t('Reason','Motif')+'</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+  '<p><small>'+t('Integrity check: each record and event includes a content hash. A configured reviewer-key signature, where present, verifies key control only, not independent human identity.','Contrôle d’intégrité : chaque dossier et événement possède une empreinte. Une signature de clé configurée, si présente, vérifie la maîtrise de la clé, non l’identité humaine indépendante.')+'</small></p></body></html>';
 }

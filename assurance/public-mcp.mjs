@@ -17,6 +17,7 @@ export async function publicMcp(request,envelope){
  const reply=value=>({content:[{type:'text',text:JSON.stringify(value)}]});
  server.registerTool('get_public_assurance_scenario',{description:'Inspect the fixed synthetic AEGIS technical assurance result. No customer records or live evaluation.',inputSchema:{},annotations:ann},async()=>reply(envelope));
  server.registerTool('get_public_evidence_receipt',{description:'Inspect the deterministic result hash, source versions and synthetic evidence limitations.',inputSchema:{},annotations:ann},async()=>reply({synthetic:true,evidenceCredited:false,readOnly:true,sourcePolicyOfficiallyVerified:envelope.sourcePolicyOfficiallyVerified,sourceVersions:envelope.result.sourceVersions,receiptHash:envelope.result.receiptHash,disclaimer:envelope.disclaimer}));
+ server.registerTool('get_public_reassessment_queue',{description:'Inspect historical, current and future reassessment actions from the fixed synthetic result. Read-only; not a live system.',inputSchema:{},annotations:ann},async()=>reply({synthetic:true,readOnly:true,evidenceCredited:false,sourceVersions:envelope.result.sourceVersions,receiptHash:envelope.result.receiptHash,reassessmentQueue:envelope.result.reassessmentQueue??[],disclaimer:envelope.disclaimer}));
  const transport=new WebStandardStreamableHTTPServerTransport({sessionIdGenerator:undefined,enableJsonResponse:true});
  await server.connect(transport);
  try{return await transport.handleRequest(new Request(request.url,{method:'POST',headers:request.headers,body:bytes}));}

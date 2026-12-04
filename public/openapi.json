@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "AEGIS public evidence API",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Fixed synthetic research data only. No private records, write access or official validation."
   },
   "servers": [
@@ -45,6 +45,189 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/api/public/workbench": {
+      "get": {
+        "operationId": "getPublicWorkbench",
+        "summary": "List fixed synthetic Workbench scenarios",
+        "responses": {
+          "200": {
+            "description": "Fixed synthetic evidence",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "synthetic",
+                    "readOnly",
+                    "evidenceCredited"
+                  ],
+                  "properties": {
+                    "synthetic": {
+                      "const": true
+                    },
+                    "readOnly": {
+                      "const": true
+                    },
+                    "evidenceCredited": {
+                      "const": false
+                    },
+                    "precomputed": {
+                      "const": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unknown scenario or locale"
+          }
+        }
+      }
+    },
+    "/api/public/workbench-result": {
+      "get": {
+        "operationId": "getPublicWorkbenchResult",
+        "summary": "Read precomputed native result for a fixed scenario",
+        "parameters": [
+          {
+            "name": "scenario",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "combined",
+                "model",
+                "data"
+              ],
+              "default": "combined"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Fixed synthetic evidence",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "synthetic",
+                    "readOnly",
+                    "evidenceCredited"
+                  ],
+                  "properties": {
+                    "synthetic": {
+                      "const": true
+                    },
+                    "readOnly": {
+                      "const": true
+                    },
+                    "evidenceCredited": {
+                      "const": false
+                    },
+                    "precomputed": {
+                      "const": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unknown scenario or locale"
+          }
+        }
+      }
+    },
+    "/api/public/impact-preview": {
+      "get": {
+        "operationId": "getPublicImpactPreview",
+        "summary": "Read the fixed synthetic policy impact benchmark",
+        "responses": {
+          "200": {
+            "description": "Fixed synthetic evidence",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "synthetic",
+                    "readOnly",
+                    "evidenceCredited"
+                  ],
+                  "properties": {
+                    "synthetic": {
+                      "const": true
+                    },
+                    "readOnly": {
+                      "const": true
+                    },
+                    "evidenceCredited": {
+                      "const": false
+                    },
+                    "precomputed": {
+                      "const": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unknown scenario or locale"
+          }
+        }
+      }
+    },
+    "/api/public/workbench-report": {
+      "get": {
+        "operationId": "getPublicWorkbenchReport",
+        "summary": "Download a synthetic bilingual technical report",
+        "parameters": [
+          {
+            "name": "scenario",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "combined",
+                "model",
+                "data"
+              ],
+              "default": "combined"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "fr"
+              ],
+              "default": "en"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Fixed synthetic evidence",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unknown scenario or locale"
           }
         }
       }
