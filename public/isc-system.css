@@ -34,3 +34,5 @@ html:has(.app-layout),body:has(.app-layout){background:var(--isc-bg);color:var(-
  .app-layout .source-link{white-space:normal;max-width:100%;overflow-wrap:anywhere}
  .app-layout .side:not(.isc-open){display:none}.app-layout .side.isc-open{display:flex}
 }
+
+@media(max-width:900px){.app-layout .gate-list{grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%}.app-layout .gate-item{width:100%;min-width:0;max-width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center}.app-layout .gate-txt{min-width:0;max-width:100%}.app-layout .gate-txt small{white-space:normal;overflow-wrap:anywhere}.app-layout .gate-status{grid-column:2;justify-self:start;max-width:100%;overflow-wrap:anywhere}.app-layout .panel-head>*{min-width:0;max-width:100%;overflow-wrap:anywhere}}
