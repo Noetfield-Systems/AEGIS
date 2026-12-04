@@ -1,0 +1,12 @@
+import {readFile,writeFile} from 'node:fs/promises';import {join} from 'node:path';import {digest} from './capture-federal-sources.mjs';import {contentHash} from '../assurance/replay.mjs';import {controlledReassessment} from '../assurance/controlled-reassessment.mjs';
+const [dir,out]=process.argv.slice(2);const raw=await readFile(new URL('../fixtures/agent03-federal-cases.json',import.meta.url));const pack=JSON.parse(raw);
+if(contentHash(pack)!=='sha256:5c947eae764c297415095c91e3200ce9fd1d9ac90663e08aa451c20793e5f52f')throw Error('Frozen case content changed');
+const manifest=JSON.parse(await readFile(join(dir,'manifest.json'),'utf8'));const results=[];
+for(const {expected,rationale,...c} of pack.cases){
+ const source=manifest.records.find(x=>x.id===c.public_context&&x.locale==='en'&&x.status==='CAPTURED_PUBLIC_JSON');
+ if(!source){results.push({id:c.id,expected,observed:null,status:'BLOCKED_SOURCE_CAPTURE'});continue;}
+ const bytes=await readFile(join(dir,source.filename));if(digest(bytes)!==source.sourceDigest)throw Error('AIA digest mismatch');const parsed=JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/,''));if(!parsed||typeof parsed!=='object')throw Error('Invalid source JSON');
+ const first=controlledReassessment(c,source.sourceDigest),second=controlledReassessment(c,source.sourceDigest);
+ results.push({id:c.id,sourceId:c.public_context,sourceDigest:source.sourceDigest,sourceFields:Object.keys(parsed).slice(0,20),expected,observed:{finding:first.finding,affected:first.affected},status:first.finding===expected.finding&&first.affected===expected.affected?'PASS':'FAIL',reproducible:first.receiptHash===second.receiptHash,result:first});
+}
+const receipt={schema:'aegis.agent03.product-qualification.v1',frozenCaseHash:contentHash(pack),sourceRecords:manifest.records,results,passed:results.filter(r=>r.status==='PASS').length,failed:results.filter(r=>r.status==='FAIL').length,blocked:results.filter(r=>r.status==='BLOCKED_SOURCE_CAPTURE').length,independentLegalLabels:false,constructedChecks:true,actualDepartmentDecisions:false};await writeFile(join(out,'federal-validation.json'),JSON.stringify({...receipt,receiptHash:contentHash(receipt)},null,2)+'\n');console.log(JSON.stringify({passed:receipt.passed,failed:receipt.failed,blocked:receipt.blocked,receiptHash:contentHash(receipt),cases:results.map(r=>[r.id,r.status,r.observed,r.reproducible])}));if(receipt.failed)process.exitCode=1;

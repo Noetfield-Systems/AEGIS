@@ -1,0 +1,25 @@
+name: Agent03 frozen federal validation
+on:
+  pull_request:
+    paths: ['fixtures/agent03-federal-cases.json','assurance/controlled-reassessment.mjs','scripts/capture-agent03-aia.mjs','scripts/validate-agent03-federal.mjs','.github/workflows/agent03-federal-validation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: mkdir -p /tmp/aegis-agent03
+      - run: node scripts/capture-agent03-aia.mjs /tmp/aegis-agent03/sources
+      - run: node scripts/validate-agent03-federal.mjs /tmp/aegis-agent03/sources /tmp/aegis-agent03
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent03-frozen-federal-validation
+          path: /tmp/aegis-agent03/
+          retention-days: 30
