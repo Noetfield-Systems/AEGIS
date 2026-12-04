@@ -21,3 +21,5 @@ html[data-aegis-theme=light] .ae-stage.btn{color:#19212a;background:#eef1f4;bord
 @media(max-width:1180px){.ae-hero h1{font-size:clamp(38px,4.95vw,62px)}.ae-hero-copy{padding-top:24px}}
 @media(max-width:900px){.ae-hero-copy{padding-top:0}.ae-hero h1{font-size:clamp(45px,7.8vw,70px)}}
 @media(max-width:600px){.ae-hero h1{font-size:clamp(37px,10vw,54px);letter-spacing:-.055em}.ae-network{height:142px}.ae-preview{min-width:0}}
+
+.ae-policy{max-width:860px;padding-block:64px 80px}.ae-policy h1{font-size:clamp(34px,5vw,58px);line-height:1.1;letter-spacing:-.045em;margin:15px 0}.ae-policy section{border-top:1px solid var(--ae-line);padding:26px 0}.ae-policy h2{font-size:23px;letter-spacing:-.025em;color:var(--ae-text)}.ae-policy p{font-size:16px;color:var(--ae-muted);line-height:1.8;overflow-wrap:anywhere}.ae-policy-links{display:flex;gap:16px;flex-wrap:wrap;grid-column:1/-1}.ae-policy .btn{margin-top:16px}@media(max-width:600px){.ae-policy{padding-block:36px}.ae-policy p{font-size:15px}}
