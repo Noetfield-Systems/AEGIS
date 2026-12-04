@@ -1,0 +1,23 @@
+name: Continuous native workload profiling grid
+on:
+  pull_request:
+    paths: ['scripts/profile-continuous-workload.mjs','fixtures/continuous-native-workload.mjs','assurance/continuous-replay.mjs','.github/workflows/native-workload-profile.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/profile-continuous-workload.mjs /tmp/profile-grid
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-workload-profile-grid
+          path: /tmp/profile-grid/
+          retention-days: 30
