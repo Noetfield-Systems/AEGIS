@@ -1,5 +1,14 @@
 # AEGIS 30-Day Evidence + Product Pilot (operational blueprint)
-Window: 2026-11-12 to 2026-12-11. Application target Dec 18 before official Dec 22 deadline.
+Original engineering window: 2026-11-12 to 2026-12-11. **Superseded submission schedule:** Amendment 002 shortens the official challenge deadline to 2026-12-08 at 14:00 ET (11:00 PT). Internal submission target: 2026-12-07, allowing a final portal/receipt check before the statutory deadline. See [official challenge](https://www.ised-isde.canada.ca/site/innovative-solutions-canada/en/artificial-intelligence-ai-decision-making-process-visibility-traceability-and-compliance-governance) and [Amendment 002](https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/111605/amd-mod-002---artificial-intelligence-%28ai-decision-making-process-visibility%2C-traceability-and-compliance-governance---qa.pdf).
+
+## Deadline-critical execution — December 4–8
+- December 4: recover current actual application form and existing draft, reconcile challenge amendments, confirm eligibility documentation with authorized company representative. Prioritize Q1a, Q2, Q3a and Q3b (mandatory, including Q3b advancement evidence); match each claim to existing dated evidence. Do not infer current TRL or official scoring from synthetic tests.
+- December 5: use existing AEGIS-102/103/104/105 issues and Officer Pack to reproduce integrated replay, record measured baseline comparisons, negative cases and original source hashes. Obtain actual representative-environment evidence and reviewer identity/qualification where available. Explicitly distinguish existing results from Phase 2 proposed work.
+- December 6: complete Q1b and Q4–Q10 using verified inputs, including 20-month maximum Phase 2 plan, realistic CAD budget within the $2M ceiling, team availability and financial controls. Existing commercial evidence remains separate from proposals.
+- December 7: authorized applicant checks final portal answers, mandatory criterion evidence, declarations, applicable attachments and current amendments; submit before the deadline if the applicant can truthfully attest eligibility and technical claims. Record submission receipt privately, never in this public repository.
+- December 8: confirm receipt and resolve portal issues before 11:00 PT. Missing facts must remain missing, not be converted into certifications. Do not wait for cosmetic product changes or create a second readiness platform.
+
+The original weekly engineering milestones below remain historical planning context and may continue after the submission deadline. They do not extend the official closing time.
 
 ## Week 1 / days 1–7: baseline + eligibility
 Verify bidder eligibility, corporate docs, Canadian payroll/FTE/location & amendments; audit existing code SHA, deployed services and source evidence; test public demo; 2–3 buyer problem interviews; document current manual process; independent initial scorecard with no invented points.
