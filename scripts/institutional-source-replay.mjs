@@ -51,7 +51,7 @@ try{
  await start();
  const login=await expect('/api/auth/login',null,{password});admin=login.headers.get('set-cookie').split(';')[0];
  async function provision(userId,role,tenantId='lab-department'){return (await (await expect('/api/admin/principals',null,{userId,role,tenantId},201)).json()).token}
- const analyst=await provision('lab-analyst','analyst'),reviewer=await provision('lab-reviewer','reviewer'),viewer=await provision('lab-viewer','viewer'),other=await provision('lab-other','viewer','lab-other-department');
+ const analyst=await provision('lab-analyst','analyst'),replacement=await provision('lab-replacement','analyst'),reviewer=await provision('lab-reviewer','reviewer'),viewer=await provision('lab-viewer','viewer'),other=await provision('lab-other','viewer','lab-other-department');
  const proposal=(await (await tenant('interpretations',analyst,selected.input)).json()).proposal;const proposalHash=verifyResult(proposal);fixture.interpretationReceipt=proposalHash;
  await tenant('cases',analyst,{input:fixture},400);steps.push('unapproved-interpretation-denied');
  const approval={caseReceiptHash:proposalHash,decision:'APPROVE',reason:'Simulated reviewer authorizes technical candidate review only'};
@@ -68,7 +68,29 @@ try{
  steps.push('bilingual-reviewed-reports');
  await stop('SIGKILL');await start();const after=await (await tenant('cases',viewer)).json();assert.deepEqual(after,before);assert(verifyReviewJournal({schema:1,...after}));
  for(const lang of ['en','fr'])assert.equal(contentHash(await (await tenant('report-detail',viewer,{input:fixture,lang})).text()),reportHashes[lang]);steps.push('abrupt-process-restart-and-report-readback');
+ const remed=(token,action,extra={},status=200)=>tenant('remediations',token,{caseReceiptHash:resultHash,targetId:saved.case.remediationTargets[0].id,action,reason:'Representative technical remediation workflow',...extra},status);
+ const target=saved.case.remediationTargets[0];assert.equal(target.originalFinding,'NOT_MET');
+ await remed(viewer,'ASSIGN',{assignee:'lab-analyst'},403);
+ await remed(reviewer,'ASSIGN',{assignee:'lab-other'},400);
+ await remed(reviewer,'ASSIGN',{assignee:'lab-analyst'});
+ await remed(reviewer,'CLOSE',{},400);
+ await remed(replacement,'RESOLVE',{fixture:{schema:{notification:'string'},records:[{notification:'disclosed'}]}},400);
+ const failed=(await (await remed(analyst,'RESOLVE',{fixture:{schema:{notification:'string'},records:[{notification:null}]}})).json()).event;
+ assert.equal(failed.status,'FAILED');await remed(reviewer,'CLOSE',{},400);
+ await remed(reviewer,'ESCALATE');await remed(reviewer,'ASSIGN',{assignee:'lab-replacement'});
+ const refreshed={schema:{notification:'string'},records:[{notification:'disclosed in simulated corrective record'}]};
+ const resolved=(await (await remed(replacement,'RESOLVE',{fixture:refreshed})).json()).event;
+ assert.equal(resolved.status,'RESOLVED');assert.equal(resolved.resolution.native.finding,'MET');assert.equal(resolved.resolution.refresh.inputHash,contentHash(refreshed));
+ const native=(await (await tenant('run',replacement,{mode:'data',input:refreshed})).json()).result;assert.equal(native.metrics.fields.notification.missingRate,0);
+ const closed=(await (await remed(reviewer,'CLOSE')).json()).event;assert.equal(closed.status,'CLOSED');assert.equal(closed.closureResolutionHash,resolved.resolution.receiptHash);
+ await remed(reviewer,'CLOSE',{},400);steps.push('accountable-remediation-failure-escalation-refresh-native-reassessment-and-closure');
+ const remediationBefore=await (await tenant('remediations',viewer)).json();assert.equal(remediationBefore.events.length,6);assert.equal((await (await tenant('remediations',other)).json()).events.length,0);
+ const closureReports={};for(const lang of ['en','fr']){const html=await (await tenant('report-detail',viewer,{input:fixture,lang})).text();assert(html.includes(closed.eventHash));closureReports[lang]=contentHash(html);await writeFile(join(out,'closed-report-'+lang+'.html'),html)}
+ await stop('SIGKILL');await start();assert.deepEqual(await (await tenant('remediations',viewer)).json(),remediationBefore);
+ for(const lang of ['en','fr'])assert.equal(contentHash(await (await tenant('report-detail',viewer,{input:fixture,lang})).text()),closureReports[lang]);
+ steps.push('remediation-closure-journal-and-bilingual-restart-readback');
+ await writeFile(join(out,'remediation-receipt.json'),JSON.stringify({target,events:remediationBefore.events,closureReports,fixture:refreshed,legalApplicability:'UNDETERMINED',simulated:true},null,2)+'\n');
  await tenant('reviews',reviewer,{...approval,decision:'REVOKE'});await tenant('cases',analyst,{input:fixture},400);steps.push('revoked-interpretation-denies-reassessment');
- const result={schema:'aegis.institutional-source-replay.v1',sourceDigests:[pair.before.sourceDigest,pair.after.sourceDigest,registerDigest],section:selected.c.section,candidate,proposalHash,resultHash,reportHashes,steps,technicalSummary:saved.result.summary,limitations:['Simulated departmental roles and hypothetical metadata threshold; not legally approved or actual departmental model evaluation.','No accountable remediation assignment or closure endpoint exercised; no external sovereign/vendor integration.','Captured current/archive comparison is not complete semantic or effective-date adjudication.'],trl6Established:false};
+ const result={schema:'aegis.institutional-source-replay.v1',sourceDigests:[pair.before.sourceDigest,pair.after.sourceDigest,registerDigest],section:selected.c.section,candidate,proposalHash,resultHash,reportHashes,steps,technicalSummary:saved.result.summary,limitations:['Simulated departmental roles and hypothetical metadata threshold; not legally approved or actual departmental model evaluation.','Accountable simulated remediation assignment, failed resolution, escalation, evidence refresh and closure exercised; no external sovereign/vendor integration or source attestation.','Captured current/archive comparison is not complete semantic or effective-date adjudication.'],trl6Established:false};
  await writeFile(join(out,'institutional-receipt.json'),JSON.stringify({...result,receiptHash:contentHash(result)},null,2)+'\n');console.log('AEGIS_INSTITUTIONAL_RECEIPT '+JSON.stringify(result));
 }finally{await stop();await rm(dir,{recursive:true,force:true})}
