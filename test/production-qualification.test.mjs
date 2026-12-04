@@ -4,5 +4,5 @@ test('startup production qualification exercises actual private HTTP and isolate
  const proc=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:String(port),DATA_DIR:dir,ADMIN_PASSWORD:'ci-'+randomBytes(20).toString('hex'),SESSION_SECRET:randomBytes(32).toString('hex'),AEGIS_QUALIFY_ON_START:'1'},stdio:['ignore','pipe','pipe']});
  t.after(async()=>{proc.kill('SIGTERM');await rm(dir,{recursive:true,force:true})});
  const result=await new Promise((resolve,reject)=>{let s='',err='';proc.stderr.on('data',x=>err+=x.toString());proc.stdout.on('data',x=>{s+=x.toString();const l=s.split('\n').find(x=>x.startsWith('AEGIS_PRODUCTION_QUALIFICATION '));if(l)resolve(JSON.parse(l.slice('AEGIS_PRODUCTION_QUALIFICATION '.length)))});proc.once('exit',code=>reject(Error('Process exited '+code+' '+err)))});
- assert.equal(result.status,'PASS',JSON.stringify(result));assert.equal(result.steps.length,9);assert.equal(result.privateDataLogged,false);
+ assert.equal(result.status,'PASS',JSON.stringify(result));assert.equal(result.steps.length,15);assert.equal(result.privateDataLogged,false);
 });
