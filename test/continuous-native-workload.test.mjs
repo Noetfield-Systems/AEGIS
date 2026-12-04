@@ -25,7 +25,7 @@ test('native multi-workload replay: matched full and incremental audit equivalen
  }
  const a=runs.find(x=>x.name==='aegis'),f=runs.find(x=>x.name==='full'),m=runs.find(x=>x.name==='incremental');
  assert.ok(a.calls<f.calls);assert.equal(a.calls,m.calls);
- console.log('AEGIS_NATIVE_WORKLOAD_RECEIPT '+JSON.stringify({scope:'4 actual public inventory metadata references; constructed model/data/output observations and policy changes',sourceDigest:registerDigest,systems:ss[0].systems.length,controls:controls.length,events:ss.length,rowsPerFixture:{data:300,classifier:500,output:300,calibration:1000,shift:2000,grounding:100},runs,processPeakRssKiB:process.resourceUsage().maxRSS,resourceScope:'shared process high-water mark, not per-arm memory',inferenceMeasured:false,dollarCostMeasured:false,humanReviewMeasured:false,externalCompetitor:false,independentLabels:false,governmentApproval:false}));
+ console.log('AEGIS_NATIVE_WORKLOAD_RECEIPT '+JSON.stringify({scope:'4 actual public inventory metadata references; constructed model/data/output observations and policy changes',sourceDigest:registerDigest,systems:ss[0].systems.length,controls:ss[0].controls.length,events:ss.length,rowsPerFixture:{data:300,classifier:500,output:300,calibration:1000,shift:2000,grounding:100},runs,processPeakRssKiB:process.resourceUsage().maxRSS,resourceScope:'shared process high-water mark, not per-arm memory',inferenceMeasured:false,dollarCostMeasured:false,humanReviewMeasured:false,externalCompetitor:false,independentLabels:false,governmentApproval:false}));
 });
 test('missing evidence and input fail closed; reintroduced cell is reassessed',()=>{
  const s=snapshots()[0];delete s.systems[0].inputs.data;delete s.systems[0].evidence.D.validUntil;
