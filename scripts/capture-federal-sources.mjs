@@ -14,7 +14,7 @@ export const SOURCES=Object.freeze([
 export const digest=bytes=>'sha256:'+createHash('sha256').update(bytes).digest('hex');
 function allowed(url){
  const u=new URL(url);
- if(u.protocol!=='https:'||u.username||u.password||!(u.hostname==='canada.ca'||u.hostname.endsWith('.canada.ca')||u.hostname==='gc.ca'||u.hostname.endsWith('.gc.ca')))throw Error('Non-government HTTPS destination');
+ if(u.protocol!=='https:'||u.username||u.password||u.port||u.hash||!(u.hostname==='canada.ca'||u.hostname.endsWith('.canada.ca')||u.hostname==='gc.ca'||u.hostname.endsWith('.gc.ca')))throw Error('Non-government HTTPS destination');
  return u;
 }
 export async function captureSource(source,fetcher=fetch,{maxBytes=20*1024*1024,timeoutMs=30000}={}){
@@ -26,7 +26,10 @@ export async function captureSource(source,fetcher=fetch,{maxBytes=20*1024*1024,
    const next=response.headers.get('location');
    await response.body?.cancel();
    if(!next||i===5)throw Error('Invalid or excessive redirect');
-   url=allowed(new URL(next,url).href);continue;
+   const target=new URL(next,url);
+   // Preserve a diagnostic without logging credentials, query tokens or private paths.
+   try{url=allowed(target.href);}catch{throw Error('Non-government HTTPS destination: '+target.protocol+'//'+target.host);}
+   continue;
   }
   if(!response.ok)throw Error('HTTP '+response.status);
   const type=response.headers.get('content-type')||'';

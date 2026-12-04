@@ -23,3 +23,9 @@ test('fails closed on HTTP failure, oversized and empty payloads',async()=>{
 test('does not treat HTML as official register CSV',async()=>{
  await assert.rejects(captureSource({...source,kind:'REGISTER_CSV'},async()=>response('<html>login</html>')),/not CSV/);
 });
+
+test('reports only the rejected redirect origin, never credentials or query tokens',async()=>{
+ let calls=0;
+ await assert.rejects(captureSource(source,async()=>{calls++;return new Response(null,{status:302,headers:{location:'https://example.com/download?token=private-value'}})}),err=>err.message==='Non-government HTTPS destination: https://example.com');
+ assert.equal(calls,1);
+});
