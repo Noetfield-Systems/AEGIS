@@ -285,6 +285,13 @@ try{
  assert(!(await evaluate('document.querySelector("#sidebar").classList.contains("open")')),'Mobile backdrop did not close sidebar');
  await wait(async()=>await evaluate('!!document.querySelector("#demo-content") && !document.querySelector("#demo-content").hidden'),'Public command center did not render native result');
  assert(await evaluate('document.querySelector("#stat-findings").textContent')==='2','Mobile command center did not populate');
+ await clickPointer('#menu-button');
+ assert(await evaluate('document.querySelector("#menu-button").getAttribute("aria-expanded")==="true"'),'Tour mobile menu did not open');
+ await clickPointer('[data-view="evaluation"]');
+ assert(await evaluate('document.querySelector(\'[data-screen="evaluation"]\').classList.contains("active")'),'Tour mobile pointer navigation failed');
+ assert(await evaluate('document.querySelector("#menu-button").getAttribute("aria-expanded")==="false"'),'Tour mobile menu did not close');
+ await clickPointer('#menu-button');
+ await clickPointer('[data-view="overview"]');
  await screenshot('07a-command-center-mobile-overview.png');
  await evaluate('document.querySelector(\'[data-view="evidence"]\').click()');
  assert(await evaluate('document.querySelector(\'[data-screen="evidence"]\').classList.contains("active")'),'Mobile evidence view did not activate');
