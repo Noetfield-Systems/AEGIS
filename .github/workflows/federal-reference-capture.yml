@@ -4,6 +4,9 @@ on:
     paths:
       - 'scripts/capture-federal-sources.mjs'
       - 'test/federal-source-capture.test.mjs'
+      - 'scripts/evaluate-federal-register.mjs'
+      - 'test/federal-register-evaluation.test.mjs'
+      - 'assurance/native.mjs'
       - '.github/workflows/federal-reference-capture.yml'
   workflow_dispatch:
 permissions:
@@ -19,6 +22,13 @@ jobs:
           node-version: '22'
       - run: node --test test/federal-source-capture.test.mjs
       - run: node scripts/capture-federal-sources.mjs /tmp/aegis-federal-reference
+      - run: node --test test/federal-register-evaluation.test.mjs
+      - name: Execute native data evaluation twice on official captured CSV
+        run: |
+          node scripts/evaluate-federal-register.mjs /tmp/aegis-federal-reference
+          cp /tmp/aegis-federal-reference/register-native-evaluation.json /tmp/register-a.json
+          node scripts/evaluate-federal-register.mjs /tmp/aegis-federal-reference
+          cmp /tmp/register-a.json /tmp/aegis-federal-reference/register-native-evaluation.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
