@@ -15,7 +15,7 @@ Target customer sequence: Canadian AI firms and regulated mid-market proof pilot
 ## Operational data truth
 Evidence must have HTTPS reference, observed date, claim, limitation, reviewer and review time before scoring. Hypothetical evidence is excluded. Uncommitted people remain conditional/unverified. Customer interest is not revenue. Signed authorizations and receipts are not native data/model quality test proof.
 Any change to verified evidence affects score, gaps, mandatory gates and action list immediately. Internal score >=65 is never sufficient if mandatory gates are not evidenced.
-Formal ISC deadline per scorecard: 2026-12-22 14:00 EST (11:00 Vancouver PST). Confirm official updates before submission.
+ISC deadline per official ISED page modified 2026-11-24, checked 2026-12-03 (CanadaBuys prevails): 2026-12-08 14:00 EST (11:00 Vancouver PST). Confirm official updates before submission.
 
 ## Non-goals
 Not an AI foundation model, not generic document GRC, not a competitor clone, not a guaranteed compliance certification, not a replacement for Company OS/Runway, not a public multitenant customer portal until tenancy, encryption/backups and access controls are tested.
