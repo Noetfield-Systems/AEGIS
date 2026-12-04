@@ -1,0 +1,30 @@
+name: Multi-event continuous assurance comparison
+on:
+  pull_request:
+    paths: ['assurance/continuous-replay.mjs','assurance/replay.mjs','scripts/continuous-assurance-benchmark.mjs','.github/workflows/continuous-assurance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: federal-reference-capture
+          run-id: 47401542615
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/original
+      - run: mkdir -p /tmp/continuous && node scripts/continuous-assurance-benchmark.mjs /tmp/original /tmp/continuous
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: continuous-assurance-comparison
+          path: /tmp/continuous/
+          retention-days: 30

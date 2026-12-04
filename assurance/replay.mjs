@@ -72,7 +72,7 @@ function metricValue(result, control) {
 function passes(value, operator, threshold) {
   return operator === '>=' ? value >= threshold : value <= threshold;
 }
-function assess(control, system, evaluators, cache) {
+export function assessReplayControl(control, system, evaluators, cache) {
   if (!control) return {finding: 'UNABLE_TO_DETERMINE', reason: 'Policy control is missing or retired', measurement: null};
   if (control.applicable === false) return {finding: 'NOT_APPLICABLE', reason: 'Explicitly not applicable in this synthetic policy', measurement: null};
   const fixture = system.inputs[control.kind];
@@ -155,8 +155,8 @@ export function replayCompleted(input, evaluators) {
       continue;
     }
     const changes = impacted.map(controlId => {
-      const previous = assess(older.get(controlId), system, evaluators, cache);
-      const current = assess(newer.get(controlId), system, evaluators, cache);
+      const previous = assessReplayControl(older.get(controlId), system, evaluators, cache);
+      const current = assessReplayControl(newer.get(controlId), system, evaluators, cache);
       const observed = assessment.findings[controlId] ?? 'UNABLE_TO_DETERMINE';
       if (!FINDING_STATES.includes(observed)) fail('invalid historical finding');
       return {
