@@ -1,0 +1,32 @@
+name: Federal source trace and register integrated qualification
+on:
+  pull_request:
+    paths: ['ops/policy-mappings/FEDERAL_trace_v1.json', 'scripts/qualify-federal-register.mjs', '.github/workflows/federal-register-qualification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: federal-reference-capture
+          run-id: 47401542615
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/aegis-original
+      - name: Verify preserved original bytes and execute matched qualification
+        run: |
+          mkdir -p /tmp/aegis-qualification
+          node scripts/qualify-federal-register.mjs /tmp/aegis-original /tmp/aegis-qualification
+      - uses: actions/upload-artifact@v4
+        with:
+          name: federal-register-integrated-qualification
+          path: /tmp/aegis-qualification/
+          retention-days: 30
