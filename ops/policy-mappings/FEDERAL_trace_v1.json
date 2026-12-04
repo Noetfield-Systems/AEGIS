@@ -1,0 +1,212 @@
+{
+  "schema": "aegis.federal-source-control-trace.v1",
+  "captureRun": 47401542615,
+  "artifactId": 15878570078,
+  "expertApproval": false,
+  "legalApplicability": "UNDETERMINED",
+  "entries": [
+    {
+      "sourceId": "POLICY_SERVICE_DIGITAL",
+      "anchor": "id=\"cla4.1.28.1\"",
+      "section": "4.1.28.1",
+      "controlId": "C-OUTCOME-QUALITY",
+      "kind": "POLICY_REQUIREMENT",
+      "implementation": "assurance/native.mjs",
+      "status": "CANDIDATE_ONLY"
+    },
+    {
+      "sourceId": "POLICY_SERVICE_DIGITAL",
+      "anchor": "id=\"cla4.1.28.2\"",
+      "section": "4.1.28.2",
+      "controlId": "C-TRANSPARENCY-RISK",
+      "kind": "POLICY_REQUIREMENT",
+      "implementation": "assurance/governed-lifecycle.mjs",
+      "status": "CANDIDATE_ONLY"
+    },
+    {
+      "sourceId": "DIRECTIVE_ADM",
+      "anchor": "id=\"cla5.1\"",
+      "section": "5.1",
+      "controlId": "C-SCOPE",
+      "kind": "DIRECTIVE_REQUIREMENT",
+      "implementation": "assurance/aia-scope.mjs",
+      "status": "CANDIDATE_ONLY"
+    },
+    {
+      "sourceId": "DIRECTIVE_ADM",
+      "anchor": "id=\"cla6.1.3\"",
+      "section": "6.1.3",
+      "controlId": "C-AIA-REVIEW",
+      "kind": "DIRECTIVE_REQUIREMENT",
+      "implementation": "assurance/governed-lifecycle.mjs",
+      "status": "CANDIDATE_ONLY"
+    },
+    {
+      "sourceId": "DIRECTIVE_ADM",
+      "anchor": "id=\"cla6.2.7\"",
+      "section": "6.2.7",
+      "controlId": "C-DECISION-RECORD",
+      "kind": "DIRECTIVE_REQUIREMENT",
+      "implementation": "assurance/integrated.mjs",
+      "status": "CANDIDATE_ONLY"
+    },
+    {
+      "sourceId": "DIRECTIVE_ADM",
+      "anchor": "id=\"cla6.3.1\"",
+      "section": "6.3.1",
+      "controlId": "C-TESTING",
+      "kind": "DIRECTIVE_REQUIREMENT",
+      "implementation": "assurance/advanced-native.mjs",
+      "status": "CANDIDATE_ONLY"
+    },
+    {
+      "sourceId": "DIRECTIVE_ADM",
+      "anchor": "id=\"cla6.3.2\"",
+      "section": "6.3.2",
+      "controlId": "C-MONITOR",
+      "kind": "DIRECTIVE_REQUIREMENT",
+      "implementation": "assurance/governed-lifecycle.mjs",
+      "status": "CANDIDATE_ONLY"
+    },
+    {
+      "sourceId": "DIRECTIVE_ADM",
+      "anchor": "id=\"cla6.3.5\"",
+      "section": "6.3.5",
+      "controlId": "C-DATA-QUALITY",
+      "kind": "DIRECTIVE_REQUIREMENT",
+      "implementation": "assurance/native.mjs",
+      "status": "CANDIDATE_ONLY"
+    },
+    {
+      "sourceId": "DIRECTIVE_ADM",
+      "anchor": "id=\"cla6.3.6\"",
+      "section": "6.3.6",
+      "controlId": "C-DATA-GOVERNANCE",
+      "kind": "DIRECTIVE_REQUIREMENT",
+      "implementation": "assurance/replay.mjs",
+      "status": "CANDIDATE_ONLY"
+    },
+    {
+      "sourceId": "DIRECTIVE_ADM",
+      "anchor": "id=\"cla6.3.7\"",
+      "section": "6.3.7",
+      "controlId": "C-PEER-REVIEW",
+      "kind": "DIRECTIVE_REQUIREMENT",
+      "implementation": "assurance/signed-review.mjs",
+      "status": "CANDIDATE_ONLY"
+    },
+    {
+      "sourceId": "DIRECTIVE_ADM",
+      "anchor": "id=\"cla6.3.11\"",
+      "section": "6.3.11",
+      "controlId": "C-DATA-MODEL-INTEGRITY",
+      "kind": "DIRECTIVE_REQUIREMENT",
+      "implementation": "assurance/replay.mjs",
+      "status": "CANDIDATE_ONLY"
+    },
+    {
+      "sourceId": "AIA",
+      "anchor": "The AIA should be  completed at the beginning",
+      "section": "3.1",
+      "controlId": "C-AIA-REVIEW",
+      "kind": "GUIDANCE",
+      "implementation": "assurance/governed-lifecycle.mjs",
+      "status": "CANDIDATE_ONLY"
+    },
+    {
+      "sourceId": "AI_STRATEGY",
+      "anchor": "Expectations for federal organizations",
+      "section": "Overview navigation",
+      "controlId": "C-STRATEGY-REFERENCE",
+      "kind": "REFERENCE_LINK_ONLY",
+      "implementation": null,
+      "status": "CANDIDATE_ONLY"
+    },
+    {
+      "sourceId": "AI_ETHICS",
+      "anchor": "Guide on Departmental AI Responsibilities",
+      "section": "Departmental responsibilities index",
+      "controlId": "C-ETHICS-REFERENCE",
+      "kind": "REFERENCE_LINK_ONLY",
+      "implementation": null,
+      "status": "CANDIDATE_ONLY"
+    },
+    {
+      "sourceId": "AI_ETHICS",
+      "anchor": "Guiding principles for the use of AI in government",
+      "section": "Principles index",
+      "controlId": "C-ETHICS-REFERENCE",
+      "kind": "REFERENCE_LINK_ONLY",
+      "implementation": null,
+      "status": "CANDIDATE_ONLY"
+    },
+    {
+      "sourceId": "DADM_SCOPE_GUIDE",
+      "anchor": "Five key elements of the scope</a>",
+      "section": "Five scope elements (navigation)",
+      "controlId": "C-SCOPE",
+      "kind": "GUIDANCE_REFERENCE",
+      "implementation": "assurance/aia-scope.mjs",
+      "status": "CANDIDATE_ONLY"
+    },
+    {
+      "sourceId": "DADM_SCOPE_GUIDE",
+      "anchor": "Use in a production environment</a>",
+      "section": "Production use (navigation)",
+      "controlId": "C-SCOPE",
+      "kind": "GUIDANCE_REFERENCE",
+      "implementation": "assurance/aia-scope.mjs",
+      "status": "CANDIDATE_ONLY"
+    },
+    {
+      "sourceId": "DADM_AMENDMENTS_2023",
+      "anchor": "Strengthen measures related to bias testing, data governance, and explanation",
+      "section": "Amendment announcement",
+      "controlId": "C-TESTING",
+      "kind": "CHANGE_NOTICE",
+      "implementation": "assurance/advanced-native.mjs",
+      "status": "CANDIDATE_ONLY"
+    },
+    {
+      "sourceId": "DADM_AMENDMENTS_2023",
+      "anchor": "Ensure that publication of the Algorithmic Impact Assessment",
+      "section": "Amendment announcement",
+      "controlId": "C-AIA-REVIEW",
+      "kind": "CHANGE_NOTICE",
+      "implementation": "assurance/governed-lifecycle.mjs",
+      "status": "CANDIDATE_ONLY"
+    },
+    {
+      "sourceId": "GC_AI_REGISTER_MVP",
+      "anchor": "ai_register_id",
+      "section": "CSV header",
+      "controlId": "C-INVENTORY-ID",
+      "kind": "DATA_FIELD",
+      "implementation": "scripts/evaluate-federal-register.mjs",
+      "status": "CANDIDATE_ONLY"
+    },
+    {
+      "sourceId": "GC_AI_REGISTER_MVP",
+      "anchor": "ai_system_status_en",
+      "section": "CSV header",
+      "controlId": "C-INVENTORY-LIFECYCLE",
+      "kind": "DATA_FIELD",
+      "implementation": "scripts/evaluate-federal-register.mjs",
+      "status": "CANDIDATE_ONLY"
+    },
+    {
+      "sourceId": "GC_AI_REGISTER_MVP",
+      "anchor": "involves_personal_information",
+      "section": "CSV header",
+      "controlId": "C-INVENTORY-DATA",
+      "kind": "DATA_FIELD",
+      "implementation": "scripts/evaluate-federal-register.mjs",
+      "status": "CANDIDATE_ONLY"
+    }
+  ],
+  "limitations": [
+    "Strategy and ethics index links are not operative obligations or full linked content.",
+    "Inventory fields are observations, not legal requirements or ground truth for compliance.",
+    "Capture digest is not an effective-date or applicability attestation."
+  ]
+}
