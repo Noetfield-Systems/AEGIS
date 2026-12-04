@@ -43,13 +43,25 @@ export function appendCase(journal,result,at){
  const record={...entry,entryHash:contentHash(entry)};
  return {journal:{...journal,cases:[...journal.cases,record]},entry:record,created:true};
 }
+export function appendInterpretationCase(journal,proposal,at){
+ verifyReviewJournal(journal);
+ if(proposal.kind!=='aegis-obligation-proposal'||!sha(proposal.sourceHash)||!sha(proposal.receiptHash)||!Number.isFinite(Date.parse(at)))bad('Invalid interpretation proposal');
+ const {receiptHash,...rest}=proposal;if(contentHash(rest)!==receiptHash)bad('Interpretation receipt mismatch');
+ const existing=journal.cases.find(c=>c.receiptHash===receiptHash);if(existing)return {journal,entry:existing,created:false};
+ if(journal.cases.length>=2000)bad('case capacity exhausted');
+ const entry={caseId:'CASE-'+String(journal.cases.length+1).padStart(5,'0'),createdAt:at,receiptHash,sourceHash:proposal.sourceHash,scenarioId:proposal.scenarioId,caseKind:'OBLIGATION_INTERPRETATION',proposal,summary:{candidateControlIds:proposal.candidateControlIds,disposition:proposal.disposition},status:'PENDING_AUTHORIZED_REVIEW',iscEvidenceCredited:false};
+ const record={...entry,entryHash:contentHash(entry)};return {journal:{...journal,cases:[...journal.cases,record]},entry:record,created:true};
+}
 export function appendReview(journal,payload,actor,at){
  verifyReviewJournal(journal);
  if(!payload||typeof payload!=='object'||Array.isArray(payload))bad('review payload must be an object');
  const named=actor&&typeof actor==='object'&&actor.role==='reviewer'&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(actor.userId??'');
  if(actor!=='local-admin'&&!named)bad('review actor is not authorized');
  if(!sha(payload.caseReceiptHash)||!journal.cases.some(c=>c.receiptHash===payload.caseReceiptHash))bad('target case receipt not recorded');
- if(!['APPROVE','REJECT','REQUEST_CHANGES'].includes(payload.decision))bad('review decision is unsupported');
+ const target=journal.cases.find(c=>c.receiptHash===payload.caseReceiptHash);const interpretation=target.caseKind==='OBLIGATION_INTERPRETATION';
+ if(interpretation&&!named)bad('Named reviewer required for interpretation');
+ if(!['APPROVE','REJECT','REQUEST_CHANGES',...(interpretation?['REVOKE']:[])].includes(payload.decision))bad('review decision is unsupported');
+ if(interpretation&&payload.decision==='APPROVE'&&target.proposal.disposition!=='PROPOSED')bad('Ambiguous proposal must be corrected before approval');
  if(typeof payload.reason!=='string'||payload.reason.trim().length<12||payload.reason.length>1200)bad('review reason must be 12–1200 characters');
  if(typeof payload.reviewerDisplayName!=='string'||payload.reviewerDisplayName.trim().length<2||payload.reviewerDisplayName.length>120)bad('reviewer display name required');
  if(journal.events.length>=5000)bad('review journal event capacity exhausted');
@@ -65,7 +77,7 @@ export function appendReview(journal,payload,actor,at){
   recordedAt:at,prevHash,
   independentReviewClaimed:false,
   legalApprovalClaimed:false,
-  scope:'INTERNAL_OPERATOR_COMMENT_ONLY'
+  scope:interpretation?'OBLIGATION_INTERPRETATION':'INTERNAL_OPERATOR_COMMENT_ONLY'
  };
  const record={...event,eventHash:contentHash(event)};
  return {journal:{...journal,events:[...journal.events,record]},event:record};
