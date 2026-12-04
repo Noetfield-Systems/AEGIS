@@ -1,5 +1,5 @@
 /** Bounded extension of the existing native replay kernel. No persistent registry or scheduler. */
-import {contentHash,assessReplayControl} from './replay.mjs';
+import {contentHash,prepareReplayInput} from './replay.mjs';
 import {evaluateData,evaluateClassifier,evaluateOutputs} from './native.mjs';
 import {evaluateCalibration,evaluateDistributionShift,evaluateGroundedClaims} from './advanced-native.mjs';
 const evaluators={data:evaluateData,classifier:evaluateClassifier,output:evaluateOutputs,calibration:evaluateCalibration,shift:evaluateDistributionShift,grounding:evaluateGroundedClaims};
@@ -7,7 +7,10 @@ const inputRows=(kind,input)=>({data:()=>input.records.length,classifier:()=>inp
 // Date-only contract: evidence valid through its UTC calendar day, inclusive.
 const validDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
 export function cellState(system,control,asOf){
- const input=system.inputs?.[control.kind],inputHash=contentHash(input??null),evidence=system.evidence?.[control.id];
+ return cellStateWithHash(system,control,asOf,contentHash(system.inputs?.[control.kind]??null));
+}
+function cellStateWithHash(system,control,asOf,inputHash){
+ const input=system.inputs?.[control.kind],evidence=system.evidence?.[control.id];
  if(!validDate(asOf))throw TypeError('Snapshot asOf must be a valid UTC calendar date');
  const evidenceState=!evidence?'MISSING':input==null?'INPUT_MISSING':evidence.status!=='VALID'?(typeof evidence.status==='string'&&evidence.status?evidence.status:'INVALID'):evidence.fixtureHash!==inputHash?'INPUT_MISMATCH':!validDate(evidence.validUntil)?'INVALID_EXPIRATION':evidence.validUntil<asOf?'EXPIRED':'VALID';
  const review=system.reviewerAuthorized===true?'PENDING_HUMAN_REVIEW':'REVIEWER_REVOKED';
@@ -20,14 +23,14 @@ export function replayContinuous(snapshots,{sourceDigest,policyNoticeDigest}={})
   const active=new Set();
   const rows=[],dirty=[],callsBefore=totalCalls,prior=contentHash(history.at(-1)?.rows??[]);
   for(const s of snapshot.systems)for(const c of snapshot.controls){
-   const state=cellState(s,c,snapshot.asOf),id=s.id+':'+c.id,cellId=JSON.stringify([s.id,c.id]),key=contentHash(state),old=previous.get(cellId);
+   const prepared=prepareReplayInput(s.inputs?.[c.kind]);
+   const state=cellStateWithHash(s,c,snapshot.asOf,prepared.inputHash),id=s.id+':'+c.id,cellId=JSON.stringify([s.id,c.id]),key=contentHash(state),old=previous.get(cellId);
    active.add(cellId);
    let body;
    if(old?.key===key)body=old.body;
    else{
     dirty.push(id);
-    const system={...s,evidence:{[c.id]:{...s.evidence?.[c.id],status:state.evidenceState}}};
-    const native=assessReplayControl(c,system,wrapped,cache);
+    const native=prepared.assess(c,{...s.evidence?.[c.id],status:state.evidenceState},wrapped,cache);
     const finding=state.review==='REVIEWER_REVOKED'&&c.applicable!==false?'UNABLE_TO_DETERMINE':native.finding;
     body={...state,finding,measurement:native.measurement,action:finding==='UNABLE_TO_DETERMINE'?'REVIEW_EVIDENCE_OR_AUTHORIZATION':finding==='NOT_MET'?'REMEDIATE':finding==='NOT_APPLICABLE'?'RETAIN_HISTORY':'REVIEW_TECHNICAL_RESULT'};
     previous.set(cellId,{key,body});
