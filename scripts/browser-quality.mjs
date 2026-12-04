@@ -254,7 +254,9 @@ try{
   await navigate('/commercial');
   await wait(async()=>await evaluate('document.querySelector("#metric-3")?.textContent==="2"'),'Commercial live native findings did not render');
   const geom=await evaluate('({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth})');
-  assert(geom.document<=geom.viewport+3&&geom.body<=geom.viewport+3,'Commercial overflow at '+width+': '+JSON.stringify(geom));
+  assert(geom.viewport<=width+3&&geom.document<=geom.viewport+3&&geom.body<=geom.viewport+3,'Commercial overflow at '+width+': '+JSON.stringify(geom));
+  const headline=await evaluate('(()=>{const h=document.querySelector(".ae-hero h1"),p=document.querySelector(".ae-hero-copy").getBoundingClientRect(),r=document.createRange();r.selectNodeContents(h);return [...r.getClientRects()].every(x=>x.right<=p.right+2&&x.left>=p.left-2)})()');
+  assert(headline,'Flagship headline overlaps adjacent panel at '+width);
   await evaluate('document.querySelector("[data-step=\\\"2\\\"]").click()');
   assert(await evaluate('document.querySelector("#preview-link").getAttribute("href")==="/tour#evaluation"'),'Commercial replay navigation failed');
   await evaluate('document.querySelector("[data-step=\\\"3\\\"]").click()');
@@ -294,7 +296,9 @@ try{
  await evaluate('document.querySelector("#isc-backdrop").click()');
  assert(await evaluate('document.querySelector(".isc-menu").getAttribute("aria-expanded")==="false"'),'ISC mobile navigation failed to dismiss');
  const iscWidth=await evaluate('({viewport:innerWidth,document:document.documentElement.scrollWidth})');
- assert(iscWidth.document<=iscWidth.viewport+3,'ISC mobile horizontal overflow '+JSON.stringify(iscWidth));
+ assert(iscWidth.viewport<=393&&iscWidth.document<=iscWidth.viewport+3,'ISC mobile horizontal overflow '+JSON.stringify(iscWidth));
+ await sleep(350);
+ assert(await evaluate('getComputedStyle(document.querySelector("#isc-side")).visibility==="hidden"'),'ISC drawer still visible after close');
  await screenshot('09-isc-overview-mobile-light.png');
  await evaluate('window.AegisTheme.set("dark")');
  await navigate('/');
