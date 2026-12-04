@@ -19,3 +19,18 @@ html:has(.app-layout),body:has(.app-layout){background:var(--isc-bg);color:var(-
 .app-layout .isc-priority .work-row{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start}.app-layout .isc-priority .work-meta{grid-column:2;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:7px;min-width:0;width:100%}.app-layout .isc-priority .work-content{min-width:0;overflow-wrap:anywhere}.app-layout .isc-priority .work-content small{line-height:1.55}.app-layout .isc-priority .work-row .work-num{padding-top:2px}.app-layout .sidelink{display:block}.app-layout .sidebar-bottom{overflow-wrap:anywhere}
 @media(max-width:900px){.app-layout .side:not(.isc-open){visibility:hidden;transform:translateX(-105%)}.app-layout .main,.app-layout .content{max-width:100%;min-width:0}.app-layout .topbar,.app-layout .hero,.app-layout .panel,.app-layout .notice-row{min-width:0}.app-layout .side{transition:none}}
 @media(max-width:600px){.app-layout .main-grid,.app-layout .grid4,.app-layout .crit-grid{min-width:0}.app-layout .gate-item{flex-wrap:wrap}.app-layout .gate-txt{min-width:0;flex:1 1 120px}.app-layout .scenario-item{min-width:0}.app-layout .scenario-item strong{overflow-wrap:anywhere}.app-layout .stat .head{gap:4px}.app-layout .stat .head span{overflow-wrap:anywhere}}
+
+/* Reflow intrinsic grids and long operational labels rather than expanding the device viewport. */
+@media(max-width:900px){
+ html:has(.app-layout),body:has(.app-layout),#app:has(.app-layout){width:100%;max-width:100%;min-width:0;overflow-x:clip}
+ .app-layout,.app-layout .main,.app-layout .content{width:100%;max-width:100%;min-width:0}
+ .app-layout .main-grid,.app-layout .hero,.app-layout .isc-priority .item-list{grid-template-columns:minmax(0,1fr)}
+ .app-layout .grid4,.app-layout .crit-grid,.app-layout .record-grid,.app-layout .week-grid{max-width:100%;min-width:0}
+ .app-layout .panel,.app-layout .hero>div,.app-layout .section-intro>div,.app-layout .work-content,.app-layout .work-meta,.app-layout .gate-txt,.app-layout .notice-row>*,.app-layout .top-actions>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .app-layout .section-intro,.app-layout .panel-head,.app-layout .notice-row,.app-layout .hero .actions,.app-layout .work-meta,.app-layout .work-row{flex-wrap:wrap}
+ .app-layout .trend{display:block;width:100%;max-width:100%;height:auto}
+ .app-layout .panel .scenario-item{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+ .app-layout .work-content{flex:1 1 135px}.app-layout .work-meta{flex:1 1 120px}.app-layout .stat .head{flex-wrap:wrap}
+ .app-layout .source-link{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+ .app-layout .side:not(.isc-open){display:none}.app-layout .side.isc-open{display:flex}
+}
