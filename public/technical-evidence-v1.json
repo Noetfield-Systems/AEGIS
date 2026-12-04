@@ -1,6 +1,6 @@
 {
   "schema": "aegis.public-technical-evidence.v1",
-  "version": "2026-12-04.5",
+  "version": "2026-12-04.6",
   "classification": "PUBLIC_TECHNICAL_EVIDENCE",
   "product": "AEGIS Decision Assurance",
   "sourceCommit": "ec40e4cb6e31a644000b1508c6fb1991688ea0eb",
@@ -2225,6 +2225,83 @@
       },
       "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47435399275",
       "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47435399275/artifacts/15895706783"
+    },
+    {
+      "id": "mainstream-portable-ml-exchange",
+      "scope": "Actual scikit-learn training, ONNX export, ONNX Runtime execution, authenticated isolated AEGIS tenant native reassessment and separate-process readback; public non-federal Iris dataset",
+      "commit": "1fbac24f0c9685afc662d2d891e593a09b0c3f84",
+      "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47438570447",
+      "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47438570447/artifacts/15896408278",
+      "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+      "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+      "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+      "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b",
+      "receiptHash": "sha256:4ecdd32eb9d8140118959fa78c4bdfd378841c19e2e32de71ab3ee92f25f433a",
+      "runtimeVersions": {
+        "python": "3.11.18",
+        "numpy": "2.2.6",
+        "scikitLearn": "1.6.1",
+        "skl2onnx": "1.19.1",
+        "onnx": "1.17.0",
+        "onnxruntime": "1.22.1",
+        "node": "22"
+      },
+      "dataset": {
+        "rows": 150,
+        "training": 105,
+        "heldout": 45,
+        "source": "https://archive.ics.uci.edu/dataset/53/iris"
+      },
+      "predictions": {
+        "exactLabelAgreement": 45,
+        "maxProbabilityDifference": 1.0681772771858888e-7
+      },
+      "nativeMetrics": {
+        "n": 45,
+        "tp": 3,
+        "tn": 24,
+        "fp": 6,
+        "fn": 12,
+        "accuracy": 0.6,
+        "precision": 0.333333,
+        "recall": 0.2,
+        "f1": 0.25,
+        "brierScore": 0.197859
+      },
+      "historicalFinding": "NOT_MET",
+      "currentFinding": "NOT_MET",
+      "revokedFinding": "UNABLE_TO_DETERMINE",
+      "independentProcessReadback": true,
+      "independentOrganization": false,
+      "sovereignIntegrationVerified": false,
+      "governmentOperation": false,
+      "limitations": [
+        "Low model accuracy is a retained negative result; no model-quality or commercial comparator superiority claim.",
+        "Open portable runtime exchange, not a hosted Canadian sovereign AI service or a federal system.",
+        "Actual model/data/output hashes and native computation, constructed policy threshold changes and simulated roles."
+      ]
+    },
+    {
+      "id": "frozen-practitioner-experiment-readiness",
+      "scope": "Runnable controlled case study, frozen Agent03 internal case labels and preserved three public AIA source files; protocol preparation only",
+      "commit": "1fbac24f0c9685afc662d2d891e593a09b0c3f84",
+      "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47438570447",
+      "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47438570447/artifacts/15896313650",
+      "packetHash": "sha256:435a1027abd66ee50e7958ac823b0d925f8e912f4444e87fd645592ed2ea7802",
+      "referenceHash": "sha256:d650e0679b2ed94e29e2c432c11800547c1c195ca44ffdc1a51f9e339086045b",
+      "cases": 12,
+      "caseGroups": 2,
+      "arms": [
+        "manual",
+        "aegis"
+      ],
+      "participantObservations": 0,
+      "actualHumanMinutesMeasured": false,
+      "independentExpertLabels": false,
+      "limitations": [
+        "No human trial results, no actual manual productivity improvement measured.",
+        "Frozen internal labels are publicly accessible; no full blinding claim."
+      ]
     }
   ],
   "limitations": [
