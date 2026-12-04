@@ -3,11 +3,11 @@ import {createHash} from 'node:crypto';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {FEDERAL_SOURCES} from '../assurance/policy.mjs';
+import {SOURCE_REFERENCES} from '../assurance/source-registry.mjs';
 
 const base='https://www.canada.ca/en/government/system/digital-government/';
 export const SOURCES=Object.freeze([
- ...FEDERAL_SOURCES,
+ ...SOURCE_REFERENCES.map(s=>({...s,kind:s.instrument})),
  {id:'DADM_AMENDMENTS_2023',url:base+'policies-standards/policy-service-digital-announcements/amendments-directive-automated-decision-making.html',kind:'CHANGE_NOTICE'},
  {id:'GC_AI_REGISTER_MVP',url:'https://open.canada.ca/data/dataset/fcbc0200-79ba-4fa4-94a6-00e32facea6b/resource/369f6f34-148a-42ed-b581-8c164e941a89/download/gc-ai-register-mvp-registre-de-lia-du-gc-pmv-04-26.csv',kind:'REGISTER_CSV'}
 ]);
