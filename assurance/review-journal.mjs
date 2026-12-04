@@ -46,7 +46,8 @@ export function appendCase(journal,result,at){
 export function appendReview(journal,payload,actor,at){
  verifyReviewJournal(journal);
  if(!payload||typeof payload!=='object'||Array.isArray(payload))bad('review payload must be an object');
- if(actor!=='local-admin')bad('review actor is not authorized');
+ const named=actor&&typeof actor==='object'&&actor.role==='reviewer'&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(actor.userId??'');
+ if(actor!=='local-admin'&&!named)bad('review actor is not authorized');
  if(!sha(payload.caseReceiptHash)||!journal.cases.some(c=>c.receiptHash===payload.caseReceiptHash))bad('target case receipt not recorded');
  if(!['APPROVE','REJECT','REQUEST_CHANGES'].includes(payload.decision))bad('review decision is unsupported');
  if(typeof payload.reason!=='string'||payload.reason.trim().length<12||payload.reason.length>1200)bad('review reason must be 12–1200 characters');
@@ -60,7 +61,7 @@ export function appendReview(journal,payload,actor,at){
   decision:payload.decision,
   reason:payload.reason.trim(),
   reviewerDisplayName:payload.reviewerDisplayName.trim(),
-  authenticatedSessionRole:actor,identityIndependentlyVerified:false,
+  authenticatedSessionRole:named?'tenant-reviewer':actor,...(named?{reviewerUserId:actor.userId,identityMode:'NAMED_TENANT_API_KEY'}:{}),identityIndependentlyVerified:false,
   recordedAt:at,prevHash,
   independentReviewClaimed:false,
   legalApprovalClaimed:false,

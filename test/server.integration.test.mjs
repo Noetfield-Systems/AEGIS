@@ -378,7 +378,7 @@ test('E2E: private bilingual web application, static assets and evidence gate', 
  assert.match(frHtml,/Révision interne/);
  assert.match(frHtml,/INTERNAL|REQUEST_CHANGES/);
  assert.equal((await fetch(base+'/api/assurance/report?lang=fa',{headers})).status,400);
- const savedLedger=JSON.parse(await (await import('node:fs/promises')).readFile(path.join(temp,'aegis-assurance-reviews.json'),'utf8'));
+ const {DatabaseSync}=await import('node:sqlite');const verifyDb=new DatabaseSync(path.join(temp,'aegis.sqlite'),{readOnly:true});const savedLedger=JSON.parse(verifyDb.prepare("SELECT value FROM documents WHERE tenant='internal' AND name='journal'").get().value);verifyDb.close();
  assert.equal(savedLedger.cases.length,1);
  assert.equal(savedLedger.events.length,1);
  assert.ok(!JSON.stringify(savedLedger).includes('Synthetic tolerance'), 'raw synthetic inputs must not be stored by review ledger');
@@ -399,6 +399,22 @@ test('E2E: private bilingual web application, static assets and evidence gate', 
  const signedReport=await fetch(base+'/api/assurance/report-detail',{method:'POST',headers,body:JSON.stringify({lang:'en',input:integratedFixture()})});assert.match(await signedReport.text(),/Configured reviewer-key signature verified/);
  const invalid=await fetch(base+'/api/assurance/run',{method:'POST',headers,body:JSON.stringify({mode:'classifier',input:{labels:[1],predictions:[1,0]}})});
  assert.equal(invalid.status,400);
+ // Named credentials use the same native engine but cannot cross tenant or operator boundaries.
+ const provision=async(userId,tenantId,role)=>{const r=await fetch(base+'/api/admin/principals',{method:'POST',headers,body:JSON.stringify({userId,tenantId,role})});assert.equal(r.status,201);return (await r.json()).token};
+ const tokenA=await provision('ci-analyst-a','ci-a','analyst'),tokenB=await provision('ci-viewer-b','ci-b','viewer'),tokenR=await provision('ci-reviewer-a','ci-a','reviewer');
+ const bearer=token=>({Authorization:'Bearer '+token,'Content-Type':'application/json'});
+ const tenantPost=(token,route,p)=>fetch(base+'/api/tenant/'+route,{method:'POST',headers:bearer(token),body:JSON.stringify(p)});
+ const tenantGet=(token,route)=>fetch(base+'/api/tenant/'+route,{headers:bearer(token)});
+ assert.equal((await tenantPost(tokenB,'cases',{input:integratedFixture()})).status,403);
+ assert.equal((await tenantGet(tokenA,'cases?tenantId=ci-b')).status,400);
+ assert.equal((await fetch(base+'/api/state',{headers:bearer(tokenA)})).status,401);
+ const tenantCase=await tenantPost(tokenA,'cases',{input:integratedFixture()});assert.equal(tenantCase.status,200);
+ const tenantReceipt=(await tenantCase.json()).case.receiptHash;
+ assert.equal((await (await tenantGet(tokenB,'cases')).json()).cases.length,0);
+ assert.equal((await tenantPost(tokenA,'reviews',{caseReceiptHash:tenantReceipt,decision:'APPROVE',reason:'Unauthorized analyst review'})).status,403);
+ const reviewed=await tenantPost(tokenR,'reviews',{caseReceiptHash:tenantReceipt,decision:'REQUEST_CHANGES',reason:'Bounded technical review required'});assert.equal(reviewed.status,200);assert.equal((await reviewed.json()).event.reviewerUserId,'ci-reviewer-a');
+ assert.equal((await fetch(base+'/api/admin/principals/revoke',{method:'POST',headers,body:JSON.stringify({userId:'ci-analyst-a'})})).status,200);
+ assert.equal((await tenantGet(tokenA,'cases')).status,401);
  const afterNative=await (await fetch(base+'/api/state',{headers})).json();
  assert.equal(afterNative.derived.score,0,'experimental AI metrics never change the evidence score');
  const exportRes=await fetch(base+'/api/export?format=json',{headers});

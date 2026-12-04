@@ -5,6 +5,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {randomUUID,timingSafeEqual} from 'node:crypto';
 import {createLoginGuard,createSessionRegistry,csvSafeCell} from './security/auth.mjs';
+import {openPersistence} from './security/persistence.mjs';
 import {seed,evaluate,CRITERIA,GATES,SOURCE,NOTICE,DEADLINE,normalizeEntity,isReviewed} from './model.mjs';
 import {runNative} from './assurance/native.mjs';
 import {getSourceRegistry} from './assurance/source-registry.mjs';
@@ -37,20 +38,19 @@ let state;let mutex=Promise.resolve();
 await mkdir(dataDir,{recursive:true,mode:0o700});
 const loginGuard=createLoginGuard({secret:key});
 const authSessions=await createSessionRegistry({dir:dataDir,secret:key,adminPassword:admin});
-try {state=JSON.parse(await readFile(storeFile,'utf8'));if(!state||state.schema!==1)throw Error('Unknown store schema');}catch(e){if(e.code!=='ENOENT')throw e;state=seed();await safeSave(state)}
-async function safeSave(s){const f=storeFile+'.'+randomUUID()+'.tmp';await writeFile(f,JSON.stringify(s,null,2),{mode:0o600});await rename(f,storeFile)}
-
+const persistence=openPersistence(dataDir);
 let reviewJournal=emptyReviewJournal(),reviewMutex=Promise.resolve();
-try{
- reviewJournal=JSON.parse(await readFile(reviewFile,'utf8'));
- verifyReviewJournal(reviewJournal);
-}catch(e){if(e.code!=='ENOENT')throw e;}
-async function persistJournal(next){
- const tmp=reviewFile+'.'+randomUUID()+'.tmp';
- await writeFile(tmp,JSON.stringify(next,null,2),{mode:0o600});
- await rename(tmp,reviewFile);
- reviewJournal=next;
-}
+// Do not re-read stale legacy files after the transactional source has been initialized.
+if(persistence.read('internal','state')===null){
+ try{state=JSON.parse(await readFile(storeFile,'utf8'));if(!state||state.schema!==1)throw Error('Unknown store schema')}catch(e){if(e.code!=='ENOENT')throw e;state=seed()}
+}else state=persistence.read('internal','state');
+if(persistence.read('internal','journal')===null){
+ try{reviewJournal=JSON.parse(await readFile(reviewFile,'utf8'));verifyReviewJournal(reviewJournal)}catch(e){if(e.code!=='ENOENT')throw e}
+}else reviewJournal=persistence.read('internal','journal');
+({state,journal:reviewJournal}=persistence.initialize(state,reviewJournal));
+if(state.schema!==1)throw Error('Unknown transactional store schema');verifyReviewJournal(reviewJournal);
+async function safeSave(s){persistence.writeInternal('state',s)}
+async function persistJournal(next){persistence.writeInternal('journal',next);reviewJournal=next}
 function updateJournal(update){
  const job=reviewMutex.then(async()=>{const x=update(reviewJournal);if(x.journal!==reviewJournal)await persistJournal(x.journal);return x;});
  reviewMutex=job.then(()=>{},()=>{});return job;
@@ -116,7 +116,7 @@ const server=http.createServer(async(req,res)=>{
    const response=await publicMcp(request,publicDemoEnvelope);
    res.writeHead(response.status,Object.fromEntries(response.headers));return res.end(Buffer.from(await response.arrayBuffer()));
   }
-  if(url.pathname==='/api/health'){return respond(res,200,{ok:true,app:'aegis-isc',version:'1.1.0',persistence:'file'})}
+  if(url.pathname==='/api/health'){return respond(res,200,{ok:true,app:'aegis-isc',version:'1.1.0',persistence:'sqlite-transactional'})}
   if(url.pathname==='/api/auth/status'&&req.method==='GET')
    return respond(res,200,{authenticated:authorized(req),identityMode:'SINGLE_OPERATOR'});
   if(url.pathname==='/api/public/workbench'){
@@ -169,9 +169,27 @@ const server=http.createServer(async(req,res)=>{
    await authSessions.revoke(req.headers.cookie);
    return respond(res,200,{ok:true},{'Set-Cookie':'aegis_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'+(secure(req)?'; Secure':'')});
   }
+  // Named API identities are tenant-bound; they never enter the legacy operator namespace.
+  if(url.pathname.startsWith('/api/tenant/')){
+   const principal=persistence.authenticate(req.headers.authorization);
+   if(!principal)return respond(res,401,{error:'Named tenant credential required.'});
+   if(req.method!=='GET'&&!originOkay(req))return respond(res,403,{error:'Invalid request origin.'});
+   const allowed=principal.role==='analyst';
+   if(url.searchParams.has('tenant')||url.searchParams.has('tenantId'))return respond(res,400,{error:'Tenant is derived only from the credential.'});
+   try{
+    if(url.pathname==='/api/tenant/session'&&req.method==='GET')return respond(res,200,{principal,identityMode:'NAMED_SCOPED_API_KEY'});
+    if(url.pathname==='/api/tenant/cases'&&req.method==='GET'){const journal=persistence.journal(principal,emptyReviewJournal);verifyReviewJournal(journal);return respond(res,200,{cases:journal.cases,events:journal.events});}
+    if(url.pathname==='/api/tenant/run'&&req.method==='POST'){if(!allowed)return respond(res,403,{error:'Analyst role required.'});const input=await body(req);return respond(res,200,{evidenceCredited:false,result:runNative(input)});}
+    if(url.pathname==='/api/tenant/cases'&&req.method==='POST'){if(!allowed)return respond(res,403,{error:'Analyst role required.'});const p=await body(req);const result=runNative({mode:'integrated',input:p.input});const saved=persistence.updateTenant(principal,emptyReviewJournal,j=>appendCase(j,result,new Date().toISOString()),['analyst'],'record-case');return respond(res,200,{created:saved.created,case:saved.entry,result,evidenceCredited:false});}
+    if(url.pathname==='/api/tenant/reviews'&&req.method==='POST'){if(principal.role!=='reviewer')return respond(res,403,{error:'Reviewer role required.'});const p=await body(req);const saved=persistence.updateTenant(principal,emptyReviewJournal,j=>appendReview(j,{...p,reviewerDisplayName:principal.userId},{userId:principal.userId,role:'reviewer'},new Date().toISOString()),['reviewer'],'review-case');return respond(res,200,{event:saved.event,independentReviewer:false});}
+    return respond(res,404,{error:'Unknown tenant route.'});
+   }catch(e){if(e instanceof TypeError||e instanceof RangeError)return respond(res,400,{error:e.message});throw e;}
+  }
   if(url.pathname.startsWith('/api/')){
    if(!authorized(req))return respond(res,401,{error:'Private session required.'});
    if(req.method!=='GET'&&!originOkay(req))return respond(res,403,{error:'Invalid request origin.'});
+   if(url.pathname==='/api/admin/principals'&&req.method==='POST'){try{return respond(res,201,persistence.provision(await body(req)))}catch(e){if(e instanceof TypeError)return respond(res,400,{error:e.message});throw e;}}
+   if(url.pathname==='/api/admin/principals/revoke'&&req.method==='POST'){try{return respond(res,200,{revoked:persistence.revoke((await body(req)).userId)})}catch(e){if(e instanceof TypeError)return respond(res,400,{error:e.message});throw e;}}
    // Experimental assurance lab: authenticated, stateless, read-only, never credits ISC points.
    if(url.pathname==='/api/assurance/run'&&req.method==='POST'){
     try{
