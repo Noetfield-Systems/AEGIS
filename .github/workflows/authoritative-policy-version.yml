@@ -1,0 +1,46 @@
+name: Authoritative directive version comparison
+on:
+  pull_request:
+    paths: ['scripts/capture-archived-directive.mjs','scripts/compare-authoritative-directive.py','scripts/qualify-authoritative-policy-impact.mjs','.github/workflows/authoritative-policy-version.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: federal-reference-capture
+          run-id: 47401542615
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/original
+      - uses: actions/download-artifact@v4
+        with:
+          name: canadian-governance-corpus-v1
+          run-id: 47417612200
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/corpus
+      - uses: actions/download-artifact@v4
+        with:
+          name: agent03-frozen-federal-validation
+          run-id: 47420372587
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/aia
+      - run: |
+          mkdir -p /tmp/versions
+          node scripts/capture-archived-directive.mjs /tmp/original /tmp/versions/archive
+          python3 scripts/compare-authoritative-directive.py /tmp/original /tmp/corpus/aegis-fr /tmp/versions/archive /tmp/versions
+          node scripts/qualify-authoritative-policy-impact.mjs /tmp/versions /tmp/aia/sources
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: authoritative-policy-version-evidence
+          path: /tmp/versions/
+          retention-days: 30
