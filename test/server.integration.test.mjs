@@ -67,6 +67,18 @@ test('E2E: private bilingual web application, static assets and evidence gate', 
   const r=await fetch(base+url);assert.equal(r.status,200,'public tour '+url);
   assert.ok((await r.text()).includes(required),'public tour resource missing '+required);
  }
+ const publicPack=await fetch(base+'/product-evidence.json');
+ assert.equal(publicPack.status,200);
+ assert.equal(publicPack.headers.get('set-cookie'),null);
+ const pack=await publicPack.json();
+ assert.equal(pack.private_evidence_included,false);
+ assert.equal(pack.independent_validation_claimed,false);
+ assert.equal(pack.live_browser_readback_claimed,false);
+ for(const item of pack.assets){
+  assert.ok(item.path.startsWith('/')&&!item.path.startsWith('//'));
+  const result=await fetch(base+item.path);
+  assert.equal(result.status,200,item.id+' public asset');
+ }
  const publicDemo=await fetch(base+'/api/public/demo');
  assert.equal(publicDemo.status,200);
  assert.equal(publicDemo.headers.get('set-cookie'),null,'public simulation must never set auth cookies');

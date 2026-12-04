@@ -290,6 +290,8 @@ try{
   await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<900});
   await navigate('/commercial');
   await wait(async()=>await evaluate('document.querySelector("#metric-3")?.textContent==="2"'),'Commercial live native findings did not render');
+  assert(await evaluate('!!document.querySelector(\'#design-partner a[href="/product-evidence.json"]\')'),'Evidence pack link missing');
+  assert(await evaluate('!!document.querySelector(\'#design-partner a[href^="/api/public/workbench-report"]\')'),'Sample report link missing');
   const geom=await evaluate('({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth})');
   assert(geom.viewport<=width+3&&geom.document<=geom.viewport+3&&geom.body<=geom.viewport+3,'Commercial overflow at '+width+': '+JSON.stringify(geom));
   const headline=await evaluate('(()=>{const h=document.querySelector(".ae-hero h1"),p=document.querySelector(".ae-hero-copy").getBoundingClientRect(),r=document.createRange();r.selectNodeContents(h);return [...r.getClientRects()].every(x=>x.right<=p.right+2&&x.left>=p.left-2)})()');
