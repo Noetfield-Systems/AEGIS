@@ -70,11 +70,22 @@
       "kind": "commercial",
       "path": "/commercial#pilot",
       "claim": "Scoped paid pilot quote, not payment or contract"
+    },
+    {
+      "id": "technical-evidence-v1",
+      "kind": "technical_evidence",
+      "path": "/technical-evidence-v1.json",
+      "claim": "Versioned source-grounded technical results and reproducible benchmark limits"
     }
   ],
   "private_evidence_included": false,
   "independent_validation_claimed": false,
   "government_approval_claimed": false,
   "live_browser_readback_claimed": false,
-  "consumer_instruction": "Resolve against canonical_origin; observe exact signed-out content and relevant journey before outreach; verify current claims and recipient-specific relevance. No private case or ISC application data."
+  "consumer_instruction": "Resolve against canonical_origin; observe exact signed-out content and relevant journey before outreach; verify current claims and recipient-specific relevance. No private case or ISC application data.",
+  "proof_package": {
+    "version": "2026-12-04.1",
+    "path": "/technical-evidence-v1.json",
+    "classification": "PUBLIC_TECHNICAL_EVIDENCE"
+  }
 }
