@@ -6,6 +6,7 @@ import {parseCsv} from './evaluate-federal-register.mjs';
 import {contentHash} from '../assurance/replay.mjs';
 import {runNative} from '../assurance/native.mjs';
 import {performance} from 'node:perf_hooks';
+import {registerObservations,registerDigest} from '../fixtures/register-role-qualification.mjs';
 const load=async p=>JSON.parse(await readFile(p,'utf8'));
 const native=(mode,input)=>runNative({mode,input});
 export async function verifyTrace(dir,map,pinned){
@@ -62,6 +63,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
  const [dir,out]=process.argv.slice(2);if(!dir||!out)throw Error('capture directory and output required');
  const map=await load('ops/policy-mappings/FEDERAL_trace_v1.json'),pinned=await load('ops/policy-snapshots/FEDERAL_REFERENCE_2026-12-04.manifest.json');
  const {trace,register}=await verifyTrace(dir,map,pinned);
+ const rawRows=rowsFrom(register);if(digest(register)!==registerDigest)throw Error('Role fixture source mismatch');for(const x of registerObservations){const row=rawRows.find(r=>r.ai_register_id===x.id);if(!row||row.ai_system_status_en!==x.status||row.involves_personal_information!==x.personal||row.notification_ai!==x.notification)throw Error('Public role fixture mismatch')}
  const report=compareRegister(register);
  await writeFile(join(out,'source-trace.json'),JSON.stringify(trace,null,2)+'\n');await writeFile(join(out,'register-integrated.json'),JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({sources:trace.sourceCount,anchors:trace.entries.length,traceReceipt:trace.receiptHash,...report.deterministic,observations:report.observations}));
