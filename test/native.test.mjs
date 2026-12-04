@@ -47,3 +47,8 @@ test('API dispatcher does not present native experiment as verified ISC proof',(
  assert.equal(r.experimental,true);assert.equal(r.iscEvidenceCredited,false);
  assert.throws(()=>runNative({mode:'bad',input:{}}),/mode must/);
 });
+
+test('data duplicate detection ignores object key order and inherited schema values',()=>{
+ const r=evaluateData({schema:JSON.parse('{"a":"number","b":"number","__proto__":"string","constructor":"string"}'),records:[{a:1,b:2},{b:2,a:1}]});
+ assert.equal(r.metrics.duplicateCount,1);assert.equal(r.metrics.fields.__proto__.missing,2);assert.equal(r.metrics.fields.constructor.missing,2);
+});

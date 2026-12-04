@@ -4,7 +4,7 @@
  * acceptance, safety certification, audit or ISC evidence automatically.
  */
 import {createHash} from 'node:crypto';
-import {replayCompleted} from './replay.mjs';
+import {contentHash,replayCompleted} from './replay.mjs';
 import {compilePolicyImpact} from './policy.mjs';
 import {runIntegratedAssurance} from './integrated.mjs';
 import {benchmarkImpact,evaluateCounterfactual} from './benchmark.mjs';
@@ -26,13 +26,13 @@ export function evaluateData(input){
  const schema=obj(input.schema,'schema');const fields=Object.keys(schema);
  if(fields.length===0||fields.length>40)fail('schema must specify 1–40 fields');
  if(fields.some(f=>!['number','string','boolean'].includes(schema[f])))fail('schema types must be number, string or boolean');
- const counts={};for(const f of fields)counts[f]={missing:0,typeErrors:0};
+ const counts=Object.create(null);for(const f of fields)counts[f]={missing:0,typeErrors:0};
  let duplicates=0;const seen=new Set();
  for(const row of records){
-  obj(row,'record');const key=JSON.stringify(row);
+  obj(row,'record');const key=contentHash(row);
   if(seen.has(key))duplicates++;else seen.add(key);
   for(const [f,t] of Object.entries(schema)){
-   const v=row[f];
+   const v=Object.hasOwn(row,f)?row[f]:undefined;
    if(v===null||v===undefined||v===''){counts[f].missing++;continue}
    if(typeof v!==t||(t==='number'&&!finite(v)))counts[f].typeErrors++;
   }
