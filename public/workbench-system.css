@@ -285,3 +285,7 @@ html[data-aegis-theme="light"] .signin,html[data-aegis-theme="light"] .preview-n
 /* Keep keyboard and pointer targets outside the sticky navigation hit area. */
 html{scroll-padding-top:100px}
 .stage,.stage button,.stage a,.stage input,.stage select{scroll-margin-top:16px}
+
+/* Header stays in normal document flow: it must never cover an action after stage navigation. */
+.topbar.navbar{position:relative!important;top:auto!important;inset-block-start:auto!important}
+html,body{scroll-behavior:auto}
