@@ -1,0 +1,35 @@
+name: Captured directive clause alignment
+on:
+  pull_request:
+    paths: ['scripts/align_directive_clauses.py','scripts/test_align_directive_clauses.py','.github/workflows/directive-alignment.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: authoritative-policy-version-evidence
+          run-id: 47428316668
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/versions
+      - run: |
+          python3 -m unittest discover -s scripts -p test_align_directive_clauses.py
+          mkdir -p /tmp/alignment
+          python3 scripts/align_directive_clauses.py /tmp/versions/policy-version-pairs.json /tmp/alignment/alignment.json
+          python3 scripts/align_directive_clauses.py /tmp/versions/policy-version-pairs.json /tmp/alignment/reproduced.json
+          cmp /tmp/alignment/alignment.json /tmp/alignment/reproduced.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captured-directive-clause-alignment
+          path: /tmp/alignment/
+          retention-days: 30

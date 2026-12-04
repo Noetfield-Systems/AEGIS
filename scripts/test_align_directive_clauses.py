@@ -1,0 +1,29 @@
+import unittest
+from align_directive_clauses import align
+
+def c(n,text):return {'id':'CLA-'+n,'section':n,'text':text}
+
+class ClauseAlignmentTests(unittest.TestCase):
+    def test_renumber_and_format(self):
+        r=align([c('6.1','6.1 Keep accurate records.'),c('6.2','Check every result.')],[c('8.3','8.3 Keep  accurate records.'),c('6.2','Check every result.')])
+        self.assertEqual({x['status'] for x in r},{'RENUMBERED_NORMALIZED_MATCH','EXACT_UNCHANGED'})
+    def test_renumber_swap(self):
+        r=align([c('1','Preserve evidence.'),c('2','Review outputs.')],[c('1','Review outputs.'),c('2','Preserve evidence.')])
+        self.assertEqual(len(r),2)
+        self.assertTrue(all(x['status']=='RENUMBERED_NORMALIZED_MATCH' for x in r))
+    def test_negation_is_not_format(self):
+        r=align([c('1','Retain confidential information.')],[c('1','Do not retain confidential information.')])
+        self.assertFalse(any('MATCH' in x['status'] or x['status']=='EXACT_UNCHANGED' for x in r))
+        self.assertTrue(all(not x['semanticEquivalenceAsserted'] for x in r))
+    def test_duplicate_text_abstains(self):
+        r=align([c('1','Review.'),c('2','Review.')],[c('3','Review.'),c('4','Review.')])
+        self.assertEqual(len(r),4)
+        self.assertTrue(all(x['status'].startswith('UNRESOLVED') for x in r))
+    def test_unrelated_text_same_id_is_unresolved(self):
+        r=align([c('1','Data integrity.')],[c('1','Emergency exception.')])
+        self.assertEqual(r[0]['status'],'SAME_ID_UNRESOLVED_TEXT_CHANGE')
+    def test_preserve_numbers_inside_clause(self):
+        r=align([c('6.1','6.1 Retain for 3 years.')],[c('6.2','6.2 Retain for 5 years.')])
+        self.assertTrue(all(x['status']!='RENUMBERED_NORMALIZED_MATCH' for x in r))
+
+if __name__=='__main__':unittest.main()
