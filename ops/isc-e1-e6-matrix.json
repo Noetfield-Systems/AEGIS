@@ -25,17 +25,17 @@
         "test/governed-lifecycle.test.mjs",
         "test/impact-experiment.test.mjs — synthetic labels, FP/FN and Wilson interval coverage",
         "test/officer-evidence-pack.test.mjs — traceability only, synthetic; no independent E1–E6 sign-off",
-        "test/policy-mapping.test.mjs — SHA-256 manifest/candidate control reference integrity; not legal review"
+        "test/policy-mapping.test.mjs — SHA-256 manifest/candidate control reference integrity; not legal review",
+        "PR67/71/72: source-linked institutional workflow, actual archived/current Directive, four public register contexts, historical reassessment and active/planned queue",
+        "PR62/68/70: continuous multi-event audit-equivalent workload qualification"
       ],
-      "status": "PARTIAL_SYNTHETIC",
+      "status": "PARTIAL_REPRESENTATIVE_SIMULATION",
       "missingEvidence": [
-        "Effective policy versions, archived pre-amendment text and professional attestation (8/8 current public source bytes captured)",
-        "Expert-reviewed applicability and policy mappings",
-        "Representative customer systems in validated environment",
-        "Independently labelled blinded impact benchmark with representative actual official changes"
+        "Broader expert-reviewed applicability and effective dates; independent reference labels",
+        "Representative departmental use cases beyond constructed threshold rules"
       ],
       "ownerRole": "Federal AI Policy + Assurance Engineering",
-      "nextAction": "Capture authoritative source snapshots and obtain signed applicable mapping review"
+      "nextAction": "Broader expert-reviewed applicability and effective dates; independent reference labels"
     },
     {
       "id": "E2",
@@ -49,15 +49,17 @@
         "test/server.integration.test.mjs",
         "test/officer-evidence-pack.test.mjs — traceability only, synthetic; no independent E1–E6 sign-off",
         "test/interop.test.mjs — three synthetic cross-format schema normalization tests and invalid-input/PII-minimization negatives",
-        "test/server.integration.test.mjs — three-format authenticated API exchange contract; no live external connector claimed"
+        "test/server.integration.test.mjs — three-format authenticated API exchange contract; no live external connector claimed",
+        "PR72: authorized GitHub REST metadata, PROV-O export/reconstruction",
+        "PR73: scikit-learn / ONNX Runtime actual 45 held-out outputs, authenticated native evaluation, revocation and separate-process readback"
       ],
-      "status": "PARTIAL_THREE_VALIDATED_REFERENCE_ADAPTERS",
+      "status": "PARTIAL_ACTUAL_OPERATIONAL_AND_MODEL_EXCHANGE",
       "missingEvidence": [
-        "Three separately authorized live external system round trips with independently checked request/response provenance (current three adapters use only synthetic payloads)",
-        "Independent API contract and security validation"
+        "Representative Canadian sovereign model execution, ownership/design control/hosting evidence",
+        "Independent external organization and broader target task validation"
       ],
       "ownerRole": "Integrations Engineering",
-      "nextAction": "Run 3 independent client adapters and record request/response receipts"
+      "nextAction": "Representative Canadian sovereign model execution, ownership/design control/hosting evidence"
     },
     {
       "id": "E3",
@@ -70,17 +72,17 @@
       "verifiedExperiment": [
         "test/server.integration.test.mjs",
         "test/security-remediation.test.mjs — lockout, proxy-scoped clients, session lifecycle and CSV security",
-        "test/officer-evidence-pack.test.mjs — traceability only, synthetic; no independent E1–E6 sign-off"
+        "test/officer-evidence-pack.test.mjs — traceability only, synthetic; no independent E1–E6 sign-off",
+        "Production 18/18 and named authorization 8/8; cross-tenant denial, revocation, SQLite snapshot/restore",
+        "PR71: named tenant journal and restart recovery"
       ],
-      "status": "PARTIAL_SINGLE_ADMIN",
+      "status": "PARTIAL_TENANT_ISOLATION_AND_RESTORE",
       "missingEvidence": [
-        "Per-user credentials",
-        "Cross-tenant isolation and negative authorization test",
-        "Organization-controlled retention/deletion of policy records",
-        "Canadian/private/on-prem environment configuration"
+        "Organization retention/deletion qualification beyond current journal; backup/log lifecycle",
+        "Canadian residency across storage, processing, replicas, backups and logs; enterprise identity and administrative controls"
       ],
       "ownerRole": "Security + Platform",
-      "nextAction": "Implement bounded identity+tenant proof under existing service before formal production claim"
+      "nextAction": "Organization retention/deletion qualification beyond current journal; backup/log lifecycle"
     },
     {
       "id": "E4",
@@ -98,16 +100,17 @@
         "test/golden-replay.test.mjs",
         "test/governed-lifecycle.test.mjs",
         "test/officer-evidence-pack.test.mjs — traceability only, synthetic; no independent E1–E6 sign-off",
-        "test/policy-mapping.test.mjs — 6 proposed section IDs and negative forged expert-approval controls"
+        "test/policy-mapping.test.mjs — 6 proposed section IDs and negative forged expert-approval controls",
+        "PR53/54/57: actual captured federal sources, source-aware retrieval, five-state frozen 12/12 controlled cases",
+        "PR69/72: bilingual candidate corroboration 8, abstention 14; source-bound named technical interpretation"
       ],
-      "status": "PARTIAL_SOURCE_BYTES_CAPTURED_PROPOSED_MAPPINGS",
+      "status": "PARTIAL_SOURCE_BOUND_FIVE_STATE",
       "missingEvidence": [
-        "Qualified policy expert review of all mandated sources and candidate clause-to-control mappings",
-        "Verified source effective dates and supersession",
-        "Exceptions, reassessments and certainty supported by real reviewed evidence"
+        "Complete executable reviewed mappings across five required instruments; strategy and ethics index links are not substantive obligations",
+        "Independent legal/source applicability and effective-date adjudication"
       ],
       "ownerRole": "Policy Specialist + Assurance",
-      "nextAction": "Approve an exact official requirement-to-control mapping with accountable reviewer and evidence"
+      "nextAction": "Complete executable reviewed mappings across five required instruments; strategy and ethics index links are not substantive obligations"
     },
     {
       "id": "E5",
@@ -121,17 +124,15 @@
         "test/integrated.test.mjs",
         "test/governed-lifecycle.test.mjs",
         "test/workbench.test.mjs — EN/FR report, injection safeguards and private six-stage UI contract",
-        "test/officer-evidence-pack.test.mjs — traceability only, synthetic; no independent E1–E6 sign-off"
+        "test/officer-evidence-pack.test.mjs — traceability only, synthetic; no independent E1–E6 sign-off",
+        "PR67/71: named simulated reviewer, source-linked authorization/revocation, remediation failure/escalation/reassignment/reassessment/closure, bilingual reconstruction after restart"
       ],
-      "status": "PARTIAL_OPERATOR_ONLY",
+      "status": "PARTIAL_NAMED_AUTHORIZED_SIMULATED_REVIEW",
       "missingEvidence": [
-        "Independently identified user accounts and reviewer permissions",
-        "Immutable auditable version of edits/rejections in tenant scope",
-        "Authenticated external reviewer verification",
-        "Named per-user verified reviewers and complete browser accessibility validation"
+        "External qualified practitioner and independent reviewer identity; broader exception and delegation validation"
       ],
       "ownerRole": "Product Security + Human Review",
-      "nextAction": "Integrate per-reviewer identity and permissioned signed workflow"
+      "nextAction": "External qualified practitioner and independent reviewer identity; broader exception and delegation validation"
     },
     {
       "id": "E6",
@@ -148,17 +149,16 @@
         "test/advanced-native.test.mjs",
         "test/server.integration.test.mjs advanced E6 API",
         "test/server.integration.test.mjs — authenticated report recomputation and E6 pipeline",
-        "test/officer-evidence-pack.test.mjs — traceability only, synthetic; no independent E1–E6 sign-off"
+        "test/officer-evidence-pack.test.mjs — traceability only, synthetic; no independent E1–E6 sign-off",
+        "PR73: 45 actual model outputs, accuracy .60 and Brier .197859; NOT_MET and revoked UNABLE_TO_DETERMINE",
+        "PR70: 216 observations, 72/72 full wins, 9/72 incremental wins; no condition-median incremental superiority"
       ],
-      "status": "PARTIAL_MEASURABLE_NATIVE_METRICS",
+      "status": "PARTIAL_NATIVE_MODEL_DATA_OUTPUT_EVALUATION",
       "missingEvidence": [
-        "Representative reference-labelled datasets supplied and reviewed by an independent expert",
-        "Calibration and shift in appropriate model-specific contexts with statistically justified thresholds",
-        "Semantic grounding, fairness, robustness and safety scenarios beyond literal fact matching",
-        "Independent scientific baseline and measured TRL validation"
+        "Representative task-specific risk/quality measures and independent labels; practitioner and installed competitor comparison not measured"
       ],
       "ownerRole": "ML Evaluation",
-      "nextAction": "Integrate blinded expert-labelled data/model/output cases with documented error analysis and independent measurement review"
+      "nextAction": "Representative task-specific risk/quality measures and independent labels; practitioner and installed competitor comparison not measured"
     }
   ],
   "trl": {
@@ -239,5 +239,6 @@
       "https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/automated-decision-making/algorithmic-impact-assessment.html",
       "https://ised-isde.canada.ca/site/ised/en/canadian-artificial-intelligence-safety-institute/what-information-should-ai-evaluators-share"
     ]
-  }
+  },
+  "qualificationBasis": "Current engineering evidence through PR74; no independent government acceptance or score"
 }

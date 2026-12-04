@@ -107,6 +107,43 @@ try{
  const restored=await json(join(out,'external-operational-evidence.json'));for(const row of restored.observations){const {receiptHash,...body}=row;assert.equal(contentHash(body),receiptHash)}
  const {receiptHash:opHash,...opBody}=restored.operational;assert.equal(contentHash(opBody),opHash);assert.deepEqual(restored.prov,exportOperationalProv(restored.operational));assert.equal(restored.closureEventHash,closed.eventHash);
  steps.push('authorized-live-github-operational-import-reassessment-prov-export-readback');
+ // Five existing source instruments: exact preserved source text; no claim of
+ // complete executable coverage or independently adjudicated applicability.
+ const instruments=[
+  {sourceId:'POLICY_SERVICE_DIGITAL',section:'4.1.28.1',kind:'POLICY_REQUIREMENT',text:'Ensuring that decisions produced using these systems are efficient, accountable, and unbiased; and',expected:'PROPOSED'},
+  {sourceId:'DIRECTIVE_ADM',section:'5.1',kind:'DIRECTIVE_REQUIREMENT',text:'This directive applies to any automated decision system in production used to make an administrative decision or a related assessment about a client.',expected:'PROPOSED'},
+  {sourceId:'AIA',section:'3.1',kind:'GUIDANCE',text:'The AIA should be  completed at the beginning of the design phase of a project.',expected:'ABSTAIN'},
+  {sourceId:'AI_STRATEGY',section:'Overview navigation',kind:'REFERENCE_LINK_ONLY',text:'Expectations for federal organizations',expected:'ABSTAIN'},
+  {sourceId:'AI_ETHICS',section:'Departmental responsibilities index',kind:'REFERENCE_LINK_ONLY',text:'Guide on Departmental AI Responsibilities',expected:'ABSTAIN'}
+ ];
+ const instrumentResults=[];
+ for(const {expected,...c} of instruments){
+  const sourceBytes=await capturedBytes(c.sourceId);assert(sourceBytes.includes(Buffer.from(c.text)));const input={...c,sourceDigest:digest(sourceBytes),locale:'en'};
+  const proposal=(await (await tenant('interpretations',analyst,input)).json()).proposal;assert.equal(proposal.disposition,expected);verifyResult(proposal);
+  const review={caseReceiptHash:proposal.receiptHash,decision:'APPROVE',reason:'Simulated named reviewer technical candidate qualification'};
+  await tenant('reviews',analyst,review,403);
+  await tenant('reviews',reviewer,review,expected==='PROPOSED'?200:400);
+  if(expected==='ABSTAIN'){
+   const forged=(await (await tenant('interpretations',analyst,{...input,kind:'DIRECTIVE_REQUIREMENT',text:input.text})).json()).proposal;
+   assert.equal(forged.disposition,'ABSTAIN');await tenant('reviews',reviewer,{...review,caseReceiptHash:forged.receiptHash},400);
+  }
+  const state=await (await tenant('interpretations?receipt='+encodeURIComponent(proposal.receiptHash),viewer)).json();
+  assert.equal(state.approvalStatus,expected==='PROPOSED'?'AUTHORIZED_TECHNICAL_APPROVAL':'PENDING');assert.equal(state.legalApplicability,'UNDETERMINED');
+  instrumentResults.push({sourceId:c.sourceId,sourceDigest:input.sourceDigest,proposalReceipt:proposal.receiptHash,disposition:proposal.disposition,approvalStatus:state.approvalStatus,legalApplicability:state.legalApplicability});
+ }
+ steps.push('five-instrument-source-kind-and-authorized-context-abstention');
+ const retention=await (await expect('/api/admin/retention',null,{tenantId:'lab-department',reviewerId:'lab-reviewer',retentionDays:30,legalHold:true})).json();
+ const exportResult=await (await tenant('retention/export',reviewer)).json();
+ assert.equal(exportResult.policy.revision,retention.revision);assert(verifyReviewJournal(exportResult.journal));assert.equal(exportResult.journalHash,contentHash(exportResult.journal));
+ await tenant('retention/export',viewer,undefined,403);await tenant('retention/export',other,undefined,403);
+ await tenant('retention/purge-expired',reviewer,{expectedJournalHash:exportResult.journalHash,expectedPolicyRevision:retention.revision},400);
+ const updatedRetention=await (await expect('/api/admin/retention',null,{tenantId:'lab-department',reviewerId:'lab-reviewer',retentionDays:30,legalHold:false})).json();
+ await tenant('retention/purge-expired',reviewer,{expectedJournalHash:exportResult.journalHash,expectedPolicyRevision:updatedRetention.revision},400);
+ assert.equal((await (await tenant('retention/export',reviewer)).json()).journalHash,exportResult.journalHash);
+ steps.push('organization-delegated-export-legal-hold-and-unexpired-deletion-denial');
+ const coverage={schema:'aegis.five-instrument-retention-qualification.v1',instrumentResults,retention:{policyRevision:updatedRetention.revision,exportHash:exportResult.journalHash,legalHoldDenied:true,unexpiredDeletionDenied:true,unauthorizedExportDenied:true,actualExpiredDeletion:'separate-isolated-SQLite-unit-test',backupErasureVerified:false,residencyVerified:false},limitations:['Two normative candidate approvals; AIA guidance and strategy/ethics navigation references abstain. No complete operative text or independent expert labels for all five instruments.','Retention is delegated whole-journal expiry, explicit execution only; no backup/log erasure or Canadian residency claim.']};
+ await writeFile(join(out,'five-instrument-retention.json'),JSON.stringify({...coverage,receiptHash:contentHash(coverage)},null,2)+'\n');
+ console.log('AEGIS_INSTRUMENT_RETENTION '+JSON.stringify({...coverage,receiptHash:contentHash(coverage)}));
  const result={schema:'aegis.institutional-source-replay.v1',externalOperationalReceipt:opHash,sourceDigests:[pair.before.sourceDigest,pair.after.sourceDigest,registerDigest],section:selected.c.section,candidate,proposalHash,resultHash,reportHashes,steps,technicalSummary:saved.result.summary,limitations:['Simulated departmental roles and hypothetical metadata threshold; not legally approved or actual departmental model evaluation.','Accountable simulated remediation assignment, failed resolution, escalation, evidence refresh and closure exercised; actual GitHub operational metadata read via existing adapter, but no external sovereign AI model integration or refreshed source attestation.','Captured current/archive comparison is not complete semantic or effective-date adjudication.'],trl6Established:false};
  await writeFile(join(out,'institutional-receipt.json'),JSON.stringify({...result,receiptHash:contentHash(result)},null,2)+'\n');console.log('AEGIS_INSTITUTIONAL_RECEIPT '+JSON.stringify(result));
 }finally{await stop();await rm(dir,{recursive:true,force:true})}

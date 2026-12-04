@@ -17,3 +17,26 @@ test('transactional migration is idempotent; backup restores exact committed sta
  db=openPersistence(dir);assert.equal(db.read('internal','state').marker,'committed');assert.equal(db.authenticate('Bearer '+a.token),null);db.close();
  const restored=new DatabaseSync(backupPath,{readOnly:true});assert.equal(restored.prepare('PRAGMA integrity_check').get().integrity_check,'ok');assert.deepEqual(JSON.parse(restored.prepare("SELECT value FROM documents WHERE tenant='one' AND name='journal'").get().value),{items:['case-1']});assert.equal(restored.prepare("SELECT revoked FROM principals WHERE id='a'").get().revoked,1);restored.close();
 });
+
+import {runNative} from '../assurance/native.mjs';
+import {integratedFixture} from '../fixtures/integrated.mjs';
+import {appendCase,emptyReviewJournal} from '../assurance/review-journal.mjs';
+test('delegated tenant retention export, legal hold, stale revision and expiry; actual SQLite deletion survives reopen; other tenant unchanged',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'aegis-retention-'));t.after(()=>rm(dir,{recursive:true,force:true}));let db=openPersistence(dir);
+ const principal=(id,tenant,role)=>db.authenticate('Bearer '+db.provision({userId:id,tenantId:tenant,role}).token);
+ const a=principal('a','one','analyst'),r=principal('r','one','reviewer'),r2=principal('r2','one','reviewer'),b=principal('b','two','analyst'),q=principal('q','two','reviewer');
+ const result=runNative({mode:'integrated',input:integratedFixture()});
+ for(const p of [a,b])db.updateTenant(p,emptyReviewJournal,j=>appendCase(j,result,'2000-01-01T00:00:00Z'),['analyst'],'record-case');
+ const retained=db.journal(b,emptyReviewJournal);
+ assert.throws(()=>db.configureRetention({tenantId:'one',reviewerId:'q',retentionDays:1,legalHold:false}));
+ db.configureRetention({tenantId:'one',reviewerId:'r',retentionDays:1,legalHold:true});
+ const first=db.exportRetentionJournal(r);assert.equal(first.journal.cases.length,1);
+ assert.throws(()=>db.exportRetentionJournal(r2));assert.throws(()=>db.exportRetentionJournal(a));assert.throws(()=>db.exportRetentionJournal(q));
+ assert.throws(()=>db.purgeExpiredJournal(r,{expectedJournalHash:first.journalHash,expectedPolicyRevision:first.policy.revision}),/Legal hold/);
+ const policy=db.configureRetention({tenantId:'one',reviewerId:'r',retentionDays:1,legalHold:false});
+ assert.throws(()=>db.purgeExpiredJournal(r,{expectedJournalHash:first.journalHash,expectedPolicyRevision:first.policy.revision}),/policy changed/);
+ assert.throws(()=>db.purgeExpiredJournal(r,{expectedJournalHash:'wrong',expectedPolicyRevision:policy.revision}),/Journal changed/);
+ const receipt=db.purgeExpiredJournal(r,{expectedJournalHash:first.journalHash,expectedPolicyRevision:policy.revision});assert.equal(receipt.deletedCaseCount,1);assert.equal(receipt.backupErasureVerified,false);
+ assert.equal(db.read('one','journal'),null);assert.deepEqual(db.journal(b,emptyReviewJournal),retained);db.close();db=openPersistence(dir);
+ assert.equal(db.read('one','journal'),null);assert.deepEqual(db.exportRetentionJournal(r).lastPurge,receipt);assert.deepEqual(db.journal(b,emptyReviewJournal),retained);db.close();
+});
