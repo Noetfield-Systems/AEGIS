@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {randomUUID,timingSafeEqual} from 'node:crypto';
 import {createLoginGuard,createSessionRegistry,csvSafeCell} from './security/auth.mjs';
 import {openPersistence} from './security/persistence.mjs';
+import {qualifyProduction} from './security/production-qualification.mjs';
 import {seed,evaluate,CRITERIA,GATES,SOURCE,NOTICE,DEADLINE,normalizeEntity,isReviewed} from './model.mjs';
 import {runNative} from './assurance/native.mjs';
 import {getSourceRegistry} from './assurance/source-registry.mjs';
@@ -330,4 +331,9 @@ const server=http.createServer(async(req,res)=>{
    res.writeHead(200,headers);res.end(data);
  }catch(e){if([400,413].includes(e.statusCode))return respond(res,e.statusCode,{error:e.message});console.error('request failed',e.message);respond(res,/نامعتبر|لازم|الزامی|مجاز|سند|گیت|تاریخ|حجم|خارج|مسئول|عنوان/.test(e.message)?400:500,{error:/نامعتبر|لازم|الزامی|مجاز|سند|گیت|تاریخ|حجم|خارج|مسئول|عنوان/.test(e.message)?e.message:'خطای غیرمنتظره سرور'})}
 });
-server.listen(port,'0.0.0.0',()=>console.log(`AEGIS ISC listening on :${port}`));
+server.listen(port,'0.0.0.0',()=>{
+ console.log(`AEGIS ISC listening on :${port}`);
+ if(process.env.RAILWAY_ENVIRONMENT_ID||process.env.AEGIS_QUALIFY_ON_START==='1'){
+  qualifyProduction({port,admin,persistence,dataDir}).then(result=>console.log('AEGIS_PRODUCTION_QUALIFICATION '+JSON.stringify(result))).catch(()=>console.log('AEGIS_PRODUCTION_QUALIFICATION '+JSON.stringify({status:'FAIL',failedStep:'qualification-exception'})));
+ }
+});
