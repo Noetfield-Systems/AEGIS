@@ -297,7 +297,7 @@ try{
  assert(await evaluate('document.querySelector(".isc-menu").getAttribute("aria-expanded")==="false"'),'ISC mobile navigation failed to dismiss');
  const iscWidth=await evaluate('(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,device:document.documentElement.clientWidth,overflow:[...document.querySelectorAll(".app-layout .main *")].filter(e=>{const b=e.getBoundingClientRect();return b.width>0&&b.right>document.documentElement.clientWidth+3&&!e.closest(".tablewrap")}).slice(0,15).map(e=>({tag:e.tagName,class:e.className?.baseVal??e.className,right:Math.round(e.getBoundingClientRect().right)}))}))()');
  console.log('ISC_MOBILE_GEOMETRY',JSON.stringify(iscWidth));
- assert(iscWidth.viewport<=393&&iscWidth.document<=iscWidth.viewport+3,'ISC mobile horizontal overflow '+JSON.stringify(iscWidth));
+ assert(iscWidth.viewport<=393&&iscWidth.document<=iscWidth.viewport+3&&iscWidth.overflow.length===0,'ISC mobile horizontal overflow '+JSON.stringify(iscWidth));
  await sleep(350);
  assert(await evaluate('getComputedStyle(document.querySelector("#isc-side")).display==="none"'),'ISC drawer still visible after close');
  await screenshot('09-isc-overview-mobile-light.png');
