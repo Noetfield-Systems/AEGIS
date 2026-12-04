@@ -4,6 +4,7 @@
  * Directive HTML bytes were captured and SHA-256-verified in CI on 2026-11-19.
  * This is NOT a human-attested effective policy version or legal interpretation.
  */
+import {readFileSync} from 'node:fs';
 import {contentHash} from './replay.mjs';
 export const SOURCE_CAPTURE_DATE='2026-11-19';
 export const SOURCE_REFERENCES=Object.freeze([
@@ -29,15 +30,17 @@ export const ORIGINAL_SOURCE_CAPTURES=Object.freeze([{
  professionalMappingApproved:false,independentReviewerSigned:false,
  governmentComplianceConfirmed:false
 }]);
+const latestCapture=JSON.parse(readFileSync(new URL('../ops/policy-snapshots/FEDERAL_REFERENCE_2026-12-04.manifest.json',import.meta.url),'utf8'));
 export function getSourceRegistry(){
  return {
   kind:'federal-source-reference-catalogue',checkedOn:SOURCE_CAPTURE_DATE,
   sources:SOURCE_REFERENCES.map(x=>({...x})),
   excerptReferences:CHECKED_CLAUSE_EXCERPTS.map(x=>({...x})),
   capturedOriginalDocuments:ORIGINAL_SOURCE_CAPTURES.map(x=>({...x})),
+  latestFederalCapture:structuredClone(latestCapture),
   officialFullDocumentHashesVerified:false,
   sourceVersionAttested:false,
   approvedRegulatoryMappings:0,
-  limitations:['The Directive original HTML bytes were captured and hashed by GitHub CI, but its legal effective version and applicability were not independently attested.','Other source excerpts are only hashes of excerpt strings, not original documents.','No section-to-technical-control mapping has been approved by a qualified external policy reviewer.']
+  limitations:['The Directive original HTML bytes were captured and hashed by GitHub CI, but its legal effective version and applicability were not independently attested.','The latest capture contains eight public source byte digests; excerpt digests alone are not effective policy version proof.','No section-to-technical-control mapping has been approved by a qualified external policy reviewer.']
  };
 }

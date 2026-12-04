@@ -2,7 +2,7 @@
 
 Source: https://ised-isde.canada.ca/site/innovative-solutions-canada/en/artificial-intelligence-ai-decision-making-process-visibility-traceability-and-compliance-governance
 Notice: https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/cb-189-51083224
-Closing per 2026-11-11 scorecard: December 22, 2026 at 14:00 EST. Check amendments.
+Closing per official ISED challenge page (modified 2026-11-24, checked 2026-12-03; CanadaBuys prevails): December 8, 2026 at 14:00 EST. Check amendments.
 
 ## Scored criteria (maximum 130)
 Q3b advancement beyond state of art (20); Q1b four additional outcomes (10); Q4 technical risk (10); Q5 project risk (10); Q6 18–20 month development plan (20); Q7 team capacity and credentials (20); Q8 inclusion (20, special registered Indigenous business route required for the higher tier); Q9 financial controls (10); Q10 commercialization (10). Threshold >=65 **and every mandatory requirement must pass**. Typical maximum absent qualifying Q8 special route 120/130.

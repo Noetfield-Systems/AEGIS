@@ -77,3 +77,6 @@ html[data-aegis-theme=light] .filter-switch button.selected{color:#1c2630;backgr
 html[data-aegis-theme=light] .input-search input{color:#172434}
 html[data-aegis-theme=light] .top-theme:hover{color:#99733a}
 @media(max-width:620px){.top-theme{min-height:40px;min-width:40px}}
+
+/* Shared institutional finish — the seven original views and data remain intact. */
+.top-home-link{font-size:11px;font-weight:700;color:var(--theme-muted);white-space:nowrap;padding:10px 12px;border:1px solid var(--theme-line);border-radius:6px}.top-home-link:hover{color:var(--theme-accent);border-color:var(--theme-accent)}.view-title{border-bottom:1px solid var(--theme-line);padding-bottom:23px}.view-title h1{font-weight:700}.metric,.panel{box-shadow:0 10px 28px #00000012}.metric{border-radius:10px}.panel{border-radius:12px}.metric .metric-value{font-variant-numeric:tabular-nums}.nav-link.active{box-shadow:inset 2px 0 var(--theme-accent)}.icon-button,.button,.nav-link,.refresh-button{transition:background .15s,border-color .15s,color .15s}.panel-head h2{font-weight:680}.statusline{letter-spacing:.025em}html[data-aegis-theme=light] .metric,html[data-aegis-theme=light] .panel{box-shadow:0 8px 24px #19253008}@media(max-width:760px){.top-home-link{display:none}.view-title{padding-bottom:13px}}@media(prefers-reduced-motion:reduce){.icon-button,.button,.nav-link{transition:none}}

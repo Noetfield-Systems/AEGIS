@@ -1,7 +1,7 @@
 /** Noetfield AEGIS ISC — evidence-gated internal readiness model. Not an ISC evaluation. */
 export const SOURCE='https://ised-isde.canada.ca/site/innovative-solutions-canada/en/artificial-intelligence-ai-decision-making-process-visibility-traceability-and-compliance-governance';
 export const NOTICE='https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/cb-189-51083224';
-export const DEADLINE='2026-12-22T14:00:00-05:00';
+export const DEADLINE='2026-12-08T14:00:00-05:00';
 export const CRITERIA=[
 {id:'Q3b',title:'پیشرفت نسبت به فناوری روز',en:'Advance on state of the art',max:20,options:[0,5,12,20],need:'مقایسه اندازه‌گیری‌شده با روش دستی و فناوری‌های موجود؛ خط مبنا، داده خام، روش، بازبین مستقل',owner:'مسئول ارزیابی فنی',tag:'M-SOTA',priority:1},
 {id:'Q1b',title:'چهار قابلیت تکمیلی',en:'Additional outcomes',max:10,options:[0,3,6,10],need:'استقرار محلی/کانادایی، مسیر EN/FR، جداسازی مستأجرها و هشدار/یکپارچه‌سازی',owner:'رهبر مهندسی',priority:4},

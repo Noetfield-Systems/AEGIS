@@ -56,6 +56,7 @@ export function buildOfficerEvidencePack(matrix){
    referenceUrls:sources.sources.map(x=>({id:x.id,url:x.url,citationStatus:x.citationStatus,fullDocumentVersionVerified:x.publishedVersion!==null})),
    excerptCount:sources.excerptReferences.length,
    originalByteCaptureCount:sources.capturedOriginalDocuments.length,
+   latestFederalCapture:sources.latestFederalCapture,
    originalByteCaptureReceipts:sources.capturedOriginalDocuments,
    fullDocumentsCapturedAndHashed:sources.officialFullDocumentHashesVerified,
    approvedRegulatoryMappings:sources.approvedRegulatoryMappings,

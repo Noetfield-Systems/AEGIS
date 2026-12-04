@@ -36,7 +36,7 @@ test('E2E: private bilingual web application, static assets and evidence gate', 
   await sleep(80);
  }
  assert.ok(ready,'server did not start: '+stderr);
- for(const [url,contains] of [['/','/tour.css'],['/login','/premium.css'],['/premium.css','--amber'],['/locale.js','aegis_language'],['/aegis-emblem.svg','<svg'],['/ottawa-silhouette.svg','<svg'],['/app.js','function overview']]){
+ for(const [url,contains] of [['/','/commercial.css'],['/login','/premium.css'],['/premium.css','--amber'],['/locale.js','aegis_language'],['/aegis-emblem.svg','<svg'],['/ottawa-silhouette.svg','<svg'],['/app.js','function overview']]){
   const r=await fetch(base+url);assert.equal(r.status,200,url);assert.ok((await r.text()).includes(contains),url+' did not contain required asset');
  }
 
@@ -135,7 +135,10 @@ test('E2E: private bilingual web application, static assets and evidence gate', 
  }
  assert.equal((await fetch(base+'/api/assurance/isc-matrix')).status,401);
  assert.equal((await fetch(base+'/api/assurance/report-detail',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:'en',input:integratedFixture()})})).status,401);
- const index=(await (await fetch(base+'/')).text());
+ for(const route of ['/privacy','/privacy/fr','/terms','/terms/fr','/trust','/trust/fr','/developers','/developers/fr','/robots.txt','/sitemap.xml','/.well-known/security.txt','/openapi.json']){const response=await fetch(base+route);assert.equal(response.status,200,route);assert.ok((await response.text()).length>50,route)}
+ const spec=await (await fetch(base+'/openapi.json')).json();assert.equal(spec.servers[0].url,'https://aegis.noetfield.com');assert.ok(spec.paths['/api/public/demo'].get);
+ const home=await (await fetch(base+'/')).text();assert.match(home,/id="preview"/);assert.match(home,/id="copy-mcp"/);
+ const index=(await (await fetch(base+'/tour')).text());
  assert.match(index,/data-view="overview"/);
  assert.match(index,/id="findings-donut"/);
  assert.match(index,/href="\/login" id="private-top-link"/);

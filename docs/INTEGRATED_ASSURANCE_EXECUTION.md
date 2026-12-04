@@ -63,7 +63,7 @@ No existing readiness evidence is migrated, overwritten, translated, or credited
 2. Per-user reviewer identity and tenant isolation with negative access tests; integrate Shield/Verification through explicit adapters, without merging their repositories.
 3. Benchmark 50+ blinded policy change cases, varying true changes and nonchanges, with reference labels signed by an independent evaluator; calibrate Precision/Recall CI.
 4. Three real integration adapters and on-prem/private/Canadian-hosted staging proof; EN/FR full workflow browser evidence and accessible exports.
-5. Prepare TRL Dossier, labor/cost budget, named qualified specialists and ISC application answer-to-evidence crosswalk before the December 22 deadline.
+5. Prepare TRL Dossier, labor/cost budget, named qualified specialists and ISC application answer-to-evidence crosswalk before the December 8 deadline.
 ## AIA applicability and change-triggered reassessment triage
 
 New `aia-scope` native mode accepts explicit caller-asserted federal jurisdiction, deployment stage, nature of the administrative decision, AI's role in decision-making, prior AIA review date and changed functionality/scope/model/data/automation/context.

@@ -1,5 +1,24 @@
 # AEGIS 30-Day Evidence + Product Pilot (operational blueprint)
-Window: 2026-11-12 to 2026-12-11. Application target Dec 18 before official Dec 22 deadline.
+Original engineering window: 2026-11-12 to 2026-12-11. **Superseded submission schedule:** Amendment 002 shortens the official challenge deadline to 2026-12-08 at 14:00 ET (11:00 PT). Founder-directed compressed execution target: December 4, 2026. Final submission follows evidence consolidation and authorized applicant review, before the official closing time. Remaining calendar time is contingency, not a planned delay. See [official challenge](https://www.ised-isde.canada.ca/site/innovative-solutions-canada/en/artificial-intelligence-ai-decision-making-process-visibility-traceability-and-compliance-governance) and [Amendment 002](https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/111605/amd-mod-002---artificial-intelligence-%28ai-decision-making-process-visibility%2C-traceability-and-compliance-governance---qa.pdf).
+
+## P0 — one-day compressed execution (Founder direction, December 4)
+Run the existing engineering, evidence, product QA, commercial and application workstreams concurrently today. No four-day staged waiting; no new project, queue, CRM or platform. Reuse existing AEGIS issues and authorized owners. Targets are not accomplished results.
+
+| Concurrent lane | Execute immediately | Required evidence |
+| --- | --- | --- |
+| Engineering (AEGIS-102/103/104/105/106/107/109) | Reconcile PRs, source capture, versioned policy impact and replay, first-party metrics, E2/E3/E5 gaps | Exact source SHA, actual test output, native measurements, limitations |
+| Product and QA (AEGIS-101, existing Workbench PR) | Finish public and private EN/FR desktop/mobile journeys, deployment and signed-out readback | Live endpoint/commit, browser results, defect resolution |
+| TRL and innovation | Representative-environment tests, matched baseline, negative cases, independent rerun where available | Inputs, versions, measurements, provenance, reviewer status; no invented TRL |
+| Market activation (AEGIS-108) | Start individualized outreach and complimentary evaluations immediately; pursue feedback, potential partners and paid scope | Actual sends, replies, sessions, consented feedback, and accepted commercial scope distinguished |
+| Application preparation | Recover existing portal draft; reconcile official amendments, Q1a–Q10, eligibility, IP, budget, milestones, team availability and commercialization | Accurate draft answers; missing documentary facts explicitly tracked privately |
+
+### Final sequence within the same execution day
+1. Independently read back completed engineering releases, actual customer/evaluator interactions and technical results. Repair high-impact defects and rerun acceptance immediately.
+2. Consolidate the actual achieved evidence into the existing submission dossier; update answers to reflect the strongest truthful integrated solution, not forecasts presented as results.
+3. Conduct a final criterion-by-criterion review and authorized applicant check. Submit only after the strongest supportable answers and required declarations are ready; aim for today, retaining the official deadline as contingency if external evidence or portal access is genuinely outstanding.
+4. Record the actual portal submission receipt privately; continue commercial operations and product improvement regardless of award.
+
+No additional internal threshold or cosmetic gate may delay a compliant submission. External reviewer availability, customer responses, representative environment access, eligibility declarations and actual portal submission cannot be fabricated or guaranteed on the one-day target. Historical weekly milestones below are reference context, not the active submission schedule.
 
 ## Week 1 / days 1–7: baseline + eligibility
 Verify bidder eligibility, corporate docs, Canadian payroll/FTE/location & amendments; audit existing code SHA, deployed services and source evidence; test public demo; 2–3 buyer problem interviews; document current manual process; independent initial scorecard with no invented points.

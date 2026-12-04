@@ -53,7 +53,7 @@ No archived official instrument versions with whole-file SHA-256, independently 
 
 https://www.ised-isde.canada.ca/site/innovative-solutions-canada/en/artificial-intelligence-ai-decision-making-process-visibility-traceability-and-compliance-governance
 
-Specific challenge closing: **December 22, 2026, 14:00 Eastern**. Internal target: **December 18**. Official CanadaBuys tender prevails where wording differs. The source registry is read-only and does not fetch live policy webpages during customer requests. Website languages remain EN/FR only.
+Specific challenge closing: **December 8, 2026, 14:00 Eastern**. Internal target: **December 4**. Official CanadaBuys tender prevails where wording differs. The source registry is read-only and does not fetch live policy webpages during customer requests. Website languages remain EN/FR only.
 
 ## Next P0
 

@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0",
-  "updatedOn": "2026-11-19",
+  "updatedOn": "2026-12-04",
   "challenge": "EN578-24ISC4/100",
   "source": "https://www.ised-isde.canada.ca/site/innovative-solutions-canada/en/artificial-intelligence-ai-decision-making-process-visibility-traceability-and-compliance-governance",
-  "deadline": "2026-12-22T14:00:00-05:00",
+  "deadline": "2026-12-08T14:00:00-05:00",
   "selfAssessedOnly": true,
   "governmentScoreClaimed": false,
   "gates": [
@@ -16,7 +16,8 @@
         "assurance/governed-lifecycle.mjs",
         "assurance/aia-scope.mjs",
         "assurance/impact-experiment.mjs — compiler-derived impact experiment with per-case source receipt",
-        "ops/policy-snapshots/DIRECTIVE_ADM_2026-11-19.manifest.json — original government HTML 69,865 bytes, SHA-256 from successful live GitHub Actions capture"
+        "ops/policy-snapshots/DIRECTIVE_ADM_2026-11-19.manifest.json — original government HTML 69,865 bytes, SHA-256 from successful live GitHub Actions capture",
+        "ops/policy-snapshots/FEDERAL_REFERENCE_2026-12-04.manifest.json — 8/8 public source byte captures with SHA-256 and CI artifact provenance"
       ],
       "verifiedExperiment": [
         "test/policy-impact.test.mjs",
@@ -28,7 +29,7 @@
       ],
       "status": "PARTIAL_SYNTHETIC",
       "missingEvidence": [
-        "Complete independently archived and professionally attested effective-version corpus for all other required policy instruments (only original Directive HTML capture complete)",
+        "Effective policy versions, archived pre-amendment text and professional attestation (8/8 current public source bytes captured)",
         "Expert-reviewed applicability and policy mappings",
         "Representative customer systems in validated environment",
         "Independently labelled blinded impact benchmark with representative actual official changes"
@@ -101,7 +102,7 @@
       ],
       "status": "PARTIAL_SOURCE_BYTES_CAPTURED_PROPOSED_MAPPINGS",
       "missingEvidence": [
-        "Qualified policy expert review/approval of five mandated sources and all exact requirement-to-control mappings; current six Directive mapping candidates remain unapproved",
+        "Qualified policy expert review of all mandated sources and candidate clause-to-control mappings",
         "Verified source effective dates and supersession",
         "Exceptions, reassessments and certainty supported by real reviewed evidence"
       ],

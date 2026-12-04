@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /workbench
+Disallow: /api/state
+Sitemap: https://aegis.noetfield.com/sitemap.xml

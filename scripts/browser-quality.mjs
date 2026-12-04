@@ -45,23 +45,30 @@ let browser=null,ws=null;
 try{
  await wait(async()=>{const r=await fetch(base+'/api/health');return r.ok},'Server did not become ready: '+serverErr);
  const browserDir=path.join(root,'chrome');
+ await mkdir(browserDir,{recursive:true});
+ const active=await port();
  browser=spawn(chrome,[
   '--headless=new','--no-sandbox','--disable-dev-shm-usage',
   '--disable-gpu','--disable-background-networking','--no-first-run',
-  '--hide-scrollbars','--remote-debugging-port=0',
+  '--hide-scrollbars','--remote-debugging-address=127.0.0.1','--remote-debugging-port='+active,
   '--user-data-dir='+browserDir,'about:blank'
  ],{stdio:['ignore','pipe','pipe']});
- let browserError='';browser.stderr.on('data',x=>browserError+=x.toString().slice(-2000));
- const active=await wait(async()=>{
-  const f=path.join(browserDir,'DevToolsActivePort');
-  if(!existsSync(f))return null;
-  const lines=(await readFile(f,'utf8')).split('\n');
-  return lines[0]&&/^\d+$/.test(lines[0])?Number(lines[0]):null;
- },'Chrome remote debugging did not start: '+browserError);
- const target=await wait(async()=>{
-  const response=await fetch('http://127.0.0.1:'+active+'/json/list');
-  const items=await response.json();return items.find(x=>x.type==='page')?.webSocketDebuggerUrl||null;
- },'Chrome page target unavailable');
+ let browserError='',launchError=null;
+ browser.stdout.resume();
+ browser.stderr.on('data',x=>browserError=(browserError+x.toString()).slice(-4000));
+ browser.on('error',e=>{launchError=e.message});
+ let target;
+ try{
+  target=await wait(async()=>{
+   if(launchError||browser.exitCode!==null||browser.signalCode!==null)throw Error('Browser process exited');
+   const response=await fetch('http://127.0.0.1:'+active+'/json/list',{signal:AbortSignal.timeout(1000)});
+   if(!response.ok)return null;
+   const items=await response.json();return items.find(x=>x.type==='page')?.webSocketDebuggerUrl||null;
+  },'Chrome remote debugging did not start',30000);
+ }catch(e){
+  throw Error(e.message+'; executable='+chrome+'; exit='+browser.exitCode+'; signal='+browser.signalCode+'; spawn error='+(launchError||'none')+'; stderr='+browserError);
+ }
+ console.log('AEGIS_CHROMIUM_CDP_READY',chrome);
  ws=new WebSocket(target);
  await new Promise((resolve,reject)=>{
   ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true});
@@ -96,7 +103,7 @@ try{
  const persian=/[\u0600-\u06FF]/;
  await command('Page.enable');await command('Runtime.enable');
  await command('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
- await navigate('/');
+ await navigate('/tour');
  await wait(async()=>await evaluate('!!document.querySelector("#demo-content") && !document.querySelector("#demo-content").hidden'),'Public command center did not render');
  assert(await evaluate('document.querySelectorAll("[data-screen]").length')===7,'Public enterprise navigation missing');
  assert(await evaluate('document.querySelector("#stat-findings").textContent')==='2','Public native KPI failed');
@@ -277,6 +284,68 @@ try{
  const widthTour=await evaluate('({viewport:innerWidth,document:document.documentElement.scrollWidth})');
  assert(widthTour.document<=widthTour.viewport+3,'Mobile public tour horizontal overflow: '+JSON.stringify(widthTour));
  await screenshot('07b-command-center-mobile-evidence.png');
+
+ // Public product front door: real engine data, interactive steps, EN/FR, shared theme and viewport geometry.
+ for(const width of [1440,1024,768,390,320]){
+  await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<900});
+  await navigate('/commercial');
+  await wait(async()=>await evaluate('document.querySelector("#metric-3")?.textContent==="2"'),'Commercial live native findings did not render');
+  const geom=await evaluate('({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth})');
+  assert(geom.viewport<=width+3&&geom.document<=geom.viewport+3&&geom.body<=geom.viewport+3,'Commercial overflow at '+width+': '+JSON.stringify(geom));
+  const headline=await evaluate('(()=>{const h=document.querySelector(".ae-hero h1"),p=document.querySelector(".ae-hero-copy").getBoundingClientRect(),r=document.createRange();r.selectNodeContents(h);return [...r.getClientRects()].every(x=>x.right<=p.right+2&&x.left>=p.left-2)})()');
+  assert(headline,'Flagship headline overlaps adjacent panel at '+width);
+  await evaluate('document.querySelector("[data-step=\\\"2\\\"]").click()');
+  assert(await evaluate('document.querySelector("#preview-link").getAttribute("href")==="/tour#evaluation"'),'Commercial replay navigation failed');
+  await evaluate('document.querySelector("[data-step=\\\"3\\\"]").click()');
+  assert(await evaluate('document.querySelector("#preview-value").textContent.length>12'),'Commercial evidence receipt unavailable');
+  await evaluate('document.querySelector("[data-step=\\\"0\\\"]").click()');
+  if(width===1440||width===390){
+   await screenshot('08-commercial-'+width+'-dark.png');
+   await evaluate('window.AegisTheme.set("light")');
+   assert(await evaluate('document.documentElement.dataset.bsTheme')==='light','Commercial light appearance failed');
+   await screenshot('08-commercial-'+width+'-light.png');
+   await evaluate('window.AegisTheme.set("dark")');
+  }
+ }
+ await navigate('/commercial/fr');
+ await wait(async()=>await evaluate('document.documentElement.lang==="fr-CA"&&document.querySelector("#metric-3")?.textContent==="2"'),'French commercial native preview unavailable');
+ assert(!(await evaluate('document.body.innerText')).match(/[\u0600-\u06FF]/),'French commercial rendered Persian');
+ await screenshot('08-commercial-320-fr.png');
+ await command('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ await navigate('/tour#evaluation');
+ await wait(async()=>await evaluate('document.querySelector(\'[data-screen="evaluation"]\')?.classList.contains("active")'),'Deep-linked evaluation did not activate');
+ console.log('COMMERCIAL_FRONT_DOOR_BROWSER_PASS 1440/1024/768/390/320 EN/FR dark/light native data interactive steps and deep links');
+
+ // Verify authenticated ISC overview (not just the private Workbench), all navigation and responsive theme.
+ await navigate('/login');
+ await wait(async()=>await evaluate('!!document.querySelector(".app-layout .isc-priority")'),'Authenticated ISC task queue did not load');
+ assert(await evaluate('document.querySelectorAll(".app-layout [data-nav]").length>=13'),'ISC navigation missing');
+ await screenshot('09-isc-overview-desktop.png');
+ await evaluate('window.AegisTheme.set("light")');
+ await screenshot('09-isc-overview-light.png');
+ for(const name of ['criteria','gaps','evidence','pilot','tasks','activities','people','commercial','risks','lab','company','audit','overview']){
+  await evaluate('document.querySelector(".app-layout nav [data-nav='+name+']").click()');
+  assert(await evaluate('document.querySelector(".app-layout nav [data-nav='+name+']").getAttribute("aria-current")==="page"'),'ISC navigation failed: '+name);
+ }
+ await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ await evaluate('document.querySelector(".isc-menu").click()');
+ assert(await evaluate('document.querySelector("#isc-side").classList.contains("isc-open")'),'ISC mobile navigation failed');
+ await evaluate('document.querySelector("#isc-backdrop").click()');
+ assert(await evaluate('document.querySelector(".isc-menu").getAttribute("aria-expanded")==="false"'),'ISC mobile navigation failed to dismiss');
+ const iscWidth=await evaluate('(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,device:document.documentElement.clientWidth,overflow:[...document.querySelectorAll(".app-layout .main *")].filter(e=>{const b=e.getBoundingClientRect();return b.width>0&&b.right>document.documentElement.clientWidth+3&&!e.closest(".tablewrap")}).slice(0,15).map(e=>({tag:e.tagName,class:e.className?.baseVal??e.className,right:Math.round(e.getBoundingClientRect().right)}))}))()');
+ console.log('ISC_MOBILE_GEOMETRY',JSON.stringify(iscWidth));
+ assert(iscWidth.viewport<=393&&iscWidth.document<=iscWidth.viewport+3&&iscWidth.overflow.length===0,'ISC mobile horizontal overflow '+JSON.stringify(iscWidth));
+ await sleep(350);
+ assert(await evaluate('getComputedStyle(document.querySelector("#isc-side")).display==="none"'),'ISC drawer still visible after close');
+ await screenshot('09-isc-overview-mobile-light.png');
+ await evaluate('window.AegisTheme.set("dark")');
+ await navigate('/');
+ await wait(async()=>await evaluate('document.querySelector("#metric-3")?.textContent==="2"'),'Flagship root failed');
+ await evaluate('document.querySelector("[data-graph-step=\\\"2\\\"]").click()');
+ assert(await evaluate('document.querySelector("#preview-link").getAttribute("href")==="/tour#evaluation"'),'Flagship graph interaction failed');
+ assert(await evaluate('document.querySelector("#mcp-endpoint").textContent.endsWith("/mcp")'),'Agent connect route missing');
+ await screenshot('10-flagship-mobile.png');
+ console.log('AEGIS_FLAGSHIP_ISC_BROWSER_PASS root, real graph, 13 ISC views, mobile drawer and theme');
  console.log('CHROMIUM_QA_PASS EN/FR legacy login, private auth, native evidence, interactive lineage, 390px mobile and public tour');
  console.log('Browser evidence screenshots saved to '+screenshots);
 }finally{

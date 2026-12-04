@@ -1,4 +1,5 @@
 import http from 'node:http';
+import {Readable} from 'node:stream';
 import {readFile,mkdir,writeFile,rename} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -13,6 +14,7 @@ import {scenarioLibrary} from './fixtures/scenario-library.mjs';
 import {impactExperimentFixture} from './fixtures/impact-experiment.mjs';
 import {emptyReviewJournal,verifyReviewJournal,appendCase,appendReview,renderReviewReport} from './assurance/review-journal.mjs';
 import {renderIntegratedReport} from './assurance/integrated-report.mjs';
+import {publicMcp} from './assurance/public-mcp.mjs';
 import {buildOfficerEvidencePack} from './assurance/officer-pack.mjs';
 import {getCandidatePolicyMapping} from './assurance/policy-mapping.mjs';
 import {adapterKinds,validateAdapterBatch} from './assurance/interop.mjs';
@@ -58,7 +60,7 @@ function eq(a,b){const x=Buffer.from(String(a||'')),y=Buffer.from(String(b||''))
 function secure(req){return req.headers['x-forwarded-proto']==='https'||Boolean(req.socket.encrypted)}
 function authorized(req){return authSessions.valid(req.headers.cookie)}
 function respond(res,status,payload,extra={}){const text=JSON.stringify(payload);res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',...extra});res.end(text)}
-async function body(req){let total=0,raw='';for await(const chunk of req){total+=chunk.length;if(total>160_000)throw Error('حجم درخواست بیش از حد است.');raw+=chunk.toString('utf8')}let x;try{x=JSON.parse(raw||'{}')}catch{throw Error('JSON نامعتبر است.')}if(!x||typeof x!=='object'||Array.isArray(x))throw Error('بدنه نامعتبر است.');return x}
+async function body(req){let total=0,raw='';for await(const chunk of req){total+=chunk.length;if(total>160_000)throw Error('Request body too large.');raw+=chunk.toString('utf8')}let x;try{x=JSON.parse(raw||'{}')}catch{throw Error('Invalid JSON.')}if(!x||typeof x!=='object'||Array.isArray(x))throw Error('Invalid request body.');return x}
 function originOkay(req){const o=req.headers.origin;if(!o)return true;try{return new URL(o).host===req.headers.host}catch{return false}}
 async function mutate(op,actor='operator'){
  const job=mutex.then(async()=>{const s=structuredClone(state);const before=evaluate(s).score;const info=await op(s);const after=evaluate(s).score;const at=new Date().toISOString();
@@ -85,8 +87,8 @@ const publicDemoEnvelope=Object.freeze({
   reassessmentQueue:publicDemonstration.reassessmentQueue,
   summary:publicDemonstration.summary,receiptHash:publicDemonstration.receiptHash}
 });
-const files={'/theme.js':'theme.js','/workbench-system.css':'workbench-system.css','/tour-system.css':'tour-system.css','/login-system.css':'login-system.css','/tabler-icons.svg':'tabler-icons.svg','/':'tour.html','/login':'index.html','/index.html':'index.html','/app.js':'app.js','/style.css':'style.css','/premium.css':'premium.css','/locale.js':'locale.js','/aegis-emblem.svg':'aegis-emblem.svg','/ottawa-silhouette.svg':'ottawa-silhouette.svg','/tour':'tour.html','/tour.html':'tour.html','/tour.css':'tour.css','/tour.js':'tour.js','/workbench':'workbench.html','/workbench.html':'workbench.html','/workbench.css':'workbench.css','/workbench.js':'workbench.js'};
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml'};
+const files={'/privacy':'privacy.html','/privacy/fr':'privacy-fr.html','/terms':'terms.html','/terms/fr':'terms-fr.html','/trust':'trust.html','/trust/fr':'trust-fr.html','/developers':'developers.html','/developers/fr':'developers-fr.html','/openapi.json':'openapi.json','/robots.txt':'robots.txt','/sitemap.xml':'sitemap.xml','/.well-known/security.txt':'security.txt','/commercial':'commercial.html','/commercial/fr':'commercial-fr.html','/commercial.css':'commercial.css','/commercial.js':'commercial.js','/theme.js':'theme.js','/workbench-system.css':'workbench-system.css','/tour-system.css':'tour-system.css','/login-system.css':'login-system.css','/isc-system.css':'isc-system.css','/tabler-icons.svg':'tabler-icons.svg','/':'commercial.html','/login':'index.html','/index.html':'index.html','/app.js':'app.js','/style.css':'style.css','/premium.css':'premium.css','/locale.js':'locale.js','/aegis-emblem.svg':'aegis-emblem.svg','/ottawa-silhouette.svg':'ottawa-silhouette.svg','/tour':'tour.html','/tour.html':'tour.html','/tour.css':'tour.css','/tour.js':'tour.js','/workbench':'workbench.html','/workbench.html':'workbench.html','/workbench.css':'workbench.css','/workbench.js':'workbench.js'};
+const types={'.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.xml':'application/xml; charset=utf-8','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml'};
 const server=http.createServer(async(req,res)=>{
  res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Frame-Options','DENY');res.setHeader('Cache-Control','no-store');
  res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; connect-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
@@ -97,6 +99,16 @@ const server=http.createServer(async(req,res)=>{
   if(url.pathname==='/vendor/tabler.min.css'&&req.method==='GET'){
    const data=await readFile(path.join(root,'node_modules/@tabler/core/dist/css/tabler.min.css'));
    res.writeHead(200,{'Content-Type':'text/css; charset=utf-8','Cache-Control':'public, max-age=86400','X-Content-Type-Options':'nosniff'});return res.end(data);
+  }
+  if(url.pathname==='/llms.txt'){if(req.method!=='GET'){res.writeHead(405,{Allow:'GET'});return res.end()}res.writeHead(200,{'Content-Type':'text/plain; charset=utf-8'});return res.end('# AEGIS Decision Assurance\nPublic product: https://aegis.noetfield.com/\nDeveloper guide: /developers\nREST description: /openapi.json\nTrust and limitations: /trust\nInteractive synthetic console: /tour\nPublic synthetic evidence: /api/public/demo\nPublic read-only MCP: /mcp (Streamable HTTP, no credentials)\nNo customer data, write access, government endorsement or independent certification.\n')}
+  if(url.pathname==='/mcp'){
+   const origin=req.headers.origin;
+   if(origin&&!originOkay(req)){res.writeHead(403);return res.end('Forbidden origin')}
+   const scheme=secure(req)?'https':'http',headers=new Headers();
+   for(const [k,v] of Object.entries(req.headers))if(typeof v==='string')headers.set(k,v);
+   const request=new Request(scheme+'://'+req.headers.host+'/mcp',{method:req.method,headers,...(req.method==='POST'?{body:Readable.toWeb(req),duplex:'half'}:{})});
+   const response=await publicMcp(request,publicDemoEnvelope);
+   res.writeHead(response.status,Object.fromEntries(response.headers));return res.end(Buffer.from(await response.arrayBuffer()));
   }
   if(url.pathname==='/api/health'){return respond(res,200,{ok:true,app:'aegis-isc',version:'1.1.0',persistence:'file'})}
   if(url.pathname==='/api/auth/status'&&req.method==='GET')
@@ -138,7 +150,7 @@ const server=http.createServer(async(req,res)=>{
    return respond(res,200,publicDemoEnvelope);
   }
   if(url.pathname==='/api/auth/login'&&req.method==='POST'){
-   if(!originOkay(req))return respond(res,403,{error:'Origin نامعتبر است.'});
+   if(!originOkay(req))return respond(res,403,{error:'Invalid request origin.'});
    const actor=loginGuard.keyFor(req.headers.cookie,req.socket.remoteAddress,req.headers['user-agent']);
    if(loginGuard.blocked(actor))return respond(res,429,{error:'Too many login attempts. Try again later.'});
    const p=await body(req);
@@ -152,8 +164,8 @@ const server=http.createServer(async(req,res)=>{
    return respond(res,200,{ok:true},{'Set-Cookie':'aegis_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'+(secure(req)?'; Secure':'')});
   }
   if(url.pathname.startsWith('/api/')){
-   if(!authorized(req))return respond(res,401,{error:'ورود به فضای خصوصی لازم است.'});
-   if(req.method!=='GET'&&!originOkay(req))return respond(res,403,{error:'Origin نامعتبر است.'});
+   if(!authorized(req))return respond(res,401,{error:'Private session required.'});
+   if(req.method!=='GET'&&!originOkay(req))return respond(res,403,{error:'Invalid request origin.'});
    // Experimental assurance lab: authenticated, stateless, read-only, never credits ISC points.
    if(url.pathname==='/api/assurance/run'&&req.method==='POST'){
     try{
