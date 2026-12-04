@@ -15,3 +15,9 @@ html[data-aegis-theme=light] .ae-stage.btn{color:#19212a;background:#eef1f4;bord
 @media(max-width:900px){.ae-hero{grid-template-columns:1fr}.ae-hero h1{font-size:clamp(48px,8.3vw,76px)}.ae-manifesto{grid-template-columns:1fr;gap:12px;padding-block:54px}.ae-manifesto a{grid-column:1}.ae-final{align-items:flex-start;flex-direction:column}.ae-strip span{justify-content:flex-start}.ae-network{height:170px}}
 @media(max-width:600px){.ae-container{width:calc(100% - 32px)}.ae-hero{padding-block:36px}.ae-hero h1{font-size:clamp(37px,10vw,52px)}.ae-network{height:146px}.ae-node-dot{width:37px;height:37px}.ae-node strong{font-size:10px}.ae-node small{font-size:10px}.ae-stage{min-height:44px;flex-direction:row;align-items:center}.ae-preview-body,.ae-preview-header{padding:12px}.ae-cap{min-height:0}.ae-manifesto{padding-block:42px}.ae-strip b{font-size:10px}.ae-strip span{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.ae-flow{animation:none}.ae-node-dot{transition:none}}
+
+/* Visual acceptance: headline must remain inside its grid track at every breakpoint. */
+.ae-hero-copy{min-width:0}.ae-hero h1{font-size:clamp(43px,5.15vw,76px);overflow-wrap:anywhere;max-width:100%;letter-spacing:-.064em}.ae-hero h1 em{display:inline}.ae-hero{align-items:start}.ae-hero-copy{padding-top:38px}.ae-network{height:160px}.ae-preview-body{padding-bottom:15px}.ae-panel{min-height:120px}.ae-receipt code{overflow-wrap:anywhere;word-break:break-all}
+@media(max-width:1180px){.ae-hero h1{font-size:clamp(38px,4.95vw,62px)}.ae-hero-copy{padding-top:24px}}
+@media(max-width:900px){.ae-hero-copy{padding-top:0}.ae-hero h1{font-size:clamp(45px,7.8vw,70px)}}
+@media(max-width:600px){.ae-hero h1{font-size:clamp(37px,10vw,54px);letter-spacing:-.055em}.ae-network{height:142px}.ae-preview{min-width:0}}

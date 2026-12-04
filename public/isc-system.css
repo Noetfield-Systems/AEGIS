@@ -15,3 +15,22 @@ html:has(.app-layout),body:has(.app-layout){background:var(--isc-bg);color:var(-
 @media(max-width:900px){.app-layout{display:block}.app-layout .side{position:fixed;inset:0 auto 0 0;height:100dvh;width:min(280px,85vw);overflow:auto;z-index:40;transform:translateX(-105%);visibility:hidden;transition:transform .18s,visibility .18s}.app-layout .side.isc-open{transform:none;visibility:visible}.app-layout .nav{display:grid;overflow:visible}.app-layout .nav button{width:100%}.app-layout .sidebar-bottom,.app-layout .nav-title,.app-layout .side .brand small{display:block}.app-layout .isc-menu{display:inline-flex;min-width:42px;padding:8px}.isc-backdrop:not([hidden]){display:block;position:fixed;inset:0;background:#0008;border:0;z-index:39}.app-layout .hero{grid-template-columns:1fr}.app-layout .hero-metric{border:0!important;border-top:1px solid var(--isc-line)!important;text-align:left}.app-layout .top-actions{margin-left:auto;gap:6px}.app-layout .date-chip{display:none}}
 @media(max-width:600px){.app-layout .content{padding:16px 12px 40px}.app-layout .hero{padding:18px}.app-layout .hero .actions{flex-wrap:wrap}.app-layout .grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.app-layout .stat{padding:12px;min-height:105px}.app-layout .stat .head{font-size:10px}.app-layout .stat .number{font-size:25px}.app-layout .panel{padding:14px}.app-layout .topbar{padding:10px}.app-layout .crumb{font-size:11px}.app-layout .top-actions{width:100%;justify-content:space-between}.app-layout .top-actions .btn,.app-layout .lang-toggle{font-size:11px;padding:7px 9px}.app-layout .section-intro{flex-wrap:wrap}.app-layout .scenario-item{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 45px}}
 @media(prefers-reduced-motion:reduce){.app-layout .side{transition:none}}
+
+.app-layout .isc-priority .work-row{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start}.app-layout .isc-priority .work-meta{grid-column:2;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:7px;min-width:0;width:100%}.app-layout .isc-priority .work-content{min-width:0;overflow-wrap:anywhere}.app-layout .isc-priority .work-content small{line-height:1.55}.app-layout .isc-priority .work-row .work-num{padding-top:2px}.app-layout .sidelink{display:block}.app-layout .sidebar-bottom{overflow-wrap:anywhere}
+@media(max-width:900px){.app-layout .side:not(.isc-open){visibility:hidden;transform:translateX(-105%)}.app-layout .main,.app-layout .content{max-width:100%;min-width:0}.app-layout .topbar,.app-layout .hero,.app-layout .panel,.app-layout .notice-row{min-width:0}.app-layout .side{transition:none}}
+@media(max-width:600px){.app-layout .main-grid,.app-layout .grid4,.app-layout .crit-grid{min-width:0}.app-layout .gate-item{flex-wrap:wrap}.app-layout .gate-txt{min-width:0;flex:1 1 120px}.app-layout .scenario-item{min-width:0}.app-layout .scenario-item strong{overflow-wrap:anywhere}.app-layout .stat .head{gap:4px}.app-layout .stat .head span{overflow-wrap:anywhere}}
+
+/* Reflow intrinsic grids and long operational labels rather than expanding the device viewport. */
+@media(max-width:900px){
+ html:has(.app-layout),body:has(.app-layout),#app:has(.app-layout){width:100%;max-width:100%;min-width:0;overflow-x:clip}
+ .app-layout,.app-layout .main,.app-layout .content{width:100%;max-width:100%;min-width:0}
+ .app-layout .main-grid,.app-layout .hero,.app-layout .isc-priority .item-list{grid-template-columns:minmax(0,1fr)}
+ .app-layout .grid4,.app-layout .crit-grid,.app-layout .record-grid,.app-layout .week-grid{max-width:100%;min-width:0}
+ .app-layout .panel,.app-layout .hero>div,.app-layout .section-intro>div,.app-layout .work-content,.app-layout .work-meta,.app-layout .gate-txt,.app-layout .notice-row>*,.app-layout .top-actions>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .app-layout .section-intro,.app-layout .panel-head,.app-layout .notice-row,.app-layout .hero .actions,.app-layout .work-meta,.app-layout .work-row{flex-wrap:wrap}
+ .app-layout .trend{display:block;width:100%;max-width:100%;height:auto}
+ .app-layout .panel .scenario-item{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+ .app-layout .work-content{flex:1 1 135px}.app-layout .work-meta{flex:1 1 120px}.app-layout .stat .head{flex-wrap:wrap}
+ .app-layout .source-link{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+ .app-layout .side:not(.isc-open){display:none}.app-layout .side.isc-open{display:flex}
+}
