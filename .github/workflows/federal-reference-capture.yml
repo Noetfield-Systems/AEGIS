@@ -1,0 +1,29 @@
+name: Federal reference capture
+on:
+  pull_request:
+    paths:
+      - 'scripts/capture-federal-sources.mjs'
+      - 'test/federal-source-capture.test.mjs'
+      - '.github/workflows/federal-reference-capture.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: node --test test/federal-source-capture.test.mjs
+      - run: node scripts/capture-federal-sources.mjs /tmp/aegis-federal-reference
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: federal-reference-capture
+          path: /tmp/aegis-federal-reference/
+          if-no-files-found: warn
+          retention-days: 30
