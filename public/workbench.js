@@ -90,6 +90,7 @@ async function api(path,options={}){
 async function json(path,options={}){return (await api(path,options)).json()}
 function refreshAccessPresentation(){
  const label=el('session-label');if(label)label.textContent=publicPreview===null?t('checkingAccess'):publicPreview?t('publicPreview'):t('authenticated');
+ const workspace=el('workspace-access');if(workspace)workspace.textContent=publicPreview===null?t('checkingAccess'):publicPreview?t('publicPreview'):t('private');
  el('preview-notice').hidden=publicPreview!==true;
 }
 function updateLanguage(){
@@ -98,7 +99,7 @@ function updateLanguage(){
  qq('[data-t]').forEach(n=>{
   const key=n.dataset.t;if(!Object.hasOwn(copy[language],key))return;
   if(key==='title'){
-   n.replaceChildren();t(key).split('\n').forEach((line,i)=>{if(i)n.appendChild(document.createElement('br'));n.appendChild(document.createTextNode(line))});
+   n.replaceChildren();t(key).split('\n').forEach((line,i)=>{if(i){n.appendChild(document.createTextNode(' '));n.appendChild(document.createElement('br'));}n.appendChild(document.createTextNode(line))});
   }else n.textContent=t(key);
  });
  el('locale').textContent=language==='fr'?'FR / EN':'EN / FR';
@@ -125,7 +126,10 @@ function setStage(index){
  el('prev').disabled=stageIndex===0;el('next').disabled=stageIndex===stages.length-1;
  el('flow-status').textContent=t('stageOf')+' '+(stageIndex+1)+' / '+stages.length+' · '+t('workStatus');
  if(stageIndex===3)refreshCases().catch(()=>{});
- document.getElementById('workspace').scrollIntoView({behavior:'auto'});
+ // Align the selected stage below the actual header, including when it wraps.
+ const stage=q('.stage[data-screen="'+stages[stageIndex]+'"]');
+ const header=q('.topbar');
+ if(stage){const inset=(header?.getBoundingClientRect().height??0)+16;window.scrollTo({top:Math.max(0,window.scrollY+stage.getBoundingClientRect().top-inset),behavior:'instant'});}
 }
 function renderScenarioSelector(){
  const select=el('scenario-select');select.replaceChildren();
