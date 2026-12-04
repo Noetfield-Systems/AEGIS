@@ -80,7 +80,12 @@ try:
                     "booking_submission_verified":False})
             page.goto(ORIGIN+"/tour",wait_until="domcontentloaded",timeout=20000)
             page.locator('#stat-findings').wait_for(state="visible",timeout=15000)
+            if width<900:
+                page.locator('#menu-button').click()
+                assert page.locator('#menu-button').get_attribute('aria-expanded')=='true'
             page.locator('[data-view="evaluation"]').click()
+            if width<900:
+                assert page.locator('#menu-button').get_attribute('aria-expanded')=='false'
             assert page.locator('[data-screen="evaluation"]').evaluate("(e)=>e.classList.contains('active')")
             assert not errors,"Browser JavaScript errors"
             page.screenshot(path=OUT/f"tour-evaluation-{width}.png")
