@@ -1,6 +1,6 @@
 {
   "schema": "aegis.public-technical-evidence.v1",
-  "version": "2026-12-04.2",
+  "version": "2026-12-04.3",
   "classification": "PUBLIC_TECHNICAL_EVIDENCE",
   "product": "AEGIS Decision Assurance",
   "sourceCommit": "ec40e4cb6e31a644000b1508c6fb1991688ea0eb",
@@ -351,6 +351,150 @@
       "limitations": [
         "Clause renumbering is not resolved; not adjacent version chronology or a count of legal changes.",
         "Actual published AIA metadata is context only. Review dependencies and lifecycle actions are constructed; no legal approval, actual departmental action or activated obligation."
+      ]
+    },
+    {
+      "id": "native-workload-continuous-assurance",
+      "scope": "4 actual public inventory metadata references; constructed model/data/output observations and policy changes",
+      "commit": "049a327ab1913b57ec5ff0ad0aba52c9ade7cf58",
+      "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47430832306",
+      "reproduce": "node --test test/continuous-native-workload.test.mjs",
+      "systems": 4,
+      "controls": 6,
+      "events": 7,
+      "rowsPerFixture": {
+        "data": 300,
+        "classifier": 500,
+        "output": 300,
+        "calibration": 1000,
+        "shift": 2000,
+        "grounding": 100
+      },
+      "arms": {
+        "aegis": {
+          "medianMs": 80.5330550000001,
+          "medianCpuMs": 80.178,
+          "evaluationCalls": 22,
+          "reassessments": 50,
+          "auditRows": 162,
+          "repetitions": 3
+        },
+        "full": {
+          "medianMs": 150.7667960000001,
+          "medianCpuMs": 176.964,
+          "evaluationCalls": 139,
+          "reassessments": 162,
+          "auditRows": 162,
+          "repetitions": 3
+        },
+        "incremental": {
+          "medianMs": 58.570571000000086,
+          "medianCpuMs": 58.388,
+          "evaluationCalls": 22,
+          "reassessments": 50,
+          "auditRows": 162,
+          "repetitions": 3
+        }
+      },
+      "outputHash": "sha256:688d68c23cc42d87be14d093ee5117e5080a94142771990735bcd3ac277bcaf6",
+      "rawMeasurements": [
+        {
+          "name": "aegis",
+          "iteration": 1,
+          "elapsedMs": 132.031374,
+          "cpuMs": 158.682,
+          "auditRows": 162,
+          "calls": 22,
+          "reassessments": 50,
+          "outputHash": "sha256:688d68c23cc42d87be14d093ee5117e5080a94142771990735bcd3ac277bcaf6"
+        },
+        {
+          "name": "full",
+          "iteration": 1,
+          "elapsedMs": 156.88961,
+          "cpuMs": 215.044,
+          "auditRows": 162,
+          "calls": 139,
+          "reassessments": 162,
+          "outputHash": "sha256:688d68c23cc42d87be14d093ee5117e5080a94142771990735bcd3ac277bcaf6"
+        },
+        {
+          "name": "incremental",
+          "iteration": 1,
+          "elapsedMs": 60.96668800000003,
+          "cpuMs": 60.78,
+          "auditRows": 162,
+          "calls": 22,
+          "reassessments": 50,
+          "outputHash": "sha256:688d68c23cc42d87be14d093ee5117e5080a94142771990735bcd3ac277bcaf6"
+        },
+        {
+          "name": "full",
+          "iteration": 2,
+          "elapsedMs": 150.7667960000001,
+          "cpuMs": 176.964,
+          "auditRows": 162,
+          "calls": 139,
+          "reassessments": 162,
+          "outputHash": "sha256:688d68c23cc42d87be14d093ee5117e5080a94142771990735bcd3ac277bcaf6"
+        },
+        {
+          "name": "incremental",
+          "iteration": 2,
+          "elapsedMs": 58.570571000000086,
+          "cpuMs": 58.388,
+          "auditRows": 162,
+          "calls": 22,
+          "reassessments": 50,
+          "outputHash": "sha256:688d68c23cc42d87be14d093ee5117e5080a94142771990735bcd3ac277bcaf6"
+        },
+        {
+          "name": "aegis",
+          "iteration": 2,
+          "elapsedMs": 80.5330550000001,
+          "cpuMs": 80.178,
+          "auditRows": 162,
+          "calls": 22,
+          "reassessments": 50,
+          "outputHash": "sha256:688d68c23cc42d87be14d093ee5117e5080a94142771990735bcd3ac277bcaf6"
+        },
+        {
+          "name": "incremental",
+          "iteration": 3,
+          "elapsedMs": 45.724226000000044,
+          "cpuMs": 46.027,
+          "auditRows": 162,
+          "calls": 22,
+          "reassessments": 50,
+          "outputHash": "sha256:688d68c23cc42d87be14d093ee5117e5080a94142771990735bcd3ac277bcaf6"
+        },
+        {
+          "name": "aegis",
+          "iteration": 3,
+          "elapsedMs": 66.56250699999998,
+          "cpuMs": 63.516,
+          "auditRows": 162,
+          "calls": 22,
+          "reassessments": 50,
+          "outputHash": "sha256:688d68c23cc42d87be14d093ee5117e5080a94142771990735bcd3ac277bcaf6"
+        },
+        {
+          "name": "full",
+          "iteration": 3,
+          "elapsedMs": 92.13912499999992,
+          "cpuMs": 92.375,
+          "auditRows": 162,
+          "calls": 139,
+          "reassessments": 162,
+          "outputHash": "sha256:688d68c23cc42d87be14d093ee5117e5080a94142771990735bcd3ac277bcaf6"
+        }
+      ],
+      "processPeakRssKiB": 101260,
+      "resourceScope": "shared process high-water mark, not per-arm memory",
+      "limitations": [
+        "Three rotated repetitions, no explicit warm-up exclusion or confidence interval.",
+        "AEGIS reduces elapsed and CPU time versus full recomputation but remains slower than matched incremental reference; equal evaluator calls and reassessments versus incremental.",
+        "Constructed observations; no actual inference cost, dollar savings, human effort, external competitor, independent labels or government approval."
       ]
     }
   ],

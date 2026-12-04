@@ -4,11 +4,14 @@ import {evaluateData,evaluateClassifier,evaluateOutputs} from './native.mjs';
 import {evaluateCalibration,evaluateDistributionShift,evaluateGroundedClaims} from './advanced-native.mjs';
 const evaluators={data:evaluateData,classifier:evaluateClassifier,output:evaluateOutputs,calibration:evaluateCalibration,shift:evaluateDistributionShift,grounding:evaluateGroundedClaims};
 const inputRows=(kind,input)=>({data:()=>input.records.length,classifier:()=>input.labels.length,output:()=>input.outputs.length,calibration:()=>input.labels.length,shift:()=>input.baseline.length+input.current.length,grounding:()=>input.cases.length})[kind]();
+// Date-only contract: evidence valid through its UTC calendar day, inclusive.
+const validDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
 export function cellState(system,control,asOf){
- const input=system.inputs[control.kind],inputHash=contentHash(input??null),evidence=system.evidence[control.id];
- const evidenceState=!evidence?'MISSING':evidence.status!=='VALID'?evidence.status:evidence.fixtureHash!==inputHash?'INPUT_MISMATCH':!evidence.validUntil||evidence.validUntil<asOf?'EXPIRED':'VALID';
- const review=system.reviewerAuthorized?'PENDING_HUMAN_REVIEW':'REVIEWER_REVOKED';
- return {systemId:system.id,controlId:control.id,control,inputHash,inputVersion:system.versions[control.kind],evidenceHash:contentHash(evidence??null),evidenceState,review};
+ const input=system.inputs?.[control.kind],inputHash=contentHash(input??null),evidence=system.evidence?.[control.id];
+ if(!validDate(asOf))throw TypeError('Snapshot asOf must be a valid UTC calendar date');
+ const evidenceState=!evidence?'MISSING':input==null?'INPUT_MISSING':evidence.status!=='VALID'?(typeof evidence.status==='string'&&evidence.status?evidence.status:'INVALID'):evidence.fixtureHash!==inputHash?'INPUT_MISMATCH':!validDate(evidence.validUntil)?'INVALID_EXPIRATION':evidence.validUntil<asOf?'EXPIRED':'VALID';
+ const review=system.reviewerAuthorized===true?'PENDING_HUMAN_REVIEW':'REVIEWER_REVOKED';
+ return {systemId:system.id,controlId:control.id,control,inputHash,inputVersion:system.versions?.[control.kind],evidenceHash:contentHash(evidence??null),evidenceState,review};
 }
 export function replayContinuous(snapshots,{sourceDigest,policyNoticeDigest}={}){
  const history=[],previous=new Map(),cache=new Map();let totalCalls=0,totalRows=0;
@@ -23,7 +26,7 @@ export function replayContinuous(snapshots,{sourceDigest,policyNoticeDigest}={})
    if(old?.key===key)body=old.body;
    else{
     dirty.push(id);
-    const system={...s,evidence:{[c.id]:{...s.evidence[c.id],status:state.evidenceState}}};
+    const system={...s,evidence:{[c.id]:{...s.evidence?.[c.id],status:state.evidenceState}}};
     const native=assessReplayControl(c,system,wrapped,cache);
     const finding=state.review==='REVIEWER_REVOKED'&&c.applicable!==false?'UNABLE_TO_DETERMINE':native.finding;
     body={...state,finding,measurement:native.measurement,action:finding==='UNABLE_TO_DETERMINE'?'REVIEW_EVIDENCE_OR_AUTHORIZATION':finding==='NOT_MET'?'REMEDIATE':finding==='NOT_APPLICABLE'?'RETAIN_HISTORY':'REVIEW_TECHNICAL_RESULT'};

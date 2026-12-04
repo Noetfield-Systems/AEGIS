@@ -34,6 +34,10 @@ try:
                 time.sleep(8)
         assert live is not None,"Public canonical manifest missing or different from source"
         receipt["manifest_matches_source"]=True
+        proof=request.get(ORIGIN+live["proof_package"]["path"],max_redirects=0)
+        expected_proof=json.loads((ROOT/"public"/"technical-evidence-v1.json").read_text())
+        assert proof.status==200 and proof.json()==expected_proof,"Technical evidence differs from source"
+        receipt["technical_evidence_matches_source"]=True
         assert live["private_evidence_included"] is False
         assert live["independent_validation_claimed"] is False
         for a in live["assets"]:
