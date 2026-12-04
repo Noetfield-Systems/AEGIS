@@ -76,6 +76,24 @@ def align(before,after):
     assert len(used_old)==len(old) and len(used_new)==len(new)
     return rows
 
+def bilingual_review_queue(results):
+    """Corroboration is a triage signal, never semantic equivalence or an approved mapping."""
+    per_locale={}
+    for result in results:
+        per_locale[result['locale']]={(r['beforeId'],r['afterId']):r for r in result['rows']
+            if r['status'].startswith('LEXICAL_CHANGE_CANDIDATE') or r['status'] in
+            ('EXACT_UNCHANGED','FORMAT_NORMALIZED_MATCH','RENUMBERED_NORMALIZED_MATCH')}
+    en,fr=per_locale.get('en',{}),per_locale.get('fr',{})
+    queue=[]
+    for key in sorted(set(en)|set(fr)):
+        a,b=key
+        both=key in en and key in fr
+        conflict=any(k!=key and (k[0]==a or k[1]==b) for k in set(en)|set(fr))
+        status='CONFLICT_REVIEW' if conflict else 'BILINGUAL_CANDIDATE_CORROBORATED' if both else 'SINGLE_LOCALE_ABSTAIN'
+        queue.append({'beforeId':a,'afterId':b,'status':status,'locales':[l for l,rows in [('en',en),('fr',fr)] if key in rows],
+                      'semanticEquivalenceAsserted':False,'legalApplicability':'UNDETERMINED','requiresExpertReview':True})
+    return queue
+
 def main(input_path,out_path):
     source=pathlib.Path(input_path).read_bytes()
     data=json.loads(source);results=[]
@@ -90,10 +108,13 @@ def main(input_path,out_path):
           'oldClauses':len(before),'newClauses':len(after),'sameIdExactTextBaseline':same_id_exact,'counts':counts,'rows':rows})
     report={'schema':'aegis.directive-clause-alignment.v1','sourcePairsDigest':'sha256:'+hashlib.sha256(source).hexdigest(),
       'results':results,'independentLabels':False,'legalApplicabilityValidated':False,'limitations':['Normalized textual identity is not legal or semantic equivalence; exact source bytes retained separately.','Lexical scores are candidates only; duplicates, split/merged clauses, exceptions and ambiguous matches require expert review.','Agent03 frozen cases evaluate controlled findings and authorization, not independently labelled clause alignment. No precision/recall or semantic-superiority claim.']}
+    queue=bilingual_review_queue(results)
+    report['bilingualReviewQueue']=queue
+    report['bilingualReviewCounts']=dict(sorted(collections.Counter(x['status'] for x in queue).items()))
     raw=json.dumps(report,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()
     report['receiptHash']='sha256:'+hashlib.sha256(raw).hexdigest()
     pathlib.Path(out_path).write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
-    print('AEGIS_DIRECTIVE_ALIGNMENT '+json.dumps({'results':[{k:v for k,v in x.items() if k!='rows'} for x in results],'receiptHash':report['receiptHash']}))
+    print('AEGIS_DIRECTIVE_ALIGNMENT '+json.dumps({'results':[{k:v for k,v in x.items() if k!='rows'} for x in results],'bilingualReviewCounts':report['bilingualReviewCounts'],'receiptHash':report['receiptHash']}))
 
 if __name__=='__main__':
     main(*sys.argv[1:])

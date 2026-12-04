@@ -13,6 +13,7 @@ import {digest} from './capture-federal-sources.mjs';
 import {contentHash} from '../assurance/replay.mjs';
 import {proposeObligation} from '../assurance/obligations.mjs';
 import {registerRoleFixture,registerDigest} from '../fixtures/register-role-qualification.mjs';
+import {captureGitHubEvidence,assessOperationalChange,exportOperationalProv} from '../assurance/github-operational-evidence.mjs';
 import {verifyReviewJournal} from '../assurance/review-journal.mjs';
 import {rowsFrom,prepare} from './qualify-federal-register.mjs';
 const [original,versions,out]=process.argv.slice(2);
@@ -91,6 +92,21 @@ try{
  steps.push('remediation-closure-journal-and-bilingual-restart-readback');
  await writeFile(join(out,'remediation-receipt.json'),JSON.stringify({target,events:remediationBefore.events,closureReports,fixture:refreshed,legalApplicability:'UNDETERMINED',simulated:true},null,2)+'\n');
  await tenant('reviews',reviewer,{...approval,decision:'REVOKE'});await tenant('cases',analyst,{input:fixture},400);steps.push('revoked-interpretation-denies-reassessment');
- const result={schema:'aegis.institutional-source-replay.v1',sourceDigests:[pair.before.sourceDigest,pair.after.sourceDigest,registerDigest],section:selected.c.section,candidate,proposalHash,resultHash,reportHashes,steps,technicalSummary:saved.result.summary,limitations:['Simulated departmental roles and hypothetical metadata threshold; not legally approved or actual departmental model evaluation.','Accountable simulated remediation assignment, failed resolution, escalation, evidence refresh and closure exercised; no external sovereign/vendor integration or source attestation.','Captured current/archive comparison is not complete semantic or effective-date adjudication.'],trl6Established:false};
+ // Real external operational evidence: existing GitHub API adapter, read-only current-repository scope.
+ const repository='Noetfield-Systems/AEGIS';
+ const observations=await captureGitHubEvidence([{system:'AEGIS-public-delivery',repository,runId:47433791467},{system:'AEGIS-institutional-journey',repository,runId:47435399275}],{token:process.env.GITHUB_TOKEN,allowRepositories:[repository]});
+ assert.equal(observations[0].sourceSha,'5f45a5b8bf5e4bc8908c2e9ebe85fc1ad737096d');assert.equal(observations[0].conclusion,'failure');
+ assert.equal(observations[1].sourceSha,'2bbbb8bf0ec92ea07b2f2f7cc3a58fa5aa53faf4');assert.equal(observations[1].conclusion,'success');
+ const opBefore={version:'lab-ci-v1',authorityDigest:contentHash('Constructed workflow-success rule'),requiredJobs:[],rule:'WORKFLOW_SUCCESS'};
+ const opAfter={version:'lab-ci-v2',authorityDigest:contentHash('Constructed required-journey rule'),requiredJobs:['journey'],rule:'REQUIRED_JOB_EXECUTION'};
+ const operational=assessOperationalChange({before:opBefore,after:opAfter,observations,asOf:'2026-12-04'});
+ assert.deepEqual(operational.results.map(x=>x.after.finding),['UNABLE_TO_DETERMINE','PARTIALLY_MET']);
+ const prov=exportOperationalProv(operational);
+ const interop={classification:'PRIVATE_INTERNAL',scope:'Actual GitHub workflow REST metadata; constructed internal policy, no governmental or external model evaluation',institutionalResultHash:resultHash,closureEventHash:closed.eventHash,observations,operational,prov};
+ await writeFile(join(out,'external-operational-evidence.json'),JSON.stringify(interop,null,2)+'\n');
+ const restored=await json(join(out,'external-operational-evidence.json'));for(const row of restored.observations){const {receiptHash,...body}=row;assert.equal(contentHash(body),receiptHash)}
+ const {receiptHash:opHash,...opBody}=restored.operational;assert.equal(contentHash(opBody),opHash);assert.deepEqual(restored.prov,exportOperationalProv(restored.operational));assert.equal(restored.closureEventHash,closed.eventHash);
+ steps.push('authorized-live-github-operational-import-reassessment-prov-export-readback');
+ const result={schema:'aegis.institutional-source-replay.v1',externalOperationalReceipt:opHash,sourceDigests:[pair.before.sourceDigest,pair.after.sourceDigest,registerDigest],section:selected.c.section,candidate,proposalHash,resultHash,reportHashes,steps,technicalSummary:saved.result.summary,limitations:['Simulated departmental roles and hypothetical metadata threshold; not legally approved or actual departmental model evaluation.','Accountable simulated remediation assignment, failed resolution, escalation, evidence refresh and closure exercised; actual GitHub operational metadata read via existing adapter, but no external sovereign AI model integration or refreshed source attestation.','Captured current/archive comparison is not complete semantic or effective-date adjudication.'],trl6Established:false};
  await writeFile(join(out,'institutional-receipt.json'),JSON.stringify({...result,receiptHash:contentHash(result)},null,2)+'\n');console.log('AEGIS_INSTITUTIONAL_RECEIPT '+JSON.stringify(result));
 }finally{await stop();await rm(dir,{recursive:true,force:true})}
