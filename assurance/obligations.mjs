@@ -32,5 +32,5 @@ export function interpretationStatus(journal,receipt,isReviewerActive){
  if(!entry)fail('Interpretation case not found');
  const event=journal.events.filter(e=>e.caseReceiptHash===receipt&&e.scope==='OBLIGATION_INTERPRETATION').at(-1);
  const active=event&&isReviewerActive(event.reviewerUserId);
- return {proposal:entry.proposal,review:event??null,approvalStatus:!event?'PENDING':!active?'REVOKED':event.decision==='APPROVE'?'AUTHORIZED_TECHNICAL_APPROVAL':event.decision,legalApplicability:'UNDETERMINED',independentHumanIdentityVerified:false};
+ return {proposal:entry.proposal,review:event??null,approvalStatus:!event?'PENDING':!active||event.decision==='REVOKE'?'REVOKED':event.decision==='APPROVE'?'AUTHORIZED_TECHNICAL_APPROVAL':event.decision,legalApplicability:'UNDETERMINED',independentHumanIdentityVerified:false};
 }

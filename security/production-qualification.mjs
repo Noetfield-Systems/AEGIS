@@ -2,7 +2,7 @@
  * Never logs credentials, private payloads, cookies, source data or customer records.
  * No production data replacement or external writes.
  */
-import {mkdtemp,rm} from 'node:fs/promises';
+import {mkdtemp,rm,readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {DatabaseSync} from 'node:sqlite';
 import {contentHash} from '../assurance/replay.mjs';
@@ -12,7 +12,7 @@ import {registerRoleFixture} from '../fixtures/register-role-qualification.mjs';
 import {randomUUID} from 'node:crypto';
 const check=(x,s)=>{if(!x)throw Error(s)};
 export async function qualifyProduction({port,admin,persistence,dataDir,fetcher=fetch}){
- const base='http://127.0.0.1:'+port,steps=[];let cookie=null,dir=null,namespace=null;
+ const base='http://127.0.0.1:'+port,steps=[];let cookie=null,dir=null,namespace=null;const authorization=[];
  const headers={'Content-Type':'application/json','User-Agent':'AEGIS-production-qualification-v1'};
  const request=(route,options={})=>fetcher(base+route,{signal:AbortSignal.timeout(10000),redirect:'error',...options});
  const post=(route,body)=>request(route,{method:'POST',headers:{...headers,...(cookie?{Cookie:cookie}:{})},body:JSON.stringify(body)});
@@ -37,6 +37,30 @@ export async function qualifyProduction({port,admin,persistence,dataDir,fetcher=
   const [same,other,legacy]=await Promise.all([tenantRequest(reviewer,'cases'),tenantRequest(viewer,'cases'),request('/api/state',{headers:{Authorization:'Bearer '+analyst}})]);
   const own=await same.json(),foreign=await other.json();check(own.cases.length===1&&own.events.length===1&&foreign.cases.length===0&&foreign.events.length===0&&legacy.status===401,'isolated-result-readback');steps.push('tenant-isolated-result-readback');
   check((await post('/api/admin/principals/revoke',{userId:namespace+'-analyst'})).ok&&(await tenantRequest(analyst,'cases')).status===401,'named-revocation');steps.push('named-credential-revocation');
+  // Agent03 frozen authorization cases exercise the existing API in isolated QA tenants.
+  const frozen=JSON.parse(await readFile(new URL('../fixtures/agent03-federal-cases.json',import.meta.url),'utf8'));
+  check(contentHash(frozen)==='sha256:5c947eae764c297415095c91e3200ce9fd1d9ac90663e08aa451c20793e5f52f','frozen-authorization-input');
+  const a2=await provision('analyst2','a','analyst'),v2=await provision('viewer2','a','viewer'),revoked=await provision('revoked','a','viewer');
+  const proposalInput={sourceId:'LAB-REVIEW',sourceDigest:contentHash('controlled source passage'),section:'LAB',locale:'en',kind:'DIRECTIVE_REQUIREMENT',text:'Consulting qualified experts to review the system.'};
+  const recordAuth=(index,status,allow)=>{const expected=frozen.authorization_cases[index];authorization.push({index:index+1,role:expected.role,operation:expected.operation,sameTenant:expected.same_tenant,expectedAllow:expected.expected_allow,observedAllow:allow,httpStatus:status,pass:allow===expected.expected_allow});};
+  const proposed=await tenantRequest(a2,'interpretations',proposalInput);const proposal=await proposed.json();recordAuth(0,proposed.status,proposed.ok&&proposal.proposal?.disposition==='PROPOSED');
+  check(proposed.ok&&proposal.proposal?.receiptHash,'frozen-proposal');
+  const receipt=proposal.proposal.receiptHash;
+  const approval={caseReceiptHash:receipt,decision:'APPROVE',reason:'Automated controlled mapping qualification'};
+  const forbidden=await tenantRequest(a2,'reviews',approval);recordAuth(1,forbidden.status,forbidden.ok);
+  const approved=await tenantRequest(reviewer,'reviews',approval);recordAuth(2,approved.status,approved.ok);
+  const viewerPropose=await tenantRequest(v2,'interpretations',proposalInput);recordAuth(3,viewerPropose.status,viewerPropose.ok);
+  const wrongReview=await tenantRequest(otherReviewer,'reviews',approval);recordAuth(4,wrongReview.status,wrongReview.ok);
+  const readOwn=await tenantRequest(v2,'interpretations?receipt='+encodeURIComponent(receipt));const ownMapping=await readOwn.json();recordAuth(5,readOwn.status,readOwn.ok&&ownMapping.proposal?.receiptHash===receipt);
+  const readOther=await tenantRequest(viewer,'interpretations?receipt='+encodeURIComponent(receipt));const otherBody=await readOther.json();recordAuth(6,readOther.status,readOther.ok||Boolean(otherBody.proposal||otherBody.review));
+  check((await post('/api/admin/principals/revoke',{userId:namespace+'-revoked'})).ok,'frozen-revoke');
+  const dead=await tenantRequest(revoked,'interpretations?receipt='+encodeURIComponent(receipt));recordAuth(7,dead.status,dead.ok);
+  check(authorization.length===8&&authorization.every(x=>x.pass)&&ownMapping.approvalStatus==='AUTHORIZED_TECHNICAL_APPROVAL','frozen-authorization');
+  const aJournal=persistence.journal({tenantId:namespace+'-a'},()=>({schema:1,cases:[],events:[]})),bJournal=persistence.journal({tenantId:namespace+'-b'},()=>({schema:1,cases:[],events:[]}));
+  check(verifyReviewJournal(aJournal)&&verifyReviewJournal(bJournal)&&aJournal.cases.length===2&&aJournal.events.length===2&&bJournal.cases.length===0&&bJournal.events.length===0,'frozen-authorization-no-unauthorized-writes');
+  const revocation=await tenantRequest(reviewer,'reviews',{...approval,decision:'REVOKE'});check(revocation.ok,'explicit-mapping-revoke');
+  const readRevoked=await tenantRequest(v2,'interpretations?receipt='+encodeURIComponent(receipt));check(readRevoked.ok&&(await readRevoked.json()).approvalStatus==='REVOKED','explicit-mapping-revoke-readback');
+  steps.push('frozen-agent03-eight-authorization-cases','frozen-authorization-journal-integrity','explicit-mapping-revocation');
   persistence.cleanupQualification(namespace);namespace=null;steps.push('isolated-qa-cleanup');
   const logout=await post('/api/auth/logout',{});check(logout.ok,'logout');check((await request('/api/state',{headers:{Cookie:cookie}})).status===401,'revocation');cookie=null;steps.push('logout-revocation');
   const before={state:contentHash(persistence.read('internal','state')),journal:contentHash(persistence.read('internal','journal'))};
@@ -45,7 +69,7 @@ export async function qualifyProduction({port,admin,persistence,dataDir,fetcher=
   try{check(copy.prepare('PRAGMA integrity_check').get().integrity_check==='ok','restore-integrity');const read=name=>JSON.parse(copy.prepare("SELECT value FROM documents WHERE tenant='internal' AND name=?").get(name).value);const state=read('state'),journal=read('journal');check(state.schema===1&&verifyReviewJournal(journal),'restore-schema-and-chain');restored={state:contentHash(state),journal:contentHash(journal)}}finally{copy.close()}
   const after={state:contentHash(persistence.read('internal','state')),journal:contentHash(persistence.read('internal','journal'))};
   check(JSON.stringify(before)===JSON.stringify(after),'concurrent-state-change-during-drill');check(JSON.stringify(before)===JSON.stringify(restored),'restored-state-differs');steps.push('live-volume-snapshot-isolated-restore');
-  return {status:'PASS',steps,privateDataLogged:false,productionDataReplaced:false,externalBrowserVerified:false,independentReviewer:false};
- }catch(e){return {status:'FAIL',steps,failedStep:typeof e.message==='string'&&/^[a-z-]+$/.test(e.message)?e.message:'bounded-qualification-error',privateDataLogged:false,productionDataReplaced:false}}
+  return {status:'PASS',steps,authorization,privateDataLogged:false,productionDataReplaced:false,externalBrowserVerified:false,independentReviewer:false};
+ }catch(e){return {status:'FAIL',steps,authorization,failedStep:typeof e.message==='string'&&/^[a-z-]+$/.test(e.message)?e.message:'bounded-qualification-error',privateDataLogged:false,productionDataReplaced:false}}
  finally{if(namespace)try{persistence.cleanupQualification(namespace)}catch{}if(cookie)try{await post('/api/auth/logout',{})}catch{}if(dir)await rm(dir,{recursive:true,force:true})}
 }
