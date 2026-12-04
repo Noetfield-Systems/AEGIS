@@ -96,7 +96,7 @@ try{
  const persian=/[\u0600-\u06FF]/;
  await command('Page.enable');await command('Runtime.enable');
  await command('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
- await navigate('/');
+ await navigate('/tour');
  await wait(async()=>await evaluate('!!document.querySelector("#demo-content") && !document.querySelector("#demo-content").hidden'),'Public command center did not render');
  assert(await evaluate('document.querySelectorAll("[data-screen]").length')===7,'Public enterprise navigation missing');
  assert(await evaluate('document.querySelector("#stat-findings").textContent')==='2','Public native KPI failed');
@@ -276,6 +276,34 @@ try{
  await navigate('/tour#evaluation');
  await wait(async()=>await evaluate('document.querySelector(\'[data-screen="evaluation"]\')?.classList.contains("active")'),'Deep-linked evaluation did not activate');
  console.log('COMMERCIAL_FRONT_DOOR_BROWSER_PASS 1440/1024/768/390/320 EN/FR dark/light native data interactive steps and deep links');
+
+ // Verify authenticated ISC overview (not just the private Workbench), all navigation and responsive theme.
+ await navigate('/login');
+ await wait(async()=>await evaluate('!!document.querySelector(".app-layout .isc-priority")'),'Authenticated ISC task queue did not load');
+ assert(await evaluate('document.querySelectorAll(".app-layout [data-nav]").length>=13'),'ISC navigation missing');
+ await screenshot('09-isc-overview-desktop.png');
+ await evaluate('window.AegisTheme.set("light")');
+ await screenshot('09-isc-overview-light.png');
+ for(const name of ['criteria','gaps','evidence','pilot','tasks','activities','people','commercial','risks','lab','company','audit','overview']){
+  await evaluate('document.querySelector(".app-layout nav [data-nav='+name+']").click()');
+  assert(await evaluate('document.querySelector(".app-layout nav [data-nav='+name+']").getAttribute("aria-current")==="page"'),'ISC navigation failed: '+name);
+ }
+ await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ await evaluate('document.querySelector(".isc-menu").click()');
+ assert(await evaluate('document.querySelector("#isc-side").classList.contains("isc-open")'),'ISC mobile navigation failed');
+ await evaluate('document.querySelector("#isc-backdrop").click()');
+ assert(await evaluate('document.querySelector(".isc-menu").getAttribute("aria-expanded")==="false"'),'ISC mobile navigation failed to dismiss');
+ const iscWidth=await evaluate('({viewport:innerWidth,document:document.documentElement.scrollWidth})');
+ assert(iscWidth.document<=iscWidth.viewport+3,'ISC mobile horizontal overflow '+JSON.stringify(iscWidth));
+ await screenshot('09-isc-overview-mobile-light.png');
+ await evaluate('window.AegisTheme.set("dark")');
+ await navigate('/');
+ await wait(async()=>await evaluate('document.querySelector("#metric-3")?.textContent==="2"'),'Flagship root failed');
+ await evaluate('document.querySelector("[data-graph-step=\\\"2\\\"]").click()');
+ assert(await evaluate('document.querySelector("#preview-link").getAttribute("href")==="/tour#evaluation"'),'Flagship graph interaction failed');
+ assert(await evaluate('document.querySelector("#mcp-endpoint").textContent.endsWith("/mcp")'),'Agent connect route missing');
+ await screenshot('10-flagship-mobile.png');
+ console.log('AEGIS_FLAGSHIP_ISC_BROWSER_PASS root, real graph, 13 ISC views, mobile drawer and theme');
  console.log('CHROMIUM_QA_PASS EN/FR legacy login, private auth, native evidence, interactive lineage, 390px mobile and public tour');
  console.log('Browser evidence screenshots saved to '+screenshots);
 }finally{
