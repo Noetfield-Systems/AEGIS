@@ -29,6 +29,8 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: /tmp/versions
       - run: node scripts/institutional-source-replay.mjs /tmp/original /tmp/versions /tmp/institutional
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

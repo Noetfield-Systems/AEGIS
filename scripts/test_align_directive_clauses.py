@@ -1,5 +1,5 @@
 import unittest
-from align_directive_clauses import align
+from align_directive_clauses import align,bilingual_review_queue
 
 def c(n,text):return {'id':'CLA-'+n,'section':n,'text':text}
 
@@ -25,5 +25,14 @@ class ClauseAlignmentTests(unittest.TestCase):
     def test_preserve_numbers_inside_clause(self):
         r=align([c('6.1','6.1 Retain for 3 years.')],[c('6.2','6.2 Retain for 5 years.')])
         self.assertTrue(all(x['status']!='RENUMBERED_NORMALIZED_MATCH' for x in r))
+
+    def test_bilingual_agreement_is_review_only(self):
+        def r(a,b):return {'beforeId':a,'afterId':b,'status':'LEXICAL_CHANGE_CANDIDATE_RENUMBERED'}
+        q=bilingual_review_queue([{'locale':'en','rows':[r('1','2'),r('3','4'),r('5','6')]},{'locale':'fr','rows':[r('1','2'),r('5','7')]}])
+        self.assertEqual([x['status'] for x in q],['BILINGUAL_CANDIDATE_CORROBORATED','SINGLE_LOCALE_ABSTAIN','CONFLICT_REVIEW','CONFLICT_REVIEW'])
+        self.assertTrue(all(x['requiresExpertReview'] and not x['semanticEquivalenceAsserted'] for x in q))
+    def test_unresolved_rows_never_promoted(self):
+        x={'beforeId':'1','afterId':'1','status':'SAME_ID_UNRESOLVED_TEXT_CHANGE'}
+        self.assertEqual(bilingual_review_queue([{'locale':'en','rows':[x]},{'locale':'fr','rows':[x]}]),[])
 
 if __name__=='__main__':unittest.main()
