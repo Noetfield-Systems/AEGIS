@@ -122,3 +122,14 @@ jobs:
           test -s docs/PRODUCT_SSOT.md
           test -s docs/COMPANY_OS.md
           test -s ops/backlog.json
+      - name: Signed-out deployed evidence and customer journey readback
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: python scripts/deployed-public-evidence.py
+      - name: Preserve deployed public experience receipt
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: aegis-deployed-public-evidence-${{ github.run_id }}
+          path: artifacts/deployed-public-evidence/
+          retention-days: 14
+          if-no-files-found: error
