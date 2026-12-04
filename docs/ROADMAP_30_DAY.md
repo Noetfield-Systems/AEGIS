@@ -1,14 +1,24 @@
 # AEGIS 30-Day Evidence + Product Pilot (operational blueprint)
-Original engineering window: 2026-11-12 to 2026-12-11. **Superseded submission schedule:** Amendment 002 shortens the official challenge deadline to 2026-12-08 at 14:00 ET (11:00 PT). Internal submission target: 2026-12-07, allowing a final portal/receipt check before the statutory deadline. See [official challenge](https://www.ised-isde.canada.ca/site/innovative-solutions-canada/en/artificial-intelligence-ai-decision-making-process-visibility-traceability-and-compliance-governance) and [Amendment 002](https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/111605/amd-mod-002---artificial-intelligence-%28ai-decision-making-process-visibility%2C-traceability-and-compliance-governance---qa.pdf).
+Original engineering window: 2026-11-12 to 2026-12-11. **Superseded submission schedule:** Amendment 002 shortens the official challenge deadline to 2026-12-08 at 14:00 ET (11:00 PT). Founder-directed compressed execution target: December 4, 2026. Final submission follows evidence consolidation and authorized applicant review, before the official closing time. Remaining calendar time is contingency, not a planned delay. See [official challenge](https://www.ised-isde.canada.ca/site/innovative-solutions-canada/en/artificial-intelligence-ai-decision-making-process-visibility-traceability-and-compliance-governance) and [Amendment 002](https://canadabuys.canada.ca/sites/default/files/webform/tender_notice/111605/amd-mod-002---artificial-intelligence-%28ai-decision-making-process-visibility%2C-traceability-and-compliance-governance---qa.pdf).
 
-## Deadline-critical execution — December 4–8
-- December 4: recover current actual application form and existing draft, reconcile challenge amendments, confirm eligibility documentation with authorized company representative. Prioritize Q1a, Q2, Q3a and Q3b (mandatory, including Q3b advancement evidence); match each claim to existing dated evidence. Do not infer current TRL or official scoring from synthetic tests.
-- December 5: use existing AEGIS-102/103/104/105 issues and Officer Pack to reproduce integrated replay, record measured baseline comparisons, negative cases and original source hashes. Obtain actual representative-environment evidence and reviewer identity/qualification where available. Explicitly distinguish existing results from Phase 2 proposed work.
-- December 6: complete Q1b and Q4–Q10 using verified inputs, including 20-month maximum Phase 2 plan, realistic CAD budget within the $2M ceiling, team availability and financial controls. Existing commercial evidence remains separate from proposals.
-- December 7: authorized applicant checks final portal answers, mandatory criterion evidence, declarations, applicable attachments and current amendments; submit before the deadline if the applicant can truthfully attest eligibility and technical claims. Record submission receipt privately, never in this public repository.
-- December 8: confirm receipt and resolve portal issues before 11:00 PT. Missing facts must remain missing, not be converted into certifications. Do not wait for cosmetic product changes or create a second readiness platform.
+## P0 — one-day compressed execution (Founder direction, December 4)
+Run the existing engineering, evidence, product QA, commercial and application workstreams concurrently today. No four-day staged waiting; no new project, queue, CRM or platform. Reuse existing AEGIS issues and authorized owners. Targets are not accomplished results.
 
-The original weekly engineering milestones below remain historical planning context and may continue after the submission deadline. They do not extend the official closing time.
+| Concurrent lane | Execute immediately | Required evidence |
+| --- | --- | --- |
+| Engineering (AEGIS-102/103/104/105/106/107/109) | Reconcile PRs, source capture, versioned policy impact and replay, first-party metrics, E2/E3/E5 gaps | Exact source SHA, actual test output, native measurements, limitations |
+| Product and QA (AEGIS-101, existing Workbench PR) | Finish public and private EN/FR desktop/mobile journeys, deployment and signed-out readback | Live endpoint/commit, browser results, defect resolution |
+| TRL and innovation | Representative-environment tests, matched baseline, negative cases, independent rerun where available | Inputs, versions, measurements, provenance, reviewer status; no invented TRL |
+| Market activation (AEGIS-108) | Start individualized outreach and complimentary evaluations immediately; pursue feedback, potential partners and paid scope | Actual sends, replies, sessions, consented feedback, and accepted commercial scope distinguished |
+| Application preparation | Recover existing portal draft; reconcile official amendments, Q1a–Q10, eligibility, IP, budget, milestones, team availability and commercialization | Accurate draft answers; missing documentary facts explicitly tracked privately |
+
+### Final sequence within the same execution day
+1. Independently read back completed engineering releases, actual customer/evaluator interactions and technical results. Repair high-impact defects and rerun acceptance immediately.
+2. Consolidate the actual achieved evidence into the existing submission dossier; update answers to reflect the strongest truthful integrated solution, not forecasts presented as results.
+3. Conduct a final criterion-by-criterion review and authorized applicant check. Submit only after the strongest supportable answers and required declarations are ready; aim for today, retaining the official deadline as contingency if external evidence or portal access is genuinely outstanding.
+4. Record the actual portal submission receipt privately; continue commercial operations and product improvement regardless of award.
+
+No additional internal threshold or cosmetic gate may delay a compliant submission. External reviewer availability, customer responses, representative environment access, eligibility declarations and actual portal submission cannot be fabricated or guaranteed on the one-day target. Historical weekly milestones below are reference context, not the active submission schedule.
 
 ## Week 1 / days 1–7: baseline + eligibility
 Verify bidder eligibility, corporate docs, Canadian payroll/FTE/location & amendments; audit existing code SHA, deployed services and source evidence; test public demo; 2–3 buyer problem interviews; document current manual process; independent initial scorecard with no invented points.
