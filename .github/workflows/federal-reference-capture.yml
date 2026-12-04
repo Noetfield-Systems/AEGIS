@@ -17,7 +17,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm ci
       - run: node --test test/federal-source-capture.test.mjs
       - run: node scripts/capture-federal-sources.mjs /tmp/aegis-federal-reference
       - uses: actions/upload-artifact@v4
