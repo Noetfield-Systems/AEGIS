@@ -7,6 +7,7 @@ import {randomUUID,timingSafeEqual} from 'node:crypto';
 import {createLoginGuard,createSessionRegistry,csvSafeCell} from './security/auth.mjs';
 import {openPersistence} from './security/persistence.mjs';
 import {proposeObligation,interpretationStatus} from './assurance/obligations.mjs';
+import {appendRemediation,remediationTargets} from './assurance/remediation.mjs';
 import {assuranceDimensions} from './assurance/confidence.mjs';
 import {appendInterpretationCase} from './assurance/review-journal.mjs';
 import {qualifyProduction} from './security/production-qualification.mjs';
@@ -209,8 +210,18 @@ const server=http.createServer(async(req,res)=>{
        if(!clause||!policy.mappings.length||policy.mappings.some(m=>m.clauseId!==clause.id||!status.proposal.candidateControlIds.includes(m.id)))throw TypeError('Interpretation clause and candidate control mismatch');
        // Technical approval is not a legal determination or approval of caller-selected metric thresholds.
       }
-      return appendCase(j,result,new Date().toISOString(),linked);
+      return appendCase(j,result,new Date().toISOString(),linked,linked===undefined?undefined:remediationTargets(result,p.input));
      },['analyst'],'record-case');return respond(res,200,{created:saved.created,case:saved.entry,result,evidenceCredited:false});}
+    if(url.pathname==='/api/tenant/remediations'&&req.method==='GET'){
+     const journal=persistence.journal(principal,emptyReviewJournal);verifyReviewJournal(journal);
+     return respond(res,200,{cases:journal.cases.filter(c=>c.remediationTargets?.length).map(c=>({receiptHash:c.receiptHash,targets:c.remediationTargets})),events:journal.events.filter(e=>e.scope==='TECHNICAL_REMEDIATION')});
+    }
+    if(url.pathname==='/api/tenant/remediations'&&req.method==='POST'){
+     if(!['analyst','reviewer'].includes(principal.role))return respond(res,403,{error:'Analyst or reviewer role required'});
+     const p=await body(req);
+     const saved=persistence.updateTenant(principal,emptyReviewJournal,j=>appendRemediation(j,p,principal,new Date().toISOString(),{activeAnalyst:id=>persistence.activeAnalyst(id,principal.tenantId),activeInterpretation:receipt=>interpretationStatus(j,receipt,id=>persistence.activeReviewer(id,principal.tenantId)).approvalStatus==='AUTHORIZED_TECHNICAL_APPROVAL'}),['analyst','reviewer'],'remediation-event');
+     return respond(res,200,{event:saved.event,legalApplicability:'UNDETERMINED'});
+    }
     if(url.pathname==='/api/tenant/report-detail'&&req.method==='POST'){
      const payload=await body(req),lang=payload.lang??'en';
      if(!['en','fr'].includes(lang))throw TypeError('Only en and fr are available');
@@ -218,8 +229,11 @@ const server=http.createServer(async(req,res)=>{
      const journal=persistence.journal(principal,emptyReviewJournal);verifyReviewJournal(journal);
      const entry=journal.cases.find(c=>c.receiptHash===result.receiptHash);
      if(!entry)throw TypeError('Recorded tenant case required');
-     const review=journal.events.filter(e=>e.caseReceiptHash===result.receiptHash).at(-1)??null;
-     const html=renderIntegratedReport(result,{lang,review,generatedAt:entry.createdAt});
+     const review=journal.events.filter(e=>e.caseReceiptHash===result.receiptHash&&e.scope!=='TECHNICAL_REMEDIATION').at(-1)??null;
+     const remediations=journal.events.filter(e=>e.caseReceiptHash===result.receiptHash&&e.scope==='TECHNICAL_REMEDIATION');
+     const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+     const history=remediations.length?'<section><h2>'+(lang==='fr'?'Historique des corrections techniques':'Technical remediation history')+'</h2><ul>'+remediations.map(e=>'<li>'+esc(e.action)+' / '+esc(e.status)+' — '+esc(e.actorUserId)+' — <code>'+esc(e.eventHash)+'</code></li>').join('')+'</ul></section>':'';
+     const html=renderIntegratedReport(result,{lang,review,generatedAt:entry.createdAt}).replace('</main>',history+'</main>');
      res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Disposition':'attachment; filename="aegis-tenant-technical-'+lang+'.html"','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"});
      return res.end(html);
     }

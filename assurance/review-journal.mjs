@@ -26,7 +26,7 @@ export function verifyReviewJournal(journal){
  }
  return true;
 }
-export function appendCase(journal,result,at,interpretationReceipt){
+export function appendCase(journal,result,at,interpretationReceipt,remediationTargets){
  verifyReviewJournal(journal);
  if(!result||result.kind!=='integrated-ai-assurance-simulation'||!sha(result.receiptHash)||!sha(result.sourceHash))bad('only native integrated result receipts can become review cases');
  if(journal.cases.some(c=>c.receiptHash===result.receiptHash))return {journal,created:false,entry:journal.cases.find(c=>c.receiptHash===result.receiptHash)};
@@ -37,6 +37,7 @@ export function appendCase(journal,result,at,interpretationReceipt){
   createdAt:at,receiptHash:result.receiptHash,sourceHash:result.sourceHash,
   scenarioId:result.scenarioId,
   ...(interpretationReceipt===undefined?{}:{interpretationReceipt}),
+  ...(remediationTargets===undefined?{}:{remediationTargets}),
   simulated:true,iscEvidenceCredited:false,
   summary:structuredClone(result.summary),
   status:'PENDING_INTERNAL_OPERATOR_REVIEW'
