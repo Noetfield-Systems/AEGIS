@@ -87,6 +87,8 @@ test('E2E: private bilingual web application, static assets and evidence gate', 
  }
  assert.equal((await fetch(base+'/api/assurance/isc-matrix')).status,401);
  assert.equal((await fetch(base+'/api/assurance/report-detail',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:'en',input:integratedFixture()})})).status,401);
+ for(const route of ['/privacy','/privacy/fr','/terms','/terms/fr','/trust','/trust/fr','/developers','/developers/fr','/robots.txt','/sitemap.xml','/.well-known/security.txt','/openapi.json']){const response=await fetch(base+route);assert.equal(response.status,200,route);assert.ok((await response.text()).length>50,route)}
+ const spec=await (await fetch(base+'/openapi.json')).json();assert.equal(spec.servers[0].url,'https://aegis.noetfield.com');assert.ok(spec.paths['/api/public/demo'].get);
  const home=await (await fetch(base+'/')).text();assert.match(home,/id="preview"/);assert.match(home,/id="copy-mcp"/);
  const index=(await (await fetch(base+'/tour')).text());
  assert.match(index,/data-view="overview"/);
