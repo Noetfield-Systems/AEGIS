@@ -31,7 +31,7 @@ Node 22+; `npm install` loads the pinned MIT-licensed Tabler UI stylesheet (`@ta
 
 Official challenge: https://ised-isde.canada.ca/site/innovative-solutions-canada/en/artificial-intelligence-ai-decision-making-process-visibility-traceability-and-compliance-governance
 Notice/amendments: https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/cb-189-51083224
-Deadline: 22 Dec 2026, 14:00 ET. Pass: 65/130 **and all mandatory criteria**. Government rules and amendments supersede this internal cockpit.
+Deadline: 8 Dec 2026, 14:00 ET. Pass: 65/130 **and all mandatory criteria**. Government rules and amendments supersede this internal cockpit.
 
 ## QA
 
