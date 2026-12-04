@@ -71,7 +71,7 @@ export function renderIntegratedReport(result,{lang='en',review=null,generatedAt
  const tasks=queue.map(w=>'<tr><td>'+val(w.workItemId)+'</td><td>'+val(w.phase)+'</td><td>'+val(w.action)+'</td><td>'+val(w.reviewRequired?t.yes:t.no)+'</td></tr>').join('');
  const reviewBlock=review?
   '<dl><dt>'+escape(t.decision)+'</dt><dd>'+val(review.decision)+'</dd><dt>'+escape(t.reviewer)+'</dt><dd>'+val(review.reviewerDisplayName)+'</dd><dt>'+escape(t.reason)+'</dt><dd>'+val(review.reason)+'</dd><dt>'+escape(t.reviewedOn)+'</dt><dd>'+val(review.recordedAt)+'</dd><dt>Event hash</dt><dd><code>'+val(review.eventHash)+'</code></dd></dl>'+
-  '<p>'+escape(t.reviewScope)+'</p>':
+  '<p>'+escape(review.identityMode==='ED25519_REVIEWER_KEY_VERIFIED'?(lang==='fr'?'Signature de clé configurée vérifiée; identité humaine et indépendance non attestées.':'Configured reviewer-key signature verified; human identity and independence are not attested.'):t.reviewScope)+'</p>'+ (review.signatureEvidenceHash?'<p><code>'+val(review.signatureEvidenceHash)+'</code></p>':''):
   '<p>'+escape(t.notReviewed)+'</p>';
  const sources=[
   ['Directive on Automated Decision-Making','https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592'],

@@ -12,7 +12,7 @@ import {governedFixture} from './fixtures/governed.mjs';
 import {integratedFixture} from './fixtures/integrated.mjs';
 import {scenarioLibrary} from './fixtures/scenario-library.mjs';
 import {impactExperimentFixture} from './fixtures/impact-experiment.mjs';
-import {emptyReviewJournal,verifyReviewJournal,appendCase,appendReview,renderReviewReport} from './assurance/review-journal.mjs';
+import {emptyReviewJournal,verifyReviewJournal,appendCase,appendReview,appendSignedReview,renderReviewReport} from './assurance/review-journal.mjs';
 import {renderIntegratedReport} from './assurance/integrated-report.mjs';
 import {publicMcp} from './assurance/public-mcp.mjs';
 import {buildOfficerEvidencePack} from './assurance/officer-pack.mjs';
@@ -60,7 +60,13 @@ function eq(a,b){const x=Buffer.from(String(a||'')),y=Buffer.from(String(b||''))
 function secure(req){return req.headers['x-forwarded-proto']==='https'||Boolean(req.socket.encrypted)}
 function authorized(req){return authSessions.valid(req.headers.cookie)}
 function respond(res,status,payload,extra={}){const text=JSON.stringify(payload);res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',...extra});res.end(text)}
-async function body(req){let total=0,raw='';for await(const chunk of req){total+=chunk.length;if(total>160_000)throw Error('Request body too large.');raw+=chunk.toString('utf8')}let x;try{x=JSON.parse(raw||'{}')}catch{throw Error('Invalid JSON.')}if(!x||typeof x!=='object'||Array.isArray(x))throw Error('Invalid request body.');return x}
+async function body(req){
+ let total=0;const chunks=[];
+ for await(const chunk of req){total+=chunk.length;if(total>160_000)throw Object.assign(Error('Request body too large.'),{statusCode:413});chunks.push(chunk);}
+ let x;try{x=JSON.parse(Buffer.concat(chunks).toString('utf8')||'{}')}catch{throw Object.assign(Error('Invalid JSON.'),{statusCode:400});}
+ if(!x||typeof x!=='object'||Array.isArray(x))throw Object.assign(Error('Invalid request body.'),{statusCode:400});
+ return x;
+}
 function originOkay(req){const o=req.headers.origin;if(!o)return true;try{return new URL(o).host===req.headers.host}catch{return false}}
 async function mutate(op,actor='operator'){
  const job=mutex.then(async()=>{const s=structuredClone(state);const before=evaluate(s).score;const info=await op(s);const after=evaluate(s).score;const at=new Date().toISOString();
@@ -248,6 +254,15 @@ const server=http.createServer(async(req,res)=>{
      return respond(res,200,{status:'INTERNAL_OPERATOR_REVIEW_ONLY',independentReviewer:false,event:saved.event});
     }catch(err){if(err instanceof TypeError)return respond(res,400,{error:err.message});throw err;}
    }
+   // The operator can relay a separately signed technical assessment, without sharing admin credentials.
+   // Reviewer scope, signature, age and nonce are verified inside the persistence mutex.
+   if(url.pathname==='/api/assurance/reviews/signed'&&req.method==='POST'){
+    try{
+     const payload=await body(req);
+     const saved=await updateJournal(j=>appendSignedReview(j,payload,trustedReviewerKeys,new Date().toISOString()));
+     return respond(res,200,{status:'TECHNICAL_REVIEWER_KEY_VERIFIED',independentReviewer:false,evidenceCredited:false,event:saved.event});
+    }catch(err){if(err instanceof TypeError)return respond(res,400,{error:err.message});throw err;}
+   }
    if(url.pathname==='/api/assurance/report'&&req.method==='GET'){
     try{
      const locale=url.searchParams.get('lang')||'en';
@@ -295,6 +310,6 @@ const server=http.createServer(async(req,res)=>{
    const headers={'Content-Type':types[path.extname(name)]};
    if(url.pathname==='/login'||url.pathname==='/index.html')headers['Set-Cookie']=loginGuard.clientCookie(secure(req));
    res.writeHead(200,headers);res.end(data);
- }catch(e){console.error('request failed',e.message);respond(res,/نامعتبر|لازم|الزامی|مجاز|سند|گیت|تاریخ|حجم|خارج|مسئول|عنوان/.test(e.message)?400:500,{error:/نامعتبر|لازم|الزامی|مجاز|سند|گیت|تاریخ|حجم|خارج|مسئول|عنوان/.test(e.message)?e.message:'خطای غیرمنتظره سرور'})}
+ }catch(e){if([400,413].includes(e.statusCode))return respond(res,e.statusCode,{error:e.message});console.error('request failed',e.message);respond(res,/نامعتبر|لازم|الزامی|مجاز|سند|گیت|تاریخ|حجم|خارج|مسئول|عنوان/.test(e.message)?400:500,{error:/نامعتبر|لازم|الزامی|مجاز|سند|گیت|تاریخ|حجم|خارج|مسئول|عنوان/.test(e.message)?e.message:'خطای غیرمنتظره سرور'})}
 });
 server.listen(port,'0.0.0.0',()=>console.log(`AEGIS ISC listening on :${port}`));
