@@ -1,0 +1,32 @@
+name: Held-out bilingual source retrieval comparison
+on:
+  pull_request:
+    paths: ['fixtures/heldout-source-queries-v1.json','scripts/benchmark-heldout-source-retrieval.py','.github/workflows/heldout-source-retrieval.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  retrieval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: federal-reference-capture
+          run-id: 47401542615
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/original
+      - uses: actions/download-artifact@v4
+        with:
+          name: canadian-governance-corpus-v1
+          run-id: 47417612200
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/corpus
+      - run: python3 scripts/benchmark-heldout-source-retrieval.py /tmp/original /tmp/corpus/aegis-fr /tmp/corpus/aegis-corpus/governance-corpus.json /tmp/retrieval
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: heldout-source-retrieval
+          path: /tmp/retrieval/
+          retention-days: 30

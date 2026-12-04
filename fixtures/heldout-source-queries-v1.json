@@ -1,0 +1,240 @@
+{
+  "schema": "aegis.heldout-source-queries.v1",
+  "labelProvenance": "Agent01 authored pilot; not independent Agent03 or blinded labels; frozen before execution",
+  "queries": [
+    {
+      "id": "scope-exception-en",
+      "pair": "scope-exception",
+      "locale": "en",
+      "query": "Are automated tools used only for laboratory experiments outside the directive?",
+      "expected": [
+        "DIRECTIVE_ADM:5.2"
+      ]
+    },
+    {
+      "id": "scope-exception-fr",
+      "pair": "scope-exception",
+      "locale": "fr",
+      "query": "Un outil automatisé réservé aux expériences en laboratoire est-il exclu de la directive?",
+      "expected": [
+        "DIRECTIVE_ADM:5.2"
+      ]
+    },
+    {
+      "id": "initial-publication-en",
+      "pair": "initial-publication",
+      "locale": "en",
+      "query": "Where is the impact questionnaire required to be publicly available before launch?",
+      "expected": [
+        "DIRECTIVE_ADM:6.1.1"
+      ]
+    },
+    {
+      "id": "initial-publication-fr",
+      "pair": "initial-publication",
+      "locale": "fr",
+      "query": "Où doit-on rendre public le questionnaire d’incidence avant la mise en service?",
+      "expected": [
+        "DIRECTIVE_ADM:6.1.1"
+      ]
+    },
+    {
+      "id": "explain-decision-en",
+      "pair": "explain-decision",
+      "locale": "en",
+      "query": "Which provision concerns telling a client why a particular automated determination was made?",
+      "expected": [
+        "DIRECTIVE_ADM:6.2.3"
+      ]
+    },
+    {
+      "id": "explain-decision-fr",
+      "pair": "explain-decision",
+      "locale": "fr",
+      "query": "Quelle disposition concerne les raisons d’une décision automatisée communiquées au client?",
+      "expected": [
+        "DIRECTIVE_ADM:6.2.3"
+      ]
+    },
+    {
+      "id": "software-versions-en",
+      "pair": "software-versions",
+      "locale": "en",
+      "query": "What requires preservation of released versions of software?",
+      "expected": [
+        "DIRECTIVE_ADM:6.2.5"
+      ]
+    },
+    {
+      "id": "software-versions-fr",
+      "pair": "software-versions",
+      "locale": "fr",
+      "query": "Où exige-t-on de conserver les versions publiées des logiciels?",
+      "expected": [
+        "DIRECTIVE_ADM:6.2.5"
+      ]
+    },
+    {
+      "id": "external-audit-en",
+      "pair": "external-audit",
+      "locale": "en",
+      "query": "May a department authorize an external party to audit proprietary components?",
+      "expected": [
+        "DIRECTIVE_ADM:6.2.6.2"
+      ]
+    },
+    {
+      "id": "external-audit-fr",
+      "pair": "external-audit",
+      "locale": "fr",
+      "query": "Le ministère peut-il autoriser un tiers à auditer les composants propriétaires?",
+      "expected": [
+        "DIRECTIVE_ADM:6.2.6.2"
+      ]
+    },
+    {
+      "id": "corrective-action-en",
+      "pair": "corrective-action",
+      "locale": "en",
+      "query": "Which requirement connects unexpected outcomes and human overrides to remediation?",
+      "expected": [
+        "DIRECTIVE_ADM:6.3.4.1"
+      ]
+    },
+    {
+      "id": "corrective-action-fr",
+      "pair": "corrective-action",
+      "locale": "fr",
+      "query": "Quelle exigence relie les résultats imprévus et les interventions humaines aux mesures correctives?",
+      "expected": [
+        "DIRECTIVE_ADM:6.3.4.1"
+      ]
+    },
+    {
+      "id": "staff-training-en",
+      "pair": "staff-training",
+      "locale": "en",
+      "query": "What clause requires training staff who manage or develop automated decisions?",
+      "expected": [
+        "DIRECTIVE_ADM:6.3.9"
+      ]
+    },
+    {
+      "id": "staff-training-fr",
+      "pair": "staff-training",
+      "locale": "fr",
+      "query": "Quelle disposition exige de former les employés qui développent ou gèrent les systèmes décisionnels?",
+      "expected": [
+        "DIRECTIVE_ADM:6.3.9"
+      ]
+    },
+    {
+      "id": "legal-services-en",
+      "pair": "legal-services",
+      "locale": "en",
+      "query": "Where should the department involve legal services at the concept stage?",
+      "expected": [
+        "DIRECTIVE_ADM:6.3.12"
+      ]
+    },
+    {
+      "id": "legal-services-fr",
+      "pair": "legal-services",
+      "locale": "fr",
+      "query": "Où exige-t-on la consultation des services juridiques dès la conception?",
+      "expected": [
+        "DIRECTIVE_ADM:6.3.12"
+      ]
+    },
+    {
+      "id": "recourse-en",
+      "pair": "recourse",
+      "locale": "en",
+      "query": "Where are the client's challenge options and their accessibility addressed?",
+      "expected": [
+        "DIRECTIVE_ADM:6.4.1",
+        "DIRECTIVE_ADM:6.4.1.1"
+      ]
+    },
+    {
+      "id": "recourse-fr",
+      "pair": "recourse",
+      "locale": "fr",
+      "query": "Où sont abordés les recours du client et leur accessibilité?",
+      "expected": [
+        "DIRECTIVE_ADM:6.4.1",
+        "DIRECTIVE_ADM:6.4.1.1"
+      ]
+    },
+    {
+      "id": "parliament-exception-en",
+      "pair": "parliament-exception",
+      "locale": "en",
+      "query": "Are agents of Parliament exempt from publication of AIA and reporting on the Open Government Portal?",
+      "expected": [
+        "DIRECTIVE_ADM:8.3.4"
+      ]
+    },
+    {
+      "id": "parliament-exception-fr",
+      "pair": "parliament-exception",
+      "locale": "fr",
+      "query": "Les agents du Parlement sont-ils dispensés de publier l’évaluation et les rapports sur le Portail du gouvernement ouvert?",
+      "expected": [
+        "DIRECTIVE_ADM:8.3.4"
+      ]
+    },
+    {
+      "id": "ambiguous-publication-en",
+      "pair": "ambiguous-publication",
+      "locale": "en",
+      "query": "Which clauses govern publishing an assessment and reporting after deployment, including the exception?",
+      "expected": [
+        "DIRECTIVE_ADM:6.1.1",
+        "DIRECTIVE_ADM:6.5.1",
+        "DIRECTIVE_ADM:6.5.2",
+        "DIRECTIVE_ADM:8.3.4"
+      ]
+    },
+    {
+      "id": "ambiguous-publication-fr",
+      "pair": "ambiguous-publication",
+      "locale": "fr",
+      "query": "Quelles dispositions concernent la publication de l’évaluation et des rapports, y compris l’exception?",
+      "expected": [
+        "DIRECTIVE_ADM:6.1.1",
+        "DIRECTIVE_ADM:6.5.1",
+        "DIRECTIVE_ADM:6.5.2",
+        "DIRECTIVE_ADM:8.3.4"
+      ]
+    },
+    {
+      "id": "unknown-price-en",
+      "pair": "unknown-price",
+      "locale": "en",
+      "query": "What is the monthly parking subscription fee at a municipal garage?",
+      "expected": []
+    },
+    {
+      "id": "unknown-price-fr",
+      "pair": "unknown-price",
+      "locale": "fr",
+      "query": "Quel est le tarif mensuel de stationnement dans un garage municipal?",
+      "expected": []
+    },
+    {
+      "id": "unknown-weather-en",
+      "pair": "unknown-weather",
+      "locale": "en",
+      "query": "What is tomorrow's temperature and precipitation in Vancouver?",
+      "expected": []
+    },
+    {
+      "id": "unknown-weather-fr",
+      "pair": "unknown-weather",
+      "locale": "fr",
+      "query": "Quelle sera la température et la précipitation demain à Vancouver?",
+      "expected": []
+    }
+  ]
+}
