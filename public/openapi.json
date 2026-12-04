@@ -1,0 +1,53 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AEGIS public evidence API",
+    "version": "1.0.0",
+    "description": "Fixed synthetic research data only. No private records, write access or official validation."
+  },
+  "servers": [
+    {
+      "url": "https://aegis.noetfield.com"
+    }
+  ],
+  "paths": {
+    "/api/public/demo": {
+      "get": {
+        "operationId": "getPublicAssuranceScenario",
+        "summary": "Get fixed synthetic assurance result",
+        "responses": {
+          "200": {
+            "description": "Synthetic result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "synthetic",
+                    "readOnly",
+                    "evidenceCredited",
+                    "result"
+                  ],
+                  "properties": {
+                    "synthetic": {
+                      "const": true
+                    },
+                    "readOnly": {
+                      "const": true
+                    },
+                    "evidenceCredited": {
+                      "const": false
+                    },
+                    "result": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
