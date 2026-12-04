@@ -84,7 +84,7 @@
   "live_browser_readback_claimed": false,
   "consumer_instruction": "Resolve against canonical_origin; observe exact signed-out content and relevant journey before outreach; verify current claims and recipient-specific relevance. No private case or ISC application data.",
   "proof_package": {
-    "version": "2026-12-04.5",
+    "version": "2026-12-04.6",
     "path": "/technical-evidence-v1.json",
     "classification": "PUBLIC_TECHNICAL_EVIDENCE"
   }
