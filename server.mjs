@@ -1,4 +1,5 @@
 import http from 'node:http';
+import {Readable} from 'node:stream';
 import {readFile,mkdir,writeFile,rename} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -13,6 +14,7 @@ import {scenarioLibrary} from './fixtures/scenario-library.mjs';
 import {impactExperimentFixture} from './fixtures/impact-experiment.mjs';
 import {emptyReviewJournal,verifyReviewJournal,appendCase,appendReview,renderReviewReport} from './assurance/review-journal.mjs';
 import {renderIntegratedReport} from './assurance/integrated-report.mjs';
+import {publicMcp} from './assurance/public-mcp.mjs';
 import {buildOfficerEvidencePack} from './assurance/officer-pack.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const dataDir=process.env.DATA_DIR||path.join(root,'data');
@@ -76,7 +78,7 @@ const publicDemoEnvelope=Object.freeze({
   reassessmentQueue:publicDemonstration.reassessmentQueue,
   summary:publicDemonstration.summary,receiptHash:publicDemonstration.receiptHash}
 });
-const files={'/commercial':'commercial.html','/commercial/fr':'commercial-fr.html','/commercial.css':'commercial.css','/commercial.js':'commercial.js','/theme.js':'theme.js','/workbench-system.css':'workbench-system.css','/tour-system.css':'tour-system.css','/login-system.css':'login-system.css','/tabler-icons.svg':'tabler-icons.svg','/':'tour.html','/login':'index.html','/index.html':'index.html','/app.js':'app.js','/style.css':'style.css','/premium.css':'premium.css','/locale.js':'locale.js','/aegis-emblem.svg':'aegis-emblem.svg','/ottawa-silhouette.svg':'ottawa-silhouette.svg','/tour':'tour.html','/tour.html':'tour.html','/tour.css':'tour.css','/tour.js':'tour.js','/workbench':'workbench.html','/workbench.html':'workbench.html','/workbench.css':'workbench.css','/workbench.js':'workbench.js'};
+const files={'/commercial':'commercial.html','/commercial/fr':'commercial-fr.html','/commercial.css':'commercial.css','/commercial.js':'commercial.js','/theme.js':'theme.js','/workbench-system.css':'workbench-system.css','/tour-system.css':'tour-system.css','/login-system.css':'login-system.css','/isc-system.css':'isc-system.css','/tabler-icons.svg':'tabler-icons.svg','/':'commercial.html','/login':'index.html','/index.html':'index.html','/app.js':'app.js','/style.css':'style.css','/premium.css':'premium.css','/locale.js':'locale.js','/aegis-emblem.svg':'aegis-emblem.svg','/ottawa-silhouette.svg':'ottawa-silhouette.svg','/tour':'tour.html','/tour.html':'tour.html','/tour.css':'tour.css','/tour.js':'tour.js','/workbench':'workbench.html','/workbench.html':'workbench.html','/workbench.css':'workbench.css','/workbench.js':'workbench.js'};
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml'};
 const server=http.createServer(async(req,res)=>{
  res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Frame-Options','DENY');res.setHeader('Cache-Control','no-store');
@@ -88,6 +90,16 @@ const server=http.createServer(async(req,res)=>{
   if(url.pathname==='/vendor/tabler.min.css'&&req.method==='GET'){
    const data=await readFile(path.join(root,'node_modules/@tabler/core/dist/css/tabler.min.css'));
    res.writeHead(200,{'Content-Type':'text/css; charset=utf-8','Cache-Control':'public, max-age=86400','X-Content-Type-Options':'nosniff'});return res.end(data);
+  }
+  if(url.pathname==='/llms.txt'){if(req.method!=='GET'){res.writeHead(405,{Allow:'GET'});return res.end()}res.writeHead(200,{'Content-Type':'text/plain; charset=utf-8'});return res.end('# AEGIS Decision Assurance\nPublic product: /commercial\nInteractive synthetic console: /tour\nPublic synthetic evidence: /api/public/demo\nPublic read-only MCP: /mcp (Streamable HTTP, no credentials)\nNo customer data, write access, government endorsement or independent certification.\n')}
+  if(url.pathname==='/mcp'){
+   const origin=req.headers.origin;
+   if(origin&&!originOkay(req)){res.writeHead(403);return res.end('Forbidden origin')}
+   const scheme=secure(req)?'https':'http',headers=new Headers();
+   for(const [k,v] of Object.entries(req.headers))if(typeof v==='string')headers.set(k,v);
+   const request=new Request(scheme+'://'+req.headers.host+'/mcp',{method:req.method,headers,...(req.method==='POST'?{body:Readable.toWeb(req),duplex:'half'}:{})});
+   const response=await publicMcp(request,publicDemoEnvelope);
+   res.writeHead(response.status,Object.fromEntries(response.headers));return res.end(Buffer.from(await response.arrayBuffer()));
   }
   if(url.pathname==='/api/health'){return respond(res,200,{ok:true,app:'aegis-isc',version:'1.1.0',persistence:'file'})}
   // Public static showcase serves a fixed, precomputed synthetic scenario only.
