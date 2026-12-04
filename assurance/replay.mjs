@@ -73,12 +73,19 @@ function passes(value, operator, threshold) {
   return operator === '>=' ? value >= threshold : value <= threshold;
 }
 export function assessReplayControl(control, system, evaluators, cache) {
+  return assessHashedReplayControl(control,system.inputs?.[control?.kind],system.evidence?.[control?.id],evaluators,cache);
+}
+// Internal prepared input: hash actual bytes once for a synchronous cell assessment.
+// No digest is accepted from a request, and no input identity is cached across events.
+export function prepareReplayInput(fixture) {
+  const inputHash=contentHash(fixture??null);
+  return {inputHash,assess:(control,evidence,evaluators,cache)=>assessHashedReplayControl(control,fixture,evidence,evaluators,cache,inputHash,true)};
+}
+function assessHashedReplayControl(control,fixture,evidence,evaluators,cache,preparedHash,measurementOnly=false) {
   if (!control) return {finding: 'UNABLE_TO_DETERMINE', reason: 'Policy control is missing or retired', measurement: null};
   if (control.applicable === false) return {finding: 'NOT_APPLICABLE', reason: 'Explicitly not applicable in this synthetic policy', measurement: null};
-  const fixture = system.inputs[control.kind];
   if (!fixture) return {finding: 'UNABLE_TO_DETERMINE', reason: 'Native evaluation fixture missing', measurement: null};
-  const sourceHash = contentHash(fixture);
-  const evidence = system.evidence?.[control.id];
+  const sourceHash = preparedHash??contentHash(fixture);
   if (!evidence || evidence.status !== 'VALID' || evidence.fixtureHash !== sourceHash) {
     return {finding: 'UNABLE_TO_DETERMINE', reason: 'Missing, invalid or input-unbound evidence', measurement: null, inputHash: sourceHash};
   }
@@ -94,6 +101,7 @@ export function assessReplayControl(control, system, evaluators, cache) {
   }
   let finding = passes(value, control.operator, control.threshold) ? 'MET' : 'NOT_MET';
   if (finding === 'NOT_MET' && control.partialThreshold !== undefined && passes(value, control.operator, control.partialThreshold)) finding = 'PARTIALLY_MET';
+  if(measurementOnly)return {finding,measurement:value};
   return {
     finding, reason: 'Deterministic native metric threshold applied; pending authorized human review',
     measurement: value, threshold: control.threshold, operator: control.operator,
