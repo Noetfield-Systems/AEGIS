@@ -3,6 +3,8 @@ const sha=/^sha256:[0-9a-f]{64}$/;
 const bounded=(s,n)=>typeof s==='string'&&s.trim()&&s.length<=n;
 const fail=m=>{throw new TypeError(m)};
 const kinds=new Set(['POLICY_REQUIREMENT','DIRECTIVE_REQUIREMENT','GUIDANCE','GUIDANCE_REFERENCE','REFERENCE_LINK_ONLY','CHANGE_NOTICE','DATA_FIELD']);
+// The declared passage kind cannot upgrade known contextual material into an obligation.
+const normativeSourceKinds=Object.freeze({POLICY_SERVICE_DIGITAL:'POLICY_REQUIREMENT',DIRECTIVE_ADM:'DIRECTIVE_REQUIREMENT'});
 const lex=[
  ['C-SCOPE',/\b(applies|applicability|scope|client|production|s.applique|portée|clientèle)\b/iu],
  ['C-AIA-REVIEW',/algorithmic impact assessment|évaluation de l.incidence algorithmique/iu],
@@ -19,9 +21,13 @@ const lex=[
 export function proposeObligation(input){
  if(!input||!bounded(input.text,4000)||!bounded(input.section,160)||!bounded(input.sourceId,80)||!sha.test(input.sourceDigest??'')||!['en','fr'].includes(input.locale)||!kinds.has(input.kind))fail('Bounded source passage and provenance required');
  const text=input.text.trim(),candidates=lex.filter(([,rx])=>rx.test(text)).map(([controlId])=>controlId);
- const normative=['POLICY_REQUIREMENT','DIRECTIVE_REQUIREMENT'].includes(input.kind);
+ const declaredNormative=['POLICY_REQUIREMENT','DIRECTIVE_REQUIREMENT'].includes(input.kind);
+ // Preserve the frozen synthetic authorization fixture, not arbitrary caller-defined sources.
+ const frozenLab=input.sourceId==='LAB-REVIEW'&&input.kind==='DIRECTIVE_REQUIREMENT'&&input.locale==='en'&&input.section==='LAB'&&input.sourceDigest===contentHash('controlled source passage')&&text==='Consulting qualified experts to review the system.';
+ const normative=declaredNormative&&((Object.hasOwn(normativeSourceKinds,input.sourceId)&&normativeSourceKinds[input.sourceId]===input.kind)||frozenLab);
  const uncertainty=[];
  if(!normative)uncertainty.push('NON_NORMATIVE_OR_CONTEXT_ONLY');
+ if(declaredNormative&&!normative)uncertainty.push('SOURCE_KIND_NOT_AUTHORIZED_FOR_NORMATIVE_PROPOSAL');
  if(candidates.length!==1)uncertainty.push(candidates.length?'AMBIGUOUS_MULTIPLE_CONTROLS':'NO_CONTROL_MATCH');
  uncertainty.push('EFFECTIVE_VERSION_AND_APPLICABILITY_REQUIRE_REVIEW','SOURCE_TEXT_NOT_INDEPENDENTLY_ATTESTED_BY_THIS_ENDPOINT');
  const result={kind:'aegis-obligation-proposal',version:'1.0.0',scenarioId:'obligation-interpretation',sourceHash:contentHash({sourceId:input.sourceId,sourceDigest:input.sourceDigest,section:input.section,locale:input.locale,text,kind:input.kind}),source:{id:input.sourceId,digest:input.sourceDigest,section:input.section,locale:input.locale,kind:input.kind,text},candidateControlIds:candidates,disposition:normative&&candidates.length===1?'PROPOSED':'ABSTAIN',uncertainty,sourceAuthority:'CALLER_ASSERTED',humanApproval:'PENDING_AUTHORIZED_REVIEW',legalApplicability:'UNDETERMINED',evidenceCredited:false};

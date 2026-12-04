@@ -182,6 +182,14 @@ const server=http.createServer(async(req,res)=>{
    const allowed=principal.role==='analyst';
    if(url.searchParams.has('tenant')||url.searchParams.has('tenantId'))return respond(res,400,{error:'Tenant is derived only from the credential.'});
    try{
+    if(url.pathname==='/api/tenant/retention/export'&&req.method==='GET'){
+     if(principal.role!=='reviewer')return respond(res,403,{error:'Reviewer role required'});
+     return respond(res,200,persistence.exportRetentionJournal(principal));
+    }
+    if(url.pathname==='/api/tenant/retention/purge-expired'&&req.method==='POST'){
+     if(principal.role!=='reviewer')return respond(res,403,{error:'Reviewer role required'});
+     return respond(res,200,persistence.purgeExpiredJournal(principal,await body(req)));
+    }
     if(url.pathname==='/api/tenant/interpretations'&&req.method==='POST'){
      if(!allowed)return respond(res,403,{error:'Analyst role required.'});
      const proposal=proposeObligation(await body(req));
@@ -244,6 +252,7 @@ const server=http.createServer(async(req,res)=>{
   if(url.pathname.startsWith('/api/')){
    if(!authorized(req))return respond(res,401,{error:'Private session required.'});
    if(req.method!=='GET'&&!originOkay(req))return respond(res,403,{error:'Invalid request origin.'});
+   if(url.pathname==='/api/admin/retention'&&req.method==='POST'){try{return respond(res,200,persistence.configureRetention(await body(req)))}catch(e){if(e instanceof TypeError)return respond(res,400,{error:e.message});throw e;}}
    if(url.pathname==='/api/admin/principals'&&req.method==='POST'){try{return respond(res,201,persistence.provision(await body(req)))}catch(e){if(e instanceof TypeError)return respond(res,400,{error:e.message});throw e;}}
    if(url.pathname==='/api/admin/principals/revoke'&&req.method==='POST'){try{return respond(res,200,{revoked:persistence.revoke((await body(req)).userId)})}catch(e){if(e instanceof TypeError)return respond(res,400,{error:e.message});throw e;}}
    // Experimental assurance lab: authenticated, stateless, read-only, never credits ISC points.
