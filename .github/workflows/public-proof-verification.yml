@@ -32,4 +32,22 @@ jobs:
           run-id: 47417612200
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: /tmp/proof-corpus
-      - run: node scripts/verify-public-proof.mjs /tmp/proof-federal /tmp/proof-benchmark /tmp/proof-corpus
+      - uses: actions/download-artifact@v4
+        with:
+          name: continuous-assurance-comparison
+          run-id: 47427443843
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/proof-continuous
+      - uses: actions/download-artifact@v4
+        with:
+          name: heldout-source-retrieval
+          run-id: 47427959903
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/proof-retrieval
+      - uses: actions/download-artifact@v4
+        with:
+          name: authoritative-policy-version-evidence
+          run-id: 47428316668
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/proof-versions
+      - run: node scripts/verify-public-proof.mjs /tmp/proof-federal /tmp/proof-benchmark /tmp/proof-corpus /tmp/proof-continuous /tmp/proof-retrieval /tmp/proof-versions

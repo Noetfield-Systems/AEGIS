@@ -1,9 +1,9 @@
 {
   "schema": "aegis.public-technical-evidence.v1",
-  "version": "2026-12-04.1",
+  "version": "2026-12-04.2",
   "classification": "PUBLIC_TECHNICAL_EVIDENCE",
   "product": "AEGIS Decision Assurance",
-  "sourceCommit": "c568d28ac3d0111996ca623321fd5e7fb49bc5f2",
+  "sourceCommit": "ec40e4cb6e31a644000b1508c6fb1991688ea0eb",
   "privateEvidenceIncluded": false,
   "governmentApproval": false,
   "independentCertification": false,
@@ -198,6 +198,160 @@
       "liveVolumeRestore": "PASS",
       "ciRun": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47420854820",
       "publicRawProductionLogAvailable": false
+    },
+    {
+      "id": "multi-event-continuous-assurance",
+      "scope": "Actual public inventory metadata and change notice; controlled laboratory policies, model and output observations; matched output and audit requirements",
+      "systems": 412,
+      "controls": 3,
+      "snapshots": 10,
+      "auditRowsPerArm": 12360,
+      "outputHash": "sha256:eee861636579b9932724647a657652469883e905d107bbdfd6424ae44bc8a49a",
+      "arms": {
+        "aegis": {
+          "evaluationCalls": 420,
+          "recordsEvaluated": 844,
+          "reassessments": 2424,
+          "medianMs": 689.5408,
+          "medianCpuMs": 746.726,
+          "repetitions": 5
+        },
+        "full": {
+          "evaluationCalls": 4033,
+          "recordsEvaluated": 8101,
+          "reassessments": 12360,
+          "medianMs": 605.9257,
+          "medianCpuMs": 699.516,
+          "repetitions": 5
+        },
+        "incremental": {
+          "evaluationCalls": 420,
+          "recordsEvaluated": 844,
+          "reassessments": 2424,
+          "medianMs": 580.4465,
+          "medianCpuMs": 632.809,
+          "repetitions": 5
+        }
+      },
+      "missed": 0,
+      "unnecessary": 0,
+      "staleFindings": 0,
+      "unequal": 0,
+      "receiptHash": "sha256:b7f626c1ea94777141b5a3a99308e40dc58feeac4c16d9f9713c847f2d7d8b86",
+      "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47427443843",
+      "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47427443843/artifacts/15892825015",
+      "reproduce": "node scripts/continuous-assurance-benchmark.mjs ORIGINAL_CAPTURE OUTPUT",
+      "limitations": [
+        "Avoids 3613 evaluator invocations against full reassessment; matches incremental reference, does not beat it.",
+        "Slower measured elapsed and CPU time than both references. No measured human effort or dollar savings."
+      ]
+    },
+    {
+      "id": "heldout-source-retrieval",
+      "scope": "Source section retrieval across two bilingual official instruments; labels authored by implementation agent, frozen before execution, not independent",
+      "documents": 392,
+      "queries": 26,
+      "positive": 22,
+      "negative": 4,
+      "heldOutRelevantSections": 13,
+      "queryHash": "71682cd6ad1185518a656d4c34a87cf14dfd885977f6008687a148e682480774",
+      "methods": {
+        "keyword": {
+          "top1Correct": 11,
+          "precisionAt3": 0.2424242424242424,
+          "recallAt3": 0.6363636363636364,
+          "mrr": 0.5909090909090909,
+          "negativeAbstentions": 4,
+          "incorrectSourceAttribution": 1,
+          "medianQueryMs": 2.190625,
+          "reproducibility": 5
+        },
+        "bm25": {
+          "top1Correct": 13,
+          "precisionAt3": 0.303030303030303,
+          "recallAt3": 0.7386363636363636,
+          "mrr": 0.6893939393939393,
+          "negativeAbstentions": 3,
+          "incorrectSourceAttribution": 3,
+          "medianQueryMs": 2.152178,
+          "reproducibility": 5
+        },
+        "trigram": {
+          "top1Correct": 15,
+          "precisionAt3": 0.28787878787878785,
+          "recallAt3": 0.75,
+          "mrr": 0.7424242424242423,
+          "negativeAbstentions": 0,
+          "incorrectSourceAttribution": 3,
+          "medianQueryMs": 2.065386,
+          "reproducibility": 5
+        },
+        "hybrid": {
+          "top1Correct": 15,
+          "precisionAt3": 0.28787878787878785,
+          "recallAt3": 0.75,
+          "mrr": 0.7424242424242423,
+          "negativeAbstentions": 4,
+          "incorrectSourceAttribution": 2,
+          "medianQueryMs": 2.22784,
+          "reproducibility": 5
+        }
+      },
+      "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47427959903",
+      "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47427959903/artifacts/15892905358",
+      "reproduce": "python3 scripts/benchmark-heldout-source-retrieval.py ORIGINAL_CAPTURE FRENCH_CAPTURE CORPUS_JSON OUTPUT",
+      "limitations": [
+        "No pretrained semantic embedding baseline, independent labels, legal interpretation accuracy or direct comparability to the earlier 33-passage control-mapping benchmark."
+      ]
+    },
+    {
+      "id": "authoritative-version-comparison",
+      "scope": "Actual archived official pre-April-25-2023 version compared with preserved current June-24-2025 publication; same-ID textual changes, not adjudicated legal changes",
+      "archiveMarked": "2023-04-24",
+      "currentPublicationDate": "2025-06-24",
+      "versionPairs": 2,
+      "publicAiaContexts": 3,
+      "results": [
+        {
+          "locale": "en",
+          "oldClauses": 60,
+          "newClauses": 61,
+          "changed": 81,
+          "added": 21,
+          "modified": 40,
+          "absent": 20,
+          "proposed": 13,
+          "impactedContexts": 3,
+          "constructedActions": 9,
+          "sourceDigests": [
+            "sha256:b7ffc2e90a0d46323a47bdc18d36596d759a88fc6a019e01f1bc1efffaa24e4e",
+            "sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3"
+          ]
+        },
+        {
+          "locale": "fr",
+          "oldClauses": 60,
+          "newClauses": 61,
+          "changed": 81,
+          "added": 21,
+          "modified": 40,
+          "absent": 20,
+          "proposed": 13,
+          "impactedContexts": 3,
+          "constructedActions": 9,
+          "sourceDigests": [
+            "sha256:eb0e57e9e39f7d35a6416cc967ca7ceb10df7bfb1cae0ea6921eafe222206c0b",
+            "sha256:156a0108786cb31fab3f5f1789d4fad926c6e769d207ea1044c3ab9a4fa2b287"
+          ]
+        }
+      ],
+      "receiptHash": "sha256:8caf3f2b5a86237a5316567ecc6207561c6e03a9c387ba3c76981d6a27ccb084",
+      "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47428316668",
+      "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47428316668/artifacts/15892450873",
+      "limitations": [
+        "Clause renumbering is not resolved; not adjacent version chronology or a count of legal changes.",
+        "Actual published AIA metadata is context only. Review dependencies and lifecycle actions are constructed; no legal approval, actual departmental action or activated obligation."
+      ]
     }
   ],
   "limitations": [
@@ -205,6 +359,7 @@
     "Candidate policy mappings and translations require qualified human validation.",
     "All benchmark labels are internal controlled reference labels. No independent human productivity, competitor superiority or legal compliance claim.",
     "Named API identities are not human SSO. Actual production restore used isolated snapshot, not offsite disaster recovery.",
-    "Raw Actions artifacts may require GitHub access and expire; stable aggregate results and executable source are retained here."
+    "Raw Actions artifacts may require GitHub access and expire; stable aggregate results and executable source are retained here.",
+    "Multi-event and held-out retrieval evidence are bounded experiments; no superiority over matched incremental reference, independent labels or actual government operation."
   ]
 }

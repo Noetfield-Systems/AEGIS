@@ -65,6 +65,10 @@ try:
                 assert section.locator('a[href="/product-evidence.json"]').is_visible()
                 assert section.locator('a[href*="founding-design-partner"]').is_visible()
                 assert page.locator('#pilot a[href*="reliability-pilot"]').is_visible()
+                assert page.locator('#technical-proof a[href="/technical-evidence-v1.json"]').is_visible()
+                checkout=page.locator('#dossier-checkout')
+                assert checkout.is_visible()
+                assert checkout.get_attribute('href')=='https://buy.stripe.com/3cIeVebPq95W9Cy0UA1Nu0o'
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),"horizontal overflow"
                 page.screenshot(path=OUT/f"commercial-{lang}-{width}.png")
                 with page.expect_download(timeout=20000) as pending:
@@ -77,7 +81,7 @@ try:
                 assert hashlib.sha256(raw).hexdigest()==expected,"Downloaded report differs from public readback"
                 receipt["browser_journeys"].append({"locale":lang,"width":width,
                     "report_download_observed":True,"report_sha256":expected,"commercial_ctas_visible":True,
-                    "booking_submission_verified":False})
+                    "booking_submission_verified":False,"dossier_checkout_link_verified":True,"technical_proof_link_verified":True})
             page.goto(ORIGIN+"/tour",wait_until="domcontentloaded",timeout=20000)
             page.locator('#stat-findings').wait_for(state="visible",timeout=15000)
             if width<900:
