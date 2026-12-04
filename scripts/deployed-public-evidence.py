@@ -50,7 +50,7 @@ try:
                   "sha256":hashlib.sha256(raw).hexdigest()})
         browser=p.chromium.launch(headless=True)
         for width,height in [(1440,900),(390,844)]:
-            ctx=browser.new_context(viewport={"width":width,"height":height})
+            ctx=browser.new_context(viewport={"width":width,"height":height},accept_downloads=True)
             page=ctx.new_page()
             errors=[]
             page.on("pageerror",lambda e:errors.append(str(e)[:200]))
@@ -67,10 +67,16 @@ try:
                 assert page.locator('#pilot a[href*="reliability-pilot"]').is_visible()
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),"horizontal overflow"
                 page.screenshot(path=OUT/f"commercial-{lang}-{width}.png")
-                page.goto(ORIGIN+report.get_attribute("href"),wait_until="domcontentloaded",timeout=20000)
-                assert page.locator("body").inner_text().strip()
+                with page.expect_download(timeout=20000) as pending:
+                    report.click()
+                download=pending.value
+                assert download.failure() is None
+                assert download.suggested_filename==f"aegis-synthetic-workbench-{lang}.html"
+                raw=Path(download.path()).read_bytes()
+                expected=next(a["sha256"] for a in receipt["http_assets"] if a["id"]=="sample-report-"+lang)
+                assert hashlib.sha256(raw).hexdigest()==expected,"Downloaded report differs from public readback"
                 receipt["browser_journeys"].append({"locale":lang,"width":width,
-                    "report_navigation_observed":True,"commercial_ctas_visible":True,
+                    "report_download_observed":True,"report_sha256":expected,"commercial_ctas_visible":True,
                     "booking_submission_verified":False})
             page.goto(ORIGIN+"/tour",wait_until="domcontentloaded",timeout=20000)
             page.locator('#stat-findings').wait_for(state="visible",timeout=15000)
