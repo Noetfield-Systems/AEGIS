@@ -31,6 +31,7 @@ export function openPersistence(dir){
  }
  function authenticate(header){const m=/^Bearer (aegis_[A-Za-z0-9_-]{43})$/.exec(String(header??''));if(!m)return null;const p=db.prepare('SELECT id,tenant,role FROM principals WHERE token_hash=? AND revoked=0').get(hash(m[1]));return p?{userId:p.id,tenantId:p.tenant,role:p.role}:null}
  function revoke(userId){if(!validId(userId))fail('Invalid principal ID');return tx(()=>{const p=db.prepare('SELECT tenant FROM principals WHERE id=? AND revoked=0').get(userId);if(!p)return false;db.prepare('UPDATE principals SET revoked=1 WHERE id=?').run(userId);audit('local-admin',p.tenant,'revoke:'+userId);return true})}
+ function activeReviewer(userId,tenant){return Boolean(db.prepare("SELECT id FROM principals WHERE id=? AND tenant=? AND role='reviewer' AND revoked=0").get(userId,tenant))}
  function journal(p,empty){return read(p.tenantId,'journal')??empty()}
  function updateTenant(p,empty,operation,allowedRoles,action){
   return tx(()=>{const active=db.prepare('SELECT id,tenant,role FROM principals WHERE id=? AND revoked=0').get(p.userId);if(!active||active.tenant!==p.tenantId||active.role!==p.role||!allowedRoles.includes(active.role))fail('Principal not authorized');const x=operation(journal(p,empty));if(x.journal)put(p.tenantId,'journal',x.journal);audit(p.userId,p.tenantId,action);return x})
@@ -47,5 +48,5 @@ export function openPersistence(dir){
   }});
  }
  async function snapshot(destination){if(existsSync(destination))fail('Backup destination already exists');await backup(db,destination);chmodSync(destination,0o600);const copy=new DatabaseSync(destination,{readOnly:true});try{if(copy.prepare('PRAGMA integrity_check').get().integrity_check!=='ok')throw Error('Backup integrity check failed')}finally{copy.close()}return destination}
- return {filename,initialize,read,writeInternal,provision,authenticate,revoke,journal,updateTenant,cleanupQualification,snapshot,close:()=>db.close()};
+ return {filename,initialize,read,writeInternal,provision,authenticate,revoke,activeReviewer,journal,updateTenant,cleanupQualification,snapshot,close:()=>db.close()};
 }

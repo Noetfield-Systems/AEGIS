@@ -6,6 +6,9 @@ import {fileURLToPath} from 'node:url';
 import {randomUUID,timingSafeEqual} from 'node:crypto';
 import {createLoginGuard,createSessionRegistry,csvSafeCell} from './security/auth.mjs';
 import {openPersistence} from './security/persistence.mjs';
+import {proposeObligation,interpretationStatus} from './assurance/obligations.mjs';
+import {assuranceDimensions} from './assurance/confidence.mjs';
+import {appendInterpretationCase} from './assurance/review-journal.mjs';
 import {qualifyProduction} from './security/production-qualification.mjs';
 import {seed,evaluate,CRITERIA,GATES,SOURCE,NOTICE,DEADLINE,normalizeEntity,isReviewed} from './model.mjs';
 import {runNative} from './assurance/native.mjs';
@@ -178,6 +181,20 @@ const server=http.createServer(async(req,res)=>{
    const allowed=principal.role==='analyst';
    if(url.searchParams.has('tenant')||url.searchParams.has('tenantId'))return respond(res,400,{error:'Tenant is derived only from the credential.'});
    try{
+    if(url.pathname==='/api/tenant/interpretations'&&req.method==='POST'){
+     if(!allowed)return respond(res,403,{error:'Analyst role required.'});
+     const proposal=proposeObligation(await body(req));
+     const saved=persistence.updateTenant(principal,emptyReviewJournal,j=>appendInterpretationCase(j,proposal,new Date().toISOString()),['analyst'],'propose-obligation');
+     return respond(res,200,{proposal:saved.entry.proposal,created:saved.created});
+    }
+    if(url.pathname==='/api/tenant/interpretations'&&req.method==='GET'){
+     const journal=persistence.journal(principal,emptyReviewJournal);verifyReviewJournal(journal);
+     return respond(res,200,interpretationStatus(journal,url.searchParams.get('receipt'),userId=>persistence.activeReviewer(userId,principal.tenantId)));
+    }
+    if(url.pathname==='/api/tenant/assurance-dimensions'&&req.method==='POST'){
+     if(!allowed)return respond(res,403,{error:'Analyst role required.'});
+     return respond(res,200,assuranceDimensions(await body(req)));
+    }
     if(url.pathname==='/api/tenant/session'&&req.method==='GET')return respond(res,200,{principal,identityMode:'NAMED_SCOPED_API_KEY'});
     if(url.pathname==='/api/tenant/cases'&&req.method==='GET'){const journal=persistence.journal(principal,emptyReviewJournal);verifyReviewJournal(journal);return respond(res,200,{cases:journal.cases,events:journal.events});}
     if(url.pathname==='/api/tenant/run'&&req.method==='POST'){if(!allowed)return respond(res,403,{error:'Analyst role required.'});const input=await body(req);return respond(res,200,{evidenceCredited:false,result:runNative(input)});}
