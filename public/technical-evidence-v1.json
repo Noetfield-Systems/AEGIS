@@ -1,0 +1,210 @@
+{
+  "schema": "aegis.public-technical-evidence.v1",
+  "version": "2026-12-04.1",
+  "classification": "PUBLIC_TECHNICAL_EVIDENCE",
+  "product": "AEGIS Decision Assurance",
+  "sourceCommit": "c568d28ac3d0111996ca623321fd5e7fb49bc5f2",
+  "privateEvidenceIncluded": false,
+  "governmentApproval": false,
+  "independentCertification": false,
+  "claims": [
+    {
+      "id": "bilingual-corpus",
+      "scope": "Public federal document capture and same-section alignment; not adjudicated interpretation",
+      "englishSources": 8,
+      "frenchSources": 7,
+      "anchors": 22,
+      "alignedClausePairs": 11,
+      "receiptHash": "sha256:29501796b0a3500f2564cd3ef4d97248537ba66757105486d8867b8e7503fb00",
+      "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47417612200",
+      "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47417612200/artifacts/15883763247",
+      "reproduce": "node scripts/capture-french-governance.mjs CAPTURE_FR; python3 scripts/build-governance-corpus.py ORIGINAL_CAPTURE CAPTURE_FR OUTPUT"
+    },
+    {
+      "id": "frozen-federal-qualification",
+      "scope": "Actual public AIA context; constructed checks and historical records; frozen internal reference labels",
+      "frozenCaseHash": "sha256:5c947eae764c297415095c91e3200ce9fd1d9ac90663e08aa451c20793e5f52f",
+      "documents": [
+        {
+          "id": "TFWP",
+          "locale": "en",
+          "bytes": 11562,
+          "digest": "sha256:104e38c5ac8abe8142972f0d148797418c69f545ac42c45a70935ae6626ef1f6"
+        },
+        {
+          "id": "TFWP",
+          "locale": "fr",
+          "bytes": 13947,
+          "digest": "sha256:49aea061cfeb67a78fea7c97b29855fd6481bd75902f724cdafc919d6ff52533"
+        },
+        {
+          "id": "EI",
+          "locale": "en",
+          "bytes": 11196,
+          "digest": "sha256:adf59e80756ca05591b9e79df1a5e497158b7c2c1f5f702b3fc2a07dc4d28a9d"
+        },
+        {
+          "id": "STAFF",
+          "locale": "en",
+          "bytes": 76795,
+          "digest": "sha256:83c27f574c3275b670d6447a826e83509a6e3d699b0ee5de45f9dc6bdc98ee07"
+        }
+      ],
+      "passed": 12,
+      "total": 12,
+      "failed": 0,
+      "blocked": 0,
+      "repeatedIdentically": 12,
+      "cases": [
+        {
+          "id": "F01",
+          "finding": "MET",
+          "affected": true
+        },
+        {
+          "id": "F02",
+          "finding": "PARTIALLY_MET",
+          "affected": true
+        },
+        {
+          "id": "F03",
+          "finding": "NOT_MET",
+          "affected": true
+        },
+        {
+          "id": "F04",
+          "finding": "UNABLE_TO_DETERMINE",
+          "affected": true
+        },
+        {
+          "id": "F05",
+          "finding": "MET",
+          "affected": true
+        },
+        {
+          "id": "F06",
+          "finding": "NOT_APPLICABLE",
+          "affected": false
+        },
+        {
+          "id": "F07",
+          "finding": "UNABLE_TO_DETERMINE",
+          "affected": true
+        },
+        {
+          "id": "F08",
+          "finding": "UNABLE_TO_DETERMINE",
+          "affected": true
+        },
+        {
+          "id": "F09",
+          "finding": "UNABLE_TO_DETERMINE",
+          "affected": true
+        },
+        {
+          "id": "F10",
+          "finding": "UNABLE_TO_DETERMINE",
+          "affected": true
+        },
+        {
+          "id": "F11",
+          "finding": "NOT_APPLICABLE",
+          "affected": true
+        },
+        {
+          "id": "F12",
+          "finding": "MET",
+          "affected": false
+        }
+      ],
+      "receiptHash": "sha256:4407e68b00bc0c111dfec6c57b95bab336bc69f79378d2e7e10d85f4cfeb2e0c",
+      "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47420372587",
+      "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47420372587/artifacts/15886575869",
+      "reproduce": "node scripts/capture-agent03-aia.mjs SOURCES; node scripts/validate-agent03-federal.mjs SOURCES OUTPUT"
+    },
+    {
+      "id": "equivalent-output-q3b",
+      "scope": "Actual federal inventory metadata; hypothetical rule; matched machine workflow, not human timing or competitor test",
+      "rows": 412,
+      "matched": 412,
+      "tp": 80,
+      "tn": 332,
+      "fp": 0,
+      "fn": 0,
+      "engine": {
+        "validAuditRows": 412,
+        "reproducibilityRuns": 7,
+        "medianMs": 11.0728
+      },
+      "reference": {
+        "validAuditRows": 412,
+        "reproducibilityRuns": 7,
+        "medianMs": 3.733
+      },
+      "pairedMedianDifferenceMs": 7.0914,
+      "outputHash": "sha256:61f97c86ee3fdc6c9255455632c3788c1f4011fde959a70d69997c1a0190f6da",
+      "receiptHash": "sha256:7c9020cf8de1bb65b22785ec36dd9c0096c659ac7ee0c30bf5764b9dc3f15b6f",
+      "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47420954837",
+      "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47420954837/artifacts/15887107749",
+      "reproduce": "node scripts/equivalent-output-q3b.mjs ORIGINAL_CAPTURE OUTPUT"
+    },
+    {
+      "id": "source-aware-retrieval",
+      "scope": "Internal candidate labels; not independent legal ground truth; sparse lexical vectors",
+      "passages": 33,
+      "sourceAware": 28,
+      "keyword": 24,
+      "trigram": 20,
+      "sectionOnly": 11,
+      "repetitionsPerMethod": 5,
+      "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47417612200",
+      "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47417612200/artifacts/15883763247",
+      "reproduce": "python3 scripts/benchmark-governance-corpus.py CORPUS_JSON OUTPUT_JSON"
+    },
+    {
+      "id": "public-browser",
+      "scope": "Observed signed-out public routes, report downloads, mobile drawer; no booking submission",
+      "assets": 11,
+      "journeys": 6,
+      "widths": [
+        1440,
+        390
+      ],
+      "locales": [
+        "en",
+        "fr"
+      ],
+      "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47420119115",
+      "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47420119115/artifacts/15885707064"
+    },
+    {
+      "id": "runtime-authorization",
+      "scope": "Actual deployed process; temporary QA identities and synthetic input, no real customer data or human SSO",
+      "commit": "4f3b9a24cbc121ddac3977d9d97e6bf02edc68f6",
+      "runtimeChecks": 18,
+      "authorizationCases": 8,
+      "passedAuthorization": 8,
+      "httpStatuses": [
+        200,
+        403,
+        200,
+        403,
+        400,
+        200,
+        400,
+        401
+      ],
+      "unauthorizedOperationsAccepted": 0,
+      "liveVolumeRestore": "PASS",
+      "ciRun": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47420854820",
+      "publicRawProductionLogAvailable": false
+    }
+  ],
+  "limitations": [
+    "AIA documents establish public context only; not actual departmental decisions or model accuracy.",
+    "Candidate policy mappings and translations require qualified human validation.",
+    "All benchmark labels are internal controlled reference labels. No independent human productivity, competitor superiority or legal compliance claim.",
+    "Named API identities are not human SSO. Actual production restore used isolated snapshot, not offsite disaster recovery.",
+    "Raw Actions artifacts may require GitHub access and expire; stable aggregate results and executable source are retained here."
+  ]
+}

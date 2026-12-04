@@ -1,0 +1,35 @@
+name: Public technical proof artifact readback
+on:
+  pull_request:
+    paths: ['public/technical-evidence-v1.json','scripts/verify-public-proof.mjs','.github/workflows/public-proof-verification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: agent03-frozen-federal-validation
+          run-id: 47420372587
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/proof-federal
+      - uses: actions/download-artifact@v4
+        with:
+          name: federal-register-integrated-qualification
+          run-id: 47420954837
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/proof-benchmark
+      - uses: actions/download-artifact@v4
+        with:
+          name: canadian-governance-corpus-v1
+          run-id: 47417612200
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/proof-corpus
+      - run: node scripts/verify-public-proof.mjs /tmp/proof-federal /tmp/proof-benchmark /tmp/proof-corpus
