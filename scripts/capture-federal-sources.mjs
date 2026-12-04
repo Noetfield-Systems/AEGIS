@@ -11,6 +11,22 @@ export const SOURCES=Object.freeze([
  {id:'DADM_AMENDMENTS_2023',url:base+'policies-standards/policy-service-digital-announcements/amendments-directive-automated-decision-making.html',kind:'CHANGE_NOTICE'},
  {id:'GC_AI_REGISTER_MVP',url:'https://open.canada.ca/data/dataset/fcbc0200-79ba-4fa4-94a6-00e32facea6b/resource/369f6f34-148a-42ed-b581-8c164e941a89/download/gc-ai-register-mvp-registre-de-lia-du-gc-pmv-04-26.csv',kind:'REGISTER_CSV'}
 ]);
+// Open Canada's exact register resource may redirect to its Azure blob store.
+// Never allow arbitrary cloud hosts, unrelated blob paths, or direct blob inputs.
+const REGISTER_RESOURCE='369f6f34-148a-42ed-b581-8c164e941a89';
+const REGISTER_FILENAME='gc-ai-register-mvp-registre-de-lia-du-gc-pmv-04-26.csv';
+const REGISTER_BLOB_PATH='/opengovprod/resources/'+REGISTER_RESOURCE+'/'+REGISTER_FILENAME;
+function approvedRegisterRedirect(source,from,target){
+ const official=SOURCES.find(s=>s.id==='GC_AI_REGISTER_MVP');
+ return source.id===official.id&&source.kind===official.kind&&source.url===official.url&&
+  from.origin==='https://open.canada.ca'&&from.pathname.includes('/resource/'+REGISTER_RESOURCE+'/download/'+REGISTER_FILENAME)&&
+  target.origin==='https://opencanada.blob.core.windows.net'&&!target.username&&!target.password&&!target.hash&&
+  target.pathname===REGISTER_BLOB_PATH;
+}
+function publicFinalUrl(url){
+ // Azure SAS tokens are ephemeral credentials; never place them in logs or artifacts.
+ return url.hostname==='opencanada.blob.core.windows.net'?url.origin+url.pathname:url.href;
+}
 export const digest=bytes=>'sha256:'+createHash('sha256').update(bytes).digest('hex');
 function allowed(url){
  const u=new URL(url);
@@ -28,7 +44,10 @@ export async function captureSource(source,fetcher=fetch,{maxBytes=20*1024*1024,
    if(!next||i===5)throw Error('Invalid or excessive redirect');
    const target=new URL(next,url);
    // Preserve a diagnostic without logging credentials, query tokens or private paths.
-   try{url=allowed(target.href);}catch{throw Error('Non-government HTTPS destination: '+target.protocol+'//'+target.host);}
+   try{url=allowed(target.href);}catch{
+    if(approvedRegisterRedirect(source,url,target))url=target;
+    else throw Error('Non-government HTTPS destination: '+target.protocol+'//'+target.host);
+   }
    continue;
   }
   if(!response.ok)throw Error('HTTP '+response.status);
@@ -41,7 +60,7 @@ export async function captureSource(source,fetcher=fetch,{maxBytes=20*1024*1024,
   const bytes=Buffer.concat(chunks);
   // Avoid treating a successful HTML login/error page as a CSV inventory.
   if(source.kind==='REGISTER_CSV'&&(/text\/html/i.test(type)||/^\s*</.test(bytes.toString('utf8',0,100))))throw Error('Register response is not CSV');
-  return {bytes,record:{id:source.id,kind:source.kind,requestedUrl:source.url,finalUrl:url.href,contentType:type,byteLength:length,sourceDigest:digest(bytes),capturedAt:new Date().toISOString(),etag:response.headers.get('etag'),lastModified:response.headers.get('last-modified'),effectiveVersion:null,applicabilityReview:'PENDING',status:'CAPTURED_PUBLIC_BYTES'}};
+  return {bytes,record:{id:source.id,kind:source.kind,requestedUrl:source.url,finalUrl:publicFinalUrl(url),contentType:type,byteLength:length,sourceDigest:digest(bytes),capturedAt:new Date().toISOString(),etag:response.headers.get('etag'),lastModified:response.headers.get('last-modified'),effectiveVersion:null,applicabilityReview:'PENDING',status:'CAPTURED_PUBLIC_BYTES'}};
  }
  throw Error('Redirect limit');
 }
