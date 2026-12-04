@@ -69,7 +69,7 @@
       "id": "paid-pilot",
       "kind": "commercial",
       "path": "/commercial#pilot",
-      "claim": "Scoped paid pilot quote, not payment or contract"
+      "claim": "Fixed US$3,500 scoped Dossier with live Stripe checkout after accepted written scope; no payment or contract claimed"
     },
     {
       "id": "technical-evidence-v1",
@@ -84,7 +84,7 @@
   "live_browser_readback_claimed": false,
   "consumer_instruction": "Resolve against canonical_origin; observe exact signed-out content and relevant journey before outreach; verify current claims and recipient-specific relevance. No private case or ISC application data.",
   "proof_package": {
-    "version": "2026-12-04.1",
+    "version": "2026-12-04.2",
     "path": "/technical-evidence-v1.json",
     "classification": "PUBLIC_TECHNICAL_EVIDENCE"
   }
