@@ -1,0 +1,34 @@
+name: Public model reference benchmark
+on:
+  pull_request:
+    paths: ['scripts/public-model-benchmark.mjs', 'test/public-model-benchmark.test.mjs', '.github/workflows/public-model-reference.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test test/public-model-benchmark.test.mjs
+      - name: Capture licensed original public dataset
+        run: |
+          mkdir -p /tmp/aegis-public-model
+          curl -fsS --proto '=https' --max-time 30 --max-filesize 2000000 'https://archive.ics.uci.edu/ml/machine-learning-databases/00267/data_banknote_authentication.txt' -o /tmp/aegis-public-model/banknote.txt
+          sha256sum /tmp/aegis-public-model/banknote.txt
+      - name: Execute native model evaluation, robustness, calibration and historical replay twice
+        run: |
+          node scripts/public-model-benchmark.mjs /tmp/aegis-public-model/banknote.txt /tmp/aegis-public-model/benchmark-a.json
+          node scripts/public-model-benchmark.mjs /tmp/aegis-public-model/banknote.txt /tmp/aegis-public-model/benchmark-b.json
+          cmp /tmp/aegis-public-model/benchmark-a.json /tmp/aegis-public-model/benchmark-b.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-model-reference-evidence
+          path: /tmp/aegis-public-model/
+          retention-days: 30
+          if-no-files-found: warn

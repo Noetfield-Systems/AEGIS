@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {parseBanknote,evaluatePublicClassifier} from '../scripts/public-model-benchmark.mjs';
+test('reference dataset parser rejects malformed or nonbinary rows',()=>{assert.equal(parseBanknote(Buffer.from('1,2,3,4,1'))[0].label,1);assert.throws(()=>parseBanknote(Buffer.from('1,2,3,4,2')),/Invalid/);assert.throws(()=>parseBanknote(Buffer.from('1,,3,4,0')),/Malformed/);});
+test('public benchmark does not silently accept substitute dataset size',()=>assert.throws(()=>evaluatePublicClassifier(Buffer.from('1,2,3,4,1')),/Unexpected published/));
