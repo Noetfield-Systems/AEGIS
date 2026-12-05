@@ -1,0 +1,27 @@
+name: Q3b revision-selective reuse
+on:
+  pull_request:
+    paths:
+      - 'assurance/continuous-replay.mjs'
+      - 'fixtures/q3b-revision-reuse-frozen.json'
+      - 'scripts/compare-q3b-revision-reuse.mjs'
+      - '.github/workflows/q3b-revision-reuse.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/compare-q3b-revision-reuse.mjs /tmp/q3b-revision-reuse
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q3b-revision-reuse
+          path: /tmp/q3b-revision-reuse/
+          retention-days: 30
