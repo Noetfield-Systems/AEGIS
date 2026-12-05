@@ -2499,7 +2499,8 @@
         "Identical and single constructed text edits on preserved bilingual extracted clauses; not independent legal ground truth.",
         "No conclusion about actual historical semantic changes, extraction completeness or bilingual equivalence.",
         "The historical 81 candidate records remain textual same-ID records, not adjudicated changed obligations."
-      ]
+      ],
+      "scope": "Controlled identical and single-edit variants of preserved EN/FR clause captures; not independent semantic or legal accuracy."
     },
     {
       "id": "semantic-source-retrieval-comparison",
@@ -2582,7 +2583,8 @@
         "Semantic arm always returns candidates; consensus abstains unless exact top section agrees. Report coverage and wrong-source errors together; abstention is not a correct positive.",
         "Local pretrained model reads only already public captured text. Retrieval candidates are not legal interpretations or approved evidence. No production integration implied.",
         "Model truncates at 512 tokens; no claim of complete instrument coverage."
-      ]
+      ],
+      "scope": "392 captured public sections, 26 internally labelled frozen queries; local multilingual E5 baseline and conservative section consensus, exploratory."
     }
   ],
   "limitations": [
