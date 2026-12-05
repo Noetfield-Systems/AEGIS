@@ -103,3 +103,25 @@ test('benchmark studio is measured from the first-party policy compiler and rema
  assert.match(server,/impactExperimentFixture/);
  assert.doesNotMatch(html+client,/[\u0600-\u06ff]/);
 });
+
+
+test('workbench system impact uses the native affected and unaffected sets for every scenario',async()=>{
+ const {runInNewContext}=await import('node:vm');
+ const {scenarioLibrary}=await import('../fixtures/scenario-library.mjs');
+ const js=await readFile(new URL('../public/workbench.js',import.meta.url),'utf8');
+ const start=js.indexOf('function systemImpactLabel('),end=js.indexOf('function renderContext()',start);
+ assert.ok(start>=0&&end>start);
+ const classify=runInNewContext(js.slice(start,end)+'\nsystemImpactLabel');
+ for(const {fixture} of scenarioLibrary()){
+  const actual=runNative({mode:'integrated',input:fixture});
+  for(const system of fixture.replay.systems){
+   assert.equal(classify(system.id,null),'impactPending');
+   const expected=actual.affectedSystemIds.includes(system.id)?'impactAffected':actual.unaffectedSystemIds.includes(system.id)?'impactUnaffected':'impactPending';
+   assert.equal(classify(system.id,actual),expected);
+  }
+ }
+ assert.equal(classify('unlisted',{affectedSystemIds:[],unaffectedSystemIds:[]}),'impactPending');
+ assert.doesNotMatch(js,/s\.id===fixture\.replay\.systems\[0\]\.id/);
+ assert.match(js,/if\(fixture!==requestedFixture\)return;/);
+ assert.match(js,/renderContext\(\);renderEvaluation\(\);renderReview\(\);renderReport\(\)/);
+});
