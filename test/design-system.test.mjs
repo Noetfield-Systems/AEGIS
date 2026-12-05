@@ -6,7 +6,7 @@ const read=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
 test('real external MIT Tabler dependency is pinned and locally served without mutable CDN',async()=>{
  const p=JSON.parse(await read('package.json'));
  assert.equal(p.dependencies['@tabler/core'],'1.5.1');
- const server=await read('server.mjs');
+ const server=(await read('server.mjs'))+'\n'+(await read('app.mjs'));
  assert.match(server,/node_modules\/\@tabler\/core\/dist\/css\/tabler\.min\.css/);
  assert.match(server,/url\.pathname==='\/vendor\/tabler\.min\.css'/);
  const icons=await read('public/tabler-icons.svg');

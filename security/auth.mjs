@@ -24,8 +24,9 @@ export function csvSafeCell(input){
  const safe=unsafe?"'"+raw:raw;
  return '"'+safe.replaceAll('"','""')+'"';
 }
-export function createLoginGuard({secret,clock=Date.now,limit=8,windowMs=15*60_000}){
- const counts=new Map();
+export function createLoginGuard({secret,clock=Date.now,limit=8,windowMs=15*60_000,countStorage=null}){
+ const counts=new Map(countStorage?.load()??[]);
+ const persistCounts=()=>countStorage?.save([...counts]);
  const expire=24*3600_000;
  function clientCookie(secure=false){
   const id=randomUUID(),until=clock()+expire;
@@ -45,7 +46,7 @@ export function createLoginGuard({secret,clock=Date.now,limit=8,windowMs=15*60_0
  }
  function state(key){
   const entry=counts.get(key);if(!entry)return {count:0,until:clock()+windowMs};
-  if(clock()>=entry.until){counts.delete(key);return {count:0,until:clock()+windowMs}}
+  if(clock()>=entry.until){counts.delete(key);persistCounts();return {count:0,until:clock()+windowMs}}
   return entry;
  }
  function blocked(key){return state(key).count>=limit}
@@ -55,18 +56,21 @@ export function createLoginGuard({secret,clock=Date.now,limit=8,windowMs=15*60_0
    for(const [k,v] of counts)if(v.until<=clock())counts.delete(k);
    if(counts.size>5000)counts.delete(counts.keys().next().value);
   }
+  persistCounts();
  }
- function success(key){counts.delete(key)}
+ function success(key){counts.delete(key);persistCounts()}
  return {clientCookie,keyFor,blocked,failed,success};
 }
-export async function createSessionRegistry({dir,secret,adminPassword,clock=Date.now,ttlMs=12*3600_000}){
- const filename=path.join(dir,'aegis-auth-sessions.json');
+export async function createSessionRegistry({dir,secret,adminPassword,clock=Date.now,ttlMs=12*3600_000,storage=null}){
+ const filename=storage?null:path.join(dir,'aegis-auth-sessions.json');
+ const load=storage?()=>storage.load():async()=>JSON.parse(await readFile(filename,'utf8'));
+ const save=storage?value=>storage.save(value):async value=>{const tmp=filename+'.'+randomUUID()+'.tmp';await writeFile(tmp,JSON.stringify(value),{mode:0o600});await rename(tmp,filename)};
  // A change to either secret or admin credential invalidates all earlier sessions.
  const generation=hmac(secret,'aegis-auth-credentials-v2:'+adminPassword);
  let current={schema:2,generation,sessions:[]};
  let dirty=false;
  try{
-  const old=JSON.parse(await readFile(filename,'utf8'));
+  const old=await load();if(old===null)throw Object.assign(Error('No session registry'),{code:'ENOENT'});
   if(old?.schema!==2||!Array.isArray(old.sessions)||typeof old.generation!=='string')throw Error('invalid authentication registry');
   if(old.generation===generation){
    if(old.sessions.length>2500)throw Error('oversized authentication registry');
@@ -78,9 +82,7 @@ export async function createSessionRegistry({dir,secret,adminPassword,clock=Date
  const sessionMap=new Map(current.sessions.map(s=>[s.id,s.exp]));
  let queue=Promise.resolve();
  async function atomicSave(){
-  const tmp=filename+'.'+randomUUID()+'.tmp';
-  await writeFile(tmp,JSON.stringify({schema:2,generation,sessions:[...sessionMap].map(([id,exp])=>({id,exp}))}),{mode:0o600});
-  await rename(tmp,filename);
+  await save({schema:2,generation,sessions:[...sessionMap].map(([id,exp])=>({id,exp}))});
  }
  if(dirty)await atomicSave();
  function parse(header){
@@ -99,9 +101,7 @@ export async function createSessionRegistry({dir,secret,adminPassword,clock=Date
    const next=new Map(sessionMap);
    const output=callback(next);
    // Persist before making the new state authoritative to requests.
-   const tmp=filename+'.'+randomUUID()+'.tmp';
-   await writeFile(tmp,JSON.stringify({schema:2,generation,sessions:[...next].map(([id,exp])=>({id,exp}))}),{mode:0o600});
-   await rename(tmp,filename);
+   await save({schema:2,generation,sessions:[...next].map(([id,exp])=>({id,exp}))});
    sessionMap.clear();for(const [id,exp] of next)sessionMap.set(id,exp);
    return output;
   });
