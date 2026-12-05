@@ -16,12 +16,22 @@ function cellStateWithHash(system,control,asOf,inputHash){
  const review=system.reviewerAuthorized===true?'PENDING_HUMAN_REVIEW':'REVIEWER_REVOKED';
  return {systemId:system.id,controlId:control.id,control,inputHash,inputVersion:system.versions?.[control.kind],evidenceHash:contentHash(evidence??null),evidenceState,review};
 }
+// Event-level lineage complements the legacy per-row chain. Empty snapshots
+// still carry a receipt, and effective-date corrections are explicitly bound.
+// A digest is tamper-evident only when compared with a trusted retained anchor.
+export function sealContinuousEvent(snapshot,rows,previousEventHash,context={},sequence){
+ if(!validDate(snapshot.asOf))throw TypeError('Snapshot asOf must be a valid UTC calendar date');
+ const body={schema:'aegis.continuous-event.v1',sequence,event:snapshot.id,asOf:snapshot.asOf,policyVersion:snapshot.policyVersion,sourceDigest:context.sourceDigest,policyNoticeDigest:context.policyNoticeDigest,rowsHash:contentHash(rows),previousEventHash};
+ return {...body,receiptHash:contentHash(body)};
+}
 export function replayContinuous(snapshots,{sourceDigest,policyNoticeDigest}={}){
  const history=[],previous=new Map(),cache=new Map();let totalCalls=0,totalRows=0;
  const wrapped=Object.fromEntries(Object.entries(evaluators).map(([k,fn])=>[k,input=>{totalCalls++;totalRows+=inputRows(k,input);return fn(input)}]));
  for(const snapshot of snapshots){
+  if(!validDate(snapshot.asOf))throw TypeError('Snapshot asOf must be a valid UTC calendar date');
   const active=new Set();
-  const rows=[],dirty=[],callsBefore=totalCalls,prior=contentHash(history.at(-1)?.rows??[]);
+  const previousEvent=history.at(-1)?.eventReceipt;
+  const rows=[],dirty=[],callsBefore=totalCalls,prior=previousEvent?.rowsHash??contentHash([]);
   for(const s of snapshot.systems)for(const c of snapshot.controls){
    const prepared=prepareReplayInput(s.inputs?.[c.kind]);
    const state=cellStateWithHash(s,c,snapshot.asOf,prepared.inputHash),id=s.id+':'+c.id,cellId=JSON.stringify([s.id,c.id]),key=contentHash(state),old=previous.get(cellId);
@@ -39,7 +49,8 @@ export function replayContinuous(snapshots,{sourceDigest,policyNoticeDigest}={})
    rows.push({...row,receiptHash:contentHash(row)});
   }
   for(const id of previous.keys())if(!active.has(id))previous.delete(id);
-  history.push({event:snapshot.id,dirty,rows,evaluationCalls:totalCalls-callsBefore});
+  const eventReceipt=sealContinuousEvent(snapshot,rows,previousEvent?.receiptHash??null,{sourceDigest,policyNoticeDigest},history.length);
+  history.push({event:snapshot.id,dirty,rows,evaluationCalls:totalCalls-callsBefore,eventReceipt});
  }
  return {history,totalCalls,totalRows};
 }

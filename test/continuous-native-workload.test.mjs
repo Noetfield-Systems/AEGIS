@@ -17,6 +17,8 @@ test('native multi-workload replay: matched full and incremental audit equivalen
    if(name==='aegis'){
     const oracle=reference(ss,false);
     assert.deepEqual(r.history.map(x=>x.dirty),oracle.history.map(x=>x.dirty));
+    assert.deepEqual(r.history.map(x=>x.eventReceipt),oracle.history.map(x=>x.eventReceipt));
+    assert.deepEqual(r.history.map(x=>x.eventReceipt),reference(ss,true).history.map(x=>x.eventReceipt));
     assert.equal(r.history.at(-1).dirty.length,0);
     assert.ok(r.history[5].dirty.includes('lab-3:G'));
     assert.equal(r.history[3].rows.find(x=>x.systemId==='lab-1'&&x.controlId==='G').finding,'UNABLE_TO_DETERMINE');

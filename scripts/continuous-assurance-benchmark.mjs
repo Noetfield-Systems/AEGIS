@@ -1,5 +1,5 @@
 import {readFile,writeFile} from 'node:fs/promises';import {join} from 'node:path';import {performance} from 'node:perf_hooks';
-import {digest} from './capture-federal-sources.mjs';import {rowsFrom,prepare} from './qualify-federal-register.mjs';import {contentHash} from '../assurance/replay.mjs';import {replayContinuous} from '../assurance/continuous-replay.mjs';
+import {digest} from './capture-federal-sources.mjs';import {rowsFrom,prepare} from './qualify-federal-register.mjs';import {contentHash} from '../assurance/replay.mjs';import {replayContinuous,sealContinuousEvent} from '../assurance/continuous-replay.mjs';
 const clone=structuredClone;
 const [dir,out]=process.argv.slice(2);
 const manifest=JSON.parse(await readFile(join(dir,'manifest.json'),'utf8'));
@@ -28,7 +28,7 @@ const context={sourceDigest,policyNoticeDigest};
 // Same substantive output, source, scope, state, audit, receipt generation. Both incremental arms can reuse metrics.
 function reference(full){
  let totalCalls=0,totalRows=0;const history=[],priorCells=new Map();let memo=new Map();
- for(const s of snapshots){if(full)memo=new Map();const dirty=[],rows=[],beforeCalls=totalCalls,priorSnapshotHash=contentHash(history.at(-1)?.rows??[]);
+ for(const s of snapshots){if(full)memo=new Map();const dirty=[],rows=[],beforeCalls=totalCalls,priorSnapshotHash=history.at(-1)?.eventReceipt.rowsHash??contentHash([]);
   for(const sys of s.systems)for(const control of s.controls){
    const input=sys.inputs[control.kind],inputHash=contentHash(input),e=sys.evidence[control.id],id=sys.id+':'+control.id;
    let evidenceState='VALID';if(!e)evidenceState='MISSING';else if(e.status!=='VALID')evidenceState=e.status;else if(e.fixtureHash!==inputHash)evidenceState='INPUT_MISMATCH';else if(e.validUntil<s.asOf)evidenceState='EXPIRED';
@@ -56,7 +56,7 @@ function reference(full){
    }
    const row={...body,event:s.id,sourceDigest,policyNoticeDigest,policyVersion:s.policyVersion,priorSnapshotHash};rows.push({...row,receiptHash:contentHash(row)});
   }
-  history.push({event:s.id,dirty,rows,evaluationCalls:totalCalls-beforeCalls});
+  const eventReceipt=sealContinuousEvent(s,rows,history.at(-1)?.eventReceipt.receiptHash??null,context,history.length);history.push({event:s.id,dirty,rows,evaluationCalls:totalCalls-beforeCalls,eventReceipt});
  }
  return {history,totalCalls,totalRows};
 }
@@ -74,6 +74,7 @@ const full=results.full,oracle=results.incremental,events=snapshots.map((s,i)=>{
  return {id:s.id,cells:a.rows.length,expectedImpacts:expected.size,actualImpacts:actual.size,missed:[...expected].filter(x=>!actual.has(x)).length,unnecessary:[...actual].filter(x=>!expected.has(x)).length,staleFindings:stale,unequal,fullReassessments:f.dirty.length,engineCalls:a.evaluationCalls,fullCalls:f.evaluationCalls,referenceCalls:r.evaluationCalls};
 });
 const median=x=>[...x].sort((a,b)=>a-b)[Math.floor(x.length/2)];
+const eventHashes=Object.values(results).map(v=>contentHash(v.history.map(h=>h.eventReceipt)));if(new Set(eventHashes).size!==1)throw Error('Event receipt equivalence failed');
 const summary={schema:'aegis.continuous-assurance.experiment.v1',sourceDigest,policyNoticeDigest,systems:systems.length,controls:controls.length,events,arms:Object.fromEntries(Object.entries(results).map(([k,v])=>[k,{outputHash:v.outputHash,auditRows:v.audit,evaluationCalls:v.totalCalls,recordsEvaluated:v.totalRows,reassessments:v.history.reduce((n,e)=>n+e.dirty.length,0),medianMs:median(measurements.filter(x=>x.name===k).map(x=>x.ms)),medianCpuMs:median(measurements.filter(x=>x.name===k).map(x=>x.cpuMs)),repetitions:5}])),measurements,limitations:['Actual public register metadata and actual change-notice bytes; versioned controls and events are constructed, not verified old/new authoritative directive texts.','Model and output observations are constructed, not actual federal AI outputs.','Reference uses independently implemented scalar metrics and dependency field comparisons; not an independent human evaluation or competitor.','Both incremental arms reuse measurements; full arm reuses within each event only. CPU time and record evaluations are proxies, not dollar cost or analyst effort.','All outputs remain technical findings; no legal applicability or human approval.'],humanAnalystTimeMeasured:false,independentLabels:false};
 await writeFile(join(out,'continuous-assurance.json'),JSON.stringify({...summary,receiptHash:contentHash(summary)},null,2)+'\n');
 for(const [k,v] of Object.entries(results))await writeFile(join(out,k+'-continuous-rows.json'),JSON.stringify(v.history,null,2)+'\n');
