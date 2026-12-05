@@ -28,7 +28,7 @@ const context={sourceDigest,policyNoticeDigest};
 // Same substantive output, source, scope, state, audit, receipt generation. Both incremental arms can reuse metrics.
 function reference(full){
  let totalCalls=0,totalRows=0;const history=[],priorCells=new Map();let memo=new Map();
- for(const s of snapshots){if(full)memo=new Map();const dirty=[],rows=[],beforeCalls=totalCalls,priorSnapshotHash=contentHash(history.at(-1)?.rows??[]);
+ for(const s of snapshots){if(full)memo=new Map();const dirty=[],rows=[],beforeCalls=totalCalls,priorSnapshotHash=history.at(-1)?.eventReceipt.rowsHash??contentHash([]);
   for(const sys of s.systems)for(const control of s.controls){
    const input=sys.inputs[control.kind],inputHash=contentHash(input),e=sys.evidence[control.id],id=sys.id+':'+control.id;
    let evidenceState='VALID';if(!e)evidenceState='MISSING';else if(e.status!=='VALID')evidenceState=e.status;else if(e.fixtureHash!==inputHash)evidenceState='INPUT_MISMATCH';else if(e.validUntil<s.asOf)evidenceState='EXPIRED';
