@@ -24,8 +24,8 @@ export function sealContinuousEvent(snapshot,rows,previousEventHash,context={},s
  const body={schema:'aegis.continuous-event.v1',sequence,event:snapshot.id,asOf:snapshot.asOf,policyVersion:snapshot.policyVersion,sourceDigest:context.sourceDigest,policyNoticeDigest:context.policyNoticeDigest,rowsHash:contentHash(rows),previousEventHash};
  return {...body,receiptHash:contentHash(body)};
 }
-export function replayContinuous(snapshots,{sourceDigest,policyNoticeDigest}={}){
- const history=[],previous=new Map(),cache=new Map();let totalCalls=0,totalRows=0;
+function runContinuous(snapshots,{sourceDigest,policyNoticeDigest}={},seed={}){
+ const history=seed.history??[],previous=seed.previous??new Map(),cache=seed.cache??new Map();let totalCalls=0,totalRows=0;
  const wrapped=Object.fromEntries(Object.entries(evaluators).map(([k,fn])=>[k,input=>{totalCalls++;totalRows+=inputRows(k,input);return fn(input)}]));
  for(const snapshot of snapshots){
   if(!validDate(snapshot.asOf))throw TypeError('Snapshot asOf must be a valid UTC calendar date');
@@ -53,4 +53,39 @@ export function replayContinuous(snapshots,{sourceDigest,policyNoticeDigest}={})
   history.push({event:snapshot.id,dirty,rows,evaluationCalls:totalCalls-callsBefore,eventReceipt});
  }
  return {history,totalCalls,totalRows};
+}
+
+/** Original stateless replay contract remains unchanged. */
+export function replayContinuous(snapshots,context={}){
+ return runContinuous(snapshots,context);
+}
+/**
+ * Experimental revision-aware replay for trusted in-process full snapshots.
+ * Exact canonical prefix reuse plus immutable native metric memoization. The
+ * event receipts are unchanged; effective-date/identity/policy edits invalidate
+ * the affected suffix. Not a persisted checkpoint or a production recovery API.
+ */
+export function createRevisionReplay(context={}, {maxCachedEvaluations=4096}={}){
+ if(!Number.isInteger(maxCachedEvaluations)||maxCachedEvaluations<1)throw TypeError('Invalid cache bound');
+ const fixedContext=structuredClone(context);
+ let priorHashes=[],priorHistory=[],cache=new Map();
+ return {
+  replay(snapshots){
+   const owned=structuredClone(snapshots),hashes=owned.map(s=>contentHash(s));
+   let prefix=0;
+   while(prefix<hashes.length&&prefix<priorHashes.length&&hashes[prefix]===priorHashes[prefix])prefix++;
+   const previous=new Map();
+   for(const row of priorHistory[prefix-1]?.rows??[]){
+    const {event,sourceDigest,policyNoticeDigest,policyVersion,priorSnapshotHash,receiptHash,...body}=row;
+    const {finding,measurement,action,...state}=body;
+    previous.set(JSON.stringify([state.systemId,state.controlId]),{key:contentHash(state),body});
+   }
+   const history=priorHistory.slice(0,prefix);
+   const result=runContinuous(owned.slice(prefix),fixedContext,{history,previous,cache});
+   priorHashes=hashes;priorHistory=result.history;
+   if(cache.size>maxCachedEvaluations)cache=new Map();
+   return {history:structuredClone(result.history),reusedEvents:prefix,evaluatorCallsThisRevision:result.totalCalls,recordsThisRevision:result.totalRows,reassessmentsThisRevision:result.history.slice(prefix).reduce((n,h)=>n+h.dirty.length,0)};
+  },
+  reset(){priorHashes=[];priorHistory=[];cache=new Map();}
+ };
 }

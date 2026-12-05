@@ -1,0 +1,34 @@
+{
+  "schema": "aegis.revision-reuse-frozen.v1",
+  "baseline": "312bd9163aae4741501192911c4669302c9296c3",
+  "systemCounts": [
+    16,
+    64
+  ],
+  "events": 18,
+  "replicates": 5,
+  "controls": [
+    {
+      "id": "accuracy",
+      "kind": "classifier",
+      "threshold": 0.75
+    },
+    {
+      "id": "coverage",
+      "kind": "classifier",
+      "threshold": 1
+    }
+  ],
+  "modelRows": 128,
+  "revisionIndices": [
+    17,
+    15,
+    10,
+    0,
+    17,
+    null
+  ],
+  "initialExpected": "All predictions equal labels; both controls MET. Each correction toggles first system's first 64 predictions at specified event; 0.5 accuracy makes both NOT_MET; other systems and events remain MET. Last null is exact repeated timeline. All evidence hashes refreshed. Each revision must exactly reproduce full canonical event/row receipts.",
+  "primary": "Compare actual work and latency over a stream of revised complete timelines; current AEGIS replay, new native longest-unchanged-prefix/cross-revision metric reuse, independent strong dependency-aware reference with equivalent prefix and immutable-metric reuse. No production persistence claim; retained caller results cannot mutate internal state.",
+  "success": "A candidate significant improvement must retain exact receipts and all labels and materially outperform the equally optimized reference, not just the current AEGIS baseline. Retain adverse results."
+}
