@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedOn": "2026-12-04",
+  "updatedOn": "2026-12-05",
   "challenge": "EN578-24ISC4/100",
   "source": "https://www.ised-isde.canada.ca/site/innovative-solutions-canada/en/artificial-intelligence-ai-decision-making-process-visibility-traceability-and-compliance-governance",
   "deadline": "2026-12-08T14:00:00-05:00",
@@ -27,7 +27,8 @@
         "test/officer-evidence-pack.test.mjs — traceability only, synthetic; no independent E1–E6 sign-off",
         "test/policy-mapping.test.mjs — SHA-256 manifest/candidate control reference integrity; not legal review",
         "PR67/71/72: source-linked institutional workflow, actual archived/current Directive, four public register contexts, historical reassessment and active/planned queue",
-        "PR62/68/70: continuous multi-event audit-equivalent workload qualification"
+        "PR62/68/70: continuous multi-event audit-equivalent workload qualification",
+        "PR80: same-tenant 16-stage source-linked scenario, 81 candidate changed clauses, one changed technical control, four constructed affected systems, two historical reexecutions and two active/planned pending; legal status undetermined"
       ],
       "status": "PARTIAL_REPRESENTATIVE_SIMULATION",
       "missingEvidence": [
@@ -51,7 +52,8 @@
         "test/interop.test.mjs — three synthetic cross-format schema normalization tests and invalid-input/PII-minimization negatives",
         "test/server.integration.test.mjs — three-format authenticated API exchange contract; no live external connector claimed",
         "PR72: authorized GitHub REST metadata, PROV-O export/reconstruction",
-        "PR73: scikit-learn / ONNX Runtime actual 45 held-out outputs, authenticated native evaluation, revocation and separate-process readback"
+        "PR73: scikit-learn / ONNX Runtime actual 45 held-out outputs, authenticated native evaluation, revocation and separate-process readback",
+        "PR78/80: actual frozen ONNX/scikit-learn output identity binding, seven model/cohort lifecycle events, native same-tenant replay and restart readback; no sovereign provider claim"
       ],
       "status": "PARTIAL_ACTUAL_OPERATIONAL_AND_MODEL_EXCHANGE",
       "missingEvidence": [
@@ -74,7 +76,9 @@
         "test/security-remediation.test.mjs — lockout, proxy-scoped clients, session lifecycle and CSV security",
         "test/officer-evidence-pack.test.mjs — traceability only, synthetic; no independent E1–E6 sign-off",
         "Production 18/18 and named authorization 8/8; cross-tenant denial, revocation, SQLite snapshot/restore",
-        "PR71: named tenant journal and restart recovery"
+        "PR71: named tenant journal and restart recovery",
+        "PR75: delegated journal export, legal hold, unexpired deletion denial and separate isolated SQLite expiry deletion; not backup/log erasure",
+        "PR81–83: portable persistence, bounded export and exact hash readback engineering; private cutover and Canadian residency unverified"
       ],
       "status": "PARTIAL_TENANT_ISOLATION_AND_RESTORE",
       "missingEvidence": [
@@ -102,7 +106,8 @@
         "test/officer-evidence-pack.test.mjs — traceability only, synthetic; no independent E1–E6 sign-off",
         "test/policy-mapping.test.mjs — 6 proposed section IDs and negative forged expert-approval controls",
         "PR53/54/57: actual captured federal sources, source-aware retrieval, five-state frozen 12/12 controlled cases",
-        "PR69/72: bilingual candidate corroboration 8, abstention 14; source-bound named technical interpretation"
+        "PR69/72: bilingual candidate corroboration 8, abstention 14; source-bound named technical interpretation",
+        "PR75/80: five captured instrument authority cases, two simulated technical approvals and three contextual abstentions; all legal applicability undetermined"
       ],
       "status": "PARTIAL_SOURCE_BOUND_FIVE_STATE",
       "missingEvidence": [
@@ -125,7 +130,8 @@
         "test/governed-lifecycle.test.mjs",
         "test/workbench.test.mjs — EN/FR report, injection safeguards and private six-stage UI contract",
         "test/officer-evidence-pack.test.mjs — traceability only, synthetic; no independent E1–E6 sign-off",
-        "PR67/71: named simulated reviewer, source-linked authorization/revocation, remediation failure/escalation/reassignment/reassessment/closure, bilingual reconstruction after restart"
+        "PR67/71: named simulated reviewer, source-linked authorization/revocation, remediation failure/escalation/reassignment/reassessment/closure, bilingual reconstruction after restart",
+        "PR80: governed source-linked remediation and external model reassessment in the same simulated tenant, with post-restart readback"
       ],
       "status": "PARTIAL_NAMED_AUTHORIZED_SIMULATED_REVIEW",
       "missingEvidence": [
@@ -151,7 +157,8 @@
         "test/server.integration.test.mjs — authenticated report recomputation and E6 pipeline",
         "test/officer-evidence-pack.test.mjs — traceability only, synthetic; no independent E1–E6 sign-off",
         "PR73: 45 actual model outputs, accuracy .60 and Brier .197859; NOT_MET and revoked UNABLE_TO_DETERMINE",
-        "PR70: 216 observations, 72/72 full wins, 9/72 incremental wins; no condition-median incremental superiority"
+        "PR70: 216 observations, 72/72 full wins, 9/72 incremental wins; no condition-median incremental superiority",
+        "PR78/80: actual frozen original/replacement model and derived cohort metrics, stale/revoked evidence fail-closed, same-tenant native reassessment and deterministic reconstruction; not independent population accuracy"
       ],
       "status": "PARTIAL_NATIVE_MODEL_DATA_OUTPUT_EVALUATION",
       "missingEvidence": [
@@ -168,12 +175,13 @@
       "CI runner",
       "synthetic integrated native fixture",
       "Railway service health",
-      "Original official Directive HTML bytes captured and CI SHA256 verified (source provenance only, not representative TRL validation)"
+      "Original official Directive HTML bytes captured and CI SHA256 verified (source provenance only, not representative TRL validation)",
+      "PR80 exact-head simulated institutional qualification, artifact 15907285449; receipt explicitly trl6Established=false",
+      "PR83 exact-main verification run 47478912423; public manifest and technical evidence match source"
     ],
     "missing": [
       "Representative integrated environment",
       "Named independent technical evaluator",
-      "Dated original data/measurement log",
       "Context-specific baseline"
     ]
   },
@@ -240,5 +248,5 @@
       "https://ised-isde.canada.ca/site/ised/en/canadian-artificial-intelligence-safety-institute/what-information-should-ai-evaluators-share"
     ]
   },
-  "qualificationBasis": "Current engineering evidence through PR74; no independent government acceptance or score"
+  "qualificationBasis": "Engineering evidence through PR83; PR80 16-stage integrated simulated qualification (trl6Established=false); PR83 exact-main public manifest/evidence match, 175+4 tests, 12 HTTP assets and six browser journeys. Full-scope TRL5 engineering self-assessment in existing dossier, not independent certification or government score. Public receipt does not verify deployed commit, private cutover or actual booking."
 }
