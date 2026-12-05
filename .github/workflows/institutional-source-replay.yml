@@ -28,7 +28,19 @@ jobs:
           run-id: 47428316668
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: /tmp/versions
-      - run: node scripts/institutional-source-replay.mjs /tmp/original /tmp/versions /tmp/institutional
+      - uses: actions/download-artifact@v4
+        with:
+          name: mainstream-ml-exchange
+          run-id: 47438570447
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/prior-model
+      - uses: actions/download-artifact@v4
+        with:
+          name: actual-model-identity-refresh
+          run-id: 47452974791
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/model-refresh
+      - run: node scripts/institutional-source-replay.mjs /tmp/original /tmp/versions /tmp/institutional /tmp/prior-model /tmp/model-refresh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-artifact@v4
