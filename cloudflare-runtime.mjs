@@ -78,12 +78,17 @@ export class AegisRuntime extends DurableObject{
     const input=await request.text();
     if(Buffer.byteLength(input,'utf8')>20000000)return new Response('Snapshot too large for single transfer',{status:413});
     const storage=this.ctx.storage,db=sqliteDriver(storage);
-    const receipt=await this.ctx.blockConcurrencyWhile(async()=>{
-     if(this.ready)throw Error('Destination initialized');
-     createPersistence(db,fn=>storage.transactionSync(fn));
-     return importLogical(db,fn=>storage.transactionSync(fn),JSON.parse(input),expected,{expectedDestinationHash});
+    const outcome=await this.ctx.blockConcurrencyWhile(async()=>{
+     // A rejected callback resets the object; expected validation/CAS failures
+     // are returned instead, after the synchronous transaction has rolled back.
+     if(this.ready)return {status:409};
+     try{
+      createPersistence(db,fn=>storage.transactionSync(fn));
+      return {status:200,receipt:importLogical(db,fn=>storage.transactionSync(fn),JSON.parse(input),expected,{expectedDestinationHash})};
+     }catch{return {status:400}}
     });
-    return Response.json(receipt,{headers:{'Cache-Control':'no-store'}});
+    if(outcome.status!==200)return new Response('Snapshot rejected',{status:outcome.status,headers:{'Cache-Control':'no-store'}});
+    return Response.json(outcome.receipt,{headers:{'Cache-Control':'no-store'}});
    }catch{return new Response('Snapshot rejected',{status:400,headers:{'Cache-Control':'no-store'}})}
   }
   if(maintenance)return new Response('Private runtime migration in progress',{status:503,headers:{'Cache-Control':'no-store','Retry-After':'60'}});

@@ -25,7 +25,7 @@ const readAsset=(name,encoding)=>readFile(path.join(root,name==='vendor/tabler.m
 const sourceFrozen=process.env.AEGIS_MIGRATION_SOURCE_FREEZE==='1';
 if(sourceFrozen&&(!persistence.read('internal','state')||!persistence.read('internal','journal')))throw Error('Cannot freeze an uninitialized source');
 const handler=sourceFrozen?null:createAegisHandler({admin,key,persistence,authSessions,legacyState,legacyJournal,trustedReviewerKeys,readAsset});
-const migration=createMigrationExport({persistence});
+const migration=createMigrationExport({persistence,sourceFrozen});
 const server=http.createServer(async(req,res)=>{
  if(await migration(req,res))return;
  if(sourceFrozen){
