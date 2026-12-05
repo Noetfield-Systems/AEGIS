@@ -11,12 +11,14 @@ import {randomBytes} from 'node:crypto';
 import net from 'node:net';
 import {digest} from './capture-federal-sources.mjs';
 import {contentHash} from '../assurance/replay.mjs';
+import {replayContinuous} from '../assurance/continuous-replay.mjs';
 import {proposeObligation} from '../assurance/obligations.mjs';
 import {registerRoleFixture,registerDigest} from '../fixtures/register-role-qualification.mjs';
 import {captureGitHubEvidence,assessOperationalChange,exportOperationalProv} from '../assurance/github-operational-evidence.mjs';
 import {verifyReviewJournal} from '../assurance/review-journal.mjs';
 import {rowsFrom,prepare} from './qualify-federal-register.mjs';
-const [original,versions,out]=process.argv.slice(2);
+const [original,versions,out,priorModelDir,modelRefreshDir]=process.argv.slice(2);
+assert.equal(Boolean(priorModelDir),Boolean(modelRefreshDir),'Both frozen model artifact paths are required together');
 await mkdir(out,{recursive:true});
 const json=async p=>JSON.parse(await readFile(p,'utf8'));
 const captured=await json(join(original,'manifest.json'));
@@ -87,9 +89,59 @@ try{
  await remed(reviewer,'CLOSE',{},400);steps.push('accountable-remediation-failure-escalation-refresh-native-reassessment-and-closure');
  const remediationBefore=await (await tenant('remediations',viewer)).json();assert.equal(remediationBefore.events.length,6);assert.equal((await (await tenant('remediations',other)).json()).events.length,0);
  const closureReports={};for(const lang of ['en','fr']){const html=await (await tenant('report-detail',viewer,{input:fixture,lang})).text();assert(html.includes(closed.eventHash));closureReports[lang]=contentHash(html);await writeFile(join(out,'closed-report-'+lang+'.html'),html)}
+ // Methodological integration: reuse actual PR73/78 inference bytes without retraining.
+ // Exercise them under the SAME tenant and process as the source-linked remediation,
+ // rather than inferring institutional integration from separate successful experiments.
+ let modelIntegration=null,modelQueries=[],modelReference;
+ if(modelRefreshDir){
+  modelReference=await json(join(modelRefreshDir,'identity-refresh.json'));
+  const modelReceiptHash=verifyResult(modelReference);
+  assert.equal(modelReceiptHash,'sha256:3b5948a6a047e81bee4ca670daffc150cc1ff714748ac64fbacacef728e891e7');
+  assert.equal(modelReference.externalSourceAttested,false);assert.equal(modelReference.sovereignHostingVerified,false);
+  const snapshots=modelReference.snapshots;
+  assert.deepEqual(snapshots.map(s=>s.id),['original','model-replaced-stale','model-refresh','cohort-changed-stale','cohort-refresh','revoked','restored']);
+  const oldIdentity=snapshots[0].systems[0].inputs.classifier.externalIdentity;
+  const changedIdentity=snapshots[2].systems[0].inputs.classifier.externalIdentity;
+  const cohortIdentity=snapshots[4].systems[0].inputs.classifier.externalIdentity;
+  for(const [identity,dir,files] of [
+   [oldIdentity,priorModelDir,['model.onnx','dataset.json','heldout-input.json','runtime-output.json']],
+   [changedIdentity,modelRefreshDir,['replacement.onnx',null,null,'replacement-output.json']],
+   [cohortIdentity,modelRefreshDir,['replacement.onnx','cohort.json','cohort-input.json','cohort-output.json']]
+  ]){
+   for(const [i,key] of ['modelHash','datasetHash','evaluationInputHash','actualOutputHash'].entries())
+    if(files[i])assert.equal(digest(await readFile(join(dir,files[i]))),identity[key]);
+  }
+  assert.equal(changedIdentity.datasetHash,oldIdentity.datasetHash);assert.equal(changedIdentity.evaluationInputHash,oldIdentity.evaluationInputHash);
+  const control=snapshots[0].controls[0];
+  const continuous=replayContinuous(snapshots,{sourceDigest:contentHash({scope:'simulated technical control only',control}),policyNoticeDigest:contentHash({scope:'simulated qualification event sequence',version:'simulated-v1'})});
+  assert.deepEqual(JSON.parse(JSON.stringify(continuous)),modelReference.result);
+  const rows=continuous.history.map(h=>h.rows[0]);
+  assert.deepEqual(rows.map(r=>r.finding),['NOT_MET','UNABLE_TO_DETERMINE','NOT_MET','UNABLE_TO_DETERMINE','NOT_MET','UNABLE_TO_DETERMINE','NOT_MET']);
+  for(const i of [1,3,5])assert.equal(continuous.history[i].evaluationCalls,0);
+  modelQueries=snapshots.map(s=>{
+   const f=s.systems[0].inputs.classifier,e=s.systems[0].evidence[control.id],id=s.id;
+   return {mode:'golden-replay',input:{scenarioId:id,before:{version:'lab-v1',controls:[{...control,threshold:.8}]},after:{version:'lab-v2',controls:[control]},systems:[{id:'external-model',controlIds:[control.id],inputs:{classifier:f},evidence:{[control.id]:e}}],assessments:[{id:'record-'+id,systemId:'external-model',status:'completed',policyVersion:'lab-v1',inputHashes:{classifier:contentHash(f)},findings:{[control.id]:'UNABLE_TO_DETERMINE'}}]}};
+  });
+  await tenant('run',null,modelQueries[0],401);
+  for(const [i,q] of modelQueries.entries()){
+   const observed=(await (await tenant('run',analyst,q)).json()).result;
+   assert.deepEqual(observed,modelReference.tenantReplayResults[i]);
+  }
+  modelIntegration={modelReceiptHash,sourceLinkedCaseReceipt:resultHash,closureEventHash:closed.eventHash,events:rows.map((r,i)=>({id:snapshots[i].id,finding:r.finding,evidenceState:r.evidenceState,evaluationCalls:continuous.history[i].evaluationCalls})),externalSourceAttested:false,sovereignHostingVerified:false,scope:'Frozen actual non-federal inference bytes, same simulated institutional tenant; no new model execution or independent organizational attestation'};
+  steps.push('same-tenant-frozen-external-model-identity-native-reassessment');
+ }
  await stop('SIGKILL');await start();assert.deepEqual(await (await tenant('remediations',viewer)).json(),remediationBefore);
  for(const lang of ['en','fr'])assert.equal(contentHash(await (await tenant('report-detail',viewer,{input:fixture,lang})).text()),closureReports[lang]);
  steps.push('remediation-closure-journal-and-bilingual-restart-readback');
+ if(modelIntegration){
+  for(const i of [1,6])assert.deepEqual((await (await tenant('run',analyst,modelQueries[i])).json()).result,modelReference.tenantReplayResults[i]);
+  modelIntegration.restartReassessmentReadback=true;
+  const integrated={...modelIntegration,receiptHash:contentHash(modelIntegration)};
+  await writeFile(join(out,'institutional-model-integration.json'),JSON.stringify(integrated,null,2)+'\n');
+  assert.equal(verifyResult(await json(join(out,'institutional-model-integration.json'))),integrated.receiptHash);
+  steps.push('same-tenant-external-model-reassessment-after-restart');
+ }
+
  await writeFile(join(out,'remediation-receipt.json'),JSON.stringify({target,events:remediationBefore.events,closureReports,fixture:refreshed,legalApplicability:'UNDETERMINED',simulated:true},null,2)+'\n');
  await tenant('reviews',reviewer,{...approval,decision:'REVOKE'});await tenant('cases',analyst,{input:fixture},400);steps.push('revoked-interpretation-denies-reassessment');
  // Real external operational evidence: existing GitHub API adapter, read-only current-repository scope.
@@ -144,6 +196,6 @@ try{
  const coverage={schema:'aegis.five-instrument-retention-qualification.v1',instrumentResults,retention:{policyRevision:updatedRetention.revision,exportHash:exportResult.journalHash,legalHoldDenied:true,unexpiredDeletionDenied:true,unauthorizedExportDenied:true,actualExpiredDeletion:'separate-isolated-SQLite-unit-test',backupErasureVerified:false,residencyVerified:false},limitations:['Two normative candidate approvals; AIA guidance and strategy/ethics navigation references abstain. No complete operative text or independent expert labels for all five instruments.','Retention is delegated whole-journal expiry, explicit execution only; no backup/log erasure or Canadian residency claim.']};
  await writeFile(join(out,'five-instrument-retention.json'),JSON.stringify({...coverage,receiptHash:contentHash(coverage)},null,2)+'\n');
  console.log('AEGIS_INSTRUMENT_RETENTION '+JSON.stringify({...coverage,receiptHash:contentHash(coverage)}));
- const result={schema:'aegis.institutional-source-replay.v1',externalOperationalReceipt:opHash,sourceDigests:[pair.before.sourceDigest,pair.after.sourceDigest,registerDigest],section:selected.c.section,candidate,proposalHash,resultHash,reportHashes,steps,technicalSummary:saved.result.summary,limitations:['Simulated departmental roles and hypothetical metadata threshold; not legally approved or actual departmental model evaluation.','Accountable simulated remediation assignment, failed resolution, escalation, evidence refresh and closure exercised; actual GitHub operational metadata read via existing adapter, but no external sovereign AI model integration or refreshed source attestation.','Captured current/archive comparison is not complete semantic or effective-date adjudication.'],trl6Established:false};
+ const result={schema:'aegis.institutional-source-replay.v1',externalOperationalReceipt:opHash,externalModelIntegrationReceipt:modelIntegration?contentHash(modelIntegration):null,sourceDigests:[pair.before.sourceDigest,pair.after.sourceDigest,registerDigest],section:selected.c.section,candidate,proposalHash,resultHash,reportHashes,steps,technicalSummary:saved.result.summary,limitations:['Simulated departmental roles and hypothetical metadata threshold; not legally approved or actual departmental model evaluation.','Accountable simulated remediation assignment, failed resolution, escalation, evidence refresh and closure exercised; actual GitHub operational metadata read via existing adapter, but no external sovereign AI model integration or refreshed source attestation.','Captured current/archive comparison is not complete semantic or effective-date adjudication.'],trl6Established:false};
  await writeFile(join(out,'institutional-receipt.json'),JSON.stringify({...result,receiptHash:contentHash(result)},null,2)+'\n');console.log('AEGIS_INSTITUTIONAL_RECEIPT '+JSON.stringify(result));
 }finally{await stop();await rm(dir,{recursive:true,force:true})}
