@@ -29,3 +29,12 @@ test('export disabled by default; exact path; no unauthenticated data; replay de
  r=response();await handler({url:'/__migration/export',method:'POST',headers:{authorization:token()}},r);assert.equal(r.status,200);assert.equal(calls,1);assert.match(r.headers['Cache-Control'],/no-store/);
  r=response();await handler({url:'/__migration/export',method:'POST',headers:{authorization:token()}},r);assert.equal(r.status,401);assert.equal(calls,1);
 });
+
+ test('authenticated snapshot reports the explicitly configured source fence',async()=>{
+ const persistence={exportPortable(){return {schema:'test',receiptHash:'sha256:fixture'}}};
+ for(const writeFenced of [false,true]){
+  const handler=createMigrationExport({persistence,config:cfg,authorize:async()=> 'test-proof',writeFenced});
+  const r=response();await handler({url:'/__migration/export',method:'POST',headers:{}},r);
+  assert.equal(r.status,200);assert.equal(r.headers['X-AEGIS-Source-Write-Fence'],writeFenced?'active':'inactive');
+ }
+});
