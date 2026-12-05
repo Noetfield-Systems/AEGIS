@@ -77,8 +77,12 @@ export class AegisRuntime extends DurableObject{
     const storage=this.ctx.storage,db=sqliteDriver(storage);
     const receipt=await this.ctx.blockConcurrencyWhile(async()=>{
      if(this.ready)throw Error('Destination initialized');
+     const replaceHash=this.env.EXPECTED_BASE_SNAPSHOT_HASH||null;
+     // A migrated target may be refreshed only before it has ever initialized
+     // its real auth/runtime. A restart must not erase this protection.
+     if(replaceHash!==null&&db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='edge_auth'").get())throw Error('Destination previously initialized');
      createPersistence(db,fn=>storage.transactionSync(fn));
-     return importLogical(db,fn=>storage.transactionSync(fn),JSON.parse(input),expected);
+     return importLogical(db,fn=>storage.transactionSync(fn),JSON.parse(input),expected,{replaceHash});
     });
     return Response.json(receipt,{headers:{'Cache-Control':'no-store'}});
    }catch{return new Response('Snapshot rejected',{status:400,headers:{'Cache-Control':'no-store'}})}
