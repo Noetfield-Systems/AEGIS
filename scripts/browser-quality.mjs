@@ -380,6 +380,40 @@ try{
  assert(await evaluate('document.querySelector("#mcp-endpoint").textContent.endsWith("/mcp")'),'Agent connect route missing');
  await screenshot('10-flagship-mobile.png');
  console.log('AEGIS_FLAGSHIP_ISC_BROWSER_PASS root, real graph, 13 ISC views, mobile drawer and theme');
+ // Named customer workspace: provision scoped test identities on this isolated server.
+ const tenantAdmin=await fetch(base+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password})});
+ const tenantCookie=tenantAdmin.headers.get('set-cookie').split(';')[0];
+ const issue=async(userId,role)=>{const res=await fetch(base+'/api/admin/principals',{method:'POST',headers:{Cookie:tenantCookie,'Content-Type':'application/json'},body:JSON.stringify({userId,tenantId:'browser-tenant',role})});assert(res.status===201,'Named provisioning failed');return (await res.json()).token};
+ const analystKey=await issue('browser-named-analyst','analyst'),reviewerKey=await issue('browser-named-reviewer','reviewer');
+ const {integratedFixture}=await import('../fixtures/integrated.mjs');
+ await evaluate('localStorage.setItem("aegis_workbench_language","en")');
+ await navigate('/workbench/tenant');
+ assert(await evaluate('document.querySelector("#tenant-workspace").hidden'),'Anonymous tenant workspace exposed');
+ const signIn=async key=>{await evaluate('document.querySelector("#tenant-key").value='+JSON.stringify(key)+';document.querySelector("#tenant-login").requestSubmit()');await wait(async()=>await evaluate('!document.querySelector("#tenant-workspace").hidden && !document.querySelector("#tenant-refresh").disabled'),'Tenant login failed')};
+ await signIn(analystKey);
+ assert(await evaluate('document.querySelector("#tenant-cases").options.length===1'),'New tenant unexpectedly has cases');
+ await evaluate('document.querySelector("#tenant-input").value='+JSON.stringify(JSON.stringify(integratedFixture()))+';document.querySelector("#tenant-record").click()');
+ await wait(async()=>await evaluate('document.querySelector("#tenant-cases").options.length===2 && !document.querySelector("#tenant-record").disabled'),'Named case not persisted');
+ const receipt=await evaluate('document.querySelector("#tenant-cases").value');
+ await evaluate('document.querySelector("#tenant-signout").click()');
+ await signIn(reviewerKey);
+ await evaluate('document.querySelector("#tenant-cases").value='+JSON.stringify(receipt)+';document.querySelector("#tenant-cases").dispatchEvent(new Event("change"));document.querySelector("#tenant-open").click()');
+ await wait(async()=>await evaluate('document.querySelector("#tenant-detail").textContent.includes("receiptHash") && !document.querySelector("#tenant-open").disabled'),'Historical reconstruction unavailable');
+ await evaluate('document.querySelector("#tenant-reason").value="Browser qualification of named case";document.querySelector("#tenant-review").click()');
+ await wait(async()=>await evaluate('document.querySelector("#tenant-detail").textContent.includes("Browser qualification of named case") && !document.querySelector("#tenant-review").disabled'),'Named reviewer event not persisted');
+ for(const width of [320,390,768,1024,1440]){
+  await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<900});
+  await sleep(100);
+  assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+3'),'Tenant workspace overflow '+width);
+  await screenshot('11-tenant-workbench-'+width+'.png');
+ }
+ await evaluate('document.querySelector("#tenant-locale").click()');
+ assert(await evaluate('document.documentElement.lang==="fr-CA"'),'Tenant French locale failed');
+ await evaluate('window.AegisTheme.set("light")');
+ await screenshot('11-tenant-workbench-fr-light.png');
+ await evaluate('window.AegisTheme.set("system");document.querySelector("#tenant-signout").click()');
+ assert(await evaluate('document.querySelector("#tenant-workspace").hidden && !document.querySelector("#tenant-detail").textContent'),'Signout retained private display');
+ console.log('AEGIS_NAMED_TENANT_BROWSER_PASS isolated analyst, stored case, reviewer, reconstruction, five viewport sizes, locale and theme');
  console.log('CHROMIUM_QA_PASS EN/FR legacy login, private auth, native evidence, interactive lineage, 390px mobile and public tour');
  console.log('Browser evidence screenshots saved to '+screenshots);
 }finally{

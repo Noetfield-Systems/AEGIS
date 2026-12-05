@@ -70,7 +70,7 @@ const publicDemoEnvelope=Object.freeze({
   reassessmentQueue:publicDemonstration.reassessmentQueue,
   summary:publicDemonstration.summary,receiptHash:publicDemonstration.receiptHash}
 });
-const files={'/technical-evidence-v1.json':'technical-evidence-v1.json','/product-evidence.json':'product-evidence.json','/privacy':'privacy.html','/privacy/fr':'privacy-fr.html','/terms':'terms.html','/terms/fr':'terms-fr.html','/trust':'trust.html','/trust/fr':'trust-fr.html','/developers':'developers.html','/developers/fr':'developers-fr.html','/openapi.json':'openapi.json','/robots.txt':'robots.txt','/sitemap.xml':'sitemap.xml','/.well-known/security.txt':'security.txt','/commercial':'commercial.html','/commercial/fr':'commercial-fr.html','/commercial.css':'commercial.css','/commercial.js':'commercial.js','/theme.js':'theme.js','/workbench-system.css':'workbench-system.css','/tour-system.css':'tour-system.css','/login-system.css':'login-system.css','/isc-system.css':'isc-system.css','/tabler-icons.svg':'tabler-icons.svg','/':'commercial.html','/login':'index.html','/index.html':'index.html','/app.js':'app.js','/style.css':'style.css','/premium.css':'premium.css','/locale.js':'locale.js','/aegis-emblem.svg':'aegis-emblem.svg','/ottawa-silhouette.svg':'ottawa-silhouette.svg','/tour':'tour.html','/tour.html':'tour.html','/tour.css':'tour.css','/tour.js':'tour.js','/workbench':'workbench.html','/workbench.html':'workbench.html','/workbench.css':'workbench.css','/workbench.js':'workbench.js'};
+const files={'/technical-evidence-v1.json':'technical-evidence-v1.json','/product-evidence.json':'product-evidence.json','/privacy':'privacy.html','/privacy/fr':'privacy-fr.html','/terms':'terms.html','/terms/fr':'terms-fr.html','/trust':'trust.html','/trust/fr':'trust-fr.html','/developers':'developers.html','/developers/fr':'developers-fr.html','/openapi.json':'openapi.json','/robots.txt':'robots.txt','/sitemap.xml':'sitemap.xml','/.well-known/security.txt':'security.txt','/commercial':'commercial.html','/commercial/fr':'commercial-fr.html','/commercial.css':'commercial.css','/commercial.js':'commercial.js','/theme.js':'theme.js','/workbench-system.css':'workbench-system.css','/tour-system.css':'tour-system.css','/login-system.css':'login-system.css','/isc-system.css':'isc-system.css','/tabler-icons.svg':'tabler-icons.svg','/':'commercial.html','/login':'index.html','/index.html':'index.html','/app.js':'app.js','/style.css':'style.css','/premium.css':'premium.css','/locale.js':'locale.js','/aegis-emblem.svg':'aegis-emblem.svg','/ottawa-silhouette.svg':'ottawa-silhouette.svg','/tour':'tour.html','/tour.html':'tour.html','/tour.css':'tour.css','/tour.js':'tour.js','/workbench':'workbench.html','/workbench.html':'workbench.html','/workbench.css':'workbench.css','/workbench.js':'workbench.js','/workbench/tenant':'tenant-workbench.html','/tenant-workbench.js':'tenant-workbench.js','/tenant-workbench.css':'tenant-workbench.css'};
 const types={'.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.xml':'application/xml; charset=utf-8','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml'};
 return async(req,res)=>{
  res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Frame-Options','DENY');res.setHeader('Cache-Control','no-store');
@@ -178,6 +178,16 @@ return async(req,res)=>{
     }
     if(url.pathname==='/api/tenant/session'&&req.method==='GET')return respond(res,200,{principal,identityMode:'NAMED_SCOPED_API_KEY'});
     if(url.pathname==='/api/tenant/cases'&&req.method==='GET'){const journal=persistence.journal(principal,emptyReviewJournal);verifyReviewJournal(journal);return respond(res,200,{cases:journal.cases,events:journal.events});}
+    if(url.pathname==='/api/tenant/case-detail'&&req.method==='GET'){
+     const journal=persistence.journal(principal,emptyReviewJournal);verifyReviewJournal(journal);
+     const entry=journal.cases.find(c=>c.receiptHash===url.searchParams.get('receipt'));
+     if(!entry)return respond(res,404,{error:'Case not found.'});
+     const events=journal.events.filter(e=>e.caseReceiptHash===entry.receiptHash);
+     if(!entry.retainedInput)return respond(res,200,{case:entry,events,reconstructed:false});
+     const result=runNative({mode:'integrated',input:entry.retainedInput});
+     if(result.receiptHash!==entry.receiptHash||result.sourceHash!==entry.sourceHash)return respond(res,409,{error:'Historical engine receipt differs; original case remains unchanged.'});
+     return respond(res,200,{case:entry,events,result,reconstructed:true});
+    }
     if(url.pathname==='/api/tenant/run'&&req.method==='POST'){if(!allowed)return respond(res,403,{error:'Analyst role required.'});const input=await body(req);return respond(res,200,{evidenceCredited:false,result:runNative(input)});}
     if(url.pathname==='/api/tenant/cases'&&req.method==='POST'){if(!allowed)return respond(res,403,{error:'Analyst role required.'});const p=await body(req);const result=runNative({mode:'integrated',input:p.input});const saved=persistence.updateTenant(principal,emptyReviewJournal,j=>{
       const linked=p.input.interpretationReceipt;
@@ -190,7 +200,9 @@ return async(req,res)=>{
        if(!clause||!policy.mappings.length||policy.mappings.some(m=>m.clauseId!==clause.id||!status.proposal.candidateControlIds.includes(m.id)))throw TypeError('Interpretation clause and candidate control mismatch');
        // Technical approval is not a legal determination or approval of caller-selected metric thresholds.
       }
-      return appendCase(j,result,new Date().toISOString(),linked,linked===undefined?undefined:remediationTargets(result,p.input));
+      const recorded=appendCase(j,result,new Date().toISOString(),linked,linked===undefined?undefined:remediationTargets(result,p.input),p.retainInput===true?p.input:undefined);
+      if(p.retainInput===true&&Buffer.byteLength(JSON.stringify(recorded.journal),'utf8')>1600000)throw TypeError('Tenant journal capacity reached; use the existing authorized retention workflow.');
+      return recorded;
      },['analyst'],'record-case');return respond(res,200,{created:saved.created,case:saved.entry,result,evidenceCredited:false});}
     if(url.pathname==='/api/tenant/remediations'&&req.method==='GET'){
      const journal=persistence.journal(principal,emptyReviewJournal);verifyReviewJournal(journal);
@@ -205,8 +217,11 @@ return async(req,res)=>{
     if(url.pathname==='/api/tenant/report-detail'&&req.method==='POST'){
      const payload=await body(req),lang=payload.lang??'en';
      if(!['en','fr'].includes(lang))throw TypeError('Only en and fr are available');
-     const result=runNative({mode:'integrated',input:payload.input});
      const journal=persistence.journal(principal,emptyReviewJournal);verifyReviewJournal(journal);
+     const retained=payload.receipt===undefined?null:journal.cases.find(c=>c.receiptHash===payload.receipt);
+     if(payload.receipt!==undefined&&(!retained?.retainedInput||payload.input!==undefined))throw TypeError('Recorded case with retained input required');
+     const result=runNative({mode:'integrated',input:retained?retained.retainedInput:payload.input});
+     if(retained&&result.receiptHash!==retained.receiptHash)throw TypeError('Historical engine receipt differs; original case remains unchanged.');
      const entry=journal.cases.find(c=>c.receiptHash===result.receiptHash);
      if(!entry)throw TypeError('Recorded tenant case required');
      const review=journal.events.filter(e=>e.caseReceiptHash===result.receiptHash&&e.scope!=='TECHNICAL_REMEDIATION').at(-1)??null;
