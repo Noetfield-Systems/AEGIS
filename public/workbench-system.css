@@ -290,3 +290,7 @@ html,body{scroll-behavior:auto}
 
 /* Tabler reserves .ribbon for an absolutely positioned decoration. The action bar is a normal flow component. */
 .evaluation-action-bar{position:static;inset:auto;transform:none;max-width:100%;width:auto}
+
+/* The existing Tabler rail becomes a modal only at the mobile breakpoint. */
+#mobile-menu-close{align-self:flex-end;min-width:44px;min-height:44px}
+#mobile-menu-close[hidden]{display:none!important}
