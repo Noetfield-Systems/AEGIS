@@ -6,18 +6,28 @@ import {mkdtemp,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {randomBytes} from 'node:crypto';
+import {DatabaseSync} from 'node:sqlite';
+import {openPersistence} from '../security/persistence.mjs';
+import {exportLogical} from '../security/portable-snapshot.mjs';
+import {seed} from '../model.mjs';
+import {emptyReviewJournal} from '../assurance/review-journal.mjs';
 const wrangler=process.argv[2],dir=await mkdtemp(join(tmpdir(),'aegis-edge-'));
 const password=randomBytes(24).toString('hex'),key=randomBytes(32).toString('hex'),base='http://127.0.0.1:38189';
+const sourceDir=await mkdtemp(join(tmpdir(),'aegis-source-'));
+const source=openPersistence(sourceDir);source.initialize(seed(),emptyReviewJournal());const prior=source.provision({userId:'migrated-analyst',tenantId:'migrated-lab',role:'analyst'});source.close();
+const db=new DatabaseSync(join(sourceDir,'aegis.sqlite'),{readOnly:true});const snapshot=exportLogical(db);db.close();const migrationSecret=randomBytes(32).toString('hex');
 let child;
 async function start(){
- child=spawn(wrangler,['dev','--local','--config','wrangler.private.json','--ip','127.0.0.1','--port','38189','--persist-to',dir,'--var','ADMIN_PASSWORD:'+password,'--var','SESSION_SECRET:'+key],{stdio:'inherit',env:{...process.env,CI:'true',WRANGLER_SEND_METRICS:'false'}});
- for(let i=0;i<120;i++){try{const r=await fetch(base+'/api/health');if(r.ok)return}catch{}if(child.exitCode!==null)throw Error('workerd stopped');await new Promise(r=>setTimeout(r,500))}
+ child=spawn(wrangler,['dev','--local','--config','wrangler.private.json','--ip','127.0.0.1','--port','38189','--persist-to',dir,'--var','ADMIN_PASSWORD:'+password,'--var','SESSION_SECRET:'+key,'--var','MIGRATION_SECRET:'+migrationSecret,'--var','EXPECTED_SNAPSHOT_HASH:'+snapshot.receiptHash],{stdio:'inherit',env:{...process.env,CI:'true',WRANGLER_SEND_METRICS:'false'}});
+ for(let i=0;i<120;i++){try{const r=await fetch(base+'/__migration/import');if(r.status===401||r.status===409)return}catch{}if(child.exitCode!==null)throw Error('workerd stopped');await new Promise(r=>setTimeout(r,500))}
  throw Error('workerd not ready');
 }
 async function stop(){if(child&&child.exitCode===null&&child.signalCode===null){const end=once(child,'exit');child.kill('SIGTERM');await end}child=null}
 async function request(path,{body,headers={},expected=200}={}){const res=await fetch(base+path,{method:body===undefined?'GET':'POST',headers:{'Content-Type':'application/json',...headers},...(body===undefined?{}:{body:JSON.stringify(body)})});assert.equal(res.status,expected,path+' '+await res.clone().text());return res}
 try{
  await start();
+ const imported=await(await request('/__migration/import',{headers:{Authorization:'Bearer '+migrationSecret},body:snapshot})).json();assert.equal(imported.receiptHash,snapshot.receiptHash);
+ await request('/api/tenant/cases',{headers:{Authorization:'Bearer '+prior.token}});
  await request('/api/state',{expected:401});
  const demo=await(await request('/api/public/demo')).json();assert.equal(demo.synthetic,true);assert.equal(demo.evidenceCredited,false);
  await request('/login');
@@ -34,4 +44,4 @@ try{
  await request('/api/auth/logout',{headers,body:{}});
  await request('/api/state',{headers,expected:401});
  console.log('AEGIS_WORKER_NATIVE_PASS persisted operator session, named principal, evidence state, revocation, logout, public fixture and private denial');
-}finally{await stop();await rm(dir,{recursive:true,force:true})}
+}finally{await stop();await rm(dir,{recursive:true,force:true});await rm(sourceDir,{recursive:true,force:true})}
