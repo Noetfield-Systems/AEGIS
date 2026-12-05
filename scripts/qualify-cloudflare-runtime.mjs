@@ -26,6 +26,7 @@ async function stop(){if(child&&child.exitCode===null&&child.signalCode===null){
 async function request(path,{body,headers={},expected=200}={}){const res=await fetch(base+path,{method:body===undefined?'GET':'POST',headers:{'Content-Type':'application/json',...headers},...(body===undefined?{}:{body:JSON.stringify(body)})});assert.equal(res.status,expected,path+' '+await res.clone().text());return res}
 try{
  await start();
+ await request('/api/state',{expected:503});
  const imported=await(await request('/__migration/import',{headers:{Authorization:'Bearer '+migrationSecret},body:snapshot})).json();assert.equal(imported.receiptHash,snapshot.receiptHash);
  await request('/api/tenant/cases',{headers:{Authorization:'Bearer '+prior.token}});
  await request('/api/state',{expected:401});
