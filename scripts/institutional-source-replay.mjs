@@ -114,7 +114,25 @@ try{
   assert.equal(changedIdentity.datasetHash,oldIdentity.datasetHash);assert.equal(changedIdentity.evaluationInputHash,oldIdentity.evaluationInputHash);
   const control=snapshots[0].controls[0];
   const continuous=replayContinuous(snapshots,{sourceDigest:contentHash({scope:'simulated technical control only',control}),policyNoticeDigest:contentHash({scope:'simulated qualification event sequence',version:'simulated-v1'})});
-  assert.deepEqual(JSON.parse(JSON.stringify(continuous)),modelReference.result);
+  // PR90 added event-level receipts to the current engine. The immutable prior
+  // artifact predates them: preserve exact comparison of every original field,
+  // and verify the added chain against the original rows and snapshot metadata.
+  const {history,...totals}=continuous;
+  assert.deepEqual(JSON.parse(JSON.stringify({...totals,history:history.map(({eventReceipt,...entry})=>entry)})),modelReference.result);
+  let priorEventHash=null;
+  for(const [i,{eventReceipt,rows}] of history.entries()){
+   assert.equal(verifyResult(eventReceipt),eventReceipt.receiptHash);
+   assert.equal(eventReceipt.schema,'aegis.continuous-event.v1');
+   assert.equal(eventReceipt.sequence,i);
+   assert.equal(eventReceipt.event,snapshots[i].id);
+   assert.equal(eventReceipt.asOf,snapshots[i].asOf);
+   assert.equal(eventReceipt.policyVersion,snapshots[i].policyVersion);
+   assert.equal(eventReceipt.rowsHash,contentHash(rows));
+   assert.equal(eventReceipt.previousEventHash,priorEventHash);
+   assert.equal(eventReceipt.sourceDigest,rows[0].sourceDigest);
+   assert.equal(eventReceipt.policyNoticeDigest,rows[0].policyNoticeDigest);
+   priorEventHash=eventReceipt.receiptHash;
+  }
   const rows=continuous.history.map(h=>h.rows[0]);
   assert.deepEqual(rows.map(r=>r.finding),['NOT_MET','UNABLE_TO_DETERMINE','NOT_MET','UNABLE_TO_DETERMINE','NOT_MET','UNABLE_TO_DETERMINE','NOT_MET']);
   for(const i of [1,3,5])assert.equal(continuous.history[i].evaluationCalls,0);
