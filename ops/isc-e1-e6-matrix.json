@@ -78,7 +78,8 @@
         "Production 18/18 and named authorization 8/8; cross-tenant denial, revocation, SQLite snapshot/restore",
         "PR71: named tenant journal and restart recovery",
         "PR75: delegated journal export, legal hold, unexpired deletion denial and separate isolated SQLite expiry deletion; not backup/log erasure",
-        "PR81–83: portable persistence, bounded export and exact hash readback engineering; private cutover and Canadian residency unverified"
+        "PR81–83: portable persistence, bounded export and exact hash readback engineering; private cutover and Canadian residency unverified",
+        "PR88: conditional exact-hash final replacement, source freeze and transactional rollback tested in local workerd/SQLite including restart and migrated principal access; public/private target release passed Founder OS run 47568277187, but destination remains unrouted and final production cutover/residency are not proven."
       ],
       "status": "PARTIAL_TENANT_ISOLATION_AND_RESTORE",
       "missingEvidence": [
@@ -107,7 +108,8 @@
         "test/policy-mapping.test.mjs — 6 proposed section IDs and negative forged expert-approval controls",
         "PR53/54/57: actual captured federal sources, source-aware retrieval, five-state frozen 12/12 controlled cases",
         "PR69/72: bilingual candidate corroboration 8, abstention 14; source-bound named technical interpretation",
-        "PR75/80: five captured instrument authority cases, two simulated technical approvals and three contextual abstentions; all legal applicability undetermined"
+        "PR75/80: five captured instrument authority cases, two simulated technical approvals and three contextual abstentions; all legal applicability undetermined",
+        "PR90 merged adb7fff339c4cdc5c3ec6c712f6c4056644b2a7a; exact-main run 47568387700 passed. Event-level hash chain binds effective date and empty snapshots; matched references emit equivalent envelopes. Integrity correction, not comparative superiority."
       ],
       "status": "PARTIAL_SOURCE_BOUND_FIVE_STATE",
       "missingEvidence": [
@@ -131,7 +133,8 @@
         "test/workbench.test.mjs — EN/FR report, injection safeguards and private six-stage UI contract",
         "test/officer-evidence-pack.test.mjs — traceability only, synthetic; no independent E1–E6 sign-off",
         "PR67/71: named simulated reviewer, source-linked authorization/revocation, remediation failure/escalation/reassignment/reassessment/closure, bilingual reconstruction after restart",
-        "PR80: governed source-linked remediation and external model reassessment in the same simulated tenant, with post-restart readback"
+        "PR80: governed source-linked remediation and external model reassessment in the same simulated tenant, with post-restart readback",
+        "PR86/87 fix actual native impact classification and stale assessment/case/review/report/history responses; main run 47567733322 and public signed-out release 47568277187 passed. Private named institutional browser workflow still unverified."
       ],
       "status": "PARTIAL_NAMED_AUTHORIZED_SIMULATED_REVIEW",
       "missingEvidence": [
@@ -158,7 +161,8 @@
         "test/officer-evidence-pack.test.mjs — traceability only, synthetic; no independent E1–E6 sign-off",
         "PR73: 45 actual model outputs, accuracy .60 and Brier .197859; NOT_MET and revoked UNABLE_TO_DETERMINE",
         "PR70: 216 observations, 72/72 full wins, 9/72 incremental wins; no condition-median incremental superiority",
-        "PR78/80: actual frozen original/replacement model and derived cohort metrics, stale/revoked evidence fail-closed, same-tenant native reassessment and deterministic reconstruction; not independent population accuracy"
+        "PR78/80: actual frozen original/replacement model and derived cohort metrics, stale/revoked evidence fail-closed, same-tenant native reassessment and deterministic reconstruction; not independent population accuracy",
+        "PR92 run 47568237148 job 145824831749: 7 archived actual-model events + 19 authored perturbations; AEGIS 26/26, conventional checksum/status/expiry/authorization 17/26 (9 false accepts), matched dependency-aware 26/26, zero false rejects all arms; deterministic reconstruction and historical receipt chain verified. No independent labels, general quality accuracy, timing parity or superiority over matched reference."
       ],
       "status": "PARTIAL_NATIVE_MODEL_DATA_OUTPUT_EVALUATION",
       "missingEvidence": [
@@ -177,7 +181,8 @@
       "Railway service health",
       "Original official Directive HTML bytes captured and CI SHA256 verified (source provenance only, not representative TRL validation)",
       "PR80 exact-head simulated institutional qualification, artifact 15907285449; receipt explicitly trl6Established=false",
-      "PR83 exact-main verification run 47478912423; public manifest and technical evidence match source"
+      "PR83 exact-main verification run 47478912423; public manifest and technical evidence match source",
+      "PR88 local workerd final replacement qualification; PR90 event integrity and PR92 bounded freshness comparison; PR93 exact-main run 47568580579 passed. These do not establish full TRL6."
     ],
     "missing": [
       "Representative integrated environment",
@@ -193,7 +198,7 @@
       "IBM watsonx.governance",
       "Microsoft Purview/Foundry"
     ],
-    "nextAction": "Blind independent expert labels and matched manual/competitor trial with original federal policy versions, appropriate confidence intervals and a named scientific evaluator",
+    "nextAction": "Matched full lifecycle comparison with equivalent output/receipt/recovery requirements against a credible dependency-aware baseline; independent task labels and frozen practitioner trial when actual participants are available. PR92 measured parity with matched dependency-aware reference, not superiority.",
     "syntheticBenchmarkImplemented": true,
     "syntheticBenchmarkExternalEvidence": false
   },
@@ -248,5 +253,5 @@
       "https://ised-isde.canada.ca/site/ised/en/canadian-artificial-intelligence-safety-institute/what-information-should-ai-evaluators-share"
     ]
   },
-  "qualificationBasis": "Engineering evidence through PR83; PR80 16-stage integrated simulated qualification (trl6Established=false); PR83 exact-main public manifest/evidence match, 175+4 tests, 12 HTTP assets and six browser journeys. Full-scope TRL5 engineering self-assessment in existing dossier, not independent certification or government score. Public receipt does not verify deployed commit, private cutover or actual booking."
+  "qualificationBasis": "Evidence through PR93, exact-main run 47568580579 successful. PR80 16-stage simulated qualification (trl6Established=false); PR88 local final migration qualification and Founder OS public release 47568277187 successful; PR90 event lineage integrity and PR92 26-case freshness comparison (26/26 native and dependency-aware, 17/26 conventional). Full-scope TRL5 engineering self-assessment in existing dossier, not independent certification or government score. No private production cutover, Canadian residency, human study or actual customer journey established."
 }
