@@ -51,3 +51,20 @@ test('private workspace remains available on a separate login page',async()=>{
  const loginHtml=await source('index.html');
  assert.match(loginHtml,/<html lang="en-CA" dir="ltr">/);
 });
+
+test('no-JS public evidence summary agrees with actual native scenario and preserves maturity boundaries',async()=>{
+ const html=await source('tour.html'),js=await source('tour.js');
+ const {runNative}=await import('../assurance/native.mjs');
+ const {integratedFixture}=await import('../fixtures/integrated.mjs');
+ const {summary}=runNative({mode:'integrated',input:integratedFixture()});
+ const fallback=html.match(/<noscript>([\s\S]*?)<\/noscript>/g).find(x=>x.includes('static-evidence-summary'));
+ assert.ok(fallback);
+ for(const k of ['changedClauses','affectedSystems','historicalAssessmentsReexecuted','changedTechnicalFindings']){
+  const found=fallback.match(new RegExp('data-static-metric="'+k+'">(\\d+)<'));
+  assert.ok(found,k);assert.equal(Number(found[1]),summary[k]);
+ }
+ assert.match(html,/id="demo-loading" role="status" hidden/);
+ assert.match(fallback,/Full-scope TRL 6 not established/i);
+ assert.match(fallback,/NMT 6 complet non établi/);
+ assert.doesNotMatch(html+js,/representative TRL 5 study|étude représentative du NMT 5/);
+});
