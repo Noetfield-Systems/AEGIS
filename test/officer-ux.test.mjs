@@ -35,7 +35,7 @@ test('private and public decision provenance are native, EN/FR and keyboard navi
 });
 
 test('downloadable report is print-ready without dangerous script execution',async()=>{
- const server=await file('server.mjs');
+ const server=await file('app.mjs');
  const output=renderIntegratedReport(runNative({mode:'integrated',input:integratedFixture()}),{lang:'en'});
  const french=renderIntegratedReport(runNative({mode:'integrated',input:integratedFixture()}),{lang:'fr'});
  assert.doesNotMatch(output,/onclick=/);
