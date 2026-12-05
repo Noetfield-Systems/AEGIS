@@ -1,3 +1,4 @@
+import path from 'node:path';
 import {Readable} from 'node:stream';
 import {randomUUID,timingSafeEqual} from 'node:crypto';
 import {createLoginGuard,createSessionRegistry,csvSafeCell} from './security/auth.mjs';
