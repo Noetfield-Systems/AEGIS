@@ -48,7 +48,7 @@ export function reference(ss,full){
  let calls=0,history=[],previous=new Map(),memo=new Map();
  for(const s of ss){
   if(full)memo=new Map();
-  const callsBefore=calls,next=new Map(),rows=[],dirty=[],priorSnapshotHash=contentHash(history.at(-1)?.rows??[]);
+  const callsBefore=calls,next=new Map(),rows=[],dirty=[],priorSnapshotHash=history.at(-1)?.eventReceipt.rowsHash??contentHash([]);
   for(const x of s.systems)for(const c of s.controls){
    const input=x.inputs[c.kind],inputHash=contentHash(input),e=x.evidence[c.id],id=x.id+':'+c.id;
    let evidenceState='VALID';
