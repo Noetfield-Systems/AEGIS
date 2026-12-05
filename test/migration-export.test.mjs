@@ -29,3 +29,14 @@ test('export disabled by default; exact path; no unauthenticated data; replay de
  r=response();await handler({url:'/__migration/export',method:'POST',headers:{authorization:token()}},r);assert.equal(r.status,200);assert.equal(calls,1);assert.match(r.headers['Cache-Control'],/no-store/);
  r=response();await handler({url:'/__migration/export',method:'POST',headers:{authorization:token()}},r);assert.equal(r.status,401);assert.equal(calls,1);
 });
+
+ test('only an authorized export attests the configured full source freeze',async()=>{
+ for(const sourceFrozen of [false,true]){
+  const persistence={exportPortable(){return {schema:'test',receiptHash:'sha256:fixture'}}};
+  const handler=createMigrationExport({persistence,config:cfg,authorize:async h=>h==='Bearer proof'?'proof':false,sourceFrozen});
+  let r=response();await handler({url:'/__migration/export',method:'POST',headers:{}},r);
+  assert.equal(r.status,401);assert.equal(r.headers['X-AEGIS-Source-Write-Fence'],undefined);
+  r=response();await handler({url:'/__migration/export',method:'POST',headers:{authorization:'Bearer proof'}},r);
+  assert.equal(r.status,200);assert.equal(r.headers['X-AEGIS-Source-Write-Fence'],sourceFrozen?'active':'inactive');
+ }
+});

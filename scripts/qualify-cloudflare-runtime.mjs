@@ -43,6 +43,8 @@ try{
  await stop();currentSnapshotHash=finalSnapshot.receiptHash;
  await start({maintenance:true,destinationHash:snapshot.receiptHash});
  await request('/api/state',{expected:503});
+ await request('/__migration/import',{headers:{Authorization:'Bearer '+migrationSecret},body:{...finalSnapshot,receiptHash:'sha256:'+'0'.repeat(64)},expected:400});
+ // A rejected import must not prevent a subsequent valid conditional replacement.
  const finalReceipt=await(await request('/__migration/import',{headers:{Authorization:'Bearer '+migrationSecret},body:finalSnapshot})).json();
  assert.equal(finalReceipt.receiptHash,finalSnapshot.receiptHash);
  assert.deepEqual(finalReceipt.counts,Object.fromEntries(Object.entries(finalSnapshot.tables).map(([k,v])=>[k,v.length])));
