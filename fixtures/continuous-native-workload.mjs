@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {contentHash} from '../assurance/replay.mjs';
-import {replayContinuous} from '../assurance/continuous-replay.mjs';
+import {replayContinuous,sealContinuousEvent} from '../assurance/continuous-replay.mjs';
 import {evaluateData,evaluateClassifier,evaluateOutputs} from '../assurance/native.mjs';
 import {evaluateCalibration,evaluateDistributionShift,evaluateGroundedClaims} from '../assurance/advanced-native.mjs';
 import {registerObservations,registerDigest} from './register-role-qualification.mjs';
@@ -74,15 +74,15 @@ export function reference(ss,full){
    next.set(id,body);
    const row={...body,event:s.id,...context,policyVersion:s.policyVersion,priorSnapshotHash};rows.push({...row,receiptHash:contentHash(row)});
   }
-  previous=next;history.push({event:s.id,dirty,rows,evaluationCalls:calls-callsBefore});
+  previous=next;const eventReceipt=sealContinuousEvent(s,rows,history.at(-1)?.eventReceipt.receiptHash??null,context,history.length);history.push({event:s.id,dirty,rows,evaluationCalls:calls-callsBefore,eventReceipt});
  }
  return {history,totalCalls:calls};
 }
 export function checkReceipts(history){
- let previous=contentHash([]),n=0;
+ let previous=contentHash([]),previousEventHash=null,sequence=0,n=0;
  for(const e of history){
   for(const row of e.rows){const {receiptHash,...body}=row;assert.equal(contentHash(body),receiptHash);assert.equal(row.priorSnapshotHash,previous);n++}
-  previous=contentHash(e.rows);
+  previous=contentHash(e.rows);const {receiptHash,...body}=e.eventReceipt;assert.equal(body.sequence,sequence++);assert.equal(body.event,e.event);assert.equal(body.previousEventHash,previousEventHash);assert.equal(body.rowsHash,previous);assert.equal(contentHash(body),receiptHash);previousEventHash=receiptHash;
  }
  return n;
 }
