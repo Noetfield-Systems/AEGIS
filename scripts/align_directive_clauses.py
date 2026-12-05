@@ -45,10 +45,15 @@ def align(before,after):
                      'legalApplicability':'UNDETERMINED','semanticEquivalenceAsserted':False})
         if a: used_old.add(a)
         if b: used_new.add(b)
+    # Exact same-ID text is unambiguous even when a document repeats the same clause text.
+    for a in sorted(set(old)&set(new)):
+        if old[a]['text']==new[a]['text'] and left[a]:
+            emit(a,a,'EXACT_UNCHANGED',1.0)
     # Resolve unique normalized matches globally before any same-ID modified candidates.
     for text, ids in sorted(lo.items()):
         if len(ids)==1 and len(rn.get(text,[]))==1:
             a,b=ids[0],rn[text][0]
+            if a in used_old or b in used_new:continue
             status=('EXACT_UNCHANGED' if old[a]['text']==new[b]['text'] else 'FORMAT_NORMALIZED_MATCH') if a==b else 'RENUMBERED_NORMALIZED_MATCH'
             emit(a,b,status,1.0)
     remaining_old=[k for k in sorted(old) if k not in used_old]

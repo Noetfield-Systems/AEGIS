@@ -1,7 +1,7 @@
 name: Captured directive clause alignment
 on:
   pull_request:
-    paths: ['scripts/align_directive_clauses.py','scripts/test_align_directive_clauses.py','.github/workflows/directive-alignment.yml']
+    paths: ['scripts/align_directive_clauses.py','scripts/test_align_directive_clauses.py','scripts/qualify-directive-controls.py','scripts/control-native-policy-diff.mjs','assurance/policy.mjs','.github/workflows/directive-alignment.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,6 +12,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -27,6 +30,7 @@ jobs:
           python3 scripts/align_directive_clauses.py /tmp/versions/policy-version-pairs.json /tmp/alignment/alignment.json
           python3 scripts/align_directive_clauses.py /tmp/versions/policy-version-pairs.json /tmp/alignment/reproduced.json
           cmp /tmp/alignment/alignment.json /tmp/alignment/reproduced.json
+          python3 scripts/qualify-directive-controls.py /tmp/versions/policy-version-pairs.json /tmp/alignment/control-pair-qualification.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -4,6 +4,20 @@ from align_directive_clauses import align,bilingual_review_queue
 def c(n,text):return {'id':'CLA-'+n,'section':n,'text':text}
 
 class ClauseAlignmentTests(unittest.TestCase):
+    def test_identical_documents_with_repeated_text(self):
+        before=[c('1','Review.'),c('2','Review.'),c('3','Retain for 3 years.')]
+        rows=align(before,before)
+        self.assertEqual(len(rows),len(before))
+        self.assertTrue(all(x['status']=='EXACT_UNCHANGED' for x in rows))
+
+    def test_single_known_edit(self):
+        before=[c('1','Review.'),c('2','Review.'),c('3','Retain for 3 years.')]
+        after=[*before[:2],c('3','Retain for 5 years.')]
+        rows=align(before,after)
+        self.assertEqual(sum(x['status']=='EXACT_UNCHANGED' for x in rows),2)
+        self.assertEqual([(x['beforeId'],x['afterId']) for x in rows if x['status']!='EXACT_UNCHANGED'],[('CLA-3','CLA-3')])
+        self.assertTrue(all(not x['semanticEquivalenceAsserted'] for x in rows))
+
     def test_renumber_and_format(self):
         r=align([c('6.1','6.1 Keep accurate records.'),c('6.2','Check every result.')],[c('8.3','8.3 Keep  accurate records.'),c('6.2','Check every result.')])
         self.assertEqual({x['status'] for x in r},{'RENUMBERED_NORMALIZED_MATCH','EXACT_UNCHANGED'})
