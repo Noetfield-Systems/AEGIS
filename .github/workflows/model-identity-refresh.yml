@@ -1,0 +1,40 @@
+name: Actual external model identity refresh
+on:
+  pull_request:
+    paths: ['assurance/replay.mjs','assurance/native.mjs','assurance/continuous-replay.mjs','scripts/model-identity-refresh.py','scripts/qualify-model-identity-refresh.mjs','test/external-identity.test.mjs','.github/workflows/model-identity-refresh.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: python -m pip install numpy==2.2.6 scikit-learn==1.6.1 skl2onnx==1.19.1 onnx==1.17.0 onnxruntime==1.22.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: mainstream-ml-exchange
+          run-id: 47438570447
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/previous
+      - run: |
+          node --test test/external-identity.test.mjs
+          python scripts/model-identity-refresh.py train /tmp/previous /tmp/refresh
+          python scripts/model-identity-refresh.py verify /tmp/previous /tmp/refresh
+          node scripts/qualify-model-identity-refresh.mjs run /tmp/previous /tmp/refresh
+          node scripts/qualify-model-identity-refresh.mjs verify /tmp/previous /tmp/refresh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-model-identity-refresh
+          path: /tmp/refresh/
+          retention-days: 30

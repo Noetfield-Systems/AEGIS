@@ -370,7 +370,16 @@ try{
  console.log('Browser evidence screenshots saved to '+screenshots);
 }finally{
  if(ws)ws.close();
- if(browser){browser.kill('SIGTERM');await sleep(200);if(browser.exitCode===null)browser.kill('SIGKILL');}
- server.kill('SIGTERM');
- await rm(root,{recursive:true,force:true});
+ // Chromium can still flush profile files after the successful last assertion.
+ // Reap only our isolated child processes, then retry transient filesystem races.
+ async function stop(child){
+  if(!child||child.exitCode!==null||child.signalCode!==null)return;
+  child.kill('SIGTERM');
+  for(let i=0;i<20&&child.exitCode===null&&child.signalCode===null;i++)await sleep(100);
+  if(child.exitCode===null&&child.signalCode===null)child.kill('SIGKILL');
+  for(let i=0;i<20&&child.exitCode===null&&child.signalCode===null;i++)await sleep(100);
+  assert(child.exitCode!==null||child.signalCode!==null,'Isolated browser qualification child did not stop');
+ }
+ try{await stop(browser)}finally{await stop(server)}
+ await rm(root,{recursive:true,force:true,maxRetries:8,retryDelay:150});
 }

@@ -4,7 +4,7 @@
  * acceptance, safety certification, audit or ISC evidence automatically.
  */
 import {createHash} from 'node:crypto';
-import {contentHash,replayCompleted} from './replay.mjs';
+import {contentHash,replayCompleted,validExternalIdentity} from './replay.mjs';
 import {compilePolicyImpact} from './policy.mjs';
 import {runIntegratedAssurance} from './integrated.mjs';
 import {benchmarkImpact,evaluateCounterfactual} from './benchmark.mjs';
@@ -42,6 +42,7 @@ export function evaluateData(input){
 }
 export function evaluateClassifier(input){
  obj(input,'classifier input');
+ if(input.externalIdentity!==undefined&&!validExternalIdentity(input.externalIdentity))fail('Invalid external model/data/input/output identity');
  const labels=rows(input.labels,'labels');const predicted=rows(input.predictions,'predictions');
  if(labels.length!==predicted.length)fail('labels and predictions must have same length');
  if([...labels,...predicted].some(x=>x!==0&&x!==1))fail('labels and predictions must be binary 0 or 1');

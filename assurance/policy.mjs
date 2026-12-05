@@ -39,6 +39,7 @@ function mapping(m, clauseIds) {
  if(!clauseIds.has(m.clauseId))fail('mapping references a clause absent from both versions');
  if(!METHODS.has(m.kind)||!METRICS[m.kind].has(m.metric))fail('mapping references unsupported first-party native metric');
  if(m.kind==='data'&&m.metric!=='duplicateRate')identifier(m.field,'mapping.field');
+ if(m.requireExternalIdentity!==undefined&&(typeof m.requireExternalIdentity!=='boolean'||m.kind!=='classifier'))fail('External identity is an opt-in classifier mapping');
  if(!['>=','<='].includes(m.operator))fail('mapping.operator must be >= or <=');
  if(typeof m.threshold!=='number'||!Number.isFinite(m.threshold)||m.threshold<0||m.threshold>1)fail('mapping.threshold must be a finite value in [0,1]');
  if(m.mappingStatus!=='PROPOSED')fail('policy mappings must start as PROPOSED; no automated approval');

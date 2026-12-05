@@ -1,7 +1,7 @@
 /** Tenant remediation is a bounded extension of the existing hash-chained journal.
  * This records technical workflow results, not legal approval or source attestation.
  */
-import {contentHash,assessReplayControl} from './replay.mjs';
+import {contentHash,assessReplayControl,externalIdentityMatches} from './replay.mjs';
 import {verifyReviewJournal} from './review-journal.mjs';
 import {runNative} from './native.mjs';
 const fail=m=>{throw TypeError(m)};
@@ -32,7 +32,11 @@ export function appendRemediation(j,p,actor,at,{activeAnalyst,activeInterpretati
   if(!p.fixture||typeof p.fixture!=='object'||Array.isArray(p.fixture))fail('Refreshed fixture required');
   const inputHash=contentHash(p.fixture);if(inputHash===target.originalInputHash)fail('Refreshed input must differ from original');
   const refresh={kind:'CALLER_SUPPLIED_REFRESH_NOT_SOURCE_ATTESTED',caseReceiptHash:c.receiptHash,targetId:target.id,inputHash,recordedAt:at,actorUserId:actor.userId};
-  const evidence={status:'VALID',fixtureHash:inputHash,refreshReceipt:contentHash(refresh)};
+  // A strict external refresh requires an explicitly supplied, matching identity;
+  // this is caller-supplied integrity linkage, not an external source attestation.
+  if(!externalIdentityMatches(target.control,p.fixture,{externalIdentity:p.externalIdentity}))fail('Refreshed external identity missing or mismatched');
+  if(p.externalIdentity!==undefined)refresh.externalIdentity=structuredClone(p.externalIdentity);
+  const evidence={status:'VALID',fixtureHash:inputHash,refreshReceipt:contentHash(refresh),...(p.externalIdentity===undefined?{}:{externalIdentity:structuredClone(p.externalIdentity)})};
   const native=assessReplayControl(target.control,{inputs:{[target.control.kind]:p.fixture},evidence:{[target.control.id]:evidence}},{[target.control.kind]:fixture=>runNative({mode:target.control.kind,input:fixture})},new Map());
   resolution={refresh,evidence,native,receiptHash:contentHash({refresh,evidence,native})};status=native.finding==='MET'?'RESOLVED':'FAILED';
  }else if(action==='ESCALATE'){
