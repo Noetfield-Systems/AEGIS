@@ -29,5 +29,8 @@
         "AegisRuntime"
       ]
     }
-  ]
+  ],
+  "vars": {
+    "AEGIS_REQUIRE_IMPORT": "1"
+  }
 }
