@@ -42,3 +42,17 @@ test('integrated policy mapping cannot silently drop external identity requireme
   assert.throws(()=>runNative({mode:'integrated',input:f}),/opt-in classifier mapping/);
  }
 });
+
+import {appendRemediation} from '../assurance/remediation.mjs';
+test('strict remediation requires explicit matching replacement identity, then independently authorized closure',()=>{
+ const target={id:digest('target'),assessmentId:'prior',systemId:'s',control,originalInputHash:digest('original'),originalFinding:'NOT_MET',sourceDigest:digest('source')};
+ const caseBody={receiptHash:digest('case'),sourceHash:digest('source'),interpretationReceipt:digest('interpretation'),remediationTargets:[target]};
+ let j={schema:1,cases:[{...caseBody,entryHash:digest(caseBody)}],events:[]};
+ const ctx={activeAnalyst:id=>id==='a',activeInterpretation:()=>true},reviewer={userId:'r',role:'reviewer'},analyst={userId:'a',role:'analyst'},at='2026-12-04T00:00:00Z',p={caseReceiptHash:caseBody.receiptHash,targetId:target.id,reason:'Controlled technical correction only'};
+ const assign=appendRemediation(j,{...p,action:'ASSIGN',assignee:'a'},reviewer,at,ctx);j=assign.journal;
+ assert.throws(()=>appendRemediation(j,{...p,action:'RESOLVE',fixture},analyst,at,ctx),/external identity missing/);
+ assert.throws(()=>appendRemediation(j,{...p,action:'RESOLVE',fixture,externalIdentity:{...identity,modelHash:digest('stale')}},analyst,at,ctx),/external identity missing/);
+ const resolution=appendRemediation(j,{...p,action:'RESOLVE',fixture,externalIdentity:identity},analyst,at,ctx);
+ assert.equal(resolution.event.status,'RESOLVED');assert.equal(resolution.event.resolution.native.finding,'MET');assert.deepEqual(resolution.event.resolution.refresh.externalIdentity,identity);
+ const closed=appendRemediation(resolution.journal,{...p,action:'CLOSE'},reviewer,at,ctx);assert.equal(closed.event.status,'CLOSED');
+});

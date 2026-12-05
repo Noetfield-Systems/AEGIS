@@ -25,6 +25,12 @@ export function runIntegratedAssurance(input,evaluators){
  if(!same(impactedControlIds,replay.changedControls))fail('policy-to-replay changed control IDs do not match');
  const policyMap=new Map(policy.mappings.map(m=>[m.id,m]));
  const afterControls=new Map(historical.after.controls.map(c=>[c.id,c]));
+ // Strict identity requirements must also agree for unchanged controls; a later
+ // policy change must not activate a mapping that was silently weakened.
+ for(const [id,control] of afterControls){
+  const mapping=policyMap.get(id);
+  if((mapping?.requireExternalIdentity===true)!==(control.requireExternalIdentity===true))fail('policy control mapping mismatches native evaluator contract: '+id);
+ }
  for(const id of impactedControlIds){
   const m=policyMap.get(id),c=afterControls.get(id);
   if(!m||!c||m.kind!==c.kind||m.metric!==c.metric||m.operator!==c.operator||m.threshold!==c.threshold||
