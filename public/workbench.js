@@ -33,7 +33,7 @@ lineageTag:'DETERMINISTIC · SYNTHETIC',lineageBoundary:'Measured technical trac
 traceSource:'POLICY SOURCE',traceControl:'AFFECTED CONTROLS',traceSystems:'AI SYSTEMS',traceReplay:'HISTORICAL REPLAY',traceFindings:'TECHNICAL CHANGES',traceReview:'HUMAN REVIEW',
 tracePending:'Pending',traceSourceTip:'Inspect the synthetic policy version and reference.',traceControlTip:'See changed controls and mappings.',traceSystemsTip:'Review affected systems.',traceReplayTip:'Inspect the native re-execution.',traceFindingsTip:'Examine changed findings.',traceReviewTip:'See case and operator review steps.',
 
-workStatus:'Workflow ready · synthetic only',stageOf:'Stage',controlCount:'Candidate controls',systemStatus:'System classification',onlySynthetic:'Synthetic sample',oldVersion:'Previous controlled version',newVersion:'Proposed synthetic version',changed:'CHANGED',unchanged:'UNCHANGED',sourceType:'Source class',noSources:'No policy sources recorded',officialRef:'Official source reference',noChange:'No section change',emptyHistory:'No internal cases recorded.',runFirst:'Run native evaluation before recording.',caseSaved:'Case recorded under its native receipt.',reviewSaved:'Review appended to the internal audit chain.',reviewUnavailable:'Record a case before submitting a review.',reportReady:'Report created with fresh native computation.',loadError:'Could not load the private workbench data.',requestError:'Request failed.',authError:'Your private session has expired.',noApproval:'UNABLE TO DETERMINE',trialOnly:'SIMULATED / UNVERIFIED',missing:'Missing independently verified evidence',implementation:'Implemented experiments',evidence:'Experimental tests',responsible:'Responsibility',needReview:'Requires further proof',completed:'Completed',inProgress:'In progress',planned:'Planned',yes:'Yes',no:'No',
+workStatus:'Workflow ready · synthetic only',stageOf:'Stage',controlCount:'Candidate controls',systemStatus:'Reassessment impact',impactPending:'Not evaluated',impactAffected:'Reassessment required',impactUnaffected:'Not affected',onlySynthetic:'Synthetic sample',oldVersion:'Previous controlled version',newVersion:'Proposed synthetic version',changed:'CHANGED',unchanged:'UNCHANGED',sourceType:'Source class',noSources:'No policy sources recorded',officialRef:'Official source reference',noChange:'No section change',emptyHistory:'No internal cases recorded.',runFirst:'Run native evaluation before recording.',caseSaved:'Case recorded under its native receipt.',reviewSaved:'Review appended to the internal audit chain.',reviewUnavailable:'Record a case before submitting a review.',reportReady:'Report created with fresh native computation.',loadError:'Could not load the private workbench data.',requestError:'Request failed.',authError:'Your private session has expired.',noApproval:'UNABLE TO DETERMINE',trialOnly:'SIMULATED / UNVERIFIED',missing:'Missing independently verified evidence',implementation:'Implemented experiments',evidence:'Experimental tests',responsible:'Responsibility',needReview:'Requires further proof',completed:'Completed',inProgress:'In progress',planned:'Planned',yes:'Yes',no:'No',
 MET:'MET',NOT_MET:'NOT MET',PARTIALLY_MET:'PARTIALLY MET',NOT_APPLICABLE:'NOT APPLICABLE',UNABLE_TO_DETERMINE:'UNABLE TO DETERMINE',
 'Previous':'Previous','Current':'Current'
 },
@@ -65,7 +65,7 @@ lineageTag:'DÉTERMINISTE · SIMULATION',lineageBoundary:'Traçabilité techniqu
 traceSource:'SOURCE DE POLITIQUE',traceControl:'CONTRÔLES TOUCHÉS',traceSystems:'SYSTÈMES D’IA',traceReplay:'RÉÉVALUATION HISTORIQUE',traceFindings:'CONSTATS MODIFIÉS',traceReview:'RÉVISION HUMAINE',
 tracePending:'En attente',traceSourceTip:'Voir la version de politique fictive et sa référence.',traceControlTip:'Voir les contrôles modifiés.',traceSystemsTip:'Examiner les systèmes touchés.',traceReplayTip:'Consulter la réexécution native.',traceFindingsTip:'Examiner les constats modifiés.',traceReviewTip:'Consulter le dossier et la révision interne.',
 
-workStatus:'Parcours prêt · simulation uniquement',stageOf:'Étape',controlCount:'Contrôles proposés',systemStatus:'Classification du système',onlySynthetic:'Exemple fictif',oldVersion:'Version précédente',newVersion:'Version fictive proposée',changed:'MODIFIÉ',unchanged:'INCHANGÉ',sourceType:'Type de source',noSources:'Aucune source enregistrée',officialRef:'Référence officielle',noChange:'Aucun changement de section',emptyHistory:'Aucun dossier interne enregistré.',runFirst:'Exécutez d’abord l’évaluation native.',caseSaved:'Dossier consigné avec son empreinte native.',reviewSaved:'Révision ajoutée au journal des événements.',reviewUnavailable:'Enregistrez le dossier avant la révision.',reportReady:'Rapport produit à partir d’un nouveau calcul natif.',loadError:'Impossible de charger les données privées.',requestError:'La requête a échoué.',authError:'Votre session privée a expiré.',noApproval:'IMPOSSIBLE À DÉTERMINER',trialOnly:'SIMULATION / NON VÉRIFIÉ',missing:'Preuves indépendantes manquantes',implementation:'Expériences mises en œuvre',evidence:'Tests expérimentaux',responsible:'Responsabilité',needReview:'Preuve complémentaire requise',completed:'Terminé',inProgress:'En cours',planned:'Planifié',yes:'Oui',no:'Non',
+workStatus:'Parcours prêt · simulation uniquement',stageOf:'Étape',controlCount:'Contrôles proposés',systemStatus:'Impact sur la réévaluation',impactPending:'Non évalué',impactAffected:'Réévaluation requise',impactUnaffected:'Non touché',onlySynthetic:'Exemple fictif',oldVersion:'Version précédente',newVersion:'Version fictive proposée',changed:'MODIFIÉ',unchanged:'INCHANGÉ',sourceType:'Type de source',noSources:'Aucune source enregistrée',officialRef:'Référence officielle',noChange:'Aucun changement de section',emptyHistory:'Aucun dossier interne enregistré.',runFirst:'Exécutez d’abord l’évaluation native.',caseSaved:'Dossier consigné avec son empreinte native.',reviewSaved:'Révision ajoutée au journal des événements.',reviewUnavailable:'Enregistrez le dossier avant la révision.',reportReady:'Rapport produit à partir d’un nouveau calcul natif.',loadError:'Impossible de charger les données privées.',requestError:'La requête a échoué.',authError:'Votre session privée a expiré.',noApproval:'IMPOSSIBLE À DÉTERMINER',trialOnly:'SIMULATION / NON VÉRIFIÉ',missing:'Preuves indépendantes manquantes',implementation:'Expériences mises en œuvre',evidence:'Tests expérimentaux',responsible:'Responsabilité',needReview:'Preuve complémentaire requise',completed:'Terminé',inProgress:'En cours',planned:'Planifié',yes:'Oui',no:'Non',
 MET:'SATISFAIT',NOT_MET:'NON SATISFAIT',PARTIALLY_MET:'PARTIELLEMENT SATISFAIT',NOT_APPLICABLE:'NON APPLICABLE',UNABLE_TO_DETERMINE:'IMPOSSIBLE À DÉTERMINER',
 Previous:'Précédent',Current:'Actuel'
 }
@@ -163,6 +163,11 @@ function changeScenario(){
  activeScenarioId=selected.id;fixture=structuredClone(selected.fixture);
  result=null;caseEntry=null;renderAll();setStage(0);el('flow-status').textContent=t('scenarioLoaded');
 }
+function systemImpactLabel(id,assessment){
+ if(assessment?.affectedSystemIds?.includes(id))return 'impactAffected';
+ if(assessment?.unaffectedSystemIds?.includes(id))return 'impactUnaffected';
+ return 'impactPending';
+}
 function renderContext(){
  setText('wb-version',fixture.policy?.after?.version||'—');
  renderScenarioSelector();
@@ -173,7 +178,7 @@ function renderContext(){
   top.append(name,badge);card.append(top);
   const desc=elem('p','',t('controlCount')+': '+s.controlIds.length);
   card.append(desc);const details=elem('div','info-stack');
-  const line=elem('div','row'),a=elem('span','',t('systemStatus')),b=elem('code','',s.id===fixture.replay.systems[0].id?t('changed'):t('unchanged'));
+  const line=elem('div','row'),a=elem('span','',t('systemStatus')),b=elem('code','',t(systemImpactLabel(s.id,result)));
   line.append(a,b);details.append(line);card.append(details);systems.append(card);
  }
  setText('case-scenario',fixture.scenarioId);
@@ -363,16 +368,18 @@ async function refreshCases(){
 }
 async function runAssessment(){
  clearError();el('run').disabled=true;el('run').textContent=t('loading');
+ const requestedFixture=fixture;
  try{
   const x=publicPreview
    ?await (await fetch('/api/public/workbench-result?scenario='+encodeURIComponent(activeScenarioId),{credentials:'omit'})).json()
    :await json('assurance/run',{method:'POST',body:JSON.stringify({mode:'integrated',input:fixture})});
   if(publicPreview&&(x.synthetic!==true||x.precomputed!==true||x.readOnly!==true))throw Error('Public workbench proof contract mismatch');
   if(x.evidenceCredited!==false||x.result?.kind!=='integrated-ai-assurance-simulation'||x.result.summary?.regulatoryComplianceStatus!=='UNABLE_TO_DETERMINE')throw Error('Native evidence contract mismatch');
+  if(fixture!==requestedFixture)return;
   result=x.result;
   caseEntry=history?.cases.find(c=>c.receiptHash===result.receiptHash)||null;
-  renderEvaluation();renderReview();renderReport();el('flow-status').textContent=t('workStatus');
- }catch(e){fail(e.message)}finally{el('run').disabled=false;el('run').textContent=t('run')}
+  renderContext();renderEvaluation();renderReview();renderReport();el('flow-status').textContent=t('workStatus');
+ }catch(e){if(fixture===requestedFixture)fail(e.message)}finally{el('run').disabled=false;el('run').textContent=t('run')}
 }
 async function recordCase(){
  if(publicPreview){fail(t('previewOnly'));return}
