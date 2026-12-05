@@ -23,11 +23,22 @@ const legacyState=await legacy('state','aegis-isc.json',s=>{if(!s||s.schema!==1)
 const legacyJournal=await legacy('journal','aegis-assurance-reviews.json',verifyReviewJournal);
 const readAsset=(name,encoding)=>readFile(path.join(root,name==='vendor/tabler.min.css'?'node_modules/@tabler/core/dist/css/tabler.min.css':name.startsWith('ops/')?name:'public/'+name),encoding);
 const handler=createAegisHandler({admin,key,persistence,authSessions,legacyState,legacyJournal,trustedReviewerKeys,readAsset});
-const migration=createMigrationExport({persistence});
-const server=http.createServer(async(req,res)=>{if(!await migration(req,res))return handler(req,res)});
+const writeFenced=process.env.AEGIS_MIGRATION_READ_ONLY==='1';
+const migration=createMigrationExport({persistence,writeFenced});
+const server=http.createServer(async(req,res)=>{
+ if(await migration(req,res))return;
+ // Only use this source-side fence during an explicitly authorized cutover.
+ // All mutable API paths (including login, review, provisioning, purge) stop.
+ // Read-only public MCP remains available and rejects all write tools itself.
+ if(writeFenced&&!['GET','HEAD','OPTIONS'].includes(req.method)&&new URL(req.url,'http://localhost').pathname!=='/mcp'){
+  res.writeHead(503,{'Content-Type':'application/json','Cache-Control':'no-store','Retry-After':'60'});
+  return res.end(JSON.stringify({error:'AEGIS migration in progress; source writes temporarily unavailable.'}));
+ }
+ return handler(req,res);
+});
 server.listen(port,'0.0.0.0',()=>{
  console.log(`AEGIS ISC listening on :${port}`);
- if(process.env.RAILWAY_ENVIRONMENT_ID||process.env.AEGIS_QUALIFY_ON_START==='1'){
+ if(!writeFenced&&(process.env.RAILWAY_ENVIRONMENT_ID||process.env.AEGIS_QUALIFY_ON_START==='1')){
   qualifyProduction({port,admin,persistence,dataDir}).then(result=>console.log('AEGIS_PRODUCTION_QUALIFICATION '+JSON.stringify(result))).catch(()=>console.log('AEGIS_PRODUCTION_QUALIFICATION '+JSON.stringify({status:'FAIL',failedStep:'qualification-exception'})));
  }
 });
