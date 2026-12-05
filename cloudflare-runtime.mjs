@@ -1,7 +1,7 @@
 import {DurableObject} from 'cloudflare:workers';
 import {Readable} from 'node:stream';
 import {timingSafeEqual} from 'node:crypto';
-import {importLogical} from './security/portable-snapshot.mjs';
+import {importLogical,exportLogical} from './security/portable-snapshot.mjs';
 import {createPersistence} from './security/persistence-core.mjs';
 import {createSessionRegistry,createLoginGuard} from './security/auth.mjs';
 import {createAegisHandler} from './app.mjs';
@@ -49,11 +49,27 @@ export class AegisRuntime extends DurableObject{
   this.handler=createAegisHandler({admin,key,persistence,authSessions,loginGuard,trustedReviewerKeys,readAsset});
  }
  async fetch(request){
-  if(new URL(request.url).pathname==='/__migration/import'){
+  const migrationPath=new URL(request.url).pathname;
+  if(migrationPath==='/__migration/import'||migrationPath==='/__migration/receipt'){
    const secret=this.env.MIGRATION_SECRET,expected=this.env.EXPECTED_SNAPSHOT_HASH;
    if(!secret||secret.length<32||!expected)return new Response('Not found',{status:404});
    const a=Buffer.from(request.headers.get('authorization')||''),b=Buffer.from('Bearer '+secret);
-   if(request.method!=='POST'||a.length!==b.length||!timingSafeEqual(a,b))return new Response('Unauthorized',{status:401});
+   if(request.method!==(migrationPath==='/__migration/receipt'?'GET':'POST')||a.length!==b.length||!timingSafeEqual(a,b))return new Response('Unauthorized',{status:401});
+   if(migrationPath==='/__migration/receipt'){
+    try{
+     const storage=this.ctx.storage,db=sqliteDriver(storage);
+     const receipt=storage.transactionSync(()=>{
+      const table=db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='documents'").get();
+      if(!table||!db.prepare("SELECT value FROM documents WHERE tenant='internal' AND name='state'").get())return null;
+      const snapshot=exportLogical(db);
+      if(snapshot.receiptHash!==expected)return {mismatch:true};
+      return {receiptHash:snapshot.receiptHash,counts:Object.fromEntries(Object.entries(snapshot.tables).map(([k,v])=>[k,v.length])),operatorSessionsMigrated:false};
+     });
+     if(!receipt)return new Response('Not initialized',{status:404,headers:{'Cache-Control':'no-store'}});
+     if(receipt.mismatch)return new Response('Snapshot mismatch',{status:409,headers:{'Cache-Control':'no-store'}});
+     return Response.json(receipt,{headers:{'Cache-Control':'no-store'}});
+    }catch{return new Response('Receipt unavailable',{status:503,headers:{'Cache-Control':'no-store'}})}
+   }
    if(this.ready)return new Response('Destination already initialized',{status:409});
    try{
     const input=await request.text();

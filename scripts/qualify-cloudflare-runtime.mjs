@@ -27,7 +27,11 @@ async function request(path,{body,headers={},expected=200}={}){const res=await f
 try{
  await start();
  await request('/api/state',{expected:503});
+ await request('/__migration/receipt',{expected:401});
+ await request('/__migration/receipt',{headers:{Authorization:'Bearer '+migrationSecret},expected:404});
  const imported=await(await request('/__migration/import',{headers:{Authorization:'Bearer '+migrationSecret},body:snapshot})).json();assert.equal(imported.receiptHash,snapshot.receiptHash);
+ await stop();await start();
+ assert.deepEqual(await(await request('/__migration/receipt',{headers:{Authorization:'Bearer '+migrationSecret}})).json(),imported);
  await request('/api/tenant/cases',{headers:{Authorization:'Bearer '+prior.token}});
  await request('/api/state',{expected:401});
  const demo=await(await request('/api/public/demo')).json();assert.equal(demo.synthetic,true);assert.equal(demo.evidenceCredited,false);
