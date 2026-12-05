@@ -1,0 +1,27 @@
+name: Q3b lifecycle equivalence
+on:
+  pull_request:
+    paths:
+      - 'fixtures/q3b-lifecycle-frozen.json'
+      - 'scripts/compare-q3b-lifecycle.mjs'
+      - 'assurance/continuous-replay.mjs'
+      - '.github/workflows/q3b-lifecycle-equivalence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/compare-q3b-lifecycle.mjs /tmp/q3b-lifecycle
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q3b-lifecycle-equivalence
+          path: /tmp/q3b-lifecycle/
+          retention-days: 30
