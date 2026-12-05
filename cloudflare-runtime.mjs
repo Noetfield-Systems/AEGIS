@@ -1,0 +1,53 @@
+import {DurableObject} from 'cloudflare:workers';
+import {Readable} from 'node:stream';
+import {createPersistence} from './security/persistence-core.mjs';
+import {createSessionRegistry,createLoginGuard} from './security/auth.mjs';
+import {createAegisHandler} from './app.mjs';
+import matrix from './ops/isc-e1-e6-matrix.json' with {type:'json'};
+export function sqliteDriver(storage){
+ const sql=storage.sql;
+ return {exec:query=>sql.exec(query),prepare:query=>({
+  get:(...args)=>sql.exec(query,...args).toArray()[0],
+  all:(...args)=>sql.exec(query,...args).toArray(),
+  run:(...args)=>{const cursor=sql.exec(query,...args);cursor.toArray();return {changes:cursor.rowsWritten}}
+ })};
+}
+async function dispatch(handler,request){
+ const url=new URL(request.url),headers=Object.fromEntries(request.headers);
+ headers.host=url.host;headers['x-forwarded-proto']=url.protocol.slice(0,-1);
+ const req=request.body?Readable.fromWeb(request.body):Readable.from([]);
+ Object.assign(req,{url:url.pathname+url.search,method:request.method,headers,socket:{encrypted:url.protocol==='https:',remoteAddress:request.headers.get('cf-connecting-ip')||'unknown'}});
+ let status=200,result,finished=false;const h=new Headers();
+ const res={setHeader:(k,v)=>h.set(k,v),writeHead:(s,values={})=>{status=s;for(const [k,v] of Object.entries(values))h.set(k,v)},end:body=>{if(finished)throw Error('Response already sent');finished=true;result=new Response([204,205,304].includes(status)?null:body??null,{status,headers:h})}};
+ await handler(req,res);if(!finished)throw Error('No response');return result;
+}
+export class AegisRuntime extends DurableObject{
+ constructor(ctx,env){super(ctx,env);this.ctx=ctx;this.env=env;this.handler=null;this.ready=null}
+ async initialize(){
+  const {ADMIN_PASSWORD:admin,SESSION_SECRET:key}=this.env;
+  if(!admin||admin.length<12||!key||key.length<32)throw Error('Private runtime configuration missing');
+  let trustedReviewerKeys=[];
+  if(this.env.AEGIS_TRUSTED_REVIEW_KEYS_JSON){trustedReviewerKeys=JSON.parse(this.env.AEGIS_TRUSTED_REVIEW_KEYS_JSON);if(!Array.isArray(trustedReviewerKeys)||trustedReviewerKeys.length>30)throw Error('Invalid reviewer keys')}
+  const storage=this.ctx.storage,db=sqliteDriver(storage);
+  const persistence=createPersistence(db,fn=>storage.transactionSync(fn));
+  storage.sql.exec('CREATE TABLE IF NOT EXISTS edge_auth (name TEXT PRIMARY KEY,value TEXT NOT NULL)');
+  const kv=name=>({load:()=>{const row=db.prepare('SELECT value FROM edge_auth WHERE name=?').get(name);return row?JSON.parse(row.value):null},save:value=>db.prepare('INSERT INTO edge_auth(name,value) VALUES(?,?) ON CONFLICT(name) DO UPDATE SET value=excluded.value').run(name,JSON.stringify(value))});
+  const authSessions=await createSessionRegistry({secret:key,adminPassword:admin,storage:kv('sessions')});
+  const loginGuard=createLoginGuard({secret:key,countStorage:kv('login-guard')});
+  const readAsset=async(name,encoding)=>{
+   if(name==='ops/isc-e1-e6-matrix.json')return JSON.stringify(matrix);
+   const r=await this.env.ASSETS.fetch(new Request('https://assets.invalid/'+name));
+   if(!r.ok)throw Error('Asset missing');
+   const bytes=Buffer.from(await r.arrayBuffer());return encoding?bytes.toString(encoding):bytes;
+  };
+  this.handler=createAegisHandler({admin,key,persistence,authSessions,loginGuard,trustedReviewerKeys,readAsset});
+ }
+ async fetch(request){
+  try{
+   if(!this.ready)this.ready=this.ctx.blockConcurrencyWhile(()=>this.initialize());
+   await this.ready;
+   return await dispatch(this.handler,request);
+  }catch{this.ready=null;return new Response('Private runtime unavailable',{status:503,headers:{'Cache-Control':'no-store'}})}
+ }
+}
+export default {fetch(request,env){return env.AEGIS_RUNTIME.getByName('primary').fetch(request)}};
