@@ -1,9 +1,9 @@
 {
   "schema": "aegis.public-technical-evidence.v1",
-  "version": "2026-12-04.6",
+  "version": "2026-12-05.1",
   "classification": "PUBLIC_TECHNICAL_EVIDENCE",
   "product": "AEGIS Decision Assurance",
-  "sourceCommit": "ec40e4cb6e31a644000b1508c6fb1991688ea0eb",
+  "sourceCommit": "ca77079606a9f29f3519f3497f8871ba75d85f6a",
   "privateEvidenceIncluded": false,
   "governmentApproval": false,
   "independentCertification": false,
@@ -120,7 +120,16 @@
       "receiptHash": "sha256:4407e68b00bc0c111dfec6c57b95bab336bc69f79378d2e7e10d85f4cfeb2e0c",
       "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47420372587",
       "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47420372587/artifacts/15886575869",
-      "reproduce": "node scripts/capture-agent03-aia.mjs SOURCES; node scripts/validate-agent03-federal.mjs SOURCES OUTPUT"
+      "reproduce": "node scripts/capture-agent03-aia.mjs SOURCES; node scripts/validate-agent03-federal.mjs SOURCES OUTPUT",
+      "selectiveCoverage": {
+        "cases": 12,
+        "abstentions": 5,
+        "nonAbstentions": 7,
+        "notApplicable": 2,
+        "nonAbstentionRate": 0.5833333333333334,
+        "substantiveTechnicalFindings": 5,
+        "scope": "Descriptive coverage on internally frozen constructed cases; not population accuracy or independently measured selective risk."
+      }
     },
     {
       "id": "equivalent-output-q3b",
@@ -306,7 +315,7 @@
     },
     {
       "id": "authoritative-version-comparison",
-      "scope": "Actual archived official pre-April-25-2023 version compared with preserved current June-24-2025 publication; same-ID textual changes, not adjudicated legal changes",
+      "scope": "Actual captured prior/current official publications; same-ID textual candidates include additions, unmatched prior IDs and modifications, not adjudicated legal changes.",
       "archiveMarked": "2023-04-24",
       "currentPublicationDate": "2025-06-24",
       "versionPairs": 2,
@@ -351,7 +360,8 @@
       "limitations": [
         "Clause renumbering is not resolved; not adjacent version chronology or a count of legal changes.",
         "Actual published AIA metadata is context only. Review dependencies and lifecycle actions are constructed; no legal approval, actual departmental action or activated obligation."
-      ]
+      ],
+      "countInterpretation": "The 81 English entries count candidate textual change records across old and new versions (21 added, 40 modified, 20 absent), not 81 distinct changed legal obligations."
     },
     {
       "id": "native-workload-continuous-assurance",
@@ -2224,7 +2234,8 @@
         "fr": "sha256:e11a239220513ab734a5fc7067387f1bc073b6c118ec09cc6f006e526925618c"
       },
       "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47435399275",
-      "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47435399275/artifacts/15895706783"
+      "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47435399275/artifacts/15895706783",
+      "technicalSummaryInterpretation": "changedClauses is the legacy candidate textual record count (81), not a count of adjudicated legal changes. The four affected systems are constructed under one hypothetical control."
     },
     {
       "id": "mainstream-portable-ml-exchange",
@@ -2302,6 +2313,94 @@
         "No human trial results, no actual manual productivity improvement measured.",
         "Frozen internal labels are publicly accessible; no full blinding claim."
       ]
+    },
+    {
+      "id": "evidence-freshness-comparison",
+      "commit": "874770eb5099d40393c8924f3a5a3303010f3d58",
+      "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47568237148",
+      "cases": 26,
+      "actualModelLifecycleEvents": 7,
+      "constructedPerturbations": 19,
+      "arms": {
+        "aegis": {
+          "correct": 26,
+          "falseAccept": 0,
+          "falseReject": 0
+        },
+        "conventional": {
+          "correct": 17,
+          "falseAccept": 9,
+          "falseReject": 0
+        },
+        "matchedDependencyAware": {
+          "correct": 26,
+          "falseAccept": 0,
+          "falseReject": 0
+        }
+      },
+      "scope": "Internal labels; conventional checksum/status/expiry/authorization comparison and matched four-digest reference. Parity with stronger reference; no comparative timing or independent scientific superiority claim."
+    },
+    {
+      "id": "continuous-lifecycle-recovery",
+      "commit": "12e759a522c6aac898abfa5c6358ccff0d0ebec2",
+      "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47570956182",
+      "sourceFreezeHash": "sha256:e8ce2af7b64ce3940994896127c1ee29733ea9845801edd808ffc4de8365ec7e",
+      "rows": 78,
+      "arms": {
+        "aegis": {
+          "correct": 78,
+          "calls": 39,
+          "medianMs": 5.161294
+        },
+        "matched": {
+          "correct": 78,
+          "calls": 39,
+          "medianMs": 4.868693
+        },
+        "full": {
+          "correct": 78,
+          "calls": 45,
+          "medianMs": 4.770405
+        }
+      },
+      "allRecoveredExactly": true,
+      "scope": "Constructed lifecycle; identical canonical output, shared experimental recovery wrapper, one abrupt interruption per arm. No production recovery or state-of-art superiority claim."
+    },
+    {
+      "id": "revision-selective-reuse",
+      "commit": "c5cc47af1ecd33c49f3e589bad1cb2860c2d4f7f",
+      "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47571575979",
+      "freezeHash": "sha256:6423b43bcdfb0d0b3ae7b148cdc146d3621a43b76daa88a0c77383f5a6b676fc",
+      "measurements": 210,
+      "groups": [
+        {
+          "systems": 16,
+          "correctRowsPerStream": 4032,
+          "baselineCalls": 2016,
+          "revisionAwareCalls": 292,
+          "optimizedReferenceCalls": 292,
+          "baselineMedianMs": 257.456948,
+          "revisionAwareMedianMs": 170.302615,
+          "optimizedReferenceMedianMs": 161.574037
+        },
+        {
+          "systems": 64,
+          "correctRowsPerStream": 16128,
+          "baselineCalls": 8064,
+          "revisionAwareCalls": 1156,
+          "optimizedReferenceCalls": 1156,
+          "baselineMedianMs": 1002.077004,
+          "revisionAwareMedianMs": 661.952682,
+          "optimizedReferenceMedianMs": 636.710985
+        }
+      ],
+      "scope": "Five repetitions per arm/size; equivalent prefix and result reuse, internally constructed classifier streams. Faster than prior AEGIS, slower than equally optimized reference in both elapsed medians. In-memory only; no human or commercial advantage claimed."
+    },
+    {
+      "id": "named-institutional-workbench-qualification",
+      "commit": "1f9166a3b9848748a4dfdeea8d979351fdcea16b",
+      "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47571907624",
+      "scope": "Named tenant Workbench, retained cases, review and reports; branch verification passed. No real institutional customer, independent study, production routing or Canadian residency established."
     }
   ],
   "limitations": [
@@ -2311,5 +2410,13 @@
     "Named API identities are not human SSO. Actual production restore used isolated snapshot, not offsite disaster recovery.",
     "Raw Actions artifacts may require GitHub access and expire; stable aggregate results and executable source are retained here.",
     "Multi-event and held-out retrieval evidence are bounded experiments; no superiority over matched incremental reference, independent labels or actual government operation."
-  ]
+  ],
+  "originalEvidenceSourceCommit": "ec40e4cb6e31a644000b1508c6fb1991688ea0eb",
+  "maturity": {
+    "engineeringSelfAssessment": 5,
+    "scope": "Integrated prototype in a simulated environment; not independently certified. Public synthetic tour is not the qualification study.",
+    "trl6Established": false,
+    "operationalTRL7Established": false,
+    "governmentAcceptance": false
+  }
 }
