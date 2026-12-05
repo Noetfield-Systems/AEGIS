@@ -63,6 +63,13 @@ export class AegisRuntime extends DurableObject{
     return Response.json(receipt,{headers:{'Cache-Control':'no-store'}});
    }catch{return new Response('Snapshot rejected',{status:400,headers:{'Cache-Control':'no-store'}})}
   }
+  // During migration, never seed an empty destination because an early request arrived.
+  if(this.env.AEGIS_REQUIRE_IMPORT==='1'&&!this.ready){
+   try{
+    const row=this.ctx.storage.sql.exec("SELECT value FROM documents WHERE tenant='internal' AND name='state'").toArray()[0];
+    if(!row)return new Response('Migration not initialized',{status:503,headers:{'Cache-Control':'no-store'}});
+   }catch{return new Response('Migration not initialized',{status:503,headers:{'Cache-Control':'no-store'}})}
+  }
   try{
    if(!this.ready)this.ready=this.ctx.blockConcurrencyWhile(()=>this.initialize());
    await this.ready;
