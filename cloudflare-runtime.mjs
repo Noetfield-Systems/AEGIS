@@ -1,5 +1,7 @@
 import {DurableObject} from 'cloudflare:workers';
 import {Readable} from 'node:stream';
+import {timingSafeEqual} from 'node:crypto';
+import {importLogical} from './security/portable-snapshot.mjs';
 import {createPersistence} from './security/persistence-core.mjs';
 import {createSessionRegistry,createLoginGuard} from './security/auth.mjs';
 import {createAegisHandler} from './app.mjs';
@@ -43,6 +45,24 @@ export class AegisRuntime extends DurableObject{
   this.handler=createAegisHandler({admin,key,persistence,authSessions,loginGuard,trustedReviewerKeys,readAsset});
  }
  async fetch(request){
+  if(new URL(request.url).pathname==='/__migration/import'){
+   const secret=this.env.MIGRATION_SECRET,expected=this.env.EXPECTED_SNAPSHOT_HASH;
+   if(!secret||secret.length<32||!expected)return new Response('Not found',{status:404});
+   const a=Buffer.from(request.headers.get('authorization')||''),b=Buffer.from('Bearer '+secret);
+   if(request.method!=='POST'||a.length!==b.length||!timingSafeEqual(a,b))return new Response('Unauthorized',{status:401});
+   if(this.ready)return new Response('Destination already initialized',{status:409});
+   try{
+    const input=await request.text();
+    if(Buffer.byteLength(input,'utf8')>20000000)return new Response('Snapshot too large for single transfer',{status:413});
+    const storage=this.ctx.storage,db=sqliteDriver(storage);
+    const receipt=await this.ctx.blockConcurrencyWhile(async()=>{
+     if(this.ready)throw Error('Destination initialized');
+     createPersistence(db,fn=>storage.transactionSync(fn));
+     return importLogical(db,fn=>storage.transactionSync(fn),JSON.parse(input),expected);
+    });
+    return Response.json(receipt,{headers:{'Cache-Control':'no-store'}});
+   }catch{return new Response('Snapshot rejected',{status:400,headers:{'Cache-Control':'no-store'}})}
+  }
   try{
    if(!this.ready)this.ready=this.ctx.blockConcurrencyWhile(()=>this.initialize());
    await this.ready;
