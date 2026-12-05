@@ -1,7 +1,7 @@
 name: Institutional source-linked journey
 on:
   pull_request:
-    paths: ['server.mjs','assurance/review-journal.mjs','scripts/institutional-source-replay.mjs','.github/workflows/institutional-source-replay.yml']
+    paths: ['server.mjs','assurance/review-journal.mjs','scripts/institutional-source-replay.mjs','scripts/compare-evidence-freshness.mjs','.github/workflows/institutional-source-replay.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -43,6 +43,8 @@ jobs:
       - run: node scripts/institutional-source-replay.mjs /tmp/original /tmp/versions /tmp/institutional /tmp/prior-model /tmp/model-refresh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Compare evidence freshness using frozen actual-model outputs and controlled perturbations
+        run: node scripts/compare-evidence-freshness.mjs /tmp/model-refresh/identity-refresh.json /tmp/institutional/evidence-freshness-comparison.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
