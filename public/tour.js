@@ -19,7 +19,7 @@ en:{
  overviewIntro:'One policy revision. Every affected system, technical re-evaluation and evidence receipt — linked in a single command center.',
  inspectTrace:'Inspect decision graph',exportEvidence:'Export evidence',
  disclaimer:'This interactive environment uses synthetic policy and AI-system data. Technical measurements are not governmental findings or TRL certification.',
- readLimits:'Method & limits',changedClauses:'Synthetic clauses changed',sourceVersioned:'Versioned change',
+ readLimits:'Method & limits',changedClauses:'Policy clauses changed',sourceVersioned:'Versioned change',
  affectedSystems:'Affected AI systems',inventoryBound:'Tracked in inventory',
  nativeReplays:'Native assessments replayed',computed:'Computed by engine',
  changedFindings:'Technical findings changed',priorRetained:'Originals retained',
@@ -89,8 +89,8 @@ en:{
  method3:'A reproducible SHA-256 receipt for the bounded result.',
  notIndependent:'NOT INDEPENDENTLY VERIFIED',notVerifiedTitle:'Research boundaries',
  limit1:'Real Canadian federal policy applicability or qualified clause-to-control mapping.',
- limit2:'Independent validation of the engineering TRL 5 self-assessment (integrated simulation), external benchmark superiority, or independent reviewer decisions. Full-scope TRL 6 is not established.',
- limit3:'Enterprise-scale multi-tenant operation, actual external customer integrations or certified Canadian hosting.',
+ limit2:'Independent comparative validation, full-system TRL 6 qualification or an independent reviewer decision. The published representative replay studies are first-party and support only scoped TRL 5 evidence.',
+ limit3:'Enterprise multi-tenant authorization, actual customer integrations or certified hosting.',
  researchSources:'RESEARCH & SOURCE DOCUMENTATION',
  sourceDirective:'Directive on Automated Decision-Making',sourceAia:'Algorithmic Impact Assessment',
  sourceCode:'AEGIS technical repository',footerText:'Decision assurance research',
@@ -123,7 +123,7 @@ fr:{
  overviewIntro:'Une modification de politique. Les systèmes touchés, les réévaluations techniques et les empreintes — liés dans un même espace.',
  inspectTrace:'Examiner le graphe',exportEvidence:'Exporter les preuves',
  disclaimer:'Cet environnement interactif utilise des politiques et systèmes d’IA fictifs. Les mesures techniques ne constituent pas des constats gouvernementaux ni une certification du NMT.',
- readLimits:'Méthode et limites',changedClauses:'Clauses fictives modifiées',sourceVersioned:'Changement versionné',
+ readLimits:'Méthode et limites',changedClauses:'Clauses modifiées',sourceVersioned:'Changement versionné',
  affectedSystems:'Systèmes d’IA touchés',inventoryBound:'Inscrits dans l’inventaire',
  nativeReplays:'Évaluations natives répétées',computed:'Calculé par le moteur',
  changedFindings:'Constats techniques modifiés',priorRetained:'Résultats initiaux conservés',
@@ -195,8 +195,8 @@ fr:{
  method3:'Empreinte SHA-256 reproductible du résultat borné.',
  notIndependent:'NON VÉRIFIÉ INDÉPENDAMMENT',notVerifiedTitle:'Limites de la recherche',
  limit1:'Applicabilité des politiques fédérales canadiennes et correspondances approuvées.',
- limit2:'Validation indépendante de l’autoévaluation technique NMT 5 (simulation intégrée), supériorité comparative externe ou décisions de réviseurs indépendants. NMT 6 complet non établi.',
- limit3:'Exploitation multiorganisationnelle à grande échelle, intégrations de clients externes ou hébergement canadien certifié.',
+ limit2:'Validation comparative indépendante, qualification NMT 6 du système complet ou décision d’un réviseur indépendant. Les études représentatives de réévaluation publiées sont internes et étayent uniquement un NMT 5 de portée limitée.',
+ limit3:'Autorisation multiorganisationnelle, connexions réelles ou hébergement certifié.',
  researchSources:'RECHERCHE ET DOCUMENTATION',sourceDirective:'Directive sur la prise de décisions automatisée',
  sourceAia:'Évaluation de l’incidence algorithmique',sourceCode:'Référentiel technique AEGIS',
  footerText:'Recherche sur l’assurance décisionnelle',footerDisclosure:'Environnement fictif public · EN/FR',
@@ -398,7 +398,7 @@ async function copyReceipt(){
  catch{$('tour-lineage-detail').textContent=data.receiptHash;showView('evidence')}
 }
 async function load(){
- $('demo-loading').hidden=false;$('demo-error').hidden=true;$('demo-content').hidden=true;
+ $('demo-loading').hidden=false;$('demo-error').hidden=true;$('demo-content').hidden=true;$('public-evidence-first-paint').hidden=false;
  try{
   const r=await fetch('/api/public/demo',{credentials:'omit',headers:{Accept:'application/json'},cache:'no-store'});
   if(!r.ok)throw Error('Public result not available');
@@ -409,7 +409,7 @@ async function load(){
    !/^sha256:[a-f0-9]{64}$/.test(p.result.receiptHash))
    throw Error('Unverified result contract');
   payload=p;data=p.result;
-  renderAll();$('demo-content').hidden=false;
+  renderAll();$('demo-content').hidden=false;$('public-evidence-first-paint').hidden=true;
  }catch(e){
   payload=null;data=null;$('demo-error').hidden=false;
  }finally{$('demo-loading').hidden=true}
