@@ -1,10 +1,11 @@
 /** Candidate source-to-technical-control mapping from an actual DADM HTML byte capture.
  * This is NOT a legal opinion, applicable-policy determination or SME approval.
  */
-import {readFileSync} from 'node:fs';
+import snapshot from '../ops/policy-snapshots/DIRECTIVE_ADM_2026-11-19.manifest.json' with {type:'json'};
+import candidate from '../ops/policy-mappings/DADM_candidate_v1.json' with {type:'json'};
 import {contentHash} from './replay.mjs';
-const snapshot=JSON.parse(readFileSync(new URL('../ops/policy-snapshots/DIRECTIVE_ADM_2026-11-19.manifest.json',import.meta.url),'utf8'));
-const candidate=JSON.parse(readFileSync(new URL('../ops/policy-mappings/DADM_candidate_v1.json',import.meta.url),'utf8'));
+
+
 export function validateCandidatePolicyMapping(mapping=candidate,manifest=snapshot){
  if(mapping?.schemaVersion!=='1.0'||mapping.sourceId!=='DIRECTIVE_ADM'||
     manifest.sourceId!=='DIRECTIVE_ADM'||mapping.capturedOriginalBytesHash!==manifest.sha256)
