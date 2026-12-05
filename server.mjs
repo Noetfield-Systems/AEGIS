@@ -6,6 +6,7 @@ import {createSessionRegistry} from './security/auth.mjs';
 import {openPersistence} from './security/persistence.mjs';
 import {verifyReviewJournal} from './assurance/review-journal.mjs';
 import {qualifyProduction} from './security/production-qualification.mjs';
+import {createMigrationExport} from './security/migration-export.mjs';
 import {createAegisHandler} from './app.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const dataDir=process.env.DATA_DIR||path.join(root,'data');
@@ -21,7 +22,9 @@ async function legacy(name,file,validate){if(persistence.read('internal',name)!=
 const legacyState=await legacy('state','aegis-isc.json',s=>{if(!s||s.schema!==1)throw Error('Unknown store schema')});
 const legacyJournal=await legacy('journal','aegis-assurance-reviews.json',verifyReviewJournal);
 const readAsset=(name,encoding)=>readFile(path.join(root,name==='vendor/tabler.min.css'?'node_modules/@tabler/core/dist/css/tabler.min.css':name.startsWith('ops/')?name:'public/'+name),encoding);
-const server=http.createServer(createAegisHandler({admin,key,persistence,authSessions,legacyState,legacyJournal,trustedReviewerKeys,readAsset}));
+const handler=createAegisHandler({admin,key,persistence,authSessions,legacyState,legacyJournal,trustedReviewerKeys,readAsset});
+const migration=createMigrationExport({persistence});
+const server=http.createServer(async(req,res)=>{if(!await migration(req,res))return handler(req,res)});
 server.listen(port,'0.0.0.0',()=>{
  console.log(`AEGIS ISC listening on :${port}`);
  if(process.env.RAILWAY_ENVIRONMENT_ID||process.env.AEGIS_QUALIFY_ON_START==='1'){

@@ -2,6 +2,7 @@
 import {DatabaseSync,backup} from 'node:sqlite';
 import {existsSync,chmodSync} from 'node:fs';
 import path from 'node:path';
+import {exportLogical} from './portable-snapshot.mjs';
 import {createPersistence} from './persistence-core.mjs';
 export function openPersistence(dir){
  const filename=path.join(dir,'aegis.sqlite');
@@ -12,5 +13,6 @@ export function openPersistence(dir){
  const core=createPersistence(db,tx);
  async function snapshot(destination){if(existsSync(destination))(()=>{throw new TypeError('Backup destination already exists')})();await backup(db,destination);chmodSync(destination,0o600);const copy=new DatabaseSync(destination,{readOnly:true});try{if(copy.prepare('PRAGMA integrity_check').get().integrity_check!=='ok')throw Error('Backup integrity check failed')}finally{copy.close()}return destination}
 
- return {filename,...core,snapshot,close:()=>db.close()};
+ function exportPortable(){db.exec('BEGIN');try{if(db.prepare('PRAGMA integrity_check').get().integrity_check!=='ok')throw Error('Source integrity failed');const s=exportLogical(db);db.exec('COMMIT');return s}catch(e){db.exec('ROLLBACK');throw e}}
+ return {filename,...core,snapshot,exportPortable,close:()=>db.close()};
 }
