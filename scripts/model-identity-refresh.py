@@ -1,12 +1,12 @@
 """Continue existing PR73 exchange using its preserved actual model and data.
-A distinct decision-tree model and a deterministic held-out subset exercise identity
+A distinct class-balanced, regularized logistic model and a deterministic held-out subset exercise identity
 changes; no independent dataset, hosted provider, Canadian residency or superiority claim.
 """
 import argparse, hashlib, json, pathlib
 import numpy as np
 import onnxruntime as ort
 import onnx
-from sklearn.tree import DecisionTreeClassifier
+from sklearn.linear_model import LogisticRegression
 from skl2onnx import convert_sklearn
 from skl2onnx.common.data_types import FloatTensorType
 def read(p): return json.loads(p.read_text(encoding='utf8'))
@@ -23,7 +23,7 @@ def train(old,out):
  assert len(split['train'])==105 and len(split['test'])==45 and not set(split['train'])&set(split['test'])
  assert heldout['rowIds']==split['test'] and heldout['features']==[data['rows'][i] for i in split['test']] and heldout['labels']==[data['labels'][i] for i in split['test']]
  x=np.asarray(data['rows'],dtype=np.float32);y=np.asarray(data['labels'],dtype=np.int64)
- m=DecisionTreeClassifier(max_depth=3,random_state=42).fit(x[split['train']],y[split['train']])
+ m=LogisticRegression(C=0.1,class_weight='balanced',random_state=42,solver='lbfgs',max_iter=1000).fit(x[split['train']],y[split['train']])
  graph=convert_sklearn(m,initial_types=[('features',FloatTensorType([None,4]))],options={id(m):{'zipmap':False}},target_opset=17)
  onnx.checker.check_model(graph);(out/'replacement.onnx').write_bytes(graph.SerializeToString())
  assert digest(out/'replacement.onnx')!=receipt['modelHash']
@@ -41,6 +41,6 @@ def verify(old,out):
  for name,inp in [('replacement',heldout),('cohort',cohort)]:
   actual=run(out/'replacement.onnx',inp);expected=read(out/(name+'-output.json'))
   assert actual['predictions']==expected['predictions'] and np.max(np.abs(np.asarray(actual['probabilities'])-expected['probabilities']))<1e-5
- write(out/'refresh-receipt.json',{'schema':'aegis.model-refresh.v1','priorRuntimeReceiptHash':digest(old/'runtime-receipt.json'),'oldModelHash':digest(old/'model.onnx'),'sourceDatasetHash':digest(old/'dataset.json'),'replacementModelHash':digest(out/'replacement.onnx'),'fullInputHash':digest(old/'heldout-input.json'),'replacementOutputHash':digest(out/'replacement-output.json'),'cohortDatasetHash':digest(out/'cohort.json'),'cohortInputHash':digest(out/'cohort-input.json'),'cohortOutputHash':digest(out/'cohort-output.json'),'fullRows':45,'cohortRows':30,'independentProcessReadback':True,'sovereignHostingVerified':False})
+ write(out/'refresh-receipt.json',{'schema':'aegis.model-refresh.v1','priorRuntimeReceiptHash':digest(old/'runtime-receipt.json'),'oldModelHash':digest(old/'model.onnx'),'sourceDatasetHash':digest(old/'dataset.json'),'replacementModelHash':digest(out/'replacement.onnx'),'fullInputHash':digest(old/'heldout-input.json'),'replacementOutputHash':digest(out/'replacement-output.json'),'cohortDatasetHash':digest(out/'cohort.json'),'cohortInputHash':digest(out/'cohort-input.json'),'cohortOutputHash':digest(out/'cohort-output.json'),'replacementEstimator':'LogisticRegression C=0.1 class_weight=balanced; fixed after decision-tree converter incompatibility, not selected by observed scores','fullRows':45,'cohortRows':30,'independentProcessReadback':True,'sovereignHostingVerified':False})
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('mode',choices=['train','verify']);p.add_argument('old',type=pathlib.Path);p.add_argument('out',type=pathlib.Path);a=p.parse_args();(train if a.mode=='train' else verify)(a.old,a.out)
