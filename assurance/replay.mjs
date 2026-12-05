@@ -33,6 +33,17 @@ function canonical(value) {
 export function contentHash(value) {
   return 'sha256:' + createHash('sha256').update(JSON.stringify(canonical(value))).digest('hex');
 }
+// A strict opt-in identity contract: digest equality is integrity linkage, not provider attestation.
+const externalKeys=['modelHash','datasetHash','evaluationInputHash','actualOutputHash'];
+const digestPattern=/^sha256:[a-f0-9]{64}$/;
+export function validExternalIdentity(identity){
+ return Boolean(identity&&typeof identity==='object'&&!Array.isArray(identity)&&Object.keys(identity).length===externalKeys.length&&externalKeys.every(k=>Object.hasOwn(identity,k)&&typeof identity[k]==='string'&&digestPattern.test(identity[k])));
+}
+export function externalIdentityMatches(control,fixture,evidence){
+ if(control?.requireExternalIdentity!==true&&fixture?.externalIdentity===undefined&&evidence?.externalIdentity===undefined)return true;
+ const input=fixture?.externalIdentity,record=evidence?.externalIdentity;
+ return validExternalIdentity(input)&&validExternalIdentity(record)&&externalKeys.every(k=>input[k]===record[k]);
+}
 function unique(items, label) {
   const set = new Set();
   for (const item of items) {
@@ -46,6 +57,7 @@ function policy(input, label) {
   const controls = array(input.controls, label + '.controls', 80);
   for (const c of controls) {
     object(c, 'control'); identifier(c.id, 'control.id');
+    if (c.requireExternalIdentity!==undefined&&(typeof c.requireExternalIdentity!=='boolean'||c.kind!=='classifier')) fail('External identity is an opt-in classifier control');
     if (c.applicable === false) continue;
     if (!['data', 'classifier', 'output'].includes(c.kind)) fail('control.kind is not a native evaluator');
     const allowed = {
@@ -88,6 +100,9 @@ function assessHashedReplayControl(control,fixture,evidence,evaluators,cache,pre
   const sourceHash = preparedHash??contentHash(fixture);
   if (!evidence || evidence.status !== 'VALID' || evidence.fixtureHash !== sourceHash) {
     return {finding: 'UNABLE_TO_DETERMINE', reason: 'Missing, invalid or input-unbound evidence', measurement: null, inputHash: sourceHash};
+  }
+  if (!externalIdentityMatches(control,fixture,evidence)) {
+    return {finding:'UNABLE_TO_DETERMINE',reason:'External model/data/input/output identity missing or mismatched',measurement:null,inputHash:sourceHash};
   }
   if (!cache.has(sourceHash + ':' + control.kind)) {
     const evaluator = evaluators[control.kind];

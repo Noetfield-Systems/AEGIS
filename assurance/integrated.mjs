@@ -28,7 +28,7 @@ export function runIntegratedAssurance(input,evaluators){
  for(const id of impactedControlIds){
   const m=policyMap.get(id),c=afterControls.get(id);
   if(!m||!c||m.kind!==c.kind||m.metric!==c.metric||m.operator!==c.operator||m.threshold!==c.threshold||
-      (m.field||null)!==(c.field||null))fail('policy control mapping mismatches native evaluator contract: '+id);
+      (m.field||null)!==(c.field||null)||(m.requireExternalIdentity===true)!==(c.requireExternalIdentity===true))fail('policy control mapping mismatches native evaluator contract: '+id);
  }
  const impactSystems=impact.impactedSystems.map(s=>s.systemId);
  const replaySystems=replay.affectedSystems.map(s=>s.systemId);

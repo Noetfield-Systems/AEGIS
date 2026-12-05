@@ -1,5 +1,5 @@
 /** Bounded extension of the existing native replay kernel. No persistent registry or scheduler. */
-import {contentHash,prepareReplayInput} from './replay.mjs';
+import {contentHash,prepareReplayInput,externalIdentityMatches} from './replay.mjs';
 import {evaluateData,evaluateClassifier,evaluateOutputs} from './native.mjs';
 import {evaluateCalibration,evaluateDistributionShift,evaluateGroundedClaims} from './advanced-native.mjs';
 const evaluators={data:evaluateData,classifier:evaluateClassifier,output:evaluateOutputs,calibration:evaluateCalibration,shift:evaluateDistributionShift,grounding:evaluateGroundedClaims};
@@ -12,7 +12,7 @@ export function cellState(system,control,asOf){
 function cellStateWithHash(system,control,asOf,inputHash){
  const input=system.inputs?.[control.kind],evidence=system.evidence?.[control.id];
  if(!validDate(asOf))throw TypeError('Snapshot asOf must be a valid UTC calendar date');
- const evidenceState=!evidence?'MISSING':input==null?'INPUT_MISSING':evidence.status!=='VALID'?(typeof evidence.status==='string'&&evidence.status?evidence.status:'INVALID'):evidence.fixtureHash!==inputHash?'INPUT_MISMATCH':!validDate(evidence.validUntil)?'INVALID_EXPIRATION':evidence.validUntil<asOf?'EXPIRED':'VALID';
+ const evidenceState=!evidence?'MISSING':input==null?'INPUT_MISSING':evidence.status!=='VALID'?(typeof evidence.status==='string'&&evidence.status?evidence.status:'INVALID'):evidence.fixtureHash!==inputHash?'INPUT_MISMATCH':!externalIdentityMatches(control,input,evidence)?'EXTERNAL_IDENTITY_MISMATCH':!validDate(evidence.validUntil)?'INVALID_EXPIRATION':evidence.validUntil<asOf?'EXPIRED':'VALID';
  const review=system.reviewerAuthorized===true?'PENDING_HUMAN_REVIEW':'REVIEWER_REVOKED';
  return {systemId:system.id,controlId:control.id,control,inputHash,inputVersion:system.versions?.[control.kind],evidenceHash:contentHash(evidence??null),evidenceState,review};
 }
