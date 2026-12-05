@@ -408,8 +408,20 @@ test('E2E: private bilingual web application, static assets and evidence gate', 
  assert.equal((await tenantPost(tokenB,'cases',{input:integratedFixture()})).status,403);
  assert.equal((await tenantGet(tokenA,'cases?tenantId=ci-b')).status,400);
  assert.equal((await fetch(base+'/api/state',{headers:bearer(tokenA)})).status,401);
- const tenantCase=await tenantPost(tokenA,'cases',{input:integratedFixture()});assert.equal(tenantCase.status,200);
+ const tenantCase=await tenantPost(tokenA,'cases',{input:integratedFixture(),retainInput:true});assert.equal(tenantCase.status,200);
  const tenantReceipt=(await tenantCase.json()).case.receiptHash;
+ const detailPath='case-detail?receipt='+encodeURIComponent(tenantReceipt);
+ const detail=await (await tenantGet(tokenR,detailPath)).json();
+ assert.equal(detail.reconstructed,true);assert.equal(detail.result.receiptHash,tenantReceipt);
+ assert.deepEqual(detail.case.retainedInput,integratedFixture());
+ assert.equal((await tenantGet(tokenB,detailPath)).status,404);
+ assert.equal((await fetch(base+'/api/tenant/'+detailPath)).status,401);
+ for(const lang of ['en','fr']){
+  const report=await tenantPost(tokenR,'report-detail',{receipt:tenantReceipt,lang});
+  assert.equal(report.status,200);assert.ok((await report.text()).includes(tenantReceipt));
+ }
+ assert.equal((await tenantPost(tokenB,'report-detail',{receipt:tenantReceipt,lang:'en'})).status,400);
+ assert.equal((await fetch(base+'/workbench/tenant')).status,200);
  assert.equal((await (await tenantGet(tokenB,'cases')).json()).cases.length,0);
  assert.equal((await tenantPost(tokenA,'reviews',{caseReceiptHash:tenantReceipt,decision:'APPROVE',reason:'Unauthorized analyst review'})).status,403);
  const reviewed=await tenantPost(tokenR,'reviews',{caseReceiptHash:tenantReceipt,decision:'REQUEST_CHANGES',reason:'Bounded technical review required'});assert.equal(reviewed.status,200);assert.equal((await reviewed.json()).event.reviewerUserId,'ci-reviewer-a');

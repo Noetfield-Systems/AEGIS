@@ -17,6 +17,7 @@ export function verifyReviewJournal(journal){
   seen.add(c.receiptHash);caseIds.add(c.receiptHash);
   const {entryHash,...rest}=c;
   if(contentHash(rest)!==entryHash)bad('case metadata hash mismatch');
+  if(c.retainedInput!==undefined&&contentHash(c.retainedInput)!==c.sourceHash)bad('retained case input hash mismatch');
  }
  let prev=null;
  for(const event of journal.events){
@@ -26,9 +27,10 @@ export function verifyReviewJournal(journal){
  }
  return true;
 }
-export function appendCase(journal,result,at,interpretationReceipt,remediationTargets){
+export function appendCase(journal,result,at,interpretationReceipt,remediationTargets,retainedInput){
  verifyReviewJournal(journal);
  if(!result||result.kind!=='integrated-ai-assurance-simulation'||!sha(result.receiptHash)||!sha(result.sourceHash))bad('only native integrated result receipts can become review cases');
+ if(retainedInput!==undefined&&contentHash(retainedInput)!==result.sourceHash)bad('retained case input hash mismatch');
  if(journal.cases.some(c=>c.receiptHash===result.receiptHash))return {journal,created:false,entry:journal.cases.find(c=>c.receiptHash===result.receiptHash)};
  if(journal.cases.length>=2000)bad('case capacity exhausted; archive with authorized retention policy first');
  if(typeof at!=='string'||Number.isNaN(Date.parse(at)))bad('recorded date is invalid');
@@ -38,6 +40,7 @@ export function appendCase(journal,result,at,interpretationReceipt,remediationTa
   scenarioId:result.scenarioId,
   ...(interpretationReceipt===undefined?{}:{interpretationReceipt}),
   ...(remediationTargets===undefined?{}:{remediationTargets}),
+  ...(retainedInput===undefined?{}:{retainedInput:structuredClone(retainedInput)}),
   simulated:true,iscEvidenceCredited:false,
   summary:structuredClone(result.summary),
   status:'PENDING_INTERNAL_OPERATOR_REVIEW'
