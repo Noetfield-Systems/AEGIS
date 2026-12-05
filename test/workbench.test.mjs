@@ -85,7 +85,7 @@ test('premium guided workbench contains six actual stages and dual language loca
 
 test('benchmark studio is measured from the first-party policy compiler and remains explicitly synthetic in EN/FR',async()=>{
  const [html,client,server]=await Promise.all([
-  'public/workbench.html','public/workbench.js','server.mjs'
+  'public/workbench.html','public/workbench.js','app.mjs'
  ].map(async p=>readFile(new URL('../'+p,import.meta.url),'utf8')));
  assert.match(html,/id="benchmark-run"/);
  assert.match(html,/id="benchmark-download"/);
