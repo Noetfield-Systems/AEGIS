@@ -397,7 +397,7 @@ try{
  const receipt=await evaluate('document.querySelector("#tenant-cases").value');
  await evaluate('document.querySelector("#tenant-signout").click()');
  await signIn(reviewerKey);
- await evaluate('document.querySelector("#tenant-cases").value='+JSON.stringify(receipt)+';document.querySelector("#tenant-open").click()');
+ await evaluate('document.querySelector("#tenant-cases").value='+JSON.stringify(receipt)+';document.querySelector("#tenant-cases").dispatchEvent(new Event("change"));document.querySelector("#tenant-open").click()');
  await wait(async()=>await evaluate('document.querySelector("#tenant-detail").textContent.includes("receiptHash") && !document.querySelector("#tenant-open").disabled'),'Historical reconstruction unavailable');
  await evaluate('document.querySelector("#tenant-reason").value="Browser qualification of named case";document.querySelector("#tenant-review").click()');
  await wait(async()=>await evaluate('document.querySelector("#tenant-detail").textContent.includes("Browser qualification of named case") && !document.querySelector("#tenant-review").disabled'),'Named reviewer event not persisted');
