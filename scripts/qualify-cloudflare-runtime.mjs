@@ -55,7 +55,7 @@ try{
  const token={Authorization:'Bearer '+analyst.token};
  const before=await(await request('/api/tenant/cases',{headers:token})).json();
  await stop();await start(finalSnapshot.receiptHash,finalSnapshot.receiptHash);
- await request('/__migration/import',{headers:{Authorization:'Bearer '+migrationSecret},body:finalSnapshot,expected:400});
+ await request('/__migration/import',{headers:{Authorization:'Bearer '+migrationSecret},body:finalSnapshot,expected:409});
  assert.deepEqual(await(await request('/api/state',{headers})).json(),state);
  assert.deepEqual(await(await request('/api/tenant/cases',{headers:token})).json(),before);
  await request('/api/admin/principals/revoke',{headers,body:{userId:'edge-analyst'}});
