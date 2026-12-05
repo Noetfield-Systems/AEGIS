@@ -29,7 +29,7 @@ export async function captureGitHubEvidence(specs,{token,allowRepositories,fetch
 }
 export function assessOperationalChange({before,after,observations,asOf}){
  if(!Array.isArray(observations)||observations.length<1||observations.length>40||!before||!after||before.version===after.version||!Number.isFinite(Date.parse(asOf)))fail('Invalid operational assessment');
- for(const p of [before,after]){if(typeof p.version!=='string'||!/^sha256:[0-9a-f]{64}$/.test(p.authorityDigest??'')||!Array.isArray(p.requiredJobs)||!p.requiredJobs.every(x=>typeof x==='string')||!['WORKFLOW_SUCCESS','REQUIRED_JOB_EXECUTION'].includes(p.rule))fail('Invalid policy version');}
+ for(const p of [before,after]){if(typeof p.version!=='string'||!/^sha256:[0-9a-f]{64}$/.test(p.authorityDigest??'')||!Array.isArray(p.requiredJobs)||!p.requiredJobs.every(x=>typeof x==='string'&&x.trim())||new Set(p.requiredJobs).size!==p.requiredJobs.length||!['WORKFLOW_SUCCESS','REQUIRED_JOB_EXECUTION'].includes(p.rule))fail('Invalid policy version');}
  const changed=before.rule!==after.rule||contentHash(before.requiredJobs)!==contentHash(after.requiredJobs);
  const results=observations.map(o=>{
   const {receiptHash,...source}=o;if(contentHash(source)!==receiptHash)fail('Observation digest mismatch');
@@ -37,9 +37,9 @@ export function assessOperationalChange({before,after,observations,asOf}){
    if(o.status!=='completed')return {finding:'UNABLE_TO_DETERMINE',reason:'Run not complete'};
    if(p.rule==='WORKFLOW_SUCCESS')return {finding:o.conclusion==='success'?'MET':o.conclusion==='failure'?'NOT_MET':'UNABLE_TO_DETERMINE',reason:'Workflow conclusion only'};
    const jobs=o.jobs.filter(j=>p.requiredJobs.includes(j.name));
-   if(!jobs.length)return {finding:'UNABLE_TO_DETERMINE',reason:'No required runtime acceptance job present'};
-   if(jobs.some(j=>j.conclusion==='failure'))return {finding:'NOT_MET',reason:'Required runtime job failed'};
-   if(jobs.some(j=>j.conclusion!=='success'))return {finding:'UNABLE_TO_DETERMINE',reason:'Required runtime job did not complete successfully'};
+   if(jobs.some(j=>j.status==='completed'&&j.conclusion==='failure'))return {finding:'NOT_MET',reason:'Required runtime job failed'};
+   if(!p.requiredJobs.length||p.requiredJobs.some(name=>jobs.filter(j=>j.name===name).length!==1))return {finding:'UNABLE_TO_DETERMINE',reason:'Required runtime acceptance jobs missing or ambiguous'};
+   if(jobs.some(j=>j.status!=='completed'||j.conclusion!=='success'))return {finding:'UNABLE_TO_DETERMINE',reason:'Required runtime job did not complete successfully'};
    return {finding:'PARTIALLY_MET',reason:'Runtime job passed; output receipt and human approval not inspected'};
   };
   const old=evaluate(before),current=evaluate(after);

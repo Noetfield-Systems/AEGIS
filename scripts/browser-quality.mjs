@@ -386,6 +386,7 @@ try{
  const issue=async(userId,role)=>{const res=await fetch(base+'/api/admin/principals',{method:'POST',headers:{Cookie:tenantCookie,'Content-Type':'application/json'},body:JSON.stringify({userId,tenantId:'browser-tenant',role})});assert(res.status===201,'Named provisioning failed');return (await res.json()).token};
  const analystKey=await issue('browser-named-analyst','analyst'),reviewerKey=await issue('browser-named-reviewer','reviewer');
  const {integratedFixture}=await import('../fixtures/integrated.mjs');
+ await evaluate('localStorage.setItem("aegis_workbench_language","en")');
  await navigate('/workbench/tenant');
  assert(await evaluate('document.querySelector("#tenant-workspace").hidden'),'Anonymous tenant workspace exposed');
  const signIn=async key=>{await evaluate('document.querySelector("#tenant-key").value='+JSON.stringify(key)+';document.querySelector("#tenant-login").requestSubmit()');await wait(async()=>await evaluate('!document.querySelector("#tenant-workspace").hidden && !document.querySelector("#tenant-refresh").disabled'),'Tenant login failed')};

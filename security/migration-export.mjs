@@ -34,7 +34,7 @@ export async function authorizeMigration(header,config,{clock=Date.now,keys=asyn
   return p.jti;
  }catch{return false}
 }
-export function createMigrationExport({persistence,config=migrationConfig(),authorize=authorizeMigration}){
+export function createMigrationExport({persistence,config=migrationConfig(),authorize=authorizeMigration,sourceFrozen=false}){
  const used=new Set();let inFlight=false;
  return async (req,res)=>{
   if(req.url!=='/__migration/export')return false;
@@ -49,7 +49,7 @@ export function createMigrationExport({persistence,config=migrationConfig(),auth
    const snapshot=persistence.exportPortable();
    const bytes=JSON.stringify(snapshot);
    if(Buffer.byteLength(bytes)>20000000){respond(413,{error:'Snapshot exceeds import bound'});return true}
-   res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store, private','X-Content-Type-Options':'nosniff'});res.end(bytes);
+   res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store, private','X-Content-Type-Options':'nosniff','X-AEGIS-Source-Write-Fence':sourceFrozen?'active':'inactive'});res.end(bytes);
   }catch{respond(503,{error:'Source snapshot unavailable'})}finally{inFlight=false}
   return true;
  };

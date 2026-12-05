@@ -1,0 +1,166 @@
+{
+  "schema": "aegis.lifecycle-frozen-cases.v1",
+  "baseline": "d55a3db6eb6fe542a2d56273e6b9b3d71b617e39",
+  "scope": "Constructed snapshots, not actual model inference or government policy labels. Arrival order is retained; highest revision per ID wins; canonical order is effective UTC date then ID. Exact duplicate arrival is no-op; conflicting same revision rejected. Expected fields specified before measurement.",
+  "events": [
+    {
+      "id": "a",
+      "revision": 1,
+      "date": "2026-12-01",
+      "mode": "good",
+      "expected": [
+        "VALID",
+        "MET"
+      ]
+    },
+    {
+      "id": "c",
+      "revision": 1,
+      "date": "2026-12-03",
+      "mode": "expired",
+      "expected": [
+        "EXPIRED",
+        "UNABLE_TO_DETERMINE"
+      ]
+    },
+    {
+      "id": "b",
+      "revision": 1,
+      "date": "2026-12-02",
+      "mode": "bad",
+      "expected": [
+        "VALID",
+        "NOT_MET"
+      ]
+    },
+    {
+      "duplicateOf": 2
+    },
+    {
+      "id": "b",
+      "revision": 1,
+      "date": "2026-12-02",
+      "mode": "good",
+      "expectedDisposition": "CONFLICT"
+    },
+    {
+      "id": "b",
+      "revision": 2,
+      "date": "2026-12-04",
+      "mode": "bad",
+      "expected": [
+        "VALID",
+        "NOT_MET"
+      ]
+    },
+    {
+      "id": "d",
+      "revision": 1,
+      "date": "2026-12-05",
+      "mode": "empty",
+      "expected": []
+    },
+    {
+      "id": "e",
+      "revision": 1,
+      "date": "2026-12-06",
+      "mode": "model-stale",
+      "expected": [
+        "EXTERNAL_IDENTITY_MISMATCH",
+        "UNABLE_TO_DETERMINE"
+      ]
+    },
+    {
+      "id": "f",
+      "revision": 1,
+      "date": "2026-12-07",
+      "mode": "data-stale",
+      "expected": [
+        "EXTERNAL_IDENTITY_MISMATCH",
+        "UNABLE_TO_DETERMINE"
+      ]
+    },
+    {
+      "id": "g",
+      "revision": 1,
+      "date": "2026-12-08",
+      "mode": "data-refresh",
+      "expected": [
+        "VALID",
+        "MET"
+      ]
+    },
+    {
+      "id": "h",
+      "revision": 1,
+      "date": "2026-12-09",
+      "mode": "dependency-change",
+      "expected": [
+        "VALID",
+        "NOT_MET"
+      ]
+    },
+    {
+      "id": "i",
+      "revision": 1,
+      "date": "2026-12-10",
+      "mode": "revoked",
+      "expected": [
+        "REVOKED",
+        "UNABLE_TO_DETERMINE"
+      ]
+    },
+    {
+      "id": "j",
+      "revision": 1,
+      "date": "2026-12-11",
+      "mode": "reviewer-revoked",
+      "expected": [
+        "VALID",
+        "UNABLE_TO_DETERMINE"
+      ]
+    },
+    {
+      "id": "k",
+      "revision": 1,
+      "date": "2026-12-12",
+      "mode": "restored",
+      "expected": [
+        "VALID",
+        "MET"
+      ]
+    },
+    {
+      "id": "l",
+      "revision": 1,
+      "date": "2026-12-13",
+      "mode": "policy-replacement",
+      "expected": [
+        "VALID",
+        "MET"
+      ]
+    }
+  ],
+  "expectedCanonicalOrder": [
+    "a",
+    "c",
+    "b",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j",
+    "k",
+    "l"
+  ],
+  "expectedDispositionCounts": {
+    "ACCEPTED": 13,
+    "DUPLICATE": 1,
+    "CONFLICT": 1
+  },
+  "interruptAfterAcceptedArrival": 9,
+  "repetitions": 7,
+  "primary": "Equal canonical substantive rows and row/event receipts, correct manually authored outcomes, duplicate/conflict handling, history before correction preserved, real interrupted-process replay. Compare evaluator calls, dirty cells and recovery cost. No claim if matched reference ties or wins."
+}
