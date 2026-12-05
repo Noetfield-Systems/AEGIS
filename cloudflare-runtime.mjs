@@ -17,7 +17,11 @@ export function sqliteDriver(storage){
 async function dispatch(handler,request){
  const url=new URL(request.url),headers=Object.fromEntries(request.headers);
  headers.host=url.host;headers['x-forwarded-proto']=url.protocol.slice(0,-1);
- const req=request.body?Readable.fromWeb(request.body):Readable.from([]);
+ // Materialize at most the existing API limit before dispatch. Do not leave
+ // a request stream attached when an authorization branch responds early.
+ const chunks=[];let size=0;
+ if(request.body){const reader=request.body.getReader();try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>160000){await reader.cancel();return Response.json({error:'Request body too large.'},{status:413})}chunks.push(Buffer.from(value))}}finally{reader.releaseLock()}}
+ const req=Readable.from(chunks);
  Object.assign(req,{url:url.pathname+url.search,method:request.method,headers,socket:{encrypted:url.protocol==='https:',remoteAddress:request.headers.get('cf-connecting-ip')||'unknown'}});
  let status=200,result,finished=false;const h=new Headers();
  const res={setHeader:(k,v)=>h.set(k,v),writeHead:(s,values={})=>{status=s;for(const [k,v] of Object.entries(values))h.set(k,v)},end:body=>{if(finished)throw Error('Response already sent');finished=true;result=new Response([204,205,304].includes(status)?null:body??null,{status,headers:h})}};
