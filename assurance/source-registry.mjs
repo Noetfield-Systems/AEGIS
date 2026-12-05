@@ -4,7 +4,7 @@
  * Directive HTML bytes were captured and SHA-256-verified in CI on 2026-11-19.
  * This is NOT a human-attested effective policy version or legal interpretation.
  */
-import {readFileSync} from 'node:fs';
+import latestCapture from '../ops/policy-snapshots/FEDERAL_REFERENCE_2026-12-04.manifest.json' with {type:'json'};
 import {contentHash} from './replay.mjs';
 export const SOURCE_CAPTURE_DATE='2026-11-19';
 export const SOURCE_REFERENCES=Object.freeze([
@@ -30,7 +30,7 @@ export const ORIGINAL_SOURCE_CAPTURES=Object.freeze([{
  professionalMappingApproved:false,independentReviewerSigned:false,
  governmentComplianceConfirmed:false
 }]);
-const latestCapture=JSON.parse(readFileSync(new URL('../ops/policy-snapshots/FEDERAL_REFERENCE_2026-12-04.manifest.json',import.meta.url),'utf8'));
+
 export function getSourceRegistry(){
  return {
   kind:'federal-source-reference-catalogue',checkedOn:SOURCE_CAPTURE_DATE,
