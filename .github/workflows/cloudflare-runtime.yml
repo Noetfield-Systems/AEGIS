@@ -1,7 +1,7 @@
 name: AEGIS Cloudflare native runtime qualification
 on:
   pull_request:
-    paths: ['cloudflare-runtime.mjs','wrangler.private.json','app.mjs','server.mjs','security/**','assurance/**','scripts/cloudflare-runtime-test.mjs','.github/workflows/cloudflare-runtime.yml']
+    paths: ['cloudflare-runtime.mjs','wrangler.private.json','app.mjs','server.mjs','security/**','assurance/**','scripts/qualify-cloudflare-runtime.mjs','.github/workflows/cloudflare-runtime.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,4 +22,4 @@ jobs:
           cp node_modules/@tabler/core/dist/css/tabler.min.css .edge-assets/vendor/
           "$RUNNER_TEMP/aegis-tool/node_modules/.bin/wrangler" deploy --config wrangler.private.json --dry-run
       - name: Run actual local workerd SQLite and HTTP lifecycle
-        run: node scripts/cloudflare-runtime-test.mjs "$RUNNER_TEMP/aegis-tool/node_modules/.bin/wrangler"
+        run: node scripts/qualify-cloudflare-runtime.mjs "$RUNNER_TEMP/aegis-tool/node_modules/.bin/wrangler"
