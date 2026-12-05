@@ -240,11 +240,25 @@ try{
  await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  await navigate('/workbench');
  await wait(async()=>await evaluate('!!document.querySelector("#app") && !document.querySelector("#app").hidden'),'Mobile workbench did not load');
- await evaluate('document.querySelector("#mobile-menu").click()');
+ assert(await evaluate('document.querySelector("#workbench-sidebar").inert'),'Closed mobile drawer remains keyboard-accessible');
+ await evaluate('document.querySelector("#mobile-menu").focus();document.querySelector("#mobile-menu").click()');
  assert(await evaluate('document.querySelector("#workbench-sidebar").classList.contains("is-open")'),'Workbench mobile offcanvas failed to open');
  assert(await evaluate('document.querySelector("#mobile-menu").getAttribute("aria-expanded")')==='true','Workbench drawer accessibility state missing');
+ assert(await evaluate('document.querySelector("#workbench-sidebar").getAttribute("aria-modal")==="true" && document.querySelector("#workspace").inert && document.querySelector(".topbar").inert && document.querySelector("#workbench-sidebar").contains(document.activeElement)'),'Modal focus and background isolation failed');
+ await evaluate('document.querySelector("#mobile-menu-close").focus()');
+ await command('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9,modifiers:8});
+ await command('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9,modifiers:8});
+ assert(await evaluate('document.activeElement===document.querySelector("#workbench-sidebar .side-bottom a:last-child")'),'Shift+Tab did not wrap to last drawer link');
+ await command('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+ await command('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+ assert(await evaluate('document.activeElement.id==="mobile-menu-close"'),'Tab did not wrap to drawer close control');
  await screenshot('06a-workbench-mobile-menu.png');
- await evaluate('document.querySelector("#workbench-backdrop").click()');
+ await command('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+ await command('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+ assert(await evaluate('document.activeElement.id==="mobile-menu" && !document.querySelector("#workspace").inert && document.querySelector("#workbench-sidebar").inert'),'Escape did not restore focus and background interaction');
+ await evaluate('document.querySelector("#mobile-menu").click();document.querySelector("#mobile-menu-close").click()');
+ assert(await evaluate('document.activeElement.id==="mobile-menu"'),'Close control did not return focus');
+ await evaluate('document.querySelector("#mobile-menu").click();document.querySelector("#workbench-backdrop").click()');
  assert(!(await evaluate('document.querySelector("#workbench-sidebar").classList.contains("is-open")')),'Mobile offcanvas did not dismiss');
  await sleep(300); // Let the upstream offcanvas transition settle before full-page capture.
  assert(await evaluate('document.querySelector("#mobile-menu").getAttribute("aria-expanded")')==='false','Drawer aria-expanded remained open');

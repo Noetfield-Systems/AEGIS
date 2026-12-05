@@ -3,6 +3,7 @@
 'use strict';
 const stages=['context','policy','evaluate','review','report','coverage'];
 const languageKey='aegis_workbench_language';
+const mobileNavigation=window.matchMedia('(max-width:900px)');
 const copy={
 en:{
 officerPackTitle:'ISC OFFICER EVIDENCE PACK',officerPackCopy:'Native receipts, ten reproducible stages, and remaining E1–E6 gaps. No invented approvals.',officerPackDownload:'Download Officer Evidence Pack (JSON)',
@@ -104,15 +105,29 @@ function updateLanguage(){
  });
  el('locale').textContent=language==='fr'?'FR / EN':'EN / FR';
  el('locale').setAttribute('aria-label',language==='en'?'Switch to French':'Passer en anglais');
+ el('mobile-menu').setAttribute('aria-label',language==='en'?'Open workbench navigation':'Ouvrir la navigation de l’espace de travail');
+ el('workbench-sidebar').setAttribute('aria-label',language==='en'?'Workbench stages':'Étapes de l’espace de travail');
+ el('mobile-menu-close').setAttribute('aria-label',language==='en'?'Close workbench navigation':'Fermer la navigation de l’espace de travail');
  refreshAccessPresentation();
  if(fixture)renderAll();
  if(benchmark)renderBenchmark();
 }
-function closeWorkbenchNav(){
- const sidebar=el('workbench-sidebar');sidebar?.classList.remove('is-open');
- el('workbench-backdrop').hidden=true;
- el('mobile-menu')?.setAttribute('aria-expanded','false');
+function setWorkbenchNav(open,{restoreFocus=true}={}){
+ const sidebar=el('workbench-sidebar'),menu=el('mobile-menu'),close=el('mobile-menu-close');
+ const mobile=mobileNavigation.matches,wasOpen=sidebar.classList.contains('is-open');
+ const hadSidebarFocus=sidebar.contains(document.activeElement);
+ open=Boolean(open&&mobile);
+ sidebar.classList.toggle('is-open',open);sidebar.inert=mobile&&!open;
+ close.hidden=!open;el('workbench-backdrop').hidden=!open;
+ menu.setAttribute('aria-expanded',String(open));
+ if(open){sidebar.setAttribute('role','dialog');sidebar.setAttribute('aria-modal','true')}
+ else{sidebar.removeAttribute('role');sidebar.removeAttribute('aria-modal')}
+ for(const node of [q('.topbar'),el('workspace'),q('.skip')])if(node)node.inert=open;
+ if(open){(sidebar.querySelector('[aria-current="step"]')||close).focus({preventScroll:true})}
+ else if(mobile&&restoreFocus&&(wasOpen||hadSidebarFocus)){menu.focus({preventScroll:true})}
+ else if(!mobile&&document.activeElement===close){sidebar.querySelector('[aria-current="step"]')?.focus({preventScroll:true})}
 }
+function closeWorkbenchNav(){setWorkbenchNav(false)}
 function setStage(index){
  stageIndex=Math.max(0,Math.min(stages.length-1,index));
  closeWorkbenchNav();
@@ -471,17 +486,23 @@ async function start(){
 }
 function boot(){
  const menu=el('mobile-menu');
- menu.addEventListener('click',()=>{
-  const open=!el('workbench-sidebar').classList.contains('is-open');
-  el('workbench-sidebar').classList.toggle('is-open',open);
-  el('workbench-backdrop').hidden=!open;
-  menu.setAttribute('aria-expanded',String(open));
-  if(open)el('workbench-sidebar').querySelector('button')?.focus();
- });
- el('workbench-backdrop').addEventListener('click',()=>{closeWorkbenchNav();menu.focus()});
+ menu.addEventListener('click',()=>setWorkbenchNav(true));
+ el('mobile-menu-close').addEventListener('click',closeWorkbenchNav);
+ el('workbench-backdrop').addEventListener('click',closeWorkbenchNav);
+ mobileNavigation.addEventListener('change',()=>setWorkbenchNav(false));
+ setWorkbenchNav(false,{restoreFocus:false});
  document.addEventListener('keydown',event=>{
+  const sidebar=el('workbench-sidebar'),open=sidebar.classList.contains('is-open');
   if(event.key==='Escape'){
-   closeWorkbenchNav();document.querySelector('.appearance-select')?.removeAttribute('open');
+   if(open){event.preventDefault();closeWorkbenchNav()}
+   document.querySelector('.appearance-select')?.removeAttribute('open');
+  }
+  if(open&&event.key==='Tab'){
+   const items=[...sidebar.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]')].filter(node=>!node.hidden&&node.getClientRects().length);
+   if(!items.length)return;
+   const first=items[0],last=items[items.length-1],active=document.activeElement;
+   if(event.shiftKey&&(active===first||!sidebar.contains(active))){event.preventDefault();last.focus()}
+   else if(!event.shiftKey&&(active===last||!sidebar.contains(active))){event.preventDefault();first.focus()}
   }
  });
  document.addEventListener('click',event=>{
