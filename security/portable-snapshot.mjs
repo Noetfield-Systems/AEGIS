@@ -7,7 +7,7 @@ export function exportLogical(db){
  const body={schema:'aegis.portable-snapshot.v1',tables:Object.fromEntries(Object.entries(tables).map(([name,columns])=>[name,db.prepare('SELECT '+columns.join(',')+' FROM '+name+' ORDER BY '+order[name]).all().map(row=>Object.fromEntries(columns.map(c=>[c,row[c]])))]))};
  return {...body,receiptHash:contentHash(body)};
 }
-export function importLogical(db,transaction,snapshot,expected){
+export function importLogical(db,transaction,snapshot,expected,{expectedDestinationHash=null}={}){
  const {receiptHash,...body}=snapshot??{};
  if(!expected||receiptHash!==expected||contentHash(body)!==expected||body.schema!=='aegis.portable-snapshot.v1'||!body.tables)throw Error('Snapshot integrity mismatch');
  if(Object.keys(body.tables).sort().join(',')!==Object.keys(tables).sort().join(','))throw Error('Unexpected snapshot tables');
@@ -21,7 +21,15 @@ export function importLogical(db,transaction,snapshot,expected){
  }
  if(!body.tables.documents.some(r=>r.tenant==='internal'&&r.name==='state')||!body.tables.documents.some(r=>r.tenant==='internal'&&r.name==='journal'))throw Error('Missing internal records');
  return transaction(()=>{
-  for(const name of Object.keys(tables))if(db.prepare('SELECT COUNT(*) AS n FROM '+name).get().n!==0)throw Error('Destination must be empty');
+  if(expectedDestinationHash!==null){
+   if(!/^sha256:[a-f0-9]{64}$/.test(expectedDestinationHash))throw Error('Invalid destination precondition');
+   if(exportLogical(db).receiptHash!==expectedDestinationHash)throw Error('Destination changed since verified snapshot');
+   // All portable records, including principal credentials and audit sequence IDs,
+   // are replaced atomically only against the exact previously verified snapshot.
+   for(const name of Object.keys(tables))db.prepare('DELETE FROM '+name).run();
+  }else{
+   for(const name of Object.keys(tables))if(db.prepare('SELECT COUNT(*) AS n FROM '+name).get().n!==0)throw Error('Destination must be empty');
+  }
   for(const [name,columns] of Object.entries(tables)){
    const put=db.prepare('INSERT INTO '+name+' ('+columns.join(',')+') VALUES ('+columns.map(()=>'?').join(',')+')');
    for(const row of body.tables[name])put.run(...columns.map(c=>row[c]));

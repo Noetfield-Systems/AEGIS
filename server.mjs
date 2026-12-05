@@ -22,12 +22,22 @@ async function legacy(name,file,validate){if(persistence.read('internal',name)!=
 const legacyState=await legacy('state','aegis-isc.json',s=>{if(!s||s.schema!==1)throw Error('Unknown store schema')});
 const legacyJournal=await legacy('journal','aegis-assurance-reviews.json',verifyReviewJournal);
 const readAsset=(name,encoding)=>readFile(path.join(root,name==='vendor/tabler.min.css'?'node_modules/@tabler/core/dist/css/tabler.min.css':name.startsWith('ops/')?name:'public/'+name),encoding);
-const handler=createAegisHandler({admin,key,persistence,authSessions,legacyState,legacyJournal,trustedReviewerKeys,readAsset});
+const sourceFrozen=process.env.AEGIS_MIGRATION_SOURCE_FREEZE==='1';
+if(sourceFrozen&&(!persistence.read('internal','state')||!persistence.read('internal','journal')))throw Error('Cannot freeze an uninitialized source');
+const handler=sourceFrozen?null:createAegisHandler({admin,key,persistence,authSessions,legacyState,legacyJournal,trustedReviewerKeys,readAsset});
 const migration=createMigrationExport({persistence});
-const server=http.createServer(async(req,res)=>{if(!await migration(req,res))return handler(req,res)});
+const server=http.createServer(async(req,res)=>{
+ if(await migration(req,res))return;
+ if(sourceFrozen){
+  const health=req.method==='GET'&&req.url==='/api/health';
+  res.writeHead(health?200:503,{'Content-Type':'application/json','Cache-Control':'no-store',...(health?{}:{'Retry-After':'60'})});
+  return res.end(JSON.stringify(health?{ok:true,app:'aegis-isc',migrationFrozen:true}:{error:'Source migration in progress'}));
+ }
+ return handler(req,res);
+});
 server.listen(port,'0.0.0.0',()=>{
  console.log(`AEGIS ISC listening on :${port}`);
- if(process.env.RAILWAY_ENVIRONMENT_ID||process.env.AEGIS_QUALIFY_ON_START==='1'){
+ if(!sourceFrozen&&(process.env.RAILWAY_ENVIRONMENT_ID||process.env.AEGIS_QUALIFY_ON_START==='1')){
   qualifyProduction({port,admin,persistence,dataDir}).then(result=>console.log('AEGIS_PRODUCTION_QUALIFICATION '+JSON.stringify(result))).catch(()=>console.log('AEGIS_PRODUCTION_QUALIFICATION '+JSON.stringify({status:'FAIL',failedStep:'qualification-exception'})));
  }
 });

@@ -16,9 +16,9 @@ const password=randomBytes(24).toString('hex'),key=randomBytes(32).toString('hex
 const sourceDir=await mkdtemp(join(tmpdir(),'aegis-source-'));
 const source=openPersistence(sourceDir);source.initialize(seed(),emptyReviewJournal());const prior=source.provision({userId:'migrated-analyst',tenantId:'migrated-lab',role:'analyst'});source.close();
 const db=new DatabaseSync(join(sourceDir,'aegis.sqlite'),{readOnly:true});const snapshot=exportLogical(db);db.close();const migrationSecret=randomBytes(32).toString('hex');
-let child;
-async function start(){
- child=spawn(wrangler,['dev','--local','--config','wrangler.private.json','--ip','127.0.0.1','--port','38189','--persist-to',dir,'--var','ADMIN_PASSWORD:'+password,'--var','SESSION_SECRET:'+key,'--var','MIGRATION_SECRET:'+migrationSecret,'--var','EXPECTED_SNAPSHOT_HASH:'+snapshot.receiptHash],{stdio:'inherit',env:{...process.env,CI:'true',WRANGLER_SEND_METRICS:'false'}});
+let child,currentSnapshotHash=snapshot.receiptHash;
+async function start({maintenance=false,destinationHash=null}={}){
+ child=spawn(wrangler,['dev','--local','--config','wrangler.private.json','--ip','127.0.0.1','--port','38189','--persist-to',dir,'--var','ADMIN_PASSWORD:'+password,'--var','SESSION_SECRET:'+key,'--var','MIGRATION_SECRET:'+migrationSecret,'--var','EXPECTED_SNAPSHOT_HASH:'+currentSnapshotHash,...(maintenance?['--var','AEGIS_MIGRATION_MAINTENANCE:1']:[]),...(destinationHash?['--var','EXPECTED_DESTINATION_SNAPSHOT_HASH:'+destinationHash]:[])],{stdio:'inherit',env:{...process.env,CI:'true',WRANGLER_SEND_METRICS:'false'}});
  for(let i=0;i<120;i++){try{const r=await fetch(base+'/__migration/import');if(r.status===401||r.status===409)return}catch{}if(child.exitCode!==null)throw Error('workerd stopped');await new Promise(r=>setTimeout(r,500))}
  throw Error('workerd not ready');
 }
@@ -32,6 +32,23 @@ try{
  const imported=await(await request('/__migration/import',{headers:{Authorization:'Bearer '+migrationSecret},body:snapshot})).json();assert.equal(imported.receiptHash,snapshot.receiptHash);
  await stop();await start();
  assert.deepEqual(await(await request('/__migration/receipt',{headers:{Authorization:'Bearer '+migrationSecret}})).json(),imported);
+ // Mutate the source after the initial import, then replace only the exact
+ // prior destination in maintenance mode. No live destination writes allowed.
+ const changed=openPersistence(sourceDir);
+ const second=changed.provision({userId:'final-reviewer',tenantId:'migrated-lab',role:'reviewer'});
+ changed.close();
+ const finalDb=new DatabaseSync(join(sourceDir,'aegis.sqlite'),{readOnly:true});
+ const finalSnapshot=exportLogical(finalDb);finalDb.close();
+ assert.notEqual(finalSnapshot.receiptHash,snapshot.receiptHash);
+ await stop();currentSnapshotHash=finalSnapshot.receiptHash;
+ await start({maintenance:true,destinationHash:snapshot.receiptHash});
+ await request('/api/state',{expected:503});
+ const finalReceipt=await(await request('/__migration/import',{headers:{Authorization:'Bearer '+migrationSecret},body:finalSnapshot})).json();
+ assert.equal(finalReceipt.receiptHash,finalSnapshot.receiptHash);
+ assert.deepEqual(finalReceipt.counts,Object.fromEntries(Object.entries(finalSnapshot.tables).map(([k,v])=>[k,v.length])));
+ await stop();await start();
+ assert.deepEqual(await(await request('/__migration/receipt',{headers:{Authorization:'Bearer '+migrationSecret}})).json(),finalReceipt);
+ await request('/api/tenant/cases',{headers:{Authorization:'Bearer '+second.token}});
  await request('/api/tenant/cases',{headers:{Authorization:'Bearer '+prior.token}});
  await request('/api/state',{expected:401});
  const demo=await(await request('/api/public/demo')).json();assert.equal(demo.synthetic,true);assert.equal(demo.evidenceCredited,false);

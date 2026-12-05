@@ -50,6 +50,7 @@ export class AegisRuntime extends DurableObject{
  }
  async fetch(request){
   const migrationPath=new URL(request.url).pathname;
+  const maintenance=this.env.AEGIS_MIGRATION_MAINTENANCE==='1';
   if(migrationPath==='/__migration/import'||migrationPath==='/__migration/receipt'){
    const secret=this.env.MIGRATION_SECRET,expected=this.env.EXPECTED_SNAPSHOT_HASH;
    if(!secret||secret.length<32||!expected)return new Response('Not found',{status:404});
@@ -70,6 +71,8 @@ export class AegisRuntime extends DurableObject{
      return Response.json(receipt,{headers:{'Cache-Control':'no-store'}});
     }catch{return new Response('Receipt unavailable',{status:503,headers:{'Cache-Control':'no-store'}})}
    }
+   const expectedDestinationHash=this.env.EXPECTED_DESTINATION_SNAPSHOT_HASH||null;
+   if(expectedDestinationHash&&!maintenance)return new Response('Replacement requires maintenance mode',{status:409,headers:{'Cache-Control':'no-store'}});
    if(this.ready)return new Response('Destination already initialized',{status:409});
    try{
     const input=await request.text();
@@ -78,11 +81,12 @@ export class AegisRuntime extends DurableObject{
     const receipt=await this.ctx.blockConcurrencyWhile(async()=>{
      if(this.ready)throw Error('Destination initialized');
      createPersistence(db,fn=>storage.transactionSync(fn));
-     return importLogical(db,fn=>storage.transactionSync(fn),JSON.parse(input),expected);
+     return importLogical(db,fn=>storage.transactionSync(fn),JSON.parse(input),expected,{expectedDestinationHash});
     });
     return Response.json(receipt,{headers:{'Cache-Control':'no-store'}});
    }catch{return new Response('Snapshot rejected',{status:400,headers:{'Cache-Control':'no-store'}})}
   }
+  if(maintenance)return new Response('Private runtime migration in progress',{status:503,headers:{'Cache-Control':'no-store','Retry-After':'60'}});
   // During migration, never seed an empty destination because an early request arrived.
   if(this.env.AEGIS_REQUIRE_IMPORT==='1'&&!this.ready){
    try{
