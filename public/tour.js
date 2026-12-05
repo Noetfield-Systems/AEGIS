@@ -89,7 +89,7 @@ en:{
  method3:'A reproducible SHA-256 receipt for the bounded result.',
  notIndependent:'NOT INDEPENDENTLY VERIFIED',notVerifiedTitle:'Research boundaries',
  limit1:'Real Canadian federal policy applicability or qualified clause-to-control mapping.',
- limit2:'An external benchmark, representative TRL 5 study or independent reviewer decision.',
+ limit2:'Independent comparative validation, full-system TRL 6 qualification or an independent reviewer decision. The published representative replay studies are first-party and support only scoped TRL 5 evidence.',
  limit3:'Enterprise multi-tenant authorization, actual customer integrations or certified hosting.',
  researchSources:'RESEARCH & SOURCE DOCUMENTATION',
  sourceDirective:'Directive on Automated Decision-Making',sourceAia:'Algorithmic Impact Assessment',
@@ -195,7 +195,7 @@ fr:{
  method3:'Empreinte SHA-256 reproductible du résultat borné.',
  notIndependent:'NON VÉRIFIÉ INDÉPENDAMMENT',notVerifiedTitle:'Limites de la recherche',
  limit1:'Applicabilité des politiques fédérales canadiennes et correspondances approuvées.',
- limit2:'Benchmark externe, étude représentative du NMT 5 ou révision indépendante.',
+ limit2:'Validation comparative indépendante, qualification NMT 6 du système complet ou décision d’un réviseur indépendant. Les études représentatives de réévaluation publiées sont internes et étayent uniquement un NMT 5 de portée limitée.',
  limit3:'Autorisation multiorganisationnelle, connexions réelles ou hébergement certifié.',
  researchSources:'RECHERCHE ET DOCUMENTATION',sourceDirective:'Directive sur la prise de décisions automatisée',
  sourceAia:'Évaluation de l’incidence algorithmique',sourceCode:'Référentiel technique AEGIS',
@@ -398,7 +398,7 @@ async function copyReceipt(){
  catch{$('tour-lineage-detail').textContent=data.receiptHash;showView('evidence')}
 }
 async function load(){
- $('demo-loading').hidden=false;$('demo-error').hidden=true;$('demo-content').hidden=true;
+ $('demo-loading').hidden=false;$('demo-error').hidden=true;$('demo-content').hidden=true;$('public-evidence-first-paint').hidden=false;
  try{
   const r=await fetch('/api/public/demo',{credentials:'omit',headers:{Accept:'application/json'},cache:'no-store'});
   if(!r.ok)throw Error('Public result not available');
@@ -409,7 +409,7 @@ async function load(){
    !/^sha256:[a-f0-9]{64}$/.test(p.result.receiptHash))
    throw Error('Unverified result contract');
   payload=p;data=p.result;
-  renderAll();$('demo-content').hidden=false;
+  renderAll();$('demo-content').hidden=false;$('public-evidence-first-paint').hidden=true;
  }catch(e){
   payload=null;data=null;$('demo-error').hidden=false;
  }finally{$('demo-loading').hidden=true}
