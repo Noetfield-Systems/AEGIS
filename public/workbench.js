@@ -360,10 +360,14 @@ function exportBenchmark(){
  a.href=href;a.download='aegis-synthetic-policy-impact-benchmark.json';a.hidden=true;
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);
 }
+let historyRequest=0;
 async function refreshCases(){
  if(!fixture||publicPreview)return;
- history=await json('assurance/cases');
- if(result){caseEntry=history.cases.find(c=>c.receiptHash===result.receiptHash)||null}
+ const request=++historyRequest;
+ const next=await json('assurance/cases');
+ if(request!==historyRequest)return;
+ history=next;
+ caseEntry=result?history.cases.find(c=>c.receiptHash===result.receiptHash)||null:null;
  renderReview();renderReport();
 }
 async function runAssessment(){
@@ -384,42 +388,53 @@ async function runAssessment(){
 async function recordCase(){
  if(publicPreview){fail(t('previewOnly'));return}
  if(!result){fail(t('runFirst'));return}
+ const requestedFixture=fixture,requestedResult=result;
+ const current=()=>fixture===requestedFixture&&result===requestedResult;
  el('record').disabled=true;clearError();
  try{
-  const x=await json('assurance/cases',{method:'POST',body:JSON.stringify({input:fixture})});
-  if(x.evidenceCredited!==false||x.case?.receiptHash!==result.receiptHash)throw Error('Case receipt does not match current calculation');
-  caseEntry=x.case;await refreshCases();el('flow-status').textContent=t('caseSaved');
- }catch(e){el('record').disabled=false;fail(e.message)}
+  const x=await json('assurance/cases',{method:'POST',body:JSON.stringify({input:requestedFixture})});
+  if(x.evidenceCredited!==false||x.case?.receiptHash!==requestedResult.receiptHash)throw Error('Case receipt does not match requested calculation');
+  if(current())caseEntry=x.case;
+  await refreshCases();
+  if(current())el('flow-status').textContent=t('caseSaved');
+ }catch(e){if(current())fail(e.message)}finally{if(current())renderReview()}
 }
 async function saveReview(evt){
  evt.preventDefault();
  if(publicPreview){fail(t('previewOnly'));return}
  if(!caseEntry){fail(t('reviewUnavailable'));return}
+ const requestedFixture=fixture,requestedCase=caseEntry.receiptHash;
+ const current=()=>fixture===requestedFixture&&caseEntry?.receiptHash===requestedCase;
  clearError();const btn=el('review-submit');btn.disabled=true;
  try{
-  const review={caseReceiptHash:caseEntry.receiptHash,
+  const review={caseReceiptHash:requestedCase,
    reviewerDisplayName:el('reviewer').value.trim(),decision:el('decision').value,
    reason:el('reason').value.trim()};
   const x=await json('assurance/reviews',{method:'POST',body:JSON.stringify(review)});
-  if(x.independentReviewer!==false||x.event.caseReceiptHash!==caseEntry.receiptHash)throw Error('Review receipt or attribution mismatch');
-  el('reason').value='';await refreshCases();el('flow-status').textContent=t('reviewSaved');
- }catch(e){fail(e.message)}finally{btn.disabled=false}
+  if(x.independentReviewer!==false||x.event?.caseReceiptHash!==requestedCase)throw Error('Review receipt or attribution mismatch');
+  if(current())el('reason').value='';
+  await refreshCases();
+  if(current())el('flow-status').textContent=t('reviewSaved');
+ }catch(e){if(current())fail(e.message)}finally{if(current())renderReview()}
 }
 async function downloadReport(locale){
  if(!fixture||!result){fail(t('runFirst'));return}
+ const requestedFixture=fixture,requestedResult=result,requestedScenario=activeScenarioId;
+ const current=()=>fixture===requestedFixture&&result===requestedResult;
  clearError();
  try{
   const response=publicPreview
-   ?await fetch('/api/public/workbench-report?scenario='+encodeURIComponent(activeScenarioId)+'&lang='+encodeURIComponent(locale),{credentials:'omit'})
-   :await api('assurance/report-detail',{method:'POST',headers:{Accept:'text/html','Content-Type':'application/json'},body:JSON.stringify({input:fixture,lang:locale})});
+   ?await fetch('/api/public/workbench-report?scenario='+encodeURIComponent(requestedScenario)+'&lang='+encodeURIComponent(locale),{credentials:'omit'})
+   :await api('assurance/report-detail',{method:'POST',headers:{Accept:'text/html','Content-Type':'application/json'},body:JSON.stringify({input:requestedFixture,lang:locale})});
   if(!response.ok)throw Error('Report unavailable');
   if(response.headers.get('content-type')?.includes('text/html')!==true)throw Error('Unexpected export format');
   const output=await response.blob(),name='aegis-assurance-technical-'+locale+'.html';
+  if(!current())return;
   const a=document.createElement('a'),url=URL.createObjectURL(output);
   a.href=url;a.download=name;a.hidden=true;document.body.append(a);a.click();
   a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
   el('flow-status').textContent=t('reportReady');
- }catch(e){fail(e.message)}
+ }catch(e){if(current())fail(e.message)}
 }
 async function validateInteroperability(){
  const btn=el('interop-validate');
