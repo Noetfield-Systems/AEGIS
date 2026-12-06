@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {runNative} from '../../assurance/native.mjs';
+import {contentHash} from '../../assurance/replay.mjs';
+const f=JSON.parse(fs.readFileSync(new URL('./scenario.json',import.meta.url)));
+const control=(id,threshold)=>({id,kind:'classifier',metric:'accuracy',operator:'>=',threshold});
+const policies=f.versions.map(v=>({version:v.id,controls:[control(f.changedControl,v.threshold),control(f.unaffectedControl.id,f.unaffectedControl.threshold)]}));
+const systems=f.systems.map(s=>{const input={labels:s.labels,predictions:s.predictions};return {id:s.id,controlIds:[s.control],inputs:{classifier:input},evidence:{[s.control]:{status:'VALID',fixtureHash:contentHash(input),validUntil:s.validUntil}},reviewerAuthorized:true};});
+const assessments=systems.map(s=>({id:'a-'+s.id,systemId:s.id,status:'completed',policyVersion:'v1',findings:{[s.controlIds[0]]:'MET'},inputHashes:{classifier:contentHash(s.inputs.classifier)}}));
+const impact=runNative({mode:'golden-replay',input:{scenarioId:f.scenario,before:policies[0],after:policies[1],systems,assessments}});
+const observations=f.versions.map((v,i)=>({recordedAt:v.recordedAt,revision:1,snapshot:{id:'event-'+v.id,asOf:v.effectiveOn,policyVersion:v.id,controls:[policies[i].controls[0]],systems:systems.filter(s=>s.controlIds.includes(f.changedControl))}}));
+const query=(v)=>runNative({mode:'bitemporal-query',input:{observations,validOn:v.effectiveOn,knownAt:v.recordedAt}});
+const before=query(f.versions[0]),after=query(f.versions[1]);
+const rows=q=>Object.fromEntries(q.history.at(-1).rows.map(r=>[r.systemId,r]));
+const result={tool:'AEGIS',affected:impact.affectedSystems.map(s=>s.systemId).sort(),before:Object.fromEntries(Object.entries(rows(before)).map(([k,r])=>[k,r.finding])),after:Object.fromEntries(Object.entries(rows(after)).map(([k,r])=>[k,r.finding])),evidenceAfter:Object.fromEntries(Object.entries(rows(after)).map(([k,r])=>[k,r.evidenceState])),impact,beforeQuery:before,afterQuery:after,classification:{impact:'native with explicit control bindings',staleVsFailed:'native with supplied expiry',validAtTime:'native bounded reconstruction with supplied observations, not durable store'}};
+console.log(JSON.stringify(result,null,2));
+for(const k of ['affected','before','after','evidenceAfter'])assert.deepEqual(result[k],f.expected[k]);
