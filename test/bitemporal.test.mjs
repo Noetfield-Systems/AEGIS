@@ -48,3 +48,10 @@ test('ambiguous same-date full snapshots and malformed dates fail closed',()=>{
  assert.throws(()=>query(timeline(),'2026-02-30',at('05')),/validOn/);
  assert.throws(()=>query([obs('04',mk('a','2026-12-01')),obs('03',mk('b','2026-12-03'))],'2026-12-04',at('05')),/nondecreasing/);
 });
+
+test('native authenticated evaluation dispatch uses the same bounded query contract',async()=>{
+ const {runNative}=await import('../assurance/native.mjs');
+ const input={observations:timeline(),validOn:'2026-12-02',knownAt:at('05')};
+ assert.deepEqual(runNative({mode:'bitemporal-query',input}),queryBitemporal(input));
+ assert.throws(()=>query([obs('01',mk('a','2026-12-01')),obs('06',mk('b','2026-12-06')),obs('02',mk('c','2026-12-02'))],'2026-12-03',at('03')),/nondecreasing/);
+});
