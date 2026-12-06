@@ -43,11 +43,21 @@ try{
  await stop();currentSnapshotHash=finalSnapshot.receiptHash;
  await start({maintenance:true,destinationHash:snapshot.receiptHash});
  await request('/api/state',{expected:503});
+ await request('/__migration/qualify',{headers:{Authorization:'Bearer '+migrationSecret},body:{},expected:409});
  await request('/__migration/import',{headers:{Authorization:'Bearer '+migrationSecret},body:{...finalSnapshot,receiptHash:'sha256:'+'0'.repeat(64)},expected:400});
  // A rejected import must not prevent a subsequent valid conditional replacement.
  const finalReceipt=await(await request('/__migration/import',{headers:{Authorization:'Bearer '+migrationSecret},body:finalSnapshot})).json();
  assert.equal(finalReceipt.receiptHash,finalSnapshot.receiptHash);
  assert.deepEqual(finalReceipt.counts,Object.fromEntries(Object.entries(finalSnapshot.tables).map(([k,v])=>[k,v.length])));
+ await request('/__migration/qualify',{body:{},expected:401});
+ const qualification=await(await request('/__migration/qualify',{headers:{Authorization:'Bearer '+migrationSecret},body:{}})).json();
+ assert.equal(qualification.status,'PASS');
+ assert.equal(qualification.receiptHash,finalSnapshot.receiptHash);
+ assert.deepEqual(qualification.steps,['anonymous-private-denial','configured-operator-login','authenticated-session','imported-state-read','native-evaluation','report-en','report-fr','logout','revoked-session-denial','portable-snapshot-unchanged']);
+ assert.equal(qualification.sourceCredentialParity,false);
+ assert.equal(qualification.publicRouteVerified,false);
+ await request('/api/state',{expected:503});
+ assert.deepEqual(await(await request('/__migration/receipt',{headers:{Authorization:'Bearer '+migrationSecret}})).json(),finalReceipt);
  await stop();await start();
  assert.deepEqual(await(await request('/__migration/receipt',{headers:{Authorization:'Bearer '+migrationSecret}})).json(),finalReceipt);
  await request('/api/tenant/cases',{headers:{Authorization:'Bearer '+second.token}});
