@@ -26,6 +26,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install existing locked application dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
       - name: Validate evidence-scoring invariants
         run: npm test
       - name: Select next workpacket, check health, create traceable issue
