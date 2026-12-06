@@ -27,6 +27,28 @@ export function verifyReviewJournal(journal){
  }
  return true;
 }
+/** Project pending reviewer work from an already verified tenant journal. */
+export function reviewerInbox(journal){
+ const reviewed=new Set();
+ const latestRemediations=new Map();
+ for(const event of journal.events){
+  if(event.scope==='TECHNICAL_REMEDIATION'){
+   latestRemediations.set(event.caseReceiptHash+'/'+event.targetId,event);
+  }else if(event.authenticatedSessionRole==='tenant-reviewer'&&event.decision){
+   reviewed.add(event.caseReceiptHash);
+  }
+ }
+ const closureCounts=new Map();
+ for(const event of latestRemediations.values()){
+  if(event.status==='RESOLVED')closureCounts.set(event.caseReceiptHash,(closureCounts.get(event.caseReceiptHash)??0)+1);
+ }
+ return journal.cases.flatMap(entry=>{
+  const pendingDecision=!reviewed.has(entry.receiptHash);
+  const pendingClosures=closureCounts.get(entry.receiptHash)??0;
+  if(!pendingDecision&&!pendingClosures)return [];
+  return [{receiptHash:entry.receiptHash,pendingDecision,pendingClosures}];
+ });
+}
 export function appendCase(journal,result,at,interpretationReceipt,remediationTargets,retainedInput){
  verifyReviewJournal(journal);
  if(!result||result.kind!=='integrated-ai-assurance-simulation'||!sha(result.receiptHash)||!sha(result.sourceHash))bad('only native integrated result receipts can become review cases');

@@ -5,7 +5,7 @@ import {createLoginGuard,createSessionRegistry,csvSafeCell} from './security/aut
 import {proposeObligation,interpretationStatus} from './assurance/obligations.mjs';
 import {appendRemediation,remediationTargets} from './assurance/remediation.mjs';
 import {assuranceDimensions} from './assurance/confidence.mjs';
-import {appendInterpretationCase} from './assurance/review-journal.mjs';
+import {appendInterpretationCase,reviewerInbox} from './assurance/review-journal.mjs';
 import {seed,evaluate,CRITERIA,GATES,SOURCE,NOTICE,DEADLINE,normalizeEntity,isReviewed} from './model.mjs';
 import {runNative} from './assurance/native.mjs';
 import {getSourceRegistry} from './assurance/source-registry.mjs';
@@ -177,7 +177,11 @@ return async(req,res)=>{
      return respond(res,200,assuranceDimensions(await body(req)));
     }
     if(url.pathname==='/api/tenant/session'&&req.method==='GET')return respond(res,200,{principal,identityMode:'NAMED_SCOPED_API_KEY'});
-    if(url.pathname==='/api/tenant/cases'&&req.method==='GET'){const journal=persistence.journal(principal,emptyReviewJournal);verifyReviewJournal(journal);return respond(res,200,{cases:journal.cases,events:journal.events});}
+    if(url.pathname==='/api/tenant/cases'&&req.method==='GET'){
+     const journal=persistence.journal(principal,emptyReviewJournal);verifyReviewJournal(journal);
+     return respond(res,200,{cases:journal.cases,events:journal.events,
+      ...(principal.role==='reviewer'?{reviewerInbox:reviewerInbox(journal)}:{})});
+    }
     if(url.pathname==='/api/tenant/case-detail'&&req.method==='GET'){
      const journal=persistence.journal(principal,emptyReviewJournal);verifyReviewJournal(journal);
      const entry=journal.cases.find(c=>c.receiptHash===url.searchParams.get('receipt'));

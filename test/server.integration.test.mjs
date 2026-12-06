@@ -410,6 +410,12 @@ test('E2E: private bilingual web application, static assets and evidence gate', 
  assert.equal((await fetch(base+'/api/state',{headers:bearer(tokenA)})).status,401);
  const tenantCase=await tenantPost(tokenA,'cases',{input:integratedFixture(),retainInput:true});assert.equal(tenantCase.status,200);
  const tenantReceipt=(await tenantCase.json()).case.receiptHash;
+ assert.deepEqual((await (await tenantGet(tokenR,'cases')).json()).reviewerInbox,[
+  {receiptHash:tenantReceipt,pendingDecision:true,pendingClosures:0}
+ ]);
+ assert.equal((await (await tenantGet(tokenA,'cases')).json()).reviewerInbox,undefined);
+ const otherReviewer=await provision('ci-reviewer-b','ci-b','reviewer');
+ assert.deepEqual((await (await tenantGet(otherReviewer,'cases')).json()).reviewerInbox,[]);
  const detailPath='case-detail?receipt='+encodeURIComponent(tenantReceipt);
  const detail=await (await tenantGet(tokenR,detailPath)).json();
  assert.equal(detail.reconstructed,true);assert.equal(detail.result.receiptHash,tenantReceipt);
@@ -425,6 +431,7 @@ test('E2E: private bilingual web application, static assets and evidence gate', 
  assert.equal((await (await tenantGet(tokenB,'cases')).json()).cases.length,0);
  assert.equal((await tenantPost(tokenA,'reviews',{caseReceiptHash:tenantReceipt,decision:'APPROVE',reason:'Unauthorized analyst review'})).status,403);
  const reviewed=await tenantPost(tokenR,'reviews',{caseReceiptHash:tenantReceipt,decision:'REQUEST_CHANGES',reason:'Bounded technical review required'});assert.equal(reviewed.status,200);assert.equal((await reviewed.json()).event.reviewerUserId,'ci-reviewer-a');
+ assert.deepEqual((await (await tenantGet(tokenR,'cases')).json()).reviewerInbox,[]);
  assert.equal((await fetch(base+'/api/admin/principals/revoke',{method:'POST',headers,body:JSON.stringify({userId:'ci-analyst-a'})})).status,200);
  assert.equal((await tenantGet(tokenA,'cases')).status,401);
  const afterNative=await (await fetch(base+'/api/state',{headers})).json();
