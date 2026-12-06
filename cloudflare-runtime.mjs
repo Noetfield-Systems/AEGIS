@@ -111,7 +111,7 @@ export class AegisRuntime extends DurableObject{
     }catch{return new Response('Receipt unavailable',{status:503,headers:{'Cache-Control':'no-store'}})}
    }
    if(migrationPath==='/__migration/qualify'){
-    if(maintenance)return new Response('Qualification requires active private runtime',{status:409,headers:{'Cache-Control':'no-store'}});
+    // Fixed native qualification may run after the exact final import while customer ingress stays fenced.
     try{return await this.qualifyImportedSnapshot(expected)}catch{return new Response('Qualification unavailable',{status:503,headers:{'Cache-Control':'no-store'}})}
    }
    const expectedDestinationHash=this.env.EXPECTED_DESTINATION_SNAPSHOT_HASH||null;
