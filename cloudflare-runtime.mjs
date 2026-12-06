@@ -6,6 +6,7 @@ import {createPersistence} from './security/persistence-core.mjs';
 import {createSessionRegistry,createLoginGuard} from './security/auth.mjs';
 import {createAegisHandler} from './app.mjs';
 import matrix from './ops/isc-e1-e6-matrix.json' with {type:'json'};
+import {integratedFixture} from './fixtures/integrated.mjs';
 export function sqliteDriver(storage){
  const sql=storage.sql;
  return {exec:query=>sql.exec(query),prepare:query=>({
@@ -48,10 +49,48 @@ export class AegisRuntime extends DurableObject{
   };
   this.handler=createAegisHandler({admin,key,persistence,authSessions,loginGuard,trustedReviewerKeys,readAsset});
  }
+ async qualifyImportedSnapshot(expected){
+  const steps=[],storage=this.ctx.storage,db=sqliteDriver(storage);
+  const hash=()=>storage.transactionSync(()=>exportLogical(db).receiptHash);
+  const check=(condition,step)=>{if(!condition)throw Error('Qualification failed: '+step);steps.push(step)};
+  if(hash()!==expected)return new Response('Snapshot mismatch',{status:409,headers:{'Cache-Control':'no-store'}});
+  if(!this.ready)this.ready=this.ctx.blockConcurrencyWhile(()=>this.initialize());
+  await this.ready;
+  let cookie=null;
+  const call=(path,body,session=null)=>dispatch(this.handler,new Request('https://aegis-private-runtime.internal'+path,{
+   method:body===undefined?'GET':'POST',
+   headers:{'Content-Type':'application/json','User-Agent':'AEGIS-private-cutover-qualification',...(session?{Cookie:session}:{})},
+   ...(body===undefined?{}:{body:JSON.stringify(body)})}));
+  try{
+   check((await call('/api/state')).status===401,'anonymous-private-denial');
+   const login=await call('/api/auth/login',{password:this.env.ADMIN_PASSWORD});
+   cookie=login.headers.get('set-cookie')?.split(';')[0];
+   check(login.ok&&cookie&&login.headers.get('set-cookie').includes('Secure'),'configured-operator-login');
+   const auth=await call('/api/auth/status',undefined,cookie);
+   check(auth.ok&&(await auth.json()).authenticated===true,'authenticated-session');
+   const state=await call('/api/state',undefined,cookie);
+   check(state.ok&&(await state.json()).state?.schema===1,'imported-state-read');
+   const input=integratedFixture();
+   const native=await call('/api/assurance/run',{mode:'integrated',input},cookie);
+   const measured=await native.json();
+   check(native.ok&&measured.evidenceCredited===false&&measured.result?.summary?.changedTechnicalFindings===2,'native-evaluation');
+   for(const lang of ['en','fr']){
+    const report=await call('/api/assurance/report-detail',{input,lang},cookie);
+    check(report.ok&&report.headers.get('content-disposition')?.includes('-'+lang+'.html')&&(await report.text()).includes('<html'),'report-'+lang);
+   }
+   check((await call('/api/auth/logout',{},cookie)).ok,'logout');
+   check((await call('/api/state',undefined,cookie)).status===401,'revoked-session-denial');
+   cookie=null;
+   check(hash()===expected,'portable-snapshot-unchanged');
+   return Response.json({status:'PASS',steps,receiptHash:expected,sourceCredentialParity:false,publicRouteVerified:false,independentReviewer:false},{headers:{'Cache-Control':'no-store'}});
+  }catch{
+   return Response.json({status:'FAIL',steps},{status:503,headers:{'Cache-Control':'no-store'}});
+  }finally{if(cookie)try{await call('/api/auth/logout',{},cookie)}catch{}}
+ }
  async fetch(request){
   const migrationPath=new URL(request.url).pathname;
   const maintenance=this.env.AEGIS_MIGRATION_MAINTENANCE==='1';
-  if(migrationPath==='/__migration/import'||migrationPath==='/__migration/receipt'){
+  if(['/__migration/import','/__migration/receipt','/__migration/qualify'].includes(migrationPath)){
    const secret=this.env.MIGRATION_SECRET,expected=this.env.EXPECTED_SNAPSHOT_HASH;
    if(!secret||secret.length<32||!expected)return new Response('Not found',{status:404});
    const a=Buffer.from(request.headers.get('authorization')||''),b=Buffer.from('Bearer '+secret);
@@ -70,6 +109,10 @@ export class AegisRuntime extends DurableObject{
      if(receipt.mismatch)return new Response('Snapshot mismatch',{status:409,headers:{'Cache-Control':'no-store'}});
      return Response.json(receipt,{headers:{'Cache-Control':'no-store'}});
     }catch{return new Response('Receipt unavailable',{status:503,headers:{'Cache-Control':'no-store'}})}
+   }
+   if(migrationPath==='/__migration/qualify'){
+    if(maintenance)return new Response('Qualification requires active private runtime',{status:409,headers:{'Cache-Control':'no-store'}});
+    try{return await this.qualifyImportedSnapshot(expected)}catch{return new Response('Qualification unavailable',{status:503,headers:{'Cache-Control':'no-store'}})}
    }
    const expectedDestinationHash=this.env.EXPECTED_DESTINATION_SNAPSHOT_HASH||null;
    if(expectedDestinationHash&&!maintenance)return new Response('Replacement requires maintenance mode',{status:409,headers:{'Cache-Control':'no-store'}});
