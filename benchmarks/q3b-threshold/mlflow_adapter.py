@@ -23,11 +23,12 @@ affected=sorted(r.data.tags["system_id"] for r in old)
 for s in f["systems"]:
     if s["id"] in affected: evaluate(s,f["versions"][1])
 def query(v):
-    runs=client.search_runs([experiment],filter_string="tags.control_id = '"+f["changedControl"]+"' AND tags.effective_on <= '"+v["effectiveOn"]+"' AND tags.recorded_at <= '"+v["recordedAt"]+"'")
+    runs=client.search_runs([experiment],filter_string="tags.control_id = '"+f["changedControl"]+"'")
     result={}
     for run in runs:
         r=client.get_run(run.info.run_id)
         t=r.data.tags
+        if t["effective_on"]>v["effectiveOn"] or t["recorded_at"]>v["recordedAt"]: continue
         if t["system_id"] not in result or t["effective_on"]>result[t["system_id"]]["tags"]["effective_on"]:
             result[t["system_id"]]={"run_id":r.info.run_id,"tags":dict(t),"params":dict(r.data.params),"metrics":dict(r.data.metrics),"run_status":r.info.status}
     return result
