@@ -2,6 +2,9 @@ name: Public technical proof artifact readback
 on:
   pull_request:
     paths: ['public/technical-evidence-v1.json','scripts/verify-public-proof.mjs','.github/workflows/public-proof-verification.yml']
+  push:
+    branches: [main]
+    paths: ['public/technical-evidence-v1.json','scripts/verify-public-proof.mjs','.github/workflows/public-proof-verification.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -50,4 +53,49 @@ jobs:
           run-id: 47428316668
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: /tmp/proof-versions
-      - run: node scripts/verify-public-proof.mjs /tmp/proof-federal /tmp/proof-benchmark /tmp/proof-corpus /tmp/proof-continuous /tmp/proof-retrieval /tmp/proof-versions
+      - uses: actions/download-artifact@v4
+        with:
+          name: captured-directive-clause-alignment
+          run-id: 47580961508
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/proof-controlled
+      - uses: actions/download-artifact@v4
+        with:
+          name: heldout-source-retrieval
+          run-id: 47581189084
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/proof-semantic
+      - run: node scripts/verify-public-proof.mjs /tmp/proof-federal /tmp/proof-benchmark /tmp/proof-corpus /tmp/proof-continuous /tmp/proof-retrieval /tmp/proof-versions /tmp/proof-controlled /tmp/proof-semantic
+  attest:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Attest exact public evidence manifest using GitHub OIDC
+        id: provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: public/technical-evidence-v1.json
+      - name: Verify signed provenance against exact public bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/public-provenance
+          cp "$BUNDLE" /tmp/public-provenance/technical-evidence.sigstore.json
+          sha256sum public/technical-evidence-v1.json
+          gh attestation verify public/technical-evidence-v1.json --bundle /tmp/public-provenance/technical-evidence.sigstore.json --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/public-proof-verification.yml" --format json > /tmp/public-provenance/verification.json
+          echo AEGIS_PUBLIC_SIGNED_PROVENANCE_VERIFIED
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aegis-public-signed-provenance
+          path: /tmp/public-provenance/
+          retention-days: 90
