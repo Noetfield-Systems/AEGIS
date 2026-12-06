@@ -5,6 +5,7 @@ import {createLoginGuard,createSessionRegistry,csvSafeCell} from './security/aut
 import {proposeObligation,interpretationStatus} from './assurance/obligations.mjs';
 import {appendRemediation,remediationTargets} from './assurance/remediation.mjs';
 import {assuranceDimensions} from './assurance/confidence.mjs';
+import {appendTemporalObservation,readTemporalAssurance,temporalStreams} from './assurance/tenant-temporal.mjs';
 import {appendInterpretationCase,reviewerInbox} from './assurance/review-journal.mjs';
 import {seed,evaluate,CRITERIA,GATES,SOURCE,NOTICE,DEADLINE,normalizeEntity,isReviewed} from './model.mjs';
 import {runNative} from './assurance/native.mjs';
@@ -177,15 +178,27 @@ return async(req,res)=>{
      return respond(res,200,assuranceDimensions(await body(req)));
     }
     if(url.pathname==='/api/tenant/session'&&req.method==='GET')return respond(res,200,{principal,identityMode:'NAMED_SCOPED_API_KEY'});
+    if(url.pathname==='/api/tenant/temporal/streams'&&req.method==='GET'){
+     return respond(res,200,{streams:temporalStreams(persistence.journal(principal,emptyReviewJournal))});
+    }
+    if(url.pathname==='/api/tenant/temporal/observations'&&req.method==='POST'){
+     if(!allowed)return respond(res,403,{error:'Analyst role required'});
+     const payload=await body(req);
+     const saved=persistence.updateTenant(principal,emptyReviewJournal,j=>appendTemporalObservation(j,payload,principal,new Date().toISOString()),['analyst'],'record-temporal-observation');
+     return respond(res,saved.created?201:200,{created:saved.created,observation:saved.entry});
+    }
+    if(url.pathname==='/api/tenant/temporal/query'&&req.method==='GET'){
+     return respond(res,200,readTemporalAssurance(persistence.journal(principal,emptyReviewJournal),{streamId:url.searchParams.get('streamId'),validOn:url.searchParams.get('validOn'),knownAt:url.searchParams.get('knownAt')}));
+    }
     if(url.pathname==='/api/tenant/cases'&&req.method==='GET'){
      const journal=persistence.journal(principal,emptyReviewJournal);verifyReviewJournal(journal);
-     return respond(res,200,{cases:journal.cases,events:journal.events,
+     return respond(res,200,{cases:journal.cases.filter(c=>c.caseKind!=='TEMPORAL_OBSERVATION'),events:journal.events,
       ...(principal.role==='reviewer'?{reviewerInbox:reviewerInbox(journal)}:{})});
     }
     if(url.pathname==='/api/tenant/case-detail'&&req.method==='GET'){
      const journal=persistence.journal(principal,emptyReviewJournal);verifyReviewJournal(journal);
      const entry=journal.cases.find(c=>c.receiptHash===url.searchParams.get('receipt'));
-     if(!entry)return respond(res,404,{error:'Case not found.'});
+     if(!entry||entry.caseKind==='TEMPORAL_OBSERVATION')return respond(res,404,{error:'Case not found.'});
      const events=journal.events.filter(e=>e.caseReceiptHash===entry.receiptHash);
      if(!entry.retainedInput)return respond(res,200,{case:entry,events,reconstructed:false});
      const result=runNative({mode:'integrated',input:entry.retainedInput});
