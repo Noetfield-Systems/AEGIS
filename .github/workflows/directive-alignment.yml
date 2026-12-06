@@ -1,7 +1,7 @@
 name: Captured directive clause alignment
 on:
   pull_request:
-    paths: ['scripts/align_directive_clauses.py','scripts/test_align_directive_clauses.py','scripts/qualify-directive-controls.py','scripts/control-native-policy-diff.mjs','assurance/policy.mjs','.github/workflows/directive-alignment.yml']
+    paths: ['scripts/align_directive_clauses.py','scripts/compare-semantic-directive-alignment.py','scripts/test_align_directive_clauses.py','scripts/qualify-directive-controls.py','scripts/control-native-policy-diff.mjs','assurance/policy.mjs','.github/workflows/directive-alignment.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -9,7 +9,7 @@ permissions:
 jobs:
   compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,6 +31,18 @@ jobs:
           python3 scripts/align_directive_clauses.py /tmp/versions/policy-version-pairs.json /tmp/alignment/reproduced.json
           cmp /tmp/alignment/alignment.json /tmp/alignment/reproduced.json
           python3 scripts/qualify-directive-controls.py /tmp/versions/policy-version-pairs.json /tmp/alignment/control-pair-qualification.json
+      - name: Install CPU semantic comparison dependencies
+        run: |
+          python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.2.6 transformers==4.48.3 huggingface-hub==0.28.1 sentencepiece==0.2.0 safetensors==0.5.2
+      - name: Compare semantic and lexical alignment
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+        run: |
+          python scripts/compare-semantic-directive-alignment.py /tmp/versions/policy-version-pairs.json /tmp/alignment/semantic-directive-triage.json
+          python scripts/compare-semantic-directive-alignment.py /tmp/versions/policy-version-pairs.json /tmp/alignment/semantic-directive-reproduced.json
+          cmp /tmp/alignment/semantic-directive-triage.json /tmp/alignment/semantic-directive-reproduced.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
