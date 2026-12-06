@@ -1,10 +1,10 @@
 name: Q3b actual MLflow tracking reference
 on:
   pull_request:
-    paths: ['scripts/compare-evidence-freshness.mjs','scripts/compare-mlflow-tracking.py', 'scripts/compare-sql-dvc-capabilities.py','.github/workflows/q3b-mlflow-tracking.yml']
+    paths: ['scripts/compare-evidence-freshness.mjs','scripts/compare-mlflow-tracking.py', 'scripts/compare-sql-dvc-capabilities.py','benchmarks/q3b/constraints-*.txt','.github/workflows/q3b-mlflow-tracking.yml']
   push:
     branches: [main]
-    paths: ['scripts/compare-evidence-freshness.mjs','scripts/compare-mlflow-tracking.py', 'scripts/compare-sql-dvc-capabilities.py','.github/workflows/q3b-mlflow-tracking.yml']
+    paths: ['scripts/compare-evidence-freshness.mjs','scripts/compare-mlflow-tracking.py', 'scripts/compare-sql-dvc-capabilities.py','benchmarks/q3b/constraints-*.txt','.github/workflows/q3b-mlflow-tracking.yml']
 permissions:
   contents: read
   actions: read
@@ -30,8 +30,15 @@ jobs:
           path: /tmp/frozen
       - run: |
           node scripts/compare-evidence-freshness.mjs /tmp/frozen/identity-refresh.json /tmp/freshness.json /tmp/cases.json
-          python -m pip install mlflow==3.1.4 sqlalchemy==2.0.41 alembic==1.16.2
-          python -m pip freeze > /tmp/mlflow-environment.txt
+          python -m venv "$RUNNER_TEMP/q3b-mlflow-venv"
+          py="$RUNNER_TEMP/q3b-mlflow-venv/bin/python"
+          "$py" -c 'import sys; assert sys.prefix != sys.base_prefix'
+          cp benchmarks/q3b/constraints-mlflow.txt /tmp/mlflow-constraints.txt
+          "$py" -m pip install -c /tmp/mlflow-constraints.txt mlflow==3.1.4 sqlalchemy==2.0.41 alembic==1.16.2
+          "$py" -m pip check
+          "$py" -m pip freeze > /tmp/mlflow-environment.txt
+          diff -u /tmp/mlflow-constraints.txt /tmp/mlflow-environment.txt
+          echo "$RUNNER_TEMP/q3b-mlflow-venv/bin" >> "$GITHUB_PATH"
       - name: Execute actual tracking server and native REST readback
         run: |
           set -euo pipefail
@@ -55,6 +62,13 @@ jobs:
           test "$ready" = 1
           curl -fsS http://127.0.0.1:5019/health
           python scripts/compare-mlflow-tracking.py /tmp/cases.json /tmp/freshness.json /tmp/mlflow-reference.json http://127.0.0.1:5019
+      - name: Hash exact isolated environment and raw MLflow outputs
+        run: |
+          set -euo pipefail
+          cd /tmp
+          sha256sum cases.json freshness.json mlflow-reference.json mlflow-environment.txt mlflow-constraints.txt mlflow-server.log > mlflow-SHA256SUMS
+          sha256sum -c mlflow-SHA256SUMS
+          cat mlflow-SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -64,6 +78,9 @@ jobs:
             /tmp/freshness.json
             /tmp/mlflow-reference.json
             /tmp/mlflow-environment.txt
+            /tmp/mlflow-constraints.txt
+            /tmp/mlflow-server.log
+            /tmp/mlflow-SHA256SUMS
           retention-days: 90
   sql-dvc:
     runs-on: ubuntu-latest
@@ -86,9 +103,24 @@ jobs:
           path: /tmp/frozen
       - run: |
           node scripts/compare-evidence-freshness.mjs /tmp/frozen/identity-refresh.json /tmp/freshness.json /tmp/cases.json
-          python -m pip install dvc==3.59.2 pathspec==0.12.1
-          python -m pip freeze > /tmp/dvc-environment.txt
-          python scripts/compare-sql-dvc-capabilities.py /tmp/cases.json /tmp/freshness.json /tmp/sql-dvc
+          python -m venv "$RUNNER_TEMP/q3b-dvc-venv"
+          py="$RUNNER_TEMP/q3b-dvc-venv/bin/python"
+          "$py" -c 'import sys; assert sys.prefix != sys.base_prefix'
+          cp benchmarks/q3b/constraints-dvc.txt /tmp/dvc-constraints.txt
+          "$py" -m pip install -c /tmp/dvc-constraints.txt dvc==3.59.2 pathspec==0.12.1
+          "$py" -m pip check
+          "$py" -m pip freeze > /tmp/dvc-environment.txt
+          diff -u /tmp/dvc-constraints.txt /tmp/dvc-environment.txt
+          export PATH="$RUNNER_TEMP/q3b-dvc-venv/bin:$PATH"
+          export DVC_NO_ANALYTICS=1
+          "$py" scripts/compare-sql-dvc-capabilities.py /tmp/cases.json /tmp/freshness.json /tmp/sql-dvc
+      - name: Hash exact isolated environment and raw SQLite/DVC outputs
+        run: |
+          set -euo pipefail
+          cd /tmp
+          sha256sum cases.json freshness.json dvc-environment.txt dvc-constraints.txt sql-dvc/observations.json sql-dvc/reference.sql sql-dvc/reference.csv sql-dvc/dvc-example/dvc.yaml sql-dvc/dvc-example/dvc.lock sql-dvc/dvc-example/evaluate.py sql-dvc/dvc-example/executions.log > dvc-SHA256SUMS
+          sha256sum -c dvc-SHA256SUMS
+          cat dvc-SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -102,6 +134,9 @@ jobs:
             /tmp/sql-dvc/dvc-example/evaluate.py
             /tmp/sql-dvc/dvc-example/executions.log
             /tmp/dvc-environment.txt
+            /tmp/dvc-constraints.txt
+            /tmp/dvc-SHA256SUMS
+            /tmp/freshness.json
             /tmp/cases.json
           retention-days: 90
   archive-verified-observations:
