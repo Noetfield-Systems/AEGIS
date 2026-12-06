@@ -7,7 +7,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
-import {randomBytes} from 'node:crypto';
+import {randomBytes,createHash} from 'node:crypto';
 import net from 'node:net';
 import {digest} from './capture-federal-sources.mjs';
 import {contentHash} from '../assurance/replay.mjs';
@@ -158,6 +158,51 @@ try{
   await writeFile(join(out,'institutional-model-integration.json'),JSON.stringify(integrated,null,2)+'\n');
   assert.equal(verifyResult(await json(join(out,'institutional-model-integration.json'))),integrated.receiptHash);
   steps.push('same-tenant-external-model-reassessment-after-restart');
+
+  // Bind the newly implemented temporal query and open exchange to the SAME
+  // authenticated institutional journey and immutable actual-model inputs.
+  // Effective/knowledge dates and role actions are constructed lab conditions.
+  const frozen=modelReference.snapshots;
+  const initial={...structuredClone(frozen[0]),id:'initial-model',asOf:'2026-12-04'};
+  const replacement={...structuredClone(frozen[2]),id:'replacement-model',asOf:'2026-12-05'};
+  const revoked=structuredClone(replacement);
+  revoked.systems[0].evidence[replacement.controls[0].id].status='REVOKED';
+  const at=d=>'2026-12-'+d+'T12:00:00.000Z';
+  const journal=[{recordedAt:at('04'),revision:1,snapshot:initial},{recordedAt:at('05'),revision:1,snapshot:replacement},{recordedAt:at('06'),revision:2,snapshot:revoked}];
+  const context={sourceDigest:pair.after.sourceDigest,policyNoticeDigest:contentHash({scope:'simulated technical model threshold',control:replacement.controls[0]})};
+  const q={observations:journal,validOn:'2026-12-05',knownAt:at('05'),context};
+  const corrected={...q,knownAt:at('06')};
+  const native=async(mode,input)=>(await (await tenant('run',analyst,{mode,input})).json()).result;
+  await tenant('run',null,{mode:'bitemporal-query',input:q},401);
+  const prior=await native('bitemporal-query',q),current=await native('bitemporal-query',corrected);
+  assert.equal(verifyResult(prior),prior.receiptHash);assert.equal(verifyResult(current),current.receiptHash);
+  assert.deepEqual(prior,await native('bitemporal-query',{...q,observations:journal.slice(0,2)}));
+  assert.equal(prior.history.at(-1).rows[0].finding,'NOT_MET');
+  assert.equal(current.history.at(-1).rows[0].finding,'UNABLE_TO_DETERMINE');
+  assert.equal(current.history.at(-1).rows[0].evidenceState,'REVOKED');
+  assert.equal(current.selectedEvent.revision,2);
+  const impactInput={observations:journal,validOn:q.validOn,previousKnownAt:q.knownAt,knownAt:corrected.knownAt,context};
+  const impact=await native('technical-impact-export',impactInput);
+  assert.equal(impact.statement.predicate.priorReceipt,prior.receiptHash);assert.equal(impact.statement.predicate.currentReceipt,current.receiptHash);
+  assert.equal(impact.statement.predicate.changes.length,1);
+  assert.equal(impact.statement.predicate.changes[0].disposition,'REASSESSMENT_REQUIRED');
+  for(const subject of impact.statement.subject)assert.equal(subject.digest.sha256,createHash('sha256').update(impact.artifacts[subject.name]).digest('hex'));
+  const oscalInput={query:corrected,assessmentPlanHref:'simulated-assessment-plan.json',controlMapping:[{aegisControlId:replacement.controls[0].id,oscalControlId:'simulated-model-accuracy'}],collectedAt:at('06')};
+  const oscal=await native('oscal-observation-export',oscalInput);
+  assert.equal(oscal.queryReceipt,current.receiptHash);assert.equal(oscal.externalPlanVerified,false);
+  assert.equal(oscal.document['assessment-results'].results[0].observations.length,1);
+  assert.equal(oscal.documentSha256,createHash('sha256').update(JSON.stringify(oscal.document)+'\n').digest('hex'));
+  await stop('SIGKILL');await start();
+  assert.deepEqual(await native('bitemporal-query',q),prior);
+  assert.deepEqual(await native('technical-impact-export',impactInput),impact);
+  assert.deepEqual(await native('oscal-observation-export',oscalInput),oscal);
+  const temporal={schema:'aegis.institutional-temporal-exchange.v1',sourceLinkedCaseReceipt:resultHash,originalModelReceipt:modelIntegration.modelReceiptHash,closureEventHash:closed.eventHash,priorReceipt:prior.receiptHash,currentReceipt:current.receiptHash,priorFinding:prior.history.at(-1).rows[0].finding,currentFinding:current.history.at(-1).rows[0].finding,impactStatementHash:impact.statementHash,oscalDocumentSha256:oscal.documentSha256,checks:['authenticated native query','anonymous denial','no future knowledge leakage','late revocation','exact in-toto subjects','mapped OSCAL observation','abrupt restart deterministic readback'],observationsPersisted:false,independentReviewer:false,sovereignHostingVerified:false,scope:'Original model inference bytes; simulated effective and knowledge dates; caller-supplied observation journal; no formal OSCAL assessment or external acceptance'};
+  await writeFile(join(out,'institutional-temporal-exchange.json'),JSON.stringify({...temporal,receiptHash:contentHash(temporal)},null,2)+'\n');
+  await writeFile(join(out,'institutional-oscal-observations.json'),JSON.stringify(oscal.document)+'\n');
+  await writeFile(join(out,'institutional-technical-impact.json'),JSON.stringify(impact,null,2)+'\n');
+  console.log('AEGIS_INSTITUTIONAL_TEMPORAL_EXCHANGE_PASS '+JSON.stringify({...temporal,receiptHash:contentHash(temporal)}));
+  steps.push('same-tenant-temporal-actual-model-revocation-and-open-exchange-restart');
+
  }
 
  await writeFile(join(out,'remediation-receipt.json'),JSON.stringify({target,events:remediationBefore.events,closureReports,fixture:refreshed,legalApplicability:'UNDETERMINED',simulated:true},null,2)+'\n');
