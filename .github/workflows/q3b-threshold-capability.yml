@@ -1,7 +1,7 @@
 name: Q3b threshold capability
 on:
   push:
-    branches: [qualification/q3b-threshold-capability]
+    branches: [main, qualification/q3b-threshold-capability]
     paths:
       - 'benchmarks/q3b-threshold/**'
       - '.github/workflows/q3b-threshold-capability.yml'
@@ -72,19 +72,12 @@ jobs:
           code=$?
           echo "$code" > "$OUT/dvc.exit"
           exit "$code"
-      - name: Count adapter lines and files; hash all receipts
+      - name: Hash all receipts
         if: always()
         run: |
           python - <<'PY'
           import pathlib,os,json,hashlib
           out=pathlib.Path(os.environ['OUT'])
-          counts={}
-          for name in ['aegis.mjs','mlflow_adapter.py','dvc_adapter.py']:
-              p=out/'source'/name
-              if p.exists(): counts[name]={'authored_files':1,'nonblank_noncomment_lines':sum(bool(x.strip()) and not x.strip().startswith(('#','//')) for x in p.read_text().splitlines())}
-          counts['shared']={'fixture_files':1,'constraints_files':1,'workflow_files':1}
-          counts['dvc_generated_configuration']={'stage_config_files':1,'policy_files':2,'system_input_files':3,'copied_adapter_files':1}
-          (out/'code-counts.json').write_text(json.dumps(counts,indent=2)+'\n')
           entries=[f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(out)}" for p in sorted(out.rglob('*')) if p.is_file() and p.name!='SHA256SUMS']
           (out/'SHA256SUMS').write_text('\n'.join(entries)+'\n')
           print('\n'.join(entries))
