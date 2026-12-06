@@ -1,0 +1,50 @@
+name: Q3b actual MLflow tracking reference
+on:
+  pull_request:
+    paths: ['scripts/compare-evidence-freshness.mjs','scripts/compare-mlflow-tracking.py','.github/workflows/q3b-mlflow-tracking.yml']
+  push:
+    branches: [main]
+    paths: ['scripts/compare-evidence-freshness.mjs','scripts/compare-mlflow-tracking.py','.github/workflows/q3b-mlflow-tracking.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: actual-model-identity-refresh
+          run-id: 47452974791
+          github-token: ${{ github.token }}
+          path: /tmp/frozen
+      - run: |
+          node scripts/compare-evidence-freshness.mjs /tmp/frozen/identity-refresh.json /tmp/freshness.json /tmp/cases.json
+          python -m pip install mlflow==3.1.4
+      - name: Execute actual tracking server and native REST readback
+        run: |
+          set -euo pipefail
+          mlflow server --backend-store-uri sqlite:////tmp/mlflow-q3b.db --default-artifact-root file:///tmp/mlflow-artifacts --host 127.0.0.1 --port 5019 >/tmp/mlflow-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 45); do curl -fsS http://127.0.0.1:5019/health >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:5019/health
+          python scripts/compare-mlflow-tracking.py /tmp/cases.json /tmp/freshness.json /tmp/mlflow-reference.json http://127.0.0.1:5019
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q3b-mlflow-tracking-reference
+          path: |
+            /tmp/cases.json
+            /tmp/freshness.json
+            /tmp/mlflow-reference.json
+          retention-days: 90
