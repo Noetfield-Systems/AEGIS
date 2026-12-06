@@ -17,10 +17,11 @@ def run(*args):
     print(json.dumps(log[-1]),file=sys.stderr,flush=True)
     p.check_returncode()
     return p.stdout.strip()
-run("git","init","-q")
+run("git","init","-q","--object-format=sha1")
 run("git","config","user.email","q3b-benchmark@example.invalid")
 run("git","config","user.name","Q3b isolated fixture")
-run("dvc","init","-q")
+run("git","commit","--allow-empty","-qm","Initialize isolated Git repository")
+run("dvc","init","-v")
 shutil.copyfile(__file__,root/"adapter.py")
 stages={}
 for s in f["systems"]:
