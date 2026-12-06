@@ -1,0 +1,97 @@
+name: Q3b threshold capability
+on:
+  push:
+    branches: [main, qualification/q3b-threshold-capability]
+    paths:
+      - 'benchmarks/q3b-threshold/**'
+      - '.github/workflows/q3b-threshold-capability.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  threshold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      BENCH: benchmarks/q3b-threshold
+      MLFLOW_ENABLE_TELEMETRY: 'false'
+      DVC_NO_ANALYTICS: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Initialize receipt
+        run: |
+          OUT="$RUNNER_TEMP/q3b-results"
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+          mkdir -p "$OUT/source" "$RUNNER_TEMP/q3b-mlflow"
+          cp "$BENCH"/* "$OUT/source/"
+          git rev-parse HEAD > "$OUT/source-commit.txt"
+          python --version > "$OUT/python-version.txt"
+          node --version > "$OUT/node-version.txt"
+      - name: Run native AEGIS scenario
+        run: |
+          set +e
+          node "$BENCH/aegis.mjs" > "$OUT/aegis.json" 2> "$OUT/aegis.stderr.log"
+          code=$?
+          echo "$code" > "$OUT/aegis.exit"
+          exit "$code"
+      - name: Install pinned comparators in clean venv
+        if: always()
+        run: |
+          set +e
+          python -m venv "$RUNNER_TEMP/q3b-venv"
+          source "$RUNNER_TEMP/q3b-venv/bin/activate"
+          python -m pip install -c "$BENCH/constraints.txt" mlflow==3.1.4 dvc > "$OUT/install.log" 2>&1
+          code=$?
+          echo "$code" > "$OUT/install.exit"
+          python -m pip freeze --all > "$OUT/pip-freeze.txt"
+          python -m pip check > "$OUT/pip-check.txt" 2>&1
+          exit "$code"
+      - name: Run MLflow local SQLite
+        if: always()
+        run: |
+          set +e
+          source "$RUNNER_TEMP/q3b-venv/bin/activate"
+          python "$BENCH/mlflow_adapter.py" "$RUNNER_TEMP/q3b-mlflow" > "$OUT/mlflow.json" 2> "$OUT/mlflow.stderr.log"
+          code=$?
+          echo "$code" > "$OUT/mlflow.exit"
+          exit "$code"
+      - name: Run DVC local Git and cache
+        if: always()
+        run: |
+          set +e
+          source "$RUNNER_TEMP/q3b-venv/bin/activate"
+          python "$BENCH/dvc_adapter.py" "$RUNNER_TEMP/q3b-dvc" > "$OUT/dvc.json" 2> "$OUT/dvc.stderr.log"
+          code=$?
+          echo "$code" > "$OUT/dvc.exit"
+          exit "$code"
+      - name: Hash all receipts
+        if: always()
+        run: |
+          python - <<'PY'
+          import pathlib,os,json,hashlib
+          out=pathlib.Path(os.environ['OUT'])
+          entries=[f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(out)}" for p in sorted(out.rglob('*')) if p.is_file() and p.name!='SHA256SUMS']
+          (out/'SHA256SUMS').write_text('\n'.join(entries)+'\n')
+          print('\n'.join(entries))
+          for p in sorted(out.glob('*.exit')): print(p.name,p.read_text().strip())
+          for name in ['aegis','mlflow','dvc']:
+              try:
+                  x=json.loads((out/(name+'.json')).read_text())
+                  print('CAPABILITY_RESULT',name,json.dumps({k:x[k] for k in ('affected','before','after','evidenceAfter','classification')}))
+              except Exception as e: print('NO_RESULT',name,str(e))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q3b-threshold-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q3b-results/
+          if-no-files-found: error
+          retention-days: 90
