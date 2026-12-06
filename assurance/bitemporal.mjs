@@ -12,10 +12,9 @@ export function queryBitemporal({observations,validOn,knownAt,context={}}={}){
  if(!Array.isArray(observations)||observations.length>128)fail('Expected at most 128 observations');
  if(!context||typeof context!=='object'||Array.isArray(context)||Object.keys(context).some(k=>!['sourceDigest','policyNoticeDigest'].includes(k)))fail('Invalid replay context');
  for(const v of Object.values(context))if(typeof v!=='string'||!/^sha256:[a-f0-9]{64}$/.test(v))fail('Invalid context digest');
- const byId=new Map(),seen=new Map(),journal=[];let previousTime=null,anchor=null;
+ for(let i=0;i<observations.length;i++){const o=observations[i];if(!o||!instant(o.recordedAt)||(i>0&&o.recordedAt<observations[i-1].recordedAt))fail('Observation timestamps must be canonical and nondecreasing');}
+ const byId=new Map(),seen=new Map(),journal=[];let anchor=null;
  for(const [index,o] of observations.entries()){
-  if(!o||!instant(o.recordedAt)||previousTime&&o.recordedAt<previousTime)fail('Observation timestamps must be canonical and nondecreasing');
-  previousTime=o.recordedAt;
   if(o.recordedAt>knownAt)break;
   const s=o.snapshot;
   if(!s||!validId(s.id)||!date(s.asOf)||!validId(s.policyVersion)||!Number.isSafeInteger(o.revision)||o.revision<1||!Array.isArray(s.systems)||!Array.isArray(s.controls)||s.systems.length>32||s.controls.length>12)fail('Invalid bounded observation snapshot');
@@ -31,6 +30,8 @@ export function queryBitemporal({observations,validOn,knownAt,context={}}={}){
  const effective=[...byId.values()].filter(x=>x.snapshot.asOf<=validOn).sort((a,b)=>a.snapshot.asOf.localeCompare(b.snapshot.asOf));
  if(new Set(effective.map(x=>x.snapshot.asOf)).size!==effective.length)fail('Ambiguous full snapshots with same effective date');
  const selected=effective.at(-1);
+ const projectedCells=selected?selected.snapshot.systems.length*selected.snapshot.controls.length:0;
+ if(effective.reduce((sum,x)=>sum+x.snapshot.systems.length*x.snapshot.controls.length,0)+projectedCells>4096)fail('Query exceeds bounded replay cell budget');
  const snapshots=effective.map(x=>structuredClone(x.snapshot));
  // Expiry is evaluated on the requested valid date even between source events.
  // This projected query state is never labelled a historically executed assessment.
