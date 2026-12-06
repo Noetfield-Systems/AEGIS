@@ -21,9 +21,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - name: Execute real native export
         run: AEGIS_OSCAL_TEST_OUTPUT=/tmp/aegis-oscal.json node --test test/open-exchange.test.mjs
       - name: Verify official NIST release schema digest
@@ -32,15 +29,20 @@ jobs:
           echo '4034e2032332dbf597e59e0646ec16c2c31df992962490371e91f47b219ff42c  /tmp/oscal-schema.json' | sha256sum --check
       - name: Validate generated assessment-results document against pinned schema
         run: |
-          python -m pip install jsonschema==4.23.0
-          python - <<'PY'
-          import json
-          import jsonschema
-          with open('/tmp/oscal-schema.json') as f: schema=json.load(f)
-          with open('/tmp/aegis-oscal.json') as f: document=json.load(f)
-          jsonschema.validate(document, schema, format_checker=jsonschema.FormatChecker())
-          print('OSCAL v1.2.3 schema validation PASS; no external plan or semantic verification')
-          PY
+          mkdir -p /tmp/oscal-validator
+          cd /tmp/oscal-validator
+          npm install --no-save --ignore-scripts --no-audit --no-fund ajv@8.17.1 ajv-formats@3.0.1
+          node <<'JS'
+          const fs = require('node:fs');
+          const Ajv = require('ajv');
+          const ajv = new Ajv({strict:false,allErrors:true,unicodeRegExp:true});
+          require('ajv-formats')(ajv);
+          const schema = JSON.parse(fs.readFileSync('/tmp/oscal-schema.json','utf8'));
+          const data = JSON.parse(fs.readFileSync('/tmp/aegis-oscal.json','utf8'));
+          const validate = ajv.compile(schema);
+          if (!validate(data)) { console.error(JSON.stringify(validate.errors,null,2)); process.exit(1); }
+          console.log('OSCAL v1.2.3 schema validation PASS; no external plan or semantic verification');
+          JS
       - uses: actions/upload-artifact@v4
         with:
           name: oscal-synthetic-observation
