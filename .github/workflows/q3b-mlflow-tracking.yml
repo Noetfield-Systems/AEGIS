@@ -86,7 +86,7 @@ jobs:
           path: /tmp/frozen
       - run: |
           node scripts/compare-evidence-freshness.mjs /tmp/frozen/identity-refresh.json /tmp/freshness.json /tmp/cases.json
-          python -m pip install dvc==3.59.2
+          python -m pip install dvc==3.59.2 pathspec==0.12.1
           python -m pip freeze > /tmp/dvc-environment.txt
           python scripts/compare-sql-dvc-capabilities.py /tmp/cases.json /tmp/freshness.json /tmp/sql-dvc
       - uses: actions/upload-artifact@v4
