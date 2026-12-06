@@ -4,6 +4,10 @@
 
 Dedicated EN/FR premium, private, evidence-gated operational application for **EN578-24ISC4/100**, with a separate experimental native AI evaluation lab and venture Company OS operating context. It is an internal estimate, **not a federal ISC assessment**. Scenario values 43/102/120 are analytical hypotheticals and do not seed real evidence.
 
+## External review and sharing reference
+
+**[Audience-specific sharing guide and copy-ready links](docs/EXTERNAL_REVIEW_AND_DISTRIBUTION.md)** — canonical reference for AI reviewers, human technical reviewers, blinded policy reviewers, data custodians, customers, integration partners and ISC evidence. Use this guide whenever sharing AEGIS externally; maintain its links and audience boundaries through the existing evidence process.
+
 ## Current scope
 
 - **Readiness Studio (deployed):** Evidence review, score/gates, 30-day milestones, team, tasks, interviews and commercialization records, protected login, audit/export.
