@@ -391,16 +391,28 @@ try{
  assert(await evaluate('document.querySelector("#tenant-workspace").hidden'),'Anonymous tenant workspace exposed');
  const signIn=async key=>{await evaluate('document.querySelector("#tenant-key").value='+JSON.stringify(key)+';document.querySelector("#tenant-login").requestSubmit()');await wait(async()=>await evaluate('!document.querySelector("#tenant-workspace").hidden && !document.querySelector("#tenant-refresh").disabled'),'Tenant login failed')};
  await signIn(analystKey);
+ assert(await evaluate('document.querySelector("#tenant-inbox").hidden'),'Reviewer inbox available to analyst');
  assert(await evaluate('document.querySelector("#tenant-cases").options.length===1'),'New tenant unexpectedly has cases');
  await evaluate('document.querySelector("#tenant-input").value='+JSON.stringify(JSON.stringify(integratedFixture()))+';document.querySelector("#tenant-record").click()');
  await wait(async()=>await evaluate('document.querySelector("#tenant-cases").options.length===2 && !document.querySelector("#tenant-record").disabled'),'Named case not persisted');
  const receipt=await evaluate('document.querySelector("#tenant-cases").value');
  await evaluate('document.querySelector("#tenant-signout").click()');
  await signIn(reviewerKey);
+ assert(await evaluate('!document.querySelector("#tenant-inbox").hidden && document.querySelector("#tenant-inbox-count").textContent.startsWith("1")'),'Pending case missing from reviewer inbox');
  await evaluate('document.querySelector("#tenant-cases").value='+JSON.stringify(receipt)+';document.querySelector("#tenant-cases").dispatchEvent(new Event("change"));document.querySelector("#tenant-open").click()');
  await wait(async()=>await evaluate('document.querySelector("#tenant-detail").textContent.includes("receiptHash") && !document.querySelector("#tenant-open").disabled'),'Historical reconstruction unavailable');
  await evaluate('document.querySelector("#tenant-reason").value="Browser qualification of named case";document.querySelector("#tenant-review").click()');
  await wait(async()=>await evaluate('document.querySelector("#tenant-detail").textContent.includes("Browser qualification of named case") && !document.querySelector("#tenant-review").disabled'),'Named reviewer event not persisted');
+ await evaluate('document.querySelector("#tenant-inbox-only").focus()');
+ await command('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32});
+ await command('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32});
+ assert(await evaluate('document.querySelector("#tenant-inbox-only").checked && document.querySelector("#tenant-cases").options.length===1 && document.querySelector("#tenant-open").disabled'),'Keyboard filter retained completed reviewer work');
+ await evaluate('document.querySelector("#tenant-inbox-only").click()');
+ assert(await evaluate('document.querySelector("#tenant-cases").options.length===2'),'Completed case missing from history');
+ await evaluate('document.querySelector("#tenant-cases").value='+JSON.stringify(receipt)+';document.querySelector("#tenant-cases").dispatchEvent(new Event("change"))');
+ assert(await evaluate('!document.querySelector("#tenant-open").disabled'),'Historical case selection did not enable open');
+ await evaluate('document.querySelector("#tenant-open").click()');
+ await wait(async()=>await evaluate('document.querySelector("#tenant-detail").textContent.includes("Browser qualification of named case") && !document.querySelector("#tenant-open").disabled'),'Completed case could not be reopened');
  for(const width of [320,390,768,1024,1440]){
   await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<900});
   await sleep(100);

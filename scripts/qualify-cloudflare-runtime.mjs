@@ -10,7 +10,9 @@ import {DatabaseSync} from 'node:sqlite';
 import {openPersistence} from '../security/persistence.mjs';
 import {exportLogical} from '../security/portable-snapshot.mjs';
 import {seed} from '../model.mjs';
-import {emptyReviewJournal} from '../assurance/review-journal.mjs';
+import {appendCase,emptyReviewJournal} from '../assurance/review-journal.mjs';
+import {runNative} from '../assurance/native.mjs';
+import {integratedFixture} from '../fixtures/integrated.mjs';
 const wrangler=process.argv[2],dir=await mkdtemp(join(tmpdir(),'aegis-edge-'));
 const password=randomBytes(24).toString('hex'),key=randomBytes(32).toString('hex'),base='http://127.0.0.1:38189';
 const sourceDir=await mkdtemp(join(tmpdir(),'aegis-source-'));
@@ -36,6 +38,11 @@ try{
  // prior destination in maintenance mode. No live destination writes allowed.
  const changed=openPersistence(sourceDir);
  const second=changed.provision({userId:'final-reviewer',tenantId:'migrated-lab',role:'reviewer'});
+ const input=integratedFixture();
+ const result=runNative({mode:'integrated',input});
+ const sourceAnalyst=changed.authenticate('Bearer '+prior.token);
+ changed.updateTenant(sourceAnalyst,emptyReviewJournal,
+  journal=>appendCase(journal,result,'2026-12-05T20:00:00Z',undefined,undefined,input),['analyst'],'record-case');
  changed.close();
  const finalDb=new DatabaseSync(join(sourceDir,'aegis.sqlite'),{readOnly:true});
  const finalSnapshot=exportLogical(finalDb);finalDb.close();
@@ -60,8 +67,15 @@ try{
  assert.deepEqual(await(await request('/__migration/receipt',{headers:{Authorization:'Bearer '+migrationSecret}})).json(),finalReceipt);
  await stop();await start();
  assert.deepEqual(await(await request('/__migration/receipt',{headers:{Authorization:'Bearer '+migrationSecret}})).json(),finalReceipt);
- await request('/api/tenant/cases',{headers:{Authorization:'Bearer '+second.token}});
- await request('/api/tenant/cases',{headers:{Authorization:'Bearer '+prior.token}});
+ const reviewerHeaders={Authorization:'Bearer '+second.token};
+ const analystHeaders={Authorization:'Bearer '+prior.token};
+ const readCases=async headers=>(await request('/api/tenant/cases',{headers})).json();
+ const migrated=await readCases(reviewerHeaders);
+ assert.deepEqual(migrated.reviewerInbox,[{receiptHash:result.receiptHash,pendingDecision:true,pendingClosures:0}]);
+ assert.equal((await readCases(analystHeaders)).reviewerInbox,undefined);
+ const detail=await (await request('/api/tenant/case-detail?receipt='+encodeURIComponent(result.receiptHash),{headers:reviewerHeaders})).json();
+ assert.equal(detail.reconstructed,true);
+ assert.equal(detail.result.receiptHash,result.receiptHash);
  await request('/api/state',{expected:401});
  const demo=await(await request('/api/public/demo')).json();assert.equal(demo.synthetic,true);assert.equal(demo.evidenceCredited,false);
  await request('/login');
@@ -72,6 +86,7 @@ try{
  const before=await(await request('/api/tenant/cases',{headers:token})).json();
  await stop();await start();
  assert.deepEqual(await(await request('/api/state',{headers})).json(),state);
+ assert.deepEqual(await readCases(reviewerHeaders),migrated);
  assert.deepEqual(await(await request('/api/tenant/cases',{headers:token})).json(),before);
  await request('/api/admin/principals/revoke',{headers,body:{userId:'edge-analyst'}});
  await request('/api/tenant/cases',{headers:token,expected:401});
