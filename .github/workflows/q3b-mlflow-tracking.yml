@@ -1,10 +1,10 @@
 name: Q3b actual MLflow tracking reference
 on:
   pull_request:
-    paths: ['scripts/compare-evidence-freshness.mjs','scripts/compare-mlflow-tracking.py','.github/workflows/q3b-mlflow-tracking.yml']
+    paths: ['scripts/compare-evidence-freshness.mjs','scripts/compare-mlflow-tracking.py', 'scripts/compare-sql-dvc-capabilities.py','.github/workflows/q3b-mlflow-tracking.yml']
   push:
     branches: [main]
-    paths: ['scripts/compare-evidence-freshness.mjs','scripts/compare-mlflow-tracking.py','.github/workflows/q3b-mlflow-tracking.yml']
+    paths: ['scripts/compare-evidence-freshness.mjs','scripts/compare-mlflow-tracking.py', 'scripts/compare-sql-dvc-capabilities.py','.github/workflows/q3b-mlflow-tracking.yml']
 permissions:
   contents: read
   actions: read
@@ -56,6 +56,7 @@ jobs:
           curl -fsS http://127.0.0.1:5019/health
           python scripts/compare-mlflow-tracking.py /tmp/cases.json /tmp/freshness.json /tmp/mlflow-reference.json http://127.0.0.1:5019
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: q3b-mlflow-tracking-reference
           path: |
@@ -63,4 +64,43 @@ jobs:
             /tmp/freshness.json
             /tmp/mlflow-reference.json
             /tmp/mlflow-environment.txt
+          retention-days: 90
+  sql-dvc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: actual-model-identity-refresh
+          run-id: 47452974791
+          github-token: ${{ github.token }}
+          path: /tmp/frozen
+      - run: |
+          node scripts/compare-evidence-freshness.mjs /tmp/frozen/identity-refresh.json /tmp/freshness.json /tmp/cases.json
+          python -m pip install dvc==3.59.2
+          python -m pip freeze > /tmp/dvc-environment.txt
+          python scripts/compare-sql-dvc-capabilities.py /tmp/cases.json /tmp/freshness.json /tmp/sql-dvc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q3b-sql-dvc-capabilities
+          path: |
+            /tmp/sql-dvc/observations.json
+            /tmp/sql-dvc/reference.sql
+            /tmp/sql-dvc/reference.csv
+            /tmp/sql-dvc/dvc-example/dvc.yaml
+            /tmp/sql-dvc/dvc-example/dvc.lock
+            /tmp/sql-dvc/dvc-example/evaluate.py
+            /tmp/sql-dvc/dvc-example/executions.log
+            /tmp/dvc-environment.txt
+            /tmp/cases.json
           retention-days: 90
