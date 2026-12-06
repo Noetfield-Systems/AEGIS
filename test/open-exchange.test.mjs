@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {writeFileSync} from 'node:fs';
+import {contentHash} from '../assurance/replay.mjs';
+import {exportTechnicalImpact,exportOscalObservations} from '../assurance/open-exchange.mjs';
+import {runNative} from '../assurance/native.mjs';
+const at=d=>'2026-12-'+d+'T12:00:00.000Z';
+const data={records:[{x:'ok'}],schema:{x:'string'}};
+const system=(id,status='VALID')=>({id,inputs:{data},versions:{data:'v1'},reviewerAuthorized:true,evidence:{C:{status,fixtureHash:contentHash(data),validUntil:'2026-12-31'}}});
+const snap=(systems)=>({id:'a',asOf:'2026-12-01',policyVersion:'v1',systems,controls:[{id:'C',kind:'data',field:'x',metric:'missingRate',operator:'<=',threshold:0}]});
+const observations=[{recordedAt:at('01'),revision:1,snapshot:snap([system('retain'),system('revoked'),system('removed'),system('unresolved','REVOKED')])},{recordedAt:at('02'),revision:2,snapshot:snap([system('retain'),system('revoked','REVOKED'),system('new'),system('unresolved','REVOKED')])}];
+const input={observations,validOn:'2026-12-01',previousKnownAt:at('01'),knownAt:at('02')};
+const oscal={query:{observations,validOn:input.validOn,knownAt:input.knownAt},assessmentPlanHref:'assessment-plan.json',controlMapping:[{aegisControlId:'C',oscalControlId:'ac-1'}],collectedAt:at('03')};
+test('in-toto subjects bind exact bytes and technical status is conservative',()=>{
+ const x=exportTechnicalImpact(input);assert.deepEqual(x,exportTechnicalImpact(input));
+ assert.equal(x.statement._type,'https://in-toto.io/Statement/v1');
+ for(const a of x.statement.subject)assert.equal(a.digest.sha256,createHash('sha256').update(x.artifacts[a.name]).digest('hex'));
+ assert.deepEqual(Object.fromEntries(x.statement.predicate.changes.map(x=>[x.systemId,x.disposition])),{new:'NEW_REVIEW_REQUIRED',removed:'REMOVED_REVIEW_REQUIRED',retain:'RETAIN_TECHNICAL_RESULT',revoked:'REASSESSMENT_REQUIRED',unresolved:'UNRESOLVED_REVIEW_REQUIRED'});
+ assert.equal(x.statement.predicate.legalApplicability,'UNDETERMINED');assert.equal(x.signed,false);assert.equal(x.openVexConformant,false);
+ assert.deepEqual(runNative({mode:'technical-impact-export',input}),x);
+});
+test('OSCAL observation export requires mapping and explicit collection time; no formal finding',()=>{
+ const x=exportOscalObservations(oscal),r=x.document['assessment-results'];
+ assert.deepEqual(x,exportOscalObservations(oscal));assert.equal(r.metadata['oscal-version'],'1.2.3');
+ assert.equal(r.results[0].observations.length,4);assert.deepEqual(r.results[0]['reviewed-controls']['control-selections'][0]['include-controls'],[{'control-id':'ac-1'}]);
+ assert.equal(r.results[0].findings,undefined);assert.equal(x.externalPlanVerified,false);
+ assert.throws(()=>exportOscalObservations({...oscal,controlMapping:[{aegisControlId:'X',oscalControlId:'ac-1'}]}),/Unmapped/);
+ assert.throws(()=>exportOscalObservations({...oscal,collectedAt:at('01')}),/precede/);
+ assert.throws(()=>exportTechnicalImpact({...input,previousKnownAt:at('03')}),/cutoffs/);
+ assert.deepEqual(runNative({mode:'oscal-observation-export',input:oscal}),x);
+ if(process.env.AEGIS_OSCAL_TEST_OUTPUT)writeFileSync(process.env.AEGIS_OSCAL_TEST_OUTPUT,JSON.stringify(x.document)+'\n');
+});
