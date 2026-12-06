@@ -44,6 +44,9 @@ add('evidence-revoked',false,(s,system,c,f,e)=>{e.status='REVOKED'});
 add('duplicate-valid',true,()=>{});
 
 const snapshots=cases.map(c=>c.snapshot);
+// Optional interchange for named third-party tracking comparison; same frozen cases, no changed labels.
+if(process.argv[4])await writeFile(process.argv[4],JSON.stringify({schema:'aegis.freshness-case-exchange.v1',sourceReceiptHash:receiptHash,cases:cases.map(({snapshot:s,expected,origin})=>{const sys=s.systems[0],control=s.controls[0],f=sys.inputs.classifier,e=sys.evidence[control.id];return {event:s.id,origin,expectedFresh:expected,asOf:s.asOf,reviewerAuthorized:sys.reviewerAuthorized,expectedFixtureHash:contentHash(f),currentIdentity:f.externalIdentity,evidence:e??null}})},null,2)+'\n');
+
 const context={sourceDigest:contentHash({scope:'identity freshness comparative experiment',source:receiptHash}),policyNoticeDigest:contentHash({scope:'controlled technical eligibility only'})};
 const timed=fn=>{const start=performance.now(),value=fn();return {value,elapsedMs:performance.now()-start}};
 const runAegis=()=>replayContinuous(snapshots,context);
