@@ -1,7 +1,7 @@
 name: Institutional source-linked journey
 on:
   pull_request:
-    paths: ['server.mjs','assurance/review-journal.mjs','scripts/institutional-source-replay.mjs','scripts/compare-evidence-freshness.mjs','.github/workflows/institutional-source-replay.yml']
+    paths: ['server.mjs','assurance/review-journal.mjs','assurance/bitemporal.mjs','assurance/open-exchange.mjs','assurance/native.mjs','scripts/institutional-source-replay.mjs','scripts/compare-evidence-freshness.mjs','.github/workflows/institutional-source-replay.yml']
   workflow_dispatch:
 permissions:
   contents: read
