@@ -11,12 +11,17 @@ export const emptyReviewJournal=()=>({schema:1,cases:[],events:[]});
 export function verifyReviewJournal(journal){
  if(!journal||journal.schema!==1||!Array.isArray(journal.cases)||!Array.isArray(journal.events))bad('invalid review journal');
  if(journal.cases.length>2000||journal.events.length>5000)bad('review journal is out of bounded capacity');
- const seen=new Set(),caseIds=new Set();
+ const seen=new Set(),caseIds=new Set(),temporalHeads=new Map(),temporalRevisions=new Map();
  for(const c of journal.cases){
   if(!sha(c.receiptHash)||seen.has(c.receiptHash)||!sha(c.sourceHash)||!sha(c.entryHash))bad('invalid case receipt');
   seen.add(c.receiptHash);caseIds.add(c.receiptHash);
   const {entryHash,...rest}=c;
   if(contentHash(rest)!==entryHash)bad('case metadata hash mismatch');
+  if(c.caseKind==='TEMPORAL_OBSERVATION'){
+   const {receiptHash,...base}=rest,head=temporalHeads.get(c.streamId),revisionKey=JSON.stringify([c.streamId,c.snapshot?.id]);
+   if(!c.snapshot||contentHash(c.snapshot)!==c.sourceHash||contentHash(base)!==receiptHash||c.previousObservationReceipt!==(head?.receiptHash??null)||head&&c.createdAt<head.createdAt||c.revision!==(temporalRevisions.get(revisionKey)??0)+1)bad('temporal observation integrity mismatch');
+   temporalHeads.set(c.streamId,c);temporalRevisions.set(revisionKey,c.revision);
+  }
   if(c.retainedInput!==undefined&&contentHash(c.retainedInput)!==c.sourceHash)bad('retained case input hash mismatch');
  }
  let prev=null;
@@ -42,7 +47,7 @@ export function reviewerInbox(journal){
  for(const event of latestRemediations.values()){
   if(event.status==='RESOLVED')closureCounts.set(event.caseReceiptHash,(closureCounts.get(event.caseReceiptHash)??0)+1);
  }
- return journal.cases.flatMap(entry=>{
+ return journal.cases.filter(entry=>entry.caseKind!=='TEMPORAL_OBSERVATION').flatMap(entry=>{
   const pendingDecision=!reviewed.has(entry.receiptHash);
   const pendingClosures=closureCounts.get(entry.receiptHash)??0;
   if(!pendingDecision&&!pendingClosures)return [];
@@ -85,7 +90,7 @@ export function appendReview(journal,payload,actor,at){
  const named=actor&&typeof actor==='object'&&actor.role==='reviewer'&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(actor.userId??'');
  if(actor!=='local-admin'&&!named)bad('review actor is not authorized');
  if(!sha(payload.caseReceiptHash)||!journal.cases.some(c=>c.receiptHash===payload.caseReceiptHash))bad('target case receipt not recorded');
- const target=journal.cases.find(c=>c.receiptHash===payload.caseReceiptHash);const interpretation=target.caseKind==='OBLIGATION_INTERPRETATION';
+ const target=journal.cases.find(c=>c.receiptHash===payload.caseReceiptHash);if(target.caseKind==='TEMPORAL_OBSERVATION')bad('Temporal observations are not review cases');const interpretation=target.caseKind==='OBLIGATION_INTERPRETATION';
  if(interpretation&&!named)bad('Named reviewer required for interpretation');
  if(!['APPROVE','REJECT','REQUEST_CHANGES',...(interpretation?['REVOKE']:[])].includes(payload.decision))bad('review decision is unsupported');
  if(interpretation&&payload.decision==='APPROVE'&&target.proposal.disposition!=='PROPOSED')bad('Ambiguous proposal must be corrected before approval');

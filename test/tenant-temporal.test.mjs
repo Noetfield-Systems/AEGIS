@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {appendTemporalObservation,readTemporalAssurance,temporalStreams} from '../assurance/tenant-temporal.mjs';
+import {emptyReviewJournal,verifyReviewJournal,reviewerInbox} from '../assurance/review-journal.mjs';
+import {contentHash} from '../assurance/replay.mjs';
+const p={role:'analyst',userId:'test-analyst'};
+const at=d=>'2026-12-'+d+'T12:00:00.000Z';
+const snapshot=(status='VALID')=>{const data={schema:{x:'string'},records:[{x:'ok'}]};return {id:'evidence-1',asOf:'2026-12-01',policyVersion:'v1',controls:[{id:'C',kind:'data',metric:'missingRate',field:'x',operator:'<=',threshold:0}],systems:[{id:'S',versions:{data:'v1'},inputs:{data},reviewerAuthorized:true,evidence:{C:{status,fixtureHash:contentHash(data),validUntil:'2026-12-30'}}}]}};
+test('durable observation append, retry, late revocation, exact prior knowledge, no reviewer inbox pollution',()=>{
+ const first={streamId:'system-a',revision:1,snapshot:snapshot()};
+ const x=appendTemporalObservation(emptyReviewJournal(),first,p,at('02'));
+ assert.equal(appendTemporalObservation(x.journal,first,p,at('03')).created,false);
+ assert.throws(()=>appendTemporalObservation(x.journal,{...first,snapshot:snapshot('REVOKED')},p,at('03')),/Conflicting/);
+ const y=appendTemporalObservation(x.journal,{...first,revision:2,snapshot:snapshot('REVOKED')},p,at('04'));
+ const j=JSON.parse(JSON.stringify(y.journal));assert(verifyReviewJournal(j));assert.deepEqual(reviewerInbox(j),[]);
+ assert.equal(temporalStreams(j)[0].observations,2);
+ const read=knownAt=>readTemporalAssurance(j,{streamId:'system-a',validOn:'2026-12-02',knownAt});
+ assert.equal(read(at('03')).result.history.at(-1).rows[0].finding,'MET');
+ assert.equal(read(at('04')).result.history.at(-1).rows[0].finding,'UNABLE_TO_DETERMINE');
+ assert.equal(read(at('03')).latestObservationReceipt,x.entry.receiptHash);
+ assert.deepEqual(read(at('03')),readTemporalAssurance(x.journal,{streamId:'system-a',validOn:'2026-12-02',knownAt:at('03')}));
+ assert.throws(()=>appendTemporalObservation(j,{...first,revision:4},p,at('05')),/follow/);
+ assert.throws(()=>appendTemporalObservation(j,{...first,revision:3,recordedAt:at('01')},p,at('05')),/required/);
+ assert.throws(()=>appendTemporalObservation(j,{...first,revision:3},p,at('03')),/clock/);
+ assert.throws(()=>appendTemporalObservation(j,{...first,revision:3},{role:'reviewer',userId:'r'},at('05')),/analyst/);
+ const tampered=structuredClone(j);tampered.cases[1].previousObservationReceipt=null;const {entryHash,...body}=tampered.cases[1];tampered.cases[1].entryHash=contentHash(body);assert.throws(()=>verifyReviewJournal(tampered),/temporal observation integrity/);
+});
