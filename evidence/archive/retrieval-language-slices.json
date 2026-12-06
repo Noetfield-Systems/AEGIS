@@ -1,0 +1,81 @@
+{
+  "independentLabels": false,
+  "interpretation": "Exact retrospective slice of the original raw rows. The zero-error upper bound is a one-sided exact binomial bound assuming independent trials; paired bilingual/internal queries weaken that assumption. The method was selected after earlier lexical results were known. No assurance-grade guarantee.",
+  "prospectiveHoldout": false,
+  "schema": "aegis.retrieval-language-diagnostics.v1",
+  "slices": [
+    {
+      "answeredPositive": 11,
+      "correctTop1": 9,
+      "locale": "en",
+      "method": "hybrid",
+      "negativeAbstentions": 2,
+      "negativeQueries": 2,
+      "positive": 11,
+      "positiveCoverage": 1.0,
+      "wrongSource": 0,
+      "zeroErrorOneSided95Upper": 0.2384041903808527
+    },
+    {
+      "answeredPositive": 11,
+      "correctTop1": 6,
+      "locale": "fr",
+      "method": "hybrid",
+      "negativeAbstentions": 2,
+      "negativeQueries": 2,
+      "positive": 11,
+      "positiveCoverage": 1.0,
+      "wrongSource": 2,
+      "zeroErrorOneSided95Upper": null
+    },
+    {
+      "answeredPositive": 11,
+      "correctTop1": 8,
+      "locale": "en",
+      "method": "semantic",
+      "negativeAbstentions": 0,
+      "negativeQueries": 2,
+      "positive": 11,
+      "positiveCoverage": 1.0,
+      "wrongSource": 1,
+      "zeroErrorOneSided95Upper": null
+    },
+    {
+      "answeredPositive": 11,
+      "correctTop1": 7,
+      "locale": "fr",
+      "method": "semantic",
+      "negativeAbstentions": 0,
+      "negativeQueries": 2,
+      "positive": 11,
+      "positiveCoverage": 1.0,
+      "wrongSource": 1,
+      "zeroErrorOneSided95Upper": null
+    },
+    {
+      "answeredPositive": 7,
+      "correctTop1": 7,
+      "locale": "en",
+      "method": "section-consensus",
+      "negativeAbstentions": 2,
+      "negativeQueries": 2,
+      "positive": 11,
+      "positiveCoverage": 0.6363636363636364,
+      "wrongSource": 0,
+      "zeroErrorOneSided95Upper": 0.3481636551311609
+    },
+    {
+      "answeredPositive": 4,
+      "correctTop1": 4,
+      "locale": "fr",
+      "method": "section-consensus",
+      "negativeAbstentions": 2,
+      "negativeQueries": 2,
+      "positive": 11,
+      "positiveCoverage": 0.36363636363636365,
+      "wrongSource": 0,
+      "zeroErrorOneSided95Upper": 0.5271291954984121
+    }
+  ],
+  "sourceSha256": "sha256:9e3c591e227f2ed7d8d47f912caccada19149dcd0fd208bf406acaaab0d7a67d"
+}

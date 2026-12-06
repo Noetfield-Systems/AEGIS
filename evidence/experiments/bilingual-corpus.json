@@ -1,0 +1,29 @@
+{
+  "claim": {
+    "alignedClausePairs": 11,
+    "anchors": 22,
+    "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47417612200/artifacts/15883763247",
+    "englishSources": 8,
+    "frenchSources": 7,
+    "id": "bilingual-corpus",
+    "receiptHash": "sha256:29501796b0a3500f2564cd3ef4d97248537ba66757105486d8867b8e7503fb00",
+    "reproduce": "node scripts/capture-french-governance.mjs CAPTURE_FR; python3 scripts/build-governance-corpus.py ORIGINAL_CAPTURE CAPTURE_FR OUTPUT",
+    "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47417612200",
+    "scope": "Public federal document capture and same-section alignment; not adjudicated interpretation"
+  },
+  "classification": "PUBLIC_TECHNICAL_EVIDENCE",
+  "generatedAt": "2026-12-06T02:50:40+00:00",
+  "manifestSourceCommit": "fc8afdbbe8dc477cbcbb3e4c373a6b12f444e6be",
+  "manifestVersion": "2026-12-05.2",
+  "recordType": "published-manifest-extract-not-raw-ci-artifact",
+  "schema": "aegis.public-experiment.v1",
+  "sharedLimitations": [
+    "AIA documents establish public context only; not actual departmental decisions or model accuracy.",
+    "Candidate policy mappings and translations require qualified human validation.",
+    "All benchmark labels are internal controlled reference labels. No independent human productivity, competitor superiority or legal compliance claim.",
+    "Named API identities are not human SSO. Actual production restore used isolated snapshot, not offsite disaster recovery.",
+    "Raw Actions artifacts may require GitHub access and expire; stable aggregate results and executable source are retained here.",
+    "Multi-event and held-out retrieval evidence are bounded experiments; no superiority over matched incremental reference, independent labels or actual government operation."
+  ],
+  "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306"
+}

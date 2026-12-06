@@ -1,0 +1,24 @@
+# AEGIS Decision Assurance
+
+> Evidence-linked AI governance, selective native reassessment, and reviewer traceability. Public evidence only; synthetic demonstration; no government approval or independent certification.
+
+## Start here
+
+- [Single independent human/agent review brief](https://aegis.noetfield.com/review.md)
+- [Human-facing independent review gateway](https://aegis.noetfield.com/review)
+- [Combined technical notes; no JavaScript](https://aegis.noetfield.com/llms-full.txt)
+- [E1–E6 and Q3b evidence map with limitations](https://aegis.noetfield.com/evidence/evaluator-pack.md)
+- [Machine-readable catalogue and SHA-256 byte digests](https://aegis.noetfield.com/evidence/index.json)
+- [Public scenario and sample reports](https://aegis.noetfield.com/tour.md)
+- [Trust, access and limitations](https://aegis.noetfield.com/trust.md)
+- [REST/MCP connection](https://aegis.noetfield.com/developers.md)
+- [MCP discovery descriptor](https://aegis.noetfield.com/.well-known/server.json)
+- [Original published technical manifest](https://aegis.noetfield.com/technical-evidence-v1.json)
+- [Public product evidence](https://aegis.noetfield.com/product-evidence.json)
+- [Fixed synthetic native result](https://aegis.noetfield.com/api/public/demo)
+- [Public REST specification](https://aegis.noetfield.com/openapi.json)
+- [Public read-only remote MCP](https://aegis.noetfield.com/mcp)
+- [Observed live SDK initialize, tools/list and all three tool calls](https://aegis.noetfield.com/evidence/mcp-conformance.json)
+- [Executable exact-source 412-row reproduction and raw output](https://aegis.noetfield.com/evidence/reproduce.md)
+- [Original CI outputs and historical directive comparison](https://aegis.noetfield.com/evidence/archive/README.md)
+- [Signed technical manifest and verification](https://aegis.noetfield.com/evidence/provenance/README.md)

@@ -1,0 +1,39 @@
+{
+  "claim": {
+    "authorizationCases": 8,
+    "ciRun": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47420854820",
+    "commit": "4f3b9a24cbc121ddac3977d9d97e6bf02edc68f6",
+    "httpStatuses": [
+      200,
+      403,
+      200,
+      403,
+      400,
+      200,
+      400,
+      401
+    ],
+    "id": "runtime-authorization",
+    "liveVolumeRestore": "PASS",
+    "passedAuthorization": 8,
+    "publicRawProductionLogAvailable": false,
+    "runtimeChecks": 18,
+    "scope": "Actual deployed process; temporary QA identities and synthetic input, no real customer data or human SSO",
+    "unauthorizedOperationsAccepted": 0
+  },
+  "classification": "PUBLIC_TECHNICAL_EVIDENCE",
+  "generatedAt": "2026-12-06T02:50:40+00:00",
+  "manifestSourceCommit": "fc8afdbbe8dc477cbcbb3e4c373a6b12f444e6be",
+  "manifestVersion": "2026-12-05.2",
+  "recordType": "published-manifest-extract-not-raw-ci-artifact",
+  "schema": "aegis.public-experiment.v1",
+  "sharedLimitations": [
+    "AIA documents establish public context only; not actual departmental decisions or model accuracy.",
+    "Candidate policy mappings and translations require qualified human validation.",
+    "All benchmark labels are internal controlled reference labels. No independent human productivity, competitor superiority or legal compliance claim.",
+    "Named API identities are not human SSO. Actual production restore used isolated snapshot, not offsite disaster recovery.",
+    "Raw Actions artifacts may require GitHub access and expire; stable aggregate results and executable source are retained here.",
+    "Multi-event and held-out retrieval evidence are bounded experiments; no superiority over matched incremental reference, independent labels or actual government operation."
+  ],
+  "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306"
+}

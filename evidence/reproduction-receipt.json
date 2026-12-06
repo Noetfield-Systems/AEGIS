@@ -1,0 +1,46 @@
+{
+  "schema": "aegis.public-reproduction.v1",
+  "experiment": "equivalent-output-q3b",
+  "historicalSourceCommit": "a93bbd5bc8660124b727b3c823db0176915fc057",
+  "input": {
+    "id": "GC_AI_REGISTER_MVP",
+    "filename": "register.csv",
+    "requestedUrl": "https://open.canada.ca/data/dataset/fcbc0200-79ba-4fa4-94a6-00e32facea6b/resource/369f6f34-148a-42ed-b581-8c164e941a89/download/gc-ai-register-mvp-registre-de-lia-du-gc-pmv-04-26.csv",
+    "sourceDigest": "sha256:de0a5d2961fac0fb81c0c552104c21bea2c87a0b9c18ad58e2380199b4bfb313",
+    "licence": "Open Government Licence - Canada",
+    "attribution": "Treasury Board of Canada Secretariat, Government of Canada AI Register (MVP)",
+    "licenceUrl": "https://open.canada.ca/en/open-government-licence-canada",
+    "captureOrigin": "original CI artifact 15878570078",
+    "capturedAt": "2026-12-04T18:48:09.993Z"
+  },
+  "rows": 412,
+  "matched": 412,
+  "expectedOutputHash": "sha256:61f97c86ee3fdc6c9255455632c3788c1f4011fde959a70d69997c1a0190f6da",
+  "observedOutputHashes": {
+    "engine": "sha256:61f97c86ee3fdc6c9255455632c3788c1f4011fde959a70d69997c1a0190f6da",
+    "reference": "sha256:61f97c86ee3fdc6c9255455632c3788c1f4011fde959a70d69997c1a0190f6da"
+  },
+  "freshExecution": true,
+  "originalRawArtifactIncluded": true,
+  "nodeVersion": "v22.23.5",
+  "dependencyFiles": [
+    "assurance/advanced-native.mjs",
+    "assurance/aia-scope.mjs",
+    "assurance/benchmark.mjs",
+    "assurance/governed-lifecycle.mjs",
+    "assurance/impact-experiment.mjs",
+    "assurance/integrated.mjs",
+    "assurance/native.mjs",
+    "assurance/policy.mjs",
+    "assurance/replay.mjs",
+    "assurance/source-registry.mjs",
+    "fixtures/register-role-qualification.mjs",
+    "ops/policy-snapshots/FEDERAL_REFERENCE_2026-12-04.manifest.json",
+    "scripts/capture-federal-sources.mjs",
+    "scripts/equivalent-output-q3b.mjs",
+    "scripts/evaluate-federal-register.mjs",
+    "scripts/qualify-federal-register.mjs"
+  ],
+  "timingComparability": false,
+  "independentValidation": false
+}

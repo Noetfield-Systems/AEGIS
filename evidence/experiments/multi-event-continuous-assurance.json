@@ -1,0 +1,64 @@
+{
+  "claim": {
+    "arms": {
+      "aegis": {
+        "evaluationCalls": 420,
+        "medianCpuMs": 746.726,
+        "medianMs": 689.5408,
+        "reassessments": 2424,
+        "recordsEvaluated": 844,
+        "repetitions": 5
+      },
+      "full": {
+        "evaluationCalls": 4033,
+        "medianCpuMs": 699.516,
+        "medianMs": 605.9257,
+        "reassessments": 12360,
+        "recordsEvaluated": 8101,
+        "repetitions": 5
+      },
+      "incremental": {
+        "evaluationCalls": 420,
+        "medianCpuMs": 632.809,
+        "medianMs": 580.4465,
+        "reassessments": 2424,
+        "recordsEvaluated": 844,
+        "repetitions": 5
+      }
+    },
+    "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47427443843/artifacts/15892825015",
+    "auditRowsPerArm": 12360,
+    "controls": 3,
+    "id": "multi-event-continuous-assurance",
+    "limitations": [
+      "Avoids 3613 evaluator invocations against full reassessment; matches incremental reference, does not beat it.",
+      "Slower measured elapsed and CPU time than both references. No measured human effort or dollar savings."
+    ],
+    "missed": 0,
+    "outputHash": "sha256:eee861636579b9932724647a657652469883e905d107bbdfd6424ae44bc8a49a",
+    "receiptHash": "sha256:b7f626c1ea94777141b5a3a99308e40dc58feeac4c16d9f9713c847f2d7d8b86",
+    "reproduce": "node scripts/continuous-assurance-benchmark.mjs ORIGINAL_CAPTURE OUTPUT",
+    "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47427443843",
+    "scope": "Actual public inventory metadata and change notice; controlled laboratory policies, model and output observations; matched output and audit requirements",
+    "snapshots": 10,
+    "staleFindings": 0,
+    "systems": 412,
+    "unequal": 0,
+    "unnecessary": 0
+  },
+  "classification": "PUBLIC_TECHNICAL_EVIDENCE",
+  "generatedAt": "2026-12-06T02:50:40+00:00",
+  "manifestSourceCommit": "fc8afdbbe8dc477cbcbb3e4c373a6b12f444e6be",
+  "manifestVersion": "2026-12-05.2",
+  "recordType": "published-manifest-extract-not-raw-ci-artifact",
+  "schema": "aegis.public-experiment.v1",
+  "sharedLimitations": [
+    "AIA documents establish public context only; not actual departmental decisions or model accuracy.",
+    "Candidate policy mappings and translations require qualified human validation.",
+    "All benchmark labels are internal controlled reference labels. No independent human productivity, competitor superiority or legal compliance claim.",
+    "Named API identities are not human SSO. Actual production restore used isolated snapshot, not offsite disaster recovery.",
+    "Raw Actions artifacts may require GitHub access and expire; stable aggregate results and executable source are retained here.",
+    "Multi-event and held-out retrieval evidence are bounded experiments; no superiority over matched incremental reference, independent labels or actual government operation."
+  ],
+  "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306"
+}

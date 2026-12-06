@@ -1,0 +1,73 @@
+{
+  "claim": {
+    "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47435399275/artifacts/15895706783",
+    "candidate": "C-SCOPE",
+    "closureEventHash": "sha256:68f970e83c58a710304a739b80fc7313dd303afec6380d135ee887ab2567cc84",
+    "closureReports": {
+      "en": "sha256:5e891da531028299aefc00935d6a8137b9219f14d8a6eba59a4e9518e541bd4f",
+      "fr": "sha256:e11a239220513ab734a5fc7067387f1bc073b6c118ec09cc6f006e526925618c"
+    },
+    "commit": "2bbbb8bf0ec92ea07b2f2f7cc3a58fa5aa53faf4",
+    "id": "institutional-remediation-closure",
+    "limitations": [
+      "Simulated departmental roles and hypothetical metadata threshold; not legally approved or actual departmental model evaluation.",
+      "Accountable simulated remediation assignment, failed resolution, escalation, evidence refresh and closure exercised; no external sovereign/vendor integration or source attestation.",
+      "Captured current/archive comparison is not complete semantic or effective-date adjudication."
+    ],
+    "proposalHash": "sha256:afcf4b345f627bdd4553c6d506161a47546cee54f7aeedb1c98f90b16ffe13b3",
+    "reportHashes": {
+      "en": "sha256:14b88df3e129e3cd96aafe11f3f883e8a4ef257d048b4aaa4eb225033b4957e3",
+      "fr": "sha256:1b5764dcdf9156e235f7212004a46c6b06a42957da4e59e42def582b8485e47a"
+    },
+    "resultHash": "sha256:a89a3f3e226fcc1719c8f0e6f99755629c9d21a51c08ff2f5a8f9bac93e5303e",
+    "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47435399275",
+    "schema": "aegis.institutional-source-replay.v1",
+    "scope": "Actual isolated HTTP service and persistent journal; simulated named roles, public federal source bytes and constructed corrective record",
+    "section": "1.2",
+    "sourceDigests": [
+      "sha256:b7ffc2e90a0d46323a47bdc18d36596d759a88fc6a019e01f1bc1efffaa24e4e",
+      "sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3",
+      "sha256:de0a5d2961fac0fb81c0c552104c21bea2c87a0b9c18ad58e2380199b4bfb313"
+    ],
+    "steps": [
+      "unapproved-interpretation-denied",
+      "source-linked-named-review",
+      "unrelated-source-denied",
+      "integrated-native-replay",
+      "deterministic-reconstruction",
+      "cross-tenant-report-denied",
+      "bilingual-reviewed-reports",
+      "abrupt-process-restart-and-report-readback",
+      "accountable-remediation-failure-escalation-refresh-native-reassessment-and-closure",
+      "remediation-closure-journal-and-bilingual-restart-readback",
+      "revoked-interpretation-denies-reassessment"
+    ],
+    "technicalSummary": {
+      "affectedSystems": 4,
+      "changedClauses": 81,
+      "changedControls": 1,
+      "changedTechnicalFindings": 1,
+      "historicalAssessmentsReexecuted": 2,
+      "humanReviewOutstanding": true,
+      "pendingActiveOrPlanned": 2,
+      "regulatoryComplianceStatus": "UNABLE_TO_DETERMINE"
+    },
+    "technicalSummaryInterpretation": "changedClauses is the legacy candidate textual record count (81), not a count of adjudicated legal changes. The four affected systems are constructed under one hypothetical control.",
+    "trl6Established": false
+  },
+  "classification": "PUBLIC_TECHNICAL_EVIDENCE",
+  "generatedAt": "2026-12-06T02:50:40+00:00",
+  "manifestSourceCommit": "fc8afdbbe8dc477cbcbb3e4c373a6b12f444e6be",
+  "manifestVersion": "2026-12-05.2",
+  "recordType": "published-manifest-extract-not-raw-ci-artifact",
+  "schema": "aegis.public-experiment.v1",
+  "sharedLimitations": [
+    "AIA documents establish public context only; not actual departmental decisions or model accuracy.",
+    "Candidate policy mappings and translations require qualified human validation.",
+    "All benchmark labels are internal controlled reference labels. No independent human productivity, competitor superiority or legal compliance claim.",
+    "Named API identities are not human SSO. Actual production restore used isolated snapshot, not offsite disaster recovery.",
+    "Raw Actions artifacts may require GitHub access and expire; stable aggregate results and executable source are retained here.",
+    "Multi-event and held-out retrieval evidence are bounded experiments; no superiority over matched incremental reference, independent labels or actual government operation."
+  ],
+  "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306"
+}

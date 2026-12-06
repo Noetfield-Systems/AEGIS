@@ -1,0 +1,75 @@
+{
+  "claim": {
+    "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b",
+    "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47438570447/artifacts/15896408278",
+    "commit": "1fbac24f0c9685afc662d2d891e593a09b0c3f84",
+    "currentFinding": "NOT_MET",
+    "dataset": {
+      "heldout": 45,
+      "labelDefinition": "Binary Iris versicolor versus the other two species (not three-class Iris classification).",
+      "modelFamily": "LogisticRegression (linear decision boundary)",
+      "rows": 150,
+      "source": "https://archive.ics.uci.edu/dataset/53/iris",
+      "training": 105
+    },
+    "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+    "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+    "governmentOperation": false,
+    "historicalFinding": "NOT_MET",
+    "id": "mainstream-portable-ml-exchange",
+    "independentOrganization": false,
+    "independentProcessReadback": true,
+    "limitations": [
+      "Low model accuracy is a retained negative result; no model-quality or commercial comparator superiority claim.",
+      "Open portable runtime exchange, not a hosted Canadian sovereign AI service or a federal system.",
+      "Actual model/data/output hashes and native computation, constructed policy threshold changes and simulated roles.",
+      "On the 45-row stratified binary holdout, a majority-negative classifier would attain 30/45 (66.7%) accuracy; measured 27/45 (60%) is intentionally retained as an adverse model-quality result. This tests model interchange and correct assurance detection, not classifier superiority."
+    ],
+    "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+    "nativeMetrics": {
+      "accuracy": 0.6,
+      "brierScore": 0.197859,
+      "f1": 0.25,
+      "fn": 12,
+      "fp": 6,
+      "n": 45,
+      "precision": 0.333333,
+      "recall": 0.2,
+      "tn": 24,
+      "tp": 3
+    },
+    "predictions": {
+      "exactLabelAgreement": 45,
+      "maxProbabilityDifference": 1.0681772771858888e-07
+    },
+    "receiptHash": "sha256:4ecdd32eb9d8140118959fa78c4bdfd378841c19e2e32de71ab3ee92f25f433a",
+    "revokedFinding": "UNABLE_TO_DETERMINE",
+    "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47438570447",
+    "runtimeVersions": {
+      "node": "22",
+      "numpy": "2.2.6",
+      "onnx": "1.17.0",
+      "onnxruntime": "1.22.1",
+      "python": "3.11.18",
+      "scikitLearn": "1.6.1",
+      "skl2onnx": "1.19.1"
+    },
+    "scope": "Actual scikit-learn training, ONNX export, ONNX Runtime execution, authenticated isolated AEGIS tenant native reassessment and separate-process readback; public non-federal Iris dataset",
+    "sovereignIntegrationVerified": false
+  },
+  "classification": "PUBLIC_TECHNICAL_EVIDENCE",
+  "generatedAt": "2026-12-06T02:50:40+00:00",
+  "manifestSourceCommit": "fc8afdbbe8dc477cbcbb3e4c373a6b12f444e6be",
+  "manifestVersion": "2026-12-05.2",
+  "recordType": "published-manifest-extract-not-raw-ci-artifact",
+  "schema": "aegis.public-experiment.v1",
+  "sharedLimitations": [
+    "AIA documents establish public context only; not actual departmental decisions or model accuracy.",
+    "Candidate policy mappings and translations require qualified human validation.",
+    "All benchmark labels are internal controlled reference labels. No independent human productivity, competitor superiority or legal compliance claim.",
+    "Named API identities are not human SSO. Actual production restore used isolated snapshot, not offsite disaster recovery.",
+    "Raw Actions artifacts may require GitHub access and expire; stable aggregate results and executable source are retained here.",
+    "Multi-event and held-out retrieval evidence are bounded experiments; no superiority over matched incremental reference, independent labels or actual government operation."
+  ],
+  "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306"
+}

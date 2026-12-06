@@ -1,0 +1,1283 @@
+{
+  "pairs": [
+    {
+      "locale": "en",
+      "before": {
+        "version": "archive-2023-04-24",
+        "sourceDigest": "sha256:b7ffc2e90a0d46323a47bdc18d36596d759a88fc6a019e01f1bc1efffaa24e4e",
+        "clauses": [
+          {
+            "id": "CLA-1.1",
+            "section": "1.1",
+            "text": "1.1 This Directive takes effect on April 1, 2019 , with compliance required by no later than April 1, 2020 ."
+          },
+          {
+            "id": "CLA-1.2",
+            "section": "1.2",
+            "text": "1.2 This Directive will have an automatic review process planned every 6 months after the date it comes into effect."
+          },
+          {
+            "id": "CLA-2.1",
+            "section": "2.1",
+            "text": "2.1 This Directive is issued under the authority of section 7 of the Financial Administration Act , and under section 4.4.2.4 of the Policy on Service and Digital ."
+          },
+          {
+            "id": "CLA-3.1",
+            "section": "3.1",
+            "text": "3.1 Definitions to be used in the interpretation of this Directive are listed in Appendix A ."
+          },
+          {
+            "id": "CLA-4.1",
+            "section": "4.1",
+            "text": "4.1 The objective of this Directive is to ensure that Automated Decision Systems are deployed in a manner that reduces risks to Canadians and federal institutions, and leads to more efficient, accurate, consistent, and interpretable decisions made pursuant to Canadian law."
+          },
+          {
+            "id": "CLA-4.2",
+            "section": "4.2",
+            "text": "4.2 The expected results of this Directive are as follows:"
+          },
+          {
+            "id": "CLA-4.2.1",
+            "section": "4.2.1",
+            "text": "4.2.1 Decisions made by federal government departments are data-driven, responsible, and comply with procedural fairness and due process requirements."
+          },
+          {
+            "id": "CLA-4.2.2",
+            "section": "4.2.2",
+            "text": "4.2.2 Impacts of algorithms on administrative decisions are assessed and negative outcomes are reduced, when encountered."
+          },
+          {
+            "id": "CLA-4.2.3",
+            "section": "4.2.3",
+            "text": "4.2.3 Data and information on the use of Automated Decision Systems in federal institutions are made available to the public, where appropriate."
+          },
+          {
+            "id": "CLA-5.1",
+            "section": "5.1",
+            "text": "5.1 This Directive applies only to systems that provide external services as defined in the Policy on Service and Digital ."
+          },
+          {
+            "id": "CLA-5.2",
+            "section": "5.2",
+            "text": "5.2 This Directive applies to any system, tool, or statistical models used to recommend or make an administrative decision about a client."
+          },
+          {
+            "id": "CLA-5.3",
+            "section": "5.3",
+            "text": "5.3 This Directive applies only to systems in production, and excludes Automated Decision Systems operating in test environments."
+          },
+          {
+            "id": "CLA-5.4",
+            "section": "5.4",
+            "text": "5.4 As per the Policy on Service and Digital , this Directive does not apply to any National Security Systems."
+          },
+          {
+            "id": "CLA-5.5",
+            "section": "5.5",
+            "text": "5.5 This Directive applies to any Automated Decision System developed or procured after April 1, 2020 ."
+          },
+          {
+            "id": "CLA-6.1",
+            "section": "6.1",
+            "text": "6.1 Algorithmic Impact Assessment"
+          },
+          {
+            "id": "CLA-6.1.1",
+            "section": "6.1.1",
+            "text": "6.1.1 Completing an Algorithmic Impact Assessment prior to the production of any Automated Decision System."
+          },
+          {
+            "id": "CLA-6.1.2",
+            "section": "6.1.2",
+            "text": "6.1.2 Applying the relevant requirements prescribed in Appendix C as determined by the Algorithmic Impact Assessment."
+          },
+          {
+            "id": "CLA-6.1.3",
+            "section": "6.1.3",
+            "text": "6.1.3 Updating the Algorithmic Impact Assessment when system functionality or the scope of the Automated Decision System changes."
+          },
+          {
+            "id": "CLA-6.1.4",
+            "section": "6.1.4",
+            "text": "6.1.4 Releasing the final results of Algorithmic Impact Assessments in an accessible format via Government of Canada websites and any other services designated by the Treasury Board of Canada Secretariat pursuant to the Directive on Open Government ."
+          },
+          {
+            "id": "CLA-6.2",
+            "section": "6.2",
+            "text": "6.2 Transparency Providing Notice Before Decisions"
+          },
+          {
+            "id": "CLA-6.2.1",
+            "section": "6.2.1",
+            "text": "6.2.1 Providing notice through all service delivery channels in use that the decision rendered will be undertaken in whole or in part by an Automated Decision System as prescribed in Appendix C."
+          },
+          {
+            "id": "CLA-6.2.2",
+            "section": "6.2.2",
+            "text": "6.2.2 Providing notices prominently and in plain language, pursuant to the Canada.ca Content Style Guide ."
+          },
+          {
+            "id": "CLA-6.2.3",
+            "section": "6.2.3",
+            "text": "6.2.3 Providing a meaningful explanation to affected individuals of how and why the decision was made as prescribed in Appendix C."
+          },
+          {
+            "id": "CLA-6.2.4",
+            "section": "6.2.4",
+            "text": "6.2.4 Determining the appropriate license for software components as per the requirements specified in section in A.2.3.8 of the Directive on Service and Digital ."
+          },
+          {
+            "id": "CLA-6.2.5",
+            "section": "6.2.5",
+            "text": "6.2.5 If using a proprietary license, ensuring that:"
+          },
+          {
+            "id": "CLA-6.2.5.1",
+            "section": "6.2.5.1",
+            "text": "6.2.5.1 All released versions of proprietary software components used for Automated Decision Systems are delivered to, and safeguarded by, the department."
+          },
+          {
+            "id": "CLA-6.2.5.2",
+            "section": "6.2.5.2",
+            "text": "6.2.5.2 The Government of Canada retains the right to access and test the Automated Decision System, including all released versions of proprietary software components, in case it is necessary for a specific audit, investigation, inspection, examination, enforcement action, or judicial proceeding, subject to safeguards against unauthorized disclosure."
+          },
+          {
+            "id": "CLA-6.2.5.3",
+            "section": "6.2.5.3",
+            "text": "6.2.5.3 As part of this access, the Government of Canada retains the right to authorize external parties to review and audit these components as necessary."
+          },
+          {
+            "id": "CLA-6.2.6",
+            "section": "6.2.6",
+            "text": "6.2.6 Releasing custom source code owned by the Government of Canada as per the requirements specified in section A.2.3.8 of the Directive on Service and Digital , unless:"
+          },
+          {
+            "id": "CLA-6.2.6.1",
+            "section": "6.2.6.1",
+            "text": "6.2.6.1 The source code is processing data classified SECRET, TOP SECRET or PROTECTED C;"
+          },
+          {
+            "id": "CLA-6.2.6.2",
+            "section": "6.2.6.2",
+            "text": "6.2.6.2 Disclosure would otherwise be exempted or excluded under the Access to Information Act , if the Access to Information Act were to apply, or"
+          },
+          {
+            "id": "CLA-6.2.6.3",
+            "section": "6.2.6.3",
+            "text": "6.2.6.3 An exemption is provided by the Chief Information Officer of Canada."
+          },
+          {
+            "id": "CLA-6.2.7",
+            "section": "6.2.7",
+            "text": "6.2.7 Determining the appropriate access restrictions to the released source code."
+          },
+          {
+            "id": "CLA-6.2.8",
+            "section": "6.2.8",
+            "text": "6.2.8 Documenting the decisions of Automated Decision Systems in accordance with the Directive on Service and Digital , and in support of the monitoring (6.3.2) and reporting requirements (6.5.1)."
+          },
+          {
+            "id": "CLA-6.3",
+            "section": "6.3",
+            "text": "6.3 Quality Assurance Testing and Monitoring Outcomes"
+          },
+          {
+            "id": "CLA-6.3.1",
+            "section": "6.3.1",
+            "text": "6.3.1 Before launching into production, developing processes so that the data and information used by the Automated Decision Systems are tested for unintended data biases and other factors that may unfairly impact the outcomes."
+          },
+          {
+            "id": "CLA-6.3.2",
+            "section": "6.3.2",
+            "text": "6.3.2 Developing processes to monitor the outcomes of Automated Decision Systems to safeguard against unintentional outcomes and to verify compliance with institutional and program legislation, as well as this Directive, on a scheduled basis."
+          },
+          {
+            "id": "CLA-6.3.3",
+            "section": "6.3.3",
+            "text": "6.3.3 Validating that the data collected for, and used by, the Automated Decision System is relevant, accurate, up-to-date, and in accordance with the Policy on Service and Digital and the Privacy Act ."
+          },
+          {
+            "id": "CLA-6.3.4",
+            "section": "6.3.4",
+            "text": "6.3.4 Consulting the appropriate qualified expert to review the Automated Decision System, as prescribed in Appendix C."
+          },
+          {
+            "id": "CLA-6.3.5",
+            "section": "6.3.5",
+            "text": "6.3.5 Providing adequate employee training in the design, function, and implementation of the Automated Decision System to be able to review, explain and oversee its operations, as prescribed in Appendix C."
+          },
+          {
+            "id": "CLA-6.3.6",
+            "section": "6.3.6",
+            "text": "6.3.6 Establishing contingency systems and/or processes as per Appendix C."
+          },
+          {
+            "id": "CLA-6.3.7",
+            "section": "6.3.7",
+            "text": "6.3.7 Conducting risk assessments during the development cycle of the system and establish appropriate safeguards to be applied, as per the Policy on Government Security ."
+          },
+          {
+            "id": "CLA-6.3.8",
+            "section": "6.3.8",
+            "text": "6.3.8 Consulting with the institution’s legal services, from the concept stage of a project, to ensure that the use of the Automated Decision System is compliant with applicable legal requirements."
+          },
+          {
+            "id": "CLA-6.3.9",
+            "section": "6.3.9",
+            "text": "6.3.9 Ensuring that an Automated Decision System allows for human intervention, when appropriate, as per Appendix C."
+          },
+          {
+            "id": "CLA-6.3.10",
+            "section": "6.3.10",
+            "text": "6.3.10 Obtaining the appropriate level of approvals prior to the production of an Automated Decision System as per Appendix C."
+          },
+          {
+            "id": "CLA-6.4",
+            "section": "6.4",
+            "text": "6.4 Recourse"
+          },
+          {
+            "id": "CLA-6.4.1",
+            "section": "6.4.1",
+            "text": "6.4.1 Providing clients with any applicable recourse options that are available to them to challenge the administrative decision."
+          },
+          {
+            "id": "CLA-6.5",
+            "section": "6.5",
+            "text": "6.5 Reporting"
+          },
+          {
+            "id": "CLA-6.5.1",
+            "section": "6.5.1",
+            "text": "6.5.1 Publishing information on the effectiveness and efficiency of the Automated Decision Systems in meeting program objectives on a website or service designated by the Treasury Board of Canada."
+          },
+          {
+            "id": "CLA-7.1",
+            "section": "7.1",
+            "text": "7.1 Consequences of non-compliance with this policy can include any measure allowed by the Financial Administration Act that the Treasury Board would determine as appropriate and acceptable in the circumstances."
+          },
+          {
+            "id": "CLA-7.2",
+            "section": "7.2",
+            "text": "7.2 For an outline of the consequences of non‑compliance, refer to the Framework for the Management of Compliance , Appendix C: Consequences for Institutions and Appendix D: Consequences for Individuals."
+          },
+          {
+            "id": "CLA-8.1",
+            "section": "8.1",
+            "text": "8.1 Providing government-wide guidance on the use of Automated Decision Systems."
+          },
+          {
+            "id": "CLA-8.2",
+            "section": "8.2",
+            "text": "8.2 Granting exceptions under any of these provisions, in consultation with the Enterprise Architecture Review Board prior to making a decision."
+          },
+          {
+            "id": "CLA-8.3",
+            "section": "8.3",
+            "text": "8.3 Developing and maintaining the Algorithmic Impact Assessment and any supporting documentation."
+          },
+          {
+            "id": "CLA-8.4",
+            "section": "8.4",
+            "text": "8.4 Communicating and engaging government-wide and with partners in other jurisdictions and sectors to develop common strategies, approaches, and processes to support the responsible use of Automated Decision Systems."
+          },
+          {
+            "id": "CLA-9.1",
+            "section": "9.1",
+            "text": "9.1 This Directive applies to all institutions referenced in the Policy on Service and Digital , unless excluded by specific acts, regulations or Orders-in-Council;"
+          },
+          {
+            "id": "CLA-9.1.1",
+            "section": "9.1.1",
+            "text": "9.1.1 Agents of Parliament are excluded from this Directive, including the:"
+          },
+          {
+            "id": "CLA-9.2",
+            "section": "9.2",
+            "text": "9.2 Agencies, Crown Corporations, or Agents of Parliament may enter into Specific Agreements with the Treasury Board of Canada Secretariat to adopt the requirements of this Directive and apply them to their organization, as required."
+          },
+          {
+            "id": "CLA-11.1",
+            "section": "11.1",
+            "text": "11.1 For interpretation of any aspect of this Directive, contact Treasury Board of Canada Secretariat Public Enquiries ."
+          },
+          {
+            "id": "CLA-11.2",
+            "section": "11.2",
+            "text": "11.2 Individuals from federal institutions may contact ai-ia@tbs-sct.gc.ca for any questions regarding this Directive, including the Algorithmic Impact Assessment."
+          }
+        ]
+      },
+      "after": {
+        "version": "current-captured-2025-06-24",
+        "sourceDigest": "sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3",
+        "clauses": [
+          {
+            "id": "CLA-1.1",
+            "section": "1.1",
+            "text": "1.1 This directive takes effect on April 1, 2019, with compliance required by no later than April 1, 2020."
+          },
+          {
+            "id": "CLA-1.2",
+            "section": "1.2",
+            "text": "1.2 This directive applies to all automated decision systems developed or procured after April 1, 2020."
+          },
+          {
+            "id": "CLA-1.2.1",
+            "section": "1.2.1",
+            "text": "1.2.1 Existing automated decision systems developed or procured prior to June 24, 2025, will have until June 24, 2026 to comply with the new or updated requirements."
+          },
+          {
+            "id": "CLA-1.2.2",
+            "section": "1.2.2",
+            "text": "1.2.2 Agents of Parliament will have until June 24, 2026, to comply with the requirements."
+          },
+          {
+            "id": "CLA-1.3",
+            "section": "1.3",
+            "text": "1.3 This directive will be reviewed every two years, and as determined by the Chief Information Officer of Canada."
+          },
+          {
+            "id": "CLA-2.1",
+            "section": "2.1",
+            "text": "2.1 This directive is issued pursuant to the same authority indicated in section 2 of the Policy on Service and Digital ."
+          },
+          {
+            "id": "CLA-3.1",
+            "section": "3.1",
+            "text": "3.1 Definitions to be used in the interpretation of this directive are listed in Appendix A ."
+          },
+          {
+            "id": "CLA-4.1",
+            "section": "4.1",
+            "text": "4.1 The objective of this directive is to ensure that automated decision systems are used in a manner that reduces risks to clients, departments and Canadian society, and leads to more efficient, accurate, consistent and interpretable decisions made pursuant to Canadian law."
+          },
+          {
+            "id": "CLA-4.2",
+            "section": "4.2",
+            "text": "4.2 The expected results of this directive as it applies to automated decision systems are as follows:"
+          },
+          {
+            "id": "CLA-4.2.1",
+            "section": "4.2.1",
+            "text": "4.2.1 Decisions made by departments are data-driven and responsible, and comply with procedural fairness and due process requirements."
+          },
+          {
+            "id": "CLA-4.2.2",
+            "section": "4.2.2",
+            "text": "4.2.2 Impacts to administrative decisions are assessed and negative outcomes are reduced."
+          },
+          {
+            "id": "CLA-4.2.3",
+            "section": "4.2.3",
+            "text": "4.2.3 Data and information on the use of automated decision systems in departments are made available to the public, while protecting privacy, security and intellectual property."
+          },
+          {
+            "id": "CLA-5.1",
+            "section": "5.1",
+            "text": "5.1 This directive applies to any automated decision system in production used to make an administrative decision or a related assessment about a client."
+          },
+          {
+            "id": "CLA-5.2",
+            "section": "5.2",
+            "text": "5.2 This directive excludes automated decision systems used solely for research and experimentation purposes, and those operating in test environments."
+          },
+          {
+            "id": "CLA-6.1.1",
+            "section": "6.1.1",
+            "text": "6.1.1 Completing, approving and publishing the final results of an algorithmic impact assessment in an accessible format on the Open Government Portal prior to the production of any automated decision system."
+          },
+          {
+            "id": "CLA-6.1.2",
+            "section": "6.1.2",
+            "text": "6.1.2 Applying the relevant requirements prescribed in Appendix C as determined by the algorithmic impact assessment."
+          },
+          {
+            "id": "CLA-6.1.3",
+            "section": "6.1.3",
+            "text": "6.1.3 Reviewing, approving, and updating the published algorithmic impact assessment on a scheduled basis, including when the functionality or scope of the automated decision system changes."
+          },
+          {
+            "id": "CLA-6.2.1",
+            "section": "6.2.1",
+            "text": "6.2.1 Providing notice through all service delivery channels in use that the decision will be made or assisted by an automated decision system, as prescribed in Appendix C."
+          },
+          {
+            "id": "CLA-6.2.2",
+            "section": "6.2.2",
+            "text": "6.2.2 Providing notices prominently and in plain language."
+          },
+          {
+            "id": "CLA-6.2.2.1",
+            "section": "6.2.2.1",
+            "text": "6.2.2.1 Providing notices pursuant to the Canada.ca Content Style Guide ."
+          },
+          {
+            "id": "CLA-6.2.3",
+            "section": "6.2.3",
+            "text": "6.2.3 Providing a meaningful explanation to clients of how and why the decision was made, as prescribed in Appendix C."
+          },
+          {
+            "id": "CLA-6.2.4",
+            "section": "6.2.4",
+            "text": "6.2.4 Determining the appropriate licence for software components, including consideration of open source software."
+          },
+          {
+            "id": "CLA-6.2.5",
+            "section": "6.2.5",
+            "text": "6.2.5 Obtaining and safeguarding all released versions of software components used for automated decision systems."
+          },
+          {
+            "id": "CLA-6.2.6",
+            "section": "6.2.6",
+            "text": "6.2.6 If using a proprietary licence, ensuring that:"
+          },
+          {
+            "id": "CLA-6.2.6.1",
+            "section": "6.2.6.1",
+            "text": "6.2.6.1 The department responsible for the automated decision system retains the right to access, test and monitor the automated decision system, including all released versions of proprietary software components, in case it is necessary for a specific audit, investigation, inspection, examination, enforcement action, or judicial proceeding, subject to safeguards against unauthorized disclosure."
+          },
+          {
+            "id": "CLA-6.2.6.2",
+            "section": "6.2.6.2",
+            "text": "6.2.6.2 As part of this access, the department responsible for the automated decision system retains the right to authorize external parties to review, test, monitor, and audit these components as necessary."
+          },
+          {
+            "id": "CLA-6.2.7",
+            "section": "6.2.7",
+            "text": "6.2.7 Documenting the decisions and assessments made or assisted by automated decision systems in accordance with the Directive on Service and Digital , and in support of the testing (6.3.1), monitoring (6.3.2), data governance (6.3.6) and reporting requirements (6.5.1 and 6.5.2)."
+          },
+          {
+            "id": "CLA-6.3.1",
+            "section": "6.3.1",
+            "text": "6.3.1 Before an automated decision system is in production, testing the data, information, and underlying model for accuracy, unintended biases and all factors that may unintentionally or unfairly impact the outcomes or violate human rights and freedoms."
+          },
+          {
+            "id": "CLA-6.3.2",
+            "section": "6.3.2",
+            "text": "6.3.2 Monitoring the outcomes of the automated decision system to safeguard against unintentional or unfair outcomes and to verify compliance with human rights obligations, departmental and program legislation, and this directive, on a scheduled basis."
+          },
+          {
+            "id": "CLA-6.3.3",
+            "section": "6.3.3",
+            "text": "6.3.3 Ensuring that testing and monitoring assesses human rights and is consistent with applicable legislation such as the Canadian Charter of Rights and Freedoms , Canadian Human Rights Act , and the United Nations Declaration on the Rights of Indigenous Peoples Act ."
+          },
+          {
+            "id": "CLA-6.3.4",
+            "section": "6.3.4",
+            "text": "6.3.4 Documenting client feedback, unexpected impacts, human overrides of the decision or assessment made by the system and other system failures as appropriate."
+          },
+          {
+            "id": "CLA-6.3.4.1",
+            "section": "6.3.4.1",
+            "text": "6.3.4.1 Using findings from outcome monitoring and documented feedback, unexpected impacts and human overrides to identify issues and take corrective actions."
+          },
+          {
+            "id": "CLA-6.3.5",
+            "section": "6.3.5",
+            "text": "6.3.5 Validating that the data used to train the automated decision system and the data input into the system are relevant, accurate, up-to-date, and in accordance with the Policy on Service and Digital and the Privacy Act ."
+          },
+          {
+            "id": "CLA-6.3.6",
+            "section": "6.3.6",
+            "text": "6.3.6 Establishing measures to ensure that data used and produced by the automated decision system are traceable, protected and accessed appropriately, and lawfully collected, used, retained, disclosed and disposed of in accordance with the Directive on Service and Digital , Directive on Privacy Practices , and Directive on Security Management ."
+          },
+          {
+            "id": "CLA-6.3.7",
+            "section": "6.3.7",
+            "text": "6.3.7 Consulting the appropriate qualified experts to review the automated decision system, algorithmic impact assessment and supporting documentation, and publishing the complete review or a plain language summary prior to the automated decision system’s production, as prescribed in Appendix C."
+          },
+          {
+            "id": "CLA-6.3.8",
+            "section": "6.3.8",
+            "text": "6.3.8 Completing a Gender-based Analysis Plus during the development or modification of the automated decision system, as prescribed in Appendix C."
+          },
+          {
+            "id": "CLA-6.3.9",
+            "section": "6.3.9",
+            "text": "6.3.9 Providing training to each employee involved in any aspect of the development, use or management of automated decision systems, as prescribed in Appendix C."
+          },
+          {
+            "id": "CLA-6.3.10",
+            "section": "6.3.10",
+            "text": "6.3.10 Conducting risk assessments during the development and maintenance of the automated decision system and implementing appropriate information management and information technology security protections, in accordance with the Policy on Government Security and the Policy on Service and Digital ."
+          },
+          {
+            "id": "CLA-6.3.11",
+            "section": "6.3.11",
+            "text": "6.3.11 Implementing measures to secure data and model integrity to prevent tampering and unauthorized modifications, ensuring alignment with Government of Canada guidance, standards, and industry best practices, as prescribed by Treasury Board of Canada Secretariat."
+          },
+          {
+            "id": "CLA-6.3.12",
+            "section": "6.3.12",
+            "text": "6.3.12 Consulting with the department’s legal services from the concept stage of an automation project to ensure that the use of the automated decision system is compliant with applicable legal requirements."
+          },
+          {
+            "id": "CLA-6.3.13",
+            "section": "6.3.13",
+            "text": "6.3.13 Ensuring that the automated decision system allows for human involvement, as prescribed in Appendix C."
+          },
+          {
+            "id": "CLA-6.3.14",
+            "section": "6.3.14",
+            "text": "6.3.14 Obtaining the appropriate level of approvals prior to the production of an automated decision system, as prescribed in Appendix C."
+          },
+          {
+            "id": "CLA-6.4.1",
+            "section": "6.4.1",
+            "text": "6.4.1 Informing clients of recourse options to challenge the administrative decision."
+          },
+          {
+            "id": "CLA-6.4.1.1",
+            "section": "6.4.1.1",
+            "text": "6.4.1.1 Ensuring that recourse options are timely, effective, and easy to access."
+          },
+          {
+            "id": "CLA-6.5.1",
+            "section": "6.5.1",
+            "text": "6.5.1 Publishing information on the effectiveness and efficiency of the automated decision system in meeting program objectives on the Open Government Portal ."
+          },
+          {
+            "id": "CLA-6.5.2",
+            "section": "6.5.2",
+            "text": "6.5.2 Publishing information on the Open Government Portal on how the use of the automated decision system is fair and transparent and does not violate human rights and freedoms."
+          },
+          {
+            "id": "CLA-7.1",
+            "section": "7.1",
+            "text": "7.1 Providing government-wide guidance on the use of automated decision systems."
+          },
+          {
+            "id": "CLA-7.2",
+            "section": "7.2",
+            "text": "7.2 Developing and maintaining the Algorithmic Impact Assessment tool and any supporting documentation."
+          },
+          {
+            "id": "CLA-7.3",
+            "section": "7.3",
+            "text": "7.3 Communicating and engaging government-wide and with partners in other jurisdictions and sectors to develop common strategies, approaches, and processes to support the responsible use of automated decision systems."
+          },
+          {
+            "id": "CLA-7.4",
+            "section": "7.4",
+            "text": "7.4 Raising with the relevant deputy head as appropriate any compliance issues that arise with this directive."
+          },
+          {
+            "id": "CLA-7.5",
+            "section": "7.5",
+            "text": "7.5 Supporting policy implementation by working with departments, as appropriate, to ensure that automated decision systems are fair, effective and transparent."
+          },
+          {
+            "id": "CLA-8.1",
+            "section": "8.1",
+            "text": "8.1 This directive applies to all institutions subject to the Policy on Service and Digital ."
+          },
+          {
+            "id": "CLA-8.2",
+            "section": "8.2",
+            "text": "8.2 Other departments or separate agencies that are not subject to the Policy on Service and Digital are encouraged to meet the requirements of this directive as good practice."
+          },
+          {
+            "id": "CLA-8.3",
+            "section": "8.3",
+            "text": "8.3 Agents of Parliament"
+          },
+          {
+            "id": "CLA-8.3.1",
+            "section": "8.3.1",
+            "text": "8.3.1 The following organizations are considered agents of Parliament for the purposes of the directive:"
+          },
+          {
+            "id": "CLA-8.3.2",
+            "section": "8.3.2",
+            "text": "8.3.2 The heads of agents of Parliaments are solely responsible for monitoring and ensuring compliance with this directive within their organizations, as well as for responding to cases of non-compliance in accordance with any Treasury Board instruments that address the management of compliance."
+          },
+          {
+            "id": "CLA-8.3.3",
+            "section": "8.3.3",
+            "text": "8.3.3 The subsections 6.2.2.1 and 7.4 do not apply to agents of Parliament."
+          },
+          {
+            "id": "CLA-8.3.4",
+            "section": "8.3.4",
+            "text": "8.3.4 Agents of Parliament are not required to publish the algorithmic impact assessment (6.1.1) or reporting information on the Open Government Portal (6.5.1 and 6.5.2)."
+          },
+          {
+            "id": "CLA-8.3.5",
+            "section": "8.3.5",
+            "text": "8.3.5 The heads of agents of Parliaments are responsible for approval of level 4 systems to operate (6.3.14, Appendix C)."
+          },
+          {
+            "id": "CLA-10.1",
+            "section": "10.1",
+            "text": "10.1 For interpretation of any aspect of this directive, contact Treasury Board of Canada Secretariat Public Enquiries ."
+          },
+          {
+            "id": "CLA-10.2",
+            "section": "10.2",
+            "text": "10.2 Individuals from departments may contact ai-ia@tbs-sct.gc.ca for any questions regarding this directive, including the Algorithmic Impact Assessment tool."
+          }
+        ]
+      }
+    },
+    {
+      "locale": "fr",
+      "before": {
+        "version": "archive-2023-04-24",
+        "sourceDigest": "sha256:eb0e57e9e39f7d35a6416cc967ca7ceb10df7bfb1cae0ea6921eafe222206c0b",
+        "clauses": [
+          {
+            "id": "CLA-1.1",
+            "section": "1.1",
+            "text": "1.1 La présente Directive entre en vigueur le 1er avril 2019 et doit être respectée au plus tard le 1er avril 2020 ."
+          },
+          {
+            "id": "CLA-1.2",
+            "section": "1.2",
+            "text": "1.2 La Directive sera assujettie à un processus d’examen automatique; on prévoit que celui-ci se déroulera tous les six mois à partir de sa date d’entrée en vigueur."
+          },
+          {
+            "id": "CLA-2.1",
+            "section": "2.1",
+            "text": "2.1 La présente Directive est émise conformément à l’article 7 de la Loi sur la gestion des finances publiques et de l’article 4.4.2.4 de la Politique sur les services et le numérique ."
+          },
+          {
+            "id": "CLA-3.1",
+            "section": "3.1",
+            "text": "3.1 Les définitions servant à l’interprétation de la présente Directive sont présentées à l’ annexe A ."
+          },
+          {
+            "id": "CLA-4.1",
+            "section": "4.1",
+            "text": "4.1 La présente Directive a pour objet de veiller à ce que les systèmes décisionnels automatisés soient déployés d’une manière qui permet de réduire les risques pour les Canadiens et les institutions fédérales, et qui donne lieu à une prise de décisions plus efficace, exacte et conforme, qui peut être interprétée en vertu du droit canadien."
+          },
+          {
+            "id": "CLA-4.2",
+            "section": "4.2",
+            "text": "4.2 Les résultats escomptés de la présente Directive sont les suivants :"
+          },
+          {
+            "id": "CLA-4.2.1",
+            "section": "4.2.1",
+            "text": "4.2.1 Les décisions prises par les ministères du gouvernement fédéral sont appuyées par des données, et sont prises de façon responsable et conformes à l’équité procédurale et aux exigences d’application régulière de la loi."
+          },
+          {
+            "id": "CLA-4.2.2",
+            "section": "4.2.2",
+            "text": "4.2.2 Les incidences des algorithmes sur les décisions administratives sont évaluées et les résultats négatifs sont atténués, au nécessaire."
+          },
+          {
+            "id": "CLA-4.2.3",
+            "section": "4.2.3",
+            "text": "4.2.3 Les données et les renseignements sur l’utilisation des systèmes décisionnels automatisés dans les institutions fédérales sont mis à la disposition du public, si nécessaire."
+          },
+          {
+            "id": "CLA-5.1",
+            "section": "5.1",
+            "text": "5.1 La présente Directive s’applique uniquement aux systèmes qui fournissent des services externes tels que définis dans la Politique sur les services et le numérique ."
+          },
+          {
+            "id": "CLA-5.2",
+            "section": "5.2",
+            "text": "5.2 La présente Directive s’applique à tout système, outil ou modèle statistique utilisé pour recommander ou prendre une décision administrative au sujet d’un client."
+          },
+          {
+            "id": "CLA-5.3",
+            "section": "5.3",
+            "text": "5.3 La présente directive s’applique uniquement aux systèmes en production et exclut les systèmes de décision automatisés fonctionnant dans des environnements d'essais."
+          },
+          {
+            "id": "CLA-5.4",
+            "section": "5.4",
+            "text": "5.4 Conformément à la Politique sur les services et le numérique , la présente Directive ne s’applique pas aux systèmes nationaux de sécurité."
+          },
+          {
+            "id": "CLA-5.5",
+            "section": "5.5",
+            "text": "5.5 La Directive s’applique à tout système décisionnel automatisé développé ou acheté après le 1er avril 2020 ."
+          },
+          {
+            "id": "CLA-6.1",
+            "section": "6.1",
+            "text": "6.1 Évaluation de l’incidence algorithmique"
+          },
+          {
+            "id": "CLA-6.1.1",
+            "section": "6.1.1",
+            "text": "6.1.1 Effectuer une évaluation de l’incidence algorithmique avant la production de tout système décisionnel automatisé."
+          },
+          {
+            "id": "CLA-6.1.2",
+            "section": "6.1.2",
+            "text": "6.1.2 Appliquer les exigences pertinentes décrites à l’annexe C, telles qu’elles ont été déterminées par l’évaluation de l’incidence algorithmique."
+          },
+          {
+            "id": "CLA-6.1.3",
+            "section": "6.1.3",
+            "text": "6.1.3 Mettre à jour l’évaluation de l’incidence algorithmique lorsqu’on apporte un changement à la fonctionnalité ou la portée du système décisionnel automatisé."
+          },
+          {
+            "id": "CLA-6.1.4",
+            "section": "6.1.4",
+            "text": "6.1.4 Diffuser les résultats finaux des évaluations de l’incidence algorithmique dans un format accessible par l’entremise des sites Web du gouvernement du Canada et de tout autre service désigné par le Secrétariat du Conseil du Trésor du Canada conformément à la Directive sur le gouvernement ouvert ."
+          },
+          {
+            "id": "CLA-6.2",
+            "section": "6.2",
+            "text": "6.2 Transparence Parvenir un avis avant les décisions"
+          },
+          {
+            "id": "CLA-6.2.1",
+            "section": "6.2.1",
+            "text": "6.2.1 Publier, par l’entremise de tous les modes de prestation de services utilisés, des avis sur le fait que la décision rendue sera formulée totalement ou en partie par un système décisionnel automatisé, conformément à l’annexe C."
+          },
+          {
+            "id": "CLA-6.2.2",
+            "section": "6.2.2",
+            "text": "6.2.2 Fournir des avis en langage simple et affichés de façon évidente, conformément au Guide de rédaction du contenu du site canada.ca ."
+          },
+          {
+            "id": "CLA-6.2.3",
+            "section": "6.2.3",
+            "text": "6.2.3 Fournir une explication significative aux personnes concernées sur la façon dont la décision a été prise et la raison pour laquelle elle a été prise, conformément à ce qui est prévu à l’annexe C."
+          },
+          {
+            "id": "CLA-6.2.4",
+            "section": "6.2.4",
+            "text": "6.2.4 Déterminer la licence appropriée pour les composants logiciels conformément aux exigences précisées à la section A.2.3.8 de la Directive sur les services et le numérique ."
+          },
+          {
+            "id": "CLA-6.2.5",
+            "section": "6.2.5",
+            "text": "6.2.5 Si l’on utilise une licence propriétaire, veiller à ce que :"
+          },
+          {
+            "id": "CLA-6.2.5.1",
+            "section": "6.2.5.1",
+            "text": "6.2.5.1 toutes les versions publiées des composants logiciels propriétaires utilisés pour les systèmes de décision automatisés sont livrées et protégées par le ministère;"
+          },
+          {
+            "id": "CLA-6.2.5.2",
+            "section": "6.2.5.2",
+            "text": "6.2.5.2 le gouvernement du Canada détienne le droit d’accéder au système décisionnel automatisé et d’effectuer des essais sur celui-ci, y compris toutes les versions publiées des composants exclusifs, si de telles actions sont nécessaires pour réaliser un audit, une enquête, une inspection, un examen, une mesure d’exécution ou une procédure judiciaire, sous réserve de garanties contre une divulgation non autorisée;"
+          },
+          {
+            "id": "CLA-6.2.5.3",
+            "section": "6.2.5.3",
+            "text": "6.2.5.3 dans le cadre de son accès au système, le gouvernement du Canada se réserve le droit d’autoriser des tiers à examiner et à vérifier les composants au nécessaire."
+          },
+          {
+            "id": "CLA-6.2.6",
+            "section": "6.2.6",
+            "text": "6.2.6 Rendre public tout code source créé sur mesure détenu par le gouvernement du Canada conformément aux exigences précisées à la section A.2.3.8 de la Directive sur les services et le numérique , sauf dans les cas où :"
+          },
+          {
+            "id": "CLA-6.2.6.1",
+            "section": "6.2.6.1",
+            "text": "6.2.6.1 le code source traite des données classifiées SECRET, TRÈS SECRET ou PROTÉGÉ C;"
+          },
+          {
+            "id": "CLA-6.2.6.2",
+            "section": "6.2.6.2",
+            "text": "6.2.6.2 la divulgation serait exemptée ou exclue en vertu d’une autre clause de la Loi sur l’accès à l’information , si la Loi sur l’accès à l’information venait à s’appliquer;"
+          },
+          {
+            "id": "CLA-6.2.6.3",
+            "section": "6.2.6.3",
+            "text": "6.2.6.3 une exemption est fournie par le dirigeant principal de l’information du Canada."
+          },
+          {
+            "id": "CLA-6.2.7",
+            "section": "6.2.7",
+            "text": "6.2.7 Déterminer les restrictions d’accès appropriées qui s’appliquent au code source rendu public."
+          },
+          {
+            "id": "CLA-6.2.8",
+            "section": "6.2.8",
+            "text": "6.2.8 Documenter les décisions des systèmes décisionnels automatisés conformément à la Directive sur les services et le numérique , et à l’appui des exigences en matière de surveillance (6.3.2) et d’établissement de rapports (6.5.1)."
+          },
+          {
+            "id": "CLA-6.3",
+            "section": "6.3",
+            "text": "6.3 Assurance de la qualité Évaluer et surveiller les résultats"
+          },
+          {
+            "id": "CLA-6.3.1",
+            "section": "6.3.1",
+            "text": "6.3.1 Avant d’amorcer la production, élaborer les processus d’évaluation des données et de l’information utilisés dans les systèmes de prise de décisions automatisée visant à s’assurer de l’absence de biais imprévus dans les données et d’autres facteurs qui pourraient influencer injustement les résultats."
+          },
+          {
+            "id": "CLA-6.3.2",
+            "section": "6.3.2",
+            "text": "6.3.2 Élaborer des processus de surveillance des résultats des systèmes décisionnels automatisés afin d’éviter les résultats imprévus et de vérifier régulièrement la conformité aux dispositions législatives institutionnelles et relatives aux programmes, ainsi qu’à la présente Directive."
+          },
+          {
+            "id": "CLA-6.3.3",
+            "section": "6.3.3",
+            "text": "6.3.3 Confirmer que toutes les données recueillies pour le système décisionnel automatisé et utilisées par celui-ci sont pertinentes, exactes, à jour, et conformes à la Politique sur les services et le numérique et à la Loi sur la protection des renseignements personnels ."
+          },
+          {
+            "id": "CLA-6.3.4",
+            "section": "6.3.4",
+            "text": "6.3.4 Consulter l’expert qualifié approprié pour demander une évaluation du système décisionnel automatisé, conformément à ce qui est prévu à l’annexe C."
+          },
+          {
+            "id": "CLA-6.3.5",
+            "section": "6.3.5",
+            "text": "6.3.5 Fournir aux employés la formation appropriée concernant la conception, la fonction et la mise en œuvre du système décisionnel automatisé afin d’être en mesure d’examiner, d’expliquer et de surveiller le fonctionnement du système, conformément à ce qui est prévu à l’annexe C."
+          },
+          {
+            "id": "CLA-6.3.6",
+            "section": "6.3.6",
+            "text": "6.3.6 Mettre en place des systèmes et/ou des processus d’urgence conformément à ce qui est prévu à l’annexe C."
+          },
+          {
+            "id": "CLA-6.3.7",
+            "section": "6.3.7",
+            "text": "6.3.7 Mener des évaluations des risques durant le cycle de développement du système et mettre sur pied les mesures de protection appropriées à appliquer, conformément à la Politique sur la sécurité du gouvernement ."
+          },
+          {
+            "id": "CLA-6.3.8",
+            "section": "6.3.8",
+            "text": "6.3.8 Consulter l’unité des services juridiques de l’institution, dès la phase de conception d’un projet, afin de veiller à ce que l’utilisation du système décisionnel automatisé soit conforme aux exigences juridiques applicables."
+          },
+          {
+            "id": "CLA-6.3.9",
+            "section": "6.3.9",
+            "text": "6.3.9 Veiller à ce que le système décisionnel automatisé permette une intervention par un humain au nécessaire, conformément à l’annexe C."
+          },
+          {
+            "id": "CLA-6.3.10",
+            "section": "6.3.10",
+            "text": "6.3.10 Obtenir le niveau d’approbation approprié avant de produire un système décisionnel automatisé, conformément à l’annexe C."
+          },
+          {
+            "id": "CLA-6.4",
+            "section": "6.4",
+            "text": "6.4 Recours"
+          },
+          {
+            "id": "CLA-6.4.1",
+            "section": "6.4.1",
+            "text": "6.4.1 Offrir aux clients toute possibilité à leur disposition en matière de recours applicable afin de contester la prise de décision administrative automatisée."
+          },
+          {
+            "id": "CLA-6.5",
+            "section": "6.5",
+            "text": "6.5 Établissement de rapports"
+          },
+          {
+            "id": "CLA-6.5.1",
+            "section": "6.5.1",
+            "text": "6.5.1 Publier les renseignements sur l’efficacité et l’efficience des systèmes décisionnels automatisés en matière de réalisation des objectifs du programme sur un site Web ou service désigné par le Conseil du Trésor du Canada."
+          },
+          {
+            "id": "CLA-7.1",
+            "section": "7.1",
+            "text": "7.1 Les conséquences d’une non-conformité à la présente Directive peuvent comprendre toute mesure prescrite en vertu de la Loi sur la gestion des finances publiques que le Conseil du Trésor pourrait déterminer comme étant appropriée et acceptable, selon les circonstances."
+          },
+          {
+            "id": "CLA-7.2",
+            "section": "7.2",
+            "text": "7.2 Pour obtenir un aperçu des conséquences de la non-conformité, veuillez consulter l’annexe C : Conséquences pour les institutions et l’annexe D : Conséquences pour les personnes du Cadre stratégique sur la gestion de la conformité ."
+          },
+          {
+            "id": "CLA-8.1",
+            "section": "8.1",
+            "text": "8.1 fournir une orientation pangouvernementale sur l’utilisation de systèmes décisionnels automatisés;"
+          },
+          {
+            "id": "CLA-8.2",
+            "section": "8.2",
+            "text": "8.2 accorder des exceptions aux présentes dispositions, en consultant le Comité d’examen de l’architecture intégrée avant de prendre une décision;"
+          },
+          {
+            "id": "CLA-8.3",
+            "section": "8.3",
+            "text": "8.3 élaborer et tenir à jour l’évaluation de l’incidence algorithmique et tout document connexe;"
+          },
+          {
+            "id": "CLA-8.4",
+            "section": "8.4",
+            "text": "8.4 mener des activités de communication et de mobilisation dans l’ensemble du gouvernement et auprès des partenaires dans d’autres administrations et secteurs afin d’élaborer des stratégies, des approches et des processus communs et d’appuyer l’utilisation responsable de systèmes décisionnels automatisés."
+          },
+          {
+            "id": "CLA-9.1",
+            "section": "9.1",
+            "text": "9.1 La présente Directive s’applique à toutes les institutions figurant dans la Politique sur les services et le numérique , sauf en cas d’exclusion par des lois, des règlements ou des décrets précis."
+          },
+          {
+            "id": "CLA-9.1.1",
+            "section": "9.1.1",
+            "text": "9.1.1 Les agents du Parlement sont soustraits de l’application de la présente Directive, y compris :"
+          },
+          {
+            "id": "CLA-9.2",
+            "section": "9.2",
+            "text": "9.2 Les organismes, les sociétés d’État ou les agents du Parlement peuvent conclure des ententes précises avec le SCT en vue d’adopter des exigences de la présente Directive et de les appliquer à leur organisation, au besoin."
+          },
+          {
+            "id": "CLA-11.1",
+            "section": "11.1",
+            "text": "11.1 Afin d’interpréter tout aspect de la présente Directive, veuillez présenter une demande de renseignements auprès du Secrétariat du Conseil du Trésor du Canada ."
+          },
+          {
+            "id": "CLA-11.2",
+            "section": "11.2",
+            "text": "11.2 Les personnes qui proviennent d’institutions fédérales peuvent communiquer avec ai-ia@tbs-sct.gc.ca pour toute question concernant la présente Directive, y compris l’évaluation de l’incidence algorithmique."
+          }
+        ]
+      },
+      "after": {
+        "version": "current-captured-2025-06-24",
+        "sourceDigest": "sha256:156a0108786cb31fab3f5f1789d4fad926c6e769d207ea1044c3ab9a4fa2b287",
+        "clauses": [
+          {
+            "id": "CLA-1.1",
+            "section": "1.1",
+            "text": "1.1 La présente directive entre en vigueur le 1er avril 2019, et la conformité à celle-ci devient obligatoire le 1er avril 2020."
+          },
+          {
+            "id": "CLA-1.2",
+            "section": "1.2",
+            "text": "1.2 La Directive s’applique à tous les systèmes décisionnels automatisés qui ont été développés ou acquis après le 1er avril 2020."
+          },
+          {
+            "id": "CLA-1.2.1",
+            "section": "1.2.1",
+            "text": "1.2.1 Les systèmes de décision automatisés existants, développés ou acquis avant le 24 juin 2025, devront être conformes aux exigences nouvelles ou mises à jour au plus tard le 24 juin 2026."
+          },
+          {
+            "id": "CLA-1.2.2",
+            "section": "1.2.2",
+            "text": "1.2.2 Les organisations mandataires du Parlement auront jusqu’au 24 juin 2026 pour se conformer aux exigences."
+          },
+          {
+            "id": "CLA-1.3",
+            "section": "1.3",
+            "text": "1.3 La Directive sera réexaminée tous les deux ans, ou à la demande du dirigeant principal ou de la dirigeante principale de l’information du Canada."
+          },
+          {
+            "id": "CLA-2.1",
+            "section": "2.1",
+            "text": "2.1 La Directive est émise conformément aux mêmes autorisations et aux mêmes pouvoirs que ceux indiqués à la section 2 de la Politique sur les services et le numérique ."
+          },
+          {
+            "id": "CLA-3.1",
+            "section": "3.1",
+            "text": "3.1 Les définitions servant à l’interprétation de la présente directive sont présentées à l’ annexe A ."
+          },
+          {
+            "id": "CLA-4.1",
+            "section": "4.1",
+            "text": "4.1 La Directive a pour objet de garantir que les systèmes décisionnels automatisés sont utilisés d’une manière qui permet de réduire les risques pour la clientèle, les ministères et la société canadienne, d’accroître l’efficacité, l’exactitude et la cohérence des décisions prises en vertu du droit canadien ainsi que d’en faciliter l’interprétation."
+          },
+          {
+            "id": "CLA-4.2",
+            "section": "4.2",
+            "text": "4.2 Les résultats escomptés de la Directive en ce qui a trait aux systèmes décisionnels automatisés sont les suivants :"
+          },
+          {
+            "id": "CLA-4.2.1",
+            "section": "4.2.1",
+            "text": "4.2.1 Les décisions rendues par les ministères sont appuyées par des données, et sont prises de façon responsable et conformes à l’équité procédurale et aux exigences d’application régulière de la loi."
+          },
+          {
+            "id": "CLA-4.2.2",
+            "section": "4.2.2",
+            "text": "4.2.2 Les incidences sur les décisions administratives sont évaluées et les résultats négatifs sont atténués."
+          },
+          {
+            "id": "CLA-4.2.3",
+            "section": "4.2.3",
+            "text": "4.2.3 Les données et les renseignements sur l’utilisation des systèmes décisionnels automatisés dans les ministères sont mis à la disposition du public conformément aux exigences en matière de protection des renseignements personnels, de sécurité et de propriété intellectuelle."
+          },
+          {
+            "id": "CLA-5.1",
+            "section": "5.1",
+            "text": "5.1 La Directive s’applique à tout système décisionnel automatisé en production qui servira à la prise d’une décision administrative ou à la réalisation d’une évaluation connexe concernant une personne."
+          },
+          {
+            "id": "CLA-5.2",
+            "section": "5.2",
+            "text": "5.2 La Directive ne vise pas les systèmes décisionnels automatisés utilisés uniquement à des fins de recherche et d’expérimentation ni ceux exploités dans des environnements d’essais."
+          },
+          {
+            "id": "CLA-6.1.1",
+            "section": "6.1.1",
+            "text": "6.1.1 Réaliser une évaluation de l’incidence algorithmique , en approuver les résultats définitifs et les publier dans un format accessible sur le Portail du gouvernement ouvert avant la production de tout système décisionnel automatisé."
+          },
+          {
+            "id": "CLA-6.1.2",
+            "section": "6.1.2",
+            "text": "6.1.2 Appliquer les exigences appropriées qui sont décrites à l’annexe C en fonction des résultats de l’évaluation de l’incidence algorithmique."
+          },
+          {
+            "id": "CLA-6.1.3",
+            "section": "6.1.3",
+            "text": "6.1.3 Examiner, approuver et mettre à jour l’évaluation de l’incidence algorithmique à intervalles réguliers ou lorsque des changements sont apportés à la fonctionnalité ou à la portée du système décisionnel automatisé."
+          },
+          {
+            "id": "CLA-6.2.1",
+            "section": "6.2.1",
+            "text": "6.2.1 Fournir, par l’entremise de tous les modes de prestation de services utilisés, un avis précisant que le processus décisionnel est exécuté ou assisté par un système décisionnel automatisé, conformément à l’annexe C."
+          },
+          {
+            "id": "CLA-6.2.2",
+            "section": "6.2.2",
+            "text": "6.2.2 Rédiger les avis en langage clair et les afficher de manière à ce qu’ils soient bien en vue."
+          },
+          {
+            "id": "CLA-6.2.2.1",
+            "section": "6.2.2.1",
+            "text": "6.2.2.1 Fournir des avis conformes au Guide de rédaction du contenu du site canada.ca ."
+          },
+          {
+            "id": "CLA-6.2.3",
+            "section": "6.2.3",
+            "text": "6.2.3 Fournir aux personnes concernées une explication détaillée de la façon dont la décision a été prise et la raison pour laquelle elle l’a été, comme prescrit à l’annexe C."
+          },
+          {
+            "id": "CLA-6.2.4",
+            "section": "6.2.4",
+            "text": "6.2.4 Déterminer la licence appropriée pour les composants logiciels, en tenant compte des logiciels à code source ouvert."
+          },
+          {
+            "id": "CLA-6.2.5",
+            "section": "6.2.5",
+            "text": "6.2.5 Obtenir et sauvegarder toutes les versions publiées des composants logiciels utilisés pour les systèmes décisionnels automatisés."
+          },
+          {
+            "id": "CLA-6.2.6",
+            "section": "6.2.6",
+            "text": "6.2.6 Si une licence propriétaire est utilisée, veiller à ce que :"
+          },
+          {
+            "id": "CLA-6.2.6.1",
+            "section": "6.2.6.1",
+            "text": "6.2.6.1 le ministère responsable du système décisionnel automatisé se réserve un droit d’accès à ce dernier, de même qu’à toutes les versions publiées des composants logiciels exclusifs, qui lui permette d’effectuer des essais et un suivi, si de telles mesures s’avèrent nécessaires à des fins d’audit, d’enquête, d’inspection, d’examen, d’application de la loi ou de procédure judiciaire, sous réserve de garanties contre une divulgation non autorisée;"
+          },
+          {
+            "id": "CLA-6.2.6.2",
+            "section": "6.2.6.2",
+            "text": "6.2.6.2 ce droit d’accès doit également permettre au ministère responsable du système décisionnel automatisé d’autoriser des tiers à examiner les composants, à les mettre à l’essai et à en faire le suivi, au besoin."
+          },
+          {
+            "id": "CLA-6.2.7",
+            "section": "6.2.7",
+            "text": "6.2.7 Documenter les décisions et les évaluations des systèmes décisionnels automatisés, conformément à la Directive sur les services et le numérique et aux exigences en matière d’examen (6.3.1), de surveillance (6.3.2), de gouvernance des données (6.3.6) et d’établissement de rapports (6.5.1 et 6.5.2)."
+          },
+          {
+            "id": "CLA-6.3.1",
+            "section": "6.3.1",
+            "text": "6.3.1 Avant la mise en production d’un système décisionnel automatisé, mettre à l’essai les données, les renseignements et le modèle sous-jacent pour en vérifier l’exactitude et déceler tout biais involontaire ou tout facteur susceptible d’avoir une incidence involontaire ou injuste sur les résultats ou de porter atteinte aux droits et libertés de la personne."
+          },
+          {
+            "id": "CLA-6.3.2",
+            "section": "6.3.2",
+            "text": "6.3.2 Suivre les résultats du système décisionnel automatisé afin d’éviter tout résultat involontaire ou injuste, et de vérifier régulièrement la conformité aux obligations en matière de droits de la personne, aux dispositions législatives régissant les ministères et les programmes ainsi qu’à la présente directive."
+          },
+          {
+            "id": "CLA-6.3.3",
+            "section": "6.3.3",
+            "text": "6.3.3 Veiller à ce que les essais et le suivi tiennent compte des droits de la personne et soient conformes aux dispositions législatives applicables, comme la Charte canadienne des droits et libertés , la Loi canadienne sur les droits de la personne et la Loi sur la Déclaration des Nations Unies sur les droits des peuples autochtones ."
+          },
+          {
+            "id": "CLA-6.3.4",
+            "section": "6.3.4",
+            "text": "6.3.4 Consigner la rétroaction de la clientèle, tout incidence imprévue, toute dérogation du personnel à la décision ou à l’évaluation du système ainsi que toute autre défaillance du système, le cas échéant."
+          },
+          {
+            "id": "CLA-6.3.4.1",
+            "section": "6.3.4.1",
+            "text": "6.3.4.1 Utiliser les conclusions tirées du suivi des résultats, de la rétroaction consignée, des incidences imprévues et des dérogations du personnel pour cerner les problèmes et prendre les mesures correctives qui s’imposent."
+          },
+          {
+            "id": "CLA-6.3.5",
+            "section": "6.3.5",
+            "text": "6.3.5 Confirmer que toutes les données utilisées pour l’apprentissage du système décisionnel automatisé et celles saisies dans ce dernier sont pertinentes, exactes, à jour, et conformes à la Politique sur les services et le numérique et à la Loi sur la protection des renseignements personnels ."
+          },
+          {
+            "id": "CLA-6.3.6",
+            "section": "6.3.6",
+            "text": "6.3.6 Mettre en place des mesures permettant de garantir que les données utilisées et produites par le système décisionnel automatisé sont traçables, protégées et accessibles de manière appropriée et qu’elles sont recueillies, utilisées, conservées et éliminées légalement, conformément à la Directive sur les services et le numérique , à la Directive sur les pratiques relatives à la protection de la vie privée et à la Directive sur la gestion de la sécurité ."
+          },
+          {
+            "id": "CLA-6.3.7",
+            "section": "6.3.7",
+            "text": "6.3.7 Consulter les personnes possédant l’expertise requise pour examiner le système décisionnel automatisé, l’évaluation de l’incidence algorithmique et les documents à l’appui, et publier l’examen complet ou un résumé en langage clair avant la mise en production du système décisionnel automatisé, conformément à l’annexe C."
+          },
+          {
+            "id": "CLA-6.3.8",
+            "section": "6.3.8",
+            "text": "6.3.8 Réaliser une analyse comparative entre les sexes plus lors de l’élaboration ou de la modification du système décisionnel automatisé, conformément à l’annexe C."
+          },
+          {
+            "id": "CLA-6.3.9",
+            "section": "6.3.9",
+            "text": "6.3.9 Fournir une formation à tout le personnel participant au développement, à l’exploitation ou à la gestion des systèmes décisionnels automatisés, conformément à l’annexe C."
+          },
+          {
+            "id": "CLA-6.3.10",
+            "section": "6.3.10",
+            "text": "6.3.10 Mener des évaluations des risques durant le développement et l’entretien du système décisionnel automatisé et mettre en œuvre des mesures de protection appropriées en matière de gestion de l’information et de sécurité des technologies de l’information, conformément à la Politique sur la sécurité du gouvernement et à la Politique sur les services et le numérique ."
+          },
+          {
+            "id": "CLA-6.3.11",
+            "section": "6.3.11",
+            "text": "6.3.11 Mettre en œuvre des mesures visant à garantir l’intégrité des données et des modèles pour empêcher toute altération ou modification non autorisée et se conformer aux lignes directrices du gouvernement du Canada, aux normes et aux pratiques exemplaires de l’industrie, telles que prescrites par le Secrétariat du Conseil du Trésor du Canada."
+          },
+          {
+            "id": "CLA-6.3.12",
+            "section": "6.3.12",
+            "text": "6.3.12 Consulter l’unité des services juridiques de votre ministère, dès la phase de conception d’un projet d’automatisation, afin de veiller à ce que l’exploitation du système décisionnel automatisé soit conforme aux exigences juridiques applicables."
+          },
+          {
+            "id": "CLA-6.3.13",
+            "section": "6.3.13",
+            "text": "6.3.13 Veiller à ce que le système décisionnel automatisé permette au personnel de participer au processus, comme prescrit à l’annexe C."
+          },
+          {
+            "id": "CLA-6.3.14",
+            "section": "6.3.14",
+            "text": "6.3.14 Obtenir le niveau d’approbation approprié avant de produire un système décisionnel automatisé, comme prescrit à l’annexe C."
+          },
+          {
+            "id": "CLA-6.4.1",
+            "section": "6.4.1",
+            "text": "6.4.1 Informer la clientèle des mécanismes de recours dont elle dispose pour contester la décision administrative."
+          },
+          {
+            "id": "CLA-6.4.1.1",
+            "section": "6.4.1.1",
+            "text": "6.4.1.1 Veiller à ce que les mécanismes de recours soient rapides, efficaces et faciles d’accès."
+          },
+          {
+            "id": "CLA-6.5.1",
+            "section": "6.5.1",
+            "text": "6.5.1 Publier les renseignements sur l’efficacité et l’efficience des systèmes décisionnels automatisés par rapport aux objectifs du programme sur le Portail du gouvernement ouvert ."
+          },
+          {
+            "id": "CLA-6.5.2",
+            "section": "6.5.2",
+            "text": "6.5.2 Publier des renseignements sur le Portail gouvernemental ouvert visant à expliquer en quoi l’exploitation du système de décision automatisé est équitable, transparente et conforme aux droits et libertés de la personne."
+          },
+          {
+            "id": "CLA-7.1",
+            "section": "7.1",
+            "text": "7.1 Fournir une orientation pangouvernementale sur l’utilisation des systèmes décisionnels automatisés."
+          },
+          {
+            "id": "CLA-7.2",
+            "section": "7.2",
+            "text": "7.2 Mettre au point l’évaluation de l’incidence algorithmique et les documents connexes, et les tenir à jour."
+          },
+          {
+            "id": "CLA-7.3",
+            "section": "7.3",
+            "text": "7.3 Mener des activités de communication et de mobilisation dans l’ensemble du gouvernement et auprès des partenaires d’autres administrations et secteurs afin d’élaborer des stratégies, des approches et des processus communs qui favoriseront l’utilisation responsable des systèmes décisionnels automatisés."
+          },
+          {
+            "id": "CLA-7.4",
+            "section": "7.4",
+            "text": "7.4 Au besoin, informer l’administrateur général ou l’administratrice générale responsable des problèmes de conformité à la présente directive."
+          },
+          {
+            "id": "CLA-7.5",
+            "section": "7.5",
+            "text": "7.5 Le cas échéant, appuyer la mise en œuvre de la politique en collaborant avec les ministères et veiller à ce que les systèmes de prise de décision automatisés soient équitables, efficaces et transparents."
+          },
+          {
+            "id": "CLA-8.1",
+            "section": "8.1",
+            "text": "8.1 La présente directive s’applique à toutes les institutions assujetties à la Politique sur les services et le numérique ."
+          },
+          {
+            "id": "CLA-8.2",
+            "section": "8.2",
+            "text": "8.2 À titre de pratiques exemplaires, on encourage les ministères et organismes distincts non assujettis à la Politique sur les services et le numérique à respecter les exigences de la présente directive."
+          },
+          {
+            "id": "CLA-8.3",
+            "section": "8.3",
+            "text": "8.3 Mandataires du Parlement"
+          },
+          {
+            "id": "CLA-8.3.1",
+            "section": "8.3.1",
+            "text": "8.3.1 Les organisations suivantes sont considérées comme des mandataires du Parlement aux fins de la Directive :"
+          },
+          {
+            "id": "CLA-8.3.2",
+            "section": "8.3.2",
+            "text": "8.3.2 Les administrateurs généraux et les administratrices générales des organisations mandataires du Parlement sont seuls responsables de surveiller et de garantir la conformité à la présente directive au sein de leur organisation, ainsi que de remédier aux cas de non-conformité conformément aux instruments du Conseil du Trésor qui se rapportent à la gestion de la conformité."
+          },
+          {
+            "id": "CLA-8.3.3",
+            "section": "8.3.3",
+            "text": "8.3.3 Les paragraphes suivants ne s’appliquent pas aux organisations mandataires du Parlement : 6.2.2.1 et 7.4."
+          },
+          {
+            "id": "CLA-8.3.4",
+            "section": "8.3.4",
+            "text": "8.3.4 Les organisations mandataires du Parlement ne sont pas tenues de publier les renseignements liés à l’évaluation de l’incidence algorithmique (6.1.1) ou aux rapports sur le Portail gouvernemental ouvert (6.5.1 et 6.5.2)."
+          },
+          {
+            "id": "CLA-8.3.5",
+            "section": "8.3.5",
+            "text": "8.3.5 Les administrateurs généraux et les administratrices générales des organisations mandataires du Parlement sont responsables de l’approbation des systèmes de niveau 4 aux fins de leur fonctionnement (6.3.14 et annexe C)."
+          },
+          {
+            "id": "CLA-10.1",
+            "section": "10.1",
+            "text": "10.1 Pour toute question concernant l’interprétation d’un aspect quelconque de la Directive, communiquer avec le Secrétariat du Conseil du Trésor du Canada ."
+          },
+          {
+            "id": "CLA-10.2",
+            "section": "10.2",
+            "text": "10.2 Pour toute question concernant la Directive et l’outil d’évaluation de l’incidence algorithmique, le personnel des ministères peut envoyer un courriel à ai-ia@tbs-sct.gc.ca ."
+          }
+        ]
+      }
+    }
+  ],
+  "archiveAcquisition": {
+    "currentLinkVerified": true,
+    "records": [
+      {
+        "id": "DIRECTIVE_ADM_ARCHIVE_2023_EN",
+        "kind": "DIRECTIVE_REQUIREMENT",
+        "requestedUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32746",
+        "finalUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32746",
+        "contentType": "text/html; charset=utf-8",
+        "byteLength": 54634,
+        "sourceDigest": "sha256:b7ffc2e90a0d46323a47bdc18d36596d759a88fc6a019e01f1bc1efffaa24e4e",
+        "capturedAt": "2026-12-04T21:24:39.587Z",
+        "etag": null,
+        "lastModified": null,
+        "effectiveVersion": null,
+        "applicabilityReview": "PENDING",
+        "status": "CAPTURED_ARCHIVED_PUBLICATION",
+        "locale": "en",
+        "filename": "DIRECTIVE_ADM_ARCHIVE_2023_EN.html"
+      },
+      {
+        "id": "DIRECTIVE_ADM_ARCHIVE_2023_FR",
+        "kind": "DIRECTIVE_REQUIREMENT",
+        "requestedUrl": "https://www.tbs-sct.canada.ca/pol/doc-fra.aspx?id=32746",
+        "finalUrl": "https://www.tbs-sct.canada.ca/pol/doc-fra.aspx?id=32746",
+        "contentType": "text/html; charset=utf-8",
+        "byteLength": 59705,
+        "sourceDigest": "sha256:eb0e57e9e39f7d35a6416cc967ca7ceb10df7bfb1cae0ea6921eafe222206c0b",
+        "capturedAt": "2026-12-04T21:24:39.674Z",
+        "etag": null,
+        "lastModified": null,
+        "effectiveVersion": null,
+        "applicabilityReview": "PENDING",
+        "status": "CAPTURED_ARCHIVED_PUBLICATION",
+        "locale": "fr",
+        "filename": "DIRECTIVE_ADM_ARCHIVE_2023_FR.html"
+      }
+    ]
+  }
+}

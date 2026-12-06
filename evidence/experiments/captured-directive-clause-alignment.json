@@ -1,0 +1,65 @@
+{
+  "claim": {
+    "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47433987454/artifacts/15894790857",
+    "commit": "a257fa3a72edd535d8d8e580530aa531ed489711",
+    "id": "captured-directive-clause-alignment",
+    "limitations": [
+      "Candidate counts differ across languages; no expert-adjudicated alignment labels or accuracy claim.",
+      "Same-ID unresolved text and unpaired clauses remain explicitly unresolved; no obligation activation."
+    ],
+    "receiptHash": "sha256:b1818fe9c04d542f1835284dbe4f3bb3823963768c76d564be26adf2fae1be2f",
+    "results": [
+      {
+        "counts": {
+          "LEXICAL_CHANGE_CANDIDATE_RENUMBERED": 14,
+          "LEXICAL_CHANGE_CANDIDATE_SAME_ID": 7,
+          "SAME_ID_UNRESOLVED_TEXT_CHANGE": 18,
+          "UNRESOLVED_CURRENT_CLAUSE": 22,
+          "UNRESOLVED_PRIOR_CLAUSE": 21
+        },
+        "locale": "en",
+        "newClauses": 61,
+        "oldClauses": 60,
+        "sameIdExactTextBaseline": 0,
+        "sourceDigests": [
+          "sha256:b7ffc2e90a0d46323a47bdc18d36596d759a88fc6a019e01f1bc1efffaa24e4e",
+          "sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3"
+        ]
+      },
+      {
+        "counts": {
+          "LEXICAL_CHANGE_CANDIDATE_RENUMBERED": 6,
+          "LEXICAL_CHANGE_CANDIDATE_SAME_ID": 3,
+          "SAME_ID_UNRESOLVED_TEXT_CHANGE": 30,
+          "UNRESOLVED_CURRENT_CLAUSE": 22,
+          "UNRESOLVED_PRIOR_CLAUSE": 21
+        },
+        "locale": "fr",
+        "newClauses": 61,
+        "oldClauses": 60,
+        "sameIdExactTextBaseline": 0,
+        "sourceDigests": [
+          "sha256:eb0e57e9e39f7d35a6416cc967ca7ceb10df7bfb1cae0ea6921eafe222206c0b",
+          "sha256:156a0108786cb31fab3f5f1789d4fad926c6e769d207ea1044c3ab9a4fa2b287"
+        ]
+      }
+    ],
+    "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47433987454",
+    "scope": "Conservative lexical candidates over captured EN/FR official prior/current publications; no semantic equivalence or legal determination"
+  },
+  "classification": "PUBLIC_TECHNICAL_EVIDENCE",
+  "generatedAt": "2026-12-06T02:50:40+00:00",
+  "manifestSourceCommit": "fc8afdbbe8dc477cbcbb3e4c373a6b12f444e6be",
+  "manifestVersion": "2026-12-05.2",
+  "recordType": "published-manifest-extract-not-raw-ci-artifact",
+  "schema": "aegis.public-experiment.v1",
+  "sharedLimitations": [
+    "AIA documents establish public context only; not actual departmental decisions or model accuracy.",
+    "Candidate policy mappings and translations require qualified human validation.",
+    "All benchmark labels are internal controlled reference labels. No independent human productivity, competitor superiority or legal compliance claim.",
+    "Named API identities are not human SSO. Actual production restore used isolated snapshot, not offsite disaster recovery.",
+    "Raw Actions artifacts may require GitHub access and expire; stable aggregate results and executable source are retained here.",
+    "Multi-event and held-out retrieval evidence are bounded experiments; no superiority over matched incremental reference, independent labels or actual government operation."
+  ],
+  "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306"
+}

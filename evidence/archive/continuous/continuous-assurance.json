@@ -1,0 +1,283 @@
+{
+  "schema": "aegis.continuous-assurance.experiment.v1",
+  "sourceDigest": "sha256:de0a5d2961fac0fb81c0c552104c21bea2c87a0b9c18ad58e2380199b4bfb313",
+  "policyNoticeDigest": "sha256:2377ff12220ad2174206fb4cacad31aa526009d211bd72cee667aa963a595651",
+  "systems": 412,
+  "controls": 3,
+  "events": [
+    {
+      "id": "baseline",
+      "cells": 1236,
+      "expectedImpacts": 1236,
+      "actualImpacts": 1236,
+      "missed": 0,
+      "unnecessary": 0,
+      "staleFindings": 0,
+      "unequal": 0,
+      "fullReassessments": 1236,
+      "engineCalls": 417,
+      "fullCalls": 417,
+      "referenceCalls": 417
+    },
+    {
+      "id": "regulatory-change-notice-simulation",
+      "cells": 1236,
+      "expectedImpacts": 412,
+      "actualImpacts": 412,
+      "missed": 0,
+      "unnecessary": 0,
+      "staleFindings": 0,
+      "unequal": 0,
+      "fullReassessments": 1236,
+      "engineCalls": 0,
+      "fullCalls": 417,
+      "referenceCalls": 0
+    },
+    {
+      "id": "model-version",
+      "cells": 1236,
+      "expectedImpacts": 38,
+      "actualImpacts": 38,
+      "missed": 0,
+      "unnecessary": 0,
+      "staleFindings": 0,
+      "unequal": 0,
+      "fullReassessments": 1236,
+      "engineCalls": 2,
+      "fullCalls": 419,
+      "referenceCalls": 2
+    },
+    {
+      "id": "dataset-version",
+      "cells": 1236,
+      "expectedImpacts": 32,
+      "actualImpacts": 32,
+      "missed": 0,
+      "unnecessary": 0,
+      "staleFindings": 0,
+      "unequal": 0,
+      "fullReassessments": 1236,
+      "engineCalls": 1,
+      "fullCalls": 420,
+      "referenceCalls": 1
+    },
+    {
+      "id": "evaluation-threshold",
+      "cells": 1236,
+      "expectedImpacts": 412,
+      "actualImpacts": 412,
+      "missed": 0,
+      "unnecessary": 0,
+      "staleFindings": 0,
+      "unequal": 0,
+      "fullReassessments": 1236,
+      "engineCalls": 0,
+      "fullCalls": 420,
+      "referenceCalls": 0
+    },
+    {
+      "id": "evidence-expiration",
+      "cells": 1236,
+      "expectedImpacts": 75,
+      "actualImpacts": 75,
+      "missed": 0,
+      "unnecessary": 0,
+      "staleFindings": 0,
+      "unequal": 0,
+      "fullReassessments": 1236,
+      "engineCalls": 0,
+      "fullCalls": 395,
+      "referenceCalls": 0
+    },
+    {
+      "id": "evidence-revocation",
+      "cells": 1236,
+      "expectedImpacts": 22,
+      "actualImpacts": 22,
+      "missed": 0,
+      "unnecessary": 0,
+      "staleFindings": 0,
+      "unequal": 0,
+      "fullReassessments": 1236,
+      "engineCalls": 0,
+      "fullCalls": 375,
+      "referenceCalls": 0
+    },
+    {
+      "id": "reviewer-authorization-revocation",
+      "cells": 1236,
+      "expectedImpacts": 54,
+      "actualImpacts": 54,
+      "missed": 0,
+      "unnecessary": 0,
+      "staleFindings": 0,
+      "unequal": 0,
+      "fullReassessments": 1236,
+      "engineCalls": 0,
+      "fullCalls": 375,
+      "referenceCalls": 0
+    },
+    {
+      "id": "unchanged-event",
+      "cells": 1236,
+      "expectedImpacts": 0,
+      "actualImpacts": 0,
+      "missed": 0,
+      "unnecessary": 0,
+      "staleFindings": 0,
+      "unequal": 0,
+      "fullReassessments": 1236,
+      "engineCalls": 0,
+      "fullCalls": 375,
+      "referenceCalls": 0
+    },
+    {
+      "id": "compound-recovery",
+      "cells": 1236,
+      "expectedImpacts": 143,
+      "actualImpacts": 143,
+      "missed": 0,
+      "unnecessary": 0,
+      "staleFindings": 0,
+      "unequal": 0,
+      "fullReassessments": 1236,
+      "engineCalls": 0,
+      "fullCalls": 420,
+      "referenceCalls": 0
+    }
+  ],
+  "arms": {
+    "aegis": {
+      "outputHash": "sha256:eee861636579b9932724647a657652469883e905d107bbdfd6424ae44bc8a49a",
+      "auditRows": 12360,
+      "evaluationCalls": 420,
+      "recordsEvaluated": 844,
+      "reassessments": 2424,
+      "medianMs": 689.5408,
+      "medianCpuMs": 746.726,
+      "repetitions": 5
+    },
+    "full": {
+      "outputHash": "sha256:eee861636579b9932724647a657652469883e905d107bbdfd6424ae44bc8a49a",
+      "auditRows": 12360,
+      "evaluationCalls": 4033,
+      "recordsEvaluated": 8101,
+      "reassessments": 12360,
+      "medianMs": 605.9257,
+      "medianCpuMs": 699.516,
+      "repetitions": 5
+    },
+    "incremental": {
+      "outputHash": "sha256:eee861636579b9932724647a657652469883e905d107bbdfd6424ae44bc8a49a",
+      "auditRows": 12360,
+      "evaluationCalls": 420,
+      "recordsEvaluated": 844,
+      "reassessments": 2424,
+      "medianMs": 580.4465,
+      "medianCpuMs": 632.809,
+      "repetitions": 5
+    }
+  },
+  "measurements": [
+    {
+      "name": "aegis",
+      "iteration": 1,
+      "ms": 793.0237,
+      "cpuMs": 977.815
+    },
+    {
+      "name": "full",
+      "iteration": 1,
+      "ms": 621.0289,
+      "cpuMs": 727.161
+    },
+    {
+      "name": "incremental",
+      "iteration": 1,
+      "ms": 576.7619,
+      "cpuMs": 632.809
+    },
+    {
+      "name": "full",
+      "iteration": 2,
+      "ms": 605.9257,
+      "cpuMs": 699.516
+    },
+    {
+      "name": "incremental",
+      "iteration": 2,
+      "ms": 586.0239,
+      "cpuMs": 638.188
+    },
+    {
+      "name": "aegis",
+      "iteration": 2,
+      "ms": 691.205,
+      "cpuMs": 746.726
+    },
+    {
+      "name": "incremental",
+      "iteration": 3,
+      "ms": 607.7057,
+      "cpuMs": 699.301
+    },
+    {
+      "name": "aegis",
+      "iteration": 3,
+      "ms": 689.5408,
+      "cpuMs": 777.702
+    },
+    {
+      "name": "full",
+      "iteration": 3,
+      "ms": 640.2584,
+      "cpuMs": 711.963
+    },
+    {
+      "name": "aegis",
+      "iteration": 4,
+      "ms": 662.5044,
+      "cpuMs": 689.123
+    },
+    {
+      "name": "full",
+      "iteration": 4,
+      "ms": 574.9273,
+      "cpuMs": 608.324
+    },
+    {
+      "name": "incremental",
+      "iteration": 4,
+      "ms": 580.4465,
+      "cpuMs": 610.813
+    },
+    {
+      "name": "full",
+      "iteration": 5,
+      "ms": 577.8079,
+      "cpuMs": 616.573
+    },
+    {
+      "name": "incremental",
+      "iteration": 5,
+      "ms": 577.8979,
+      "cpuMs": 609.28
+    },
+    {
+      "name": "aegis",
+      "iteration": 5,
+      "ms": 683.4105,
+      "cpuMs": 710.47
+    }
+  ],
+  "limitations": [
+    "Actual public register metadata and actual change-notice bytes; versioned controls and events are constructed, not verified old/new authoritative directive texts.",
+    "Model and output observations are constructed, not actual federal AI outputs.",
+    "Reference uses independently implemented scalar metrics and dependency field comparisons; not an independent human evaluation or competitor.",
+    "Both incremental arms reuse measurements; full arm reuses within each event only. CPU time and record evaluations are proxies, not dollar cost or analyst effort.",
+    "All outputs remain technical findings; no legal applicability or human approval."
+  ],
+  "humanAnalystTimeMeasured": false,
+  "independentLabels": false,
+  "receiptHash": "sha256:b7f626c1ea94777141b5a3a99308e40dc58feeac4c16d9f9713c847f2d7d8b86"
+}

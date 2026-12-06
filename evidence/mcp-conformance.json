@@ -1,0 +1,116 @@
+{
+  "schema": "aegis.mcp-live-sdk-conformance.v1",
+  "endpoint": "https://aegis.noetfield.com/mcp",
+  "observedAt": "2026-12-06T02:50:40.661Z",
+  "sourceRelease": "observation of live canonical endpoint, not a claim about an untested future release",
+  "sdkVersion": "1.29.0",
+  "negotiatedProtocol": "2025-11-25",
+  "server": {
+    "name": "aegis-public-assurance",
+    "version": "1.0.0"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": true
+    }
+  },
+  "tools": [
+    {
+      "name": "get_public_assurance_scenario",
+      "description": "Inspect the fixed synthetic AEGIS technical assurance result. No customer records or live evaluation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_public_evidence_receipt",
+      "description": "Inspect the deterministic result hash, source versions and synthetic evidence limitations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_public_reassessment_queue",
+      "description": "Inspect historical, current and future reassessment actions from the fixed synthetic result. Read-only; not a live system.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ],
+  "calls": [
+    {
+      "name": "get_public_assurance_scenario",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"synthetic\":true,\"evidenceCredited\":false,\"readOnly\":true,\"sourcePolicyOfficiallyVerified\":false,\"disclaimer\":\"Synthetic, precomputed first-party demonstration; no government compliance or TRL claim\",\"result\":{\"kind\":\"integrated-ai-assurance-simulation\",\"scenarioId\":\"synthetic-integrated-001\",\"sourceVersions\":{\"before\":\"synthetic-policy-v1\",\"after\":\"synthetic-policy-v2\"},\"affectedSystemIds\":[\"synthetic-A\"],\"unaffectedSystemIds\":[\"synthetic-B\"],\"findingsTrace\":[{\"assessmentId\":\"assessment-A-v1\",\"sourceAssessmentHash\":\"sha256:9bf5a53c26124d5ce1ef11f9a892373452fcd130cc976e85207942f58b6819fa\",\"controlId\":\"C-DATA\",\"sourceClauseId\":\"RULE-DATA\",\"observedPrevious\":\"MET\",\"recomputedPrevious\":\"MET\",\"recomputedCurrent\":\"NOT_MET\",\"metricValue\":0.333333,\"changedFinding\":true,\"evidenceInputHash\":\"sha256:c801aa9f3e36df592ac923408932c97864c7bebb0832d212b1e0aaa981aa6ddc\",\"currentSourceDigest\":\"sha256:8d5958a080237dc95ddf27aeaef87f44306372754e6d562c893cc5538fd7cdd6\",\"reviewStatus\":\"PENDING_AUTHORIZED_REVIEW\"},{\"assessmentId\":\"assessment-A-v1\",\"sourceAssessmentHash\":\"sha256:9bf5a53c26124d5ce1ef11f9a892373452fcd130cc976e85207942f58b6819fa\",\"controlId\":\"C-OUTPUT\",\"sourceClauseId\":\"RULE-OUTPUT\",\"observedPrevious\":\"MET\",\"recomputedPrevious\":\"MET\",\"recomputedCurrent\":\"NOT_MET\",\"metricValue\":0.5,\"changedFinding\":true,\"evidenceInputHash\":\"sha256:92f1b314ae5ec2d05a9c7cc67d381761f1c2d9d2f5809888acc0dca435b66e84\",\"currentSourceDigest\":\"sha256:8d5958a080237dc95ddf27aeaef87f44306372754e6d562c893cc5538fd7cdd6\",\"reviewStatus\":\"PENDING_AUTHORIZED_REVIEW\"}],\"reassessmentQueue\":[{\"workItemId\":\"assessment-A-v1\",\"systemId\":\"synthetic-A\",\"phase\":\"COMPLETED\",\"action\":\"SCHEDULE_HISTORICAL_NATIVE_REPLAY\",\"reviewRequired\":true},{\"workItemId\":\"pending-A\",\"systemId\":\"synthetic-A\",\"phase\":\"IN_PROGRESS\",\"action\":\"REBASE_AND_REASSESS_BEFORE_APPROVAL\",\"reviewRequired\":true},{\"workItemId\":\"planned-A\",\"systemId\":\"synthetic-A\",\"phase\":\"PLANNED\",\"action\":\"UPDATE_REQUIREMENTS_BEFORE_START\",\"reviewRequired\":true}],\"summary\":{\"changedClauses\":2,\"changedControls\":2,\"affectedSystems\":1,\"historicalAssessmentsReexecuted\":1,\"pendingActiveOrPlanned\":2,\"changedTechnicalFindings\":2,\"humanReviewOutstanding\":true,\"regulatoryComplianceStatus\":\"UNABLE_TO_DETERMINE\"},\"receiptHash\":\"sha256:4660af87aba787437b5812ca96ce049e6bf8e69324022360bf8f554fb6880126\"}}"
+          }
+        ]
+      },
+      "contentSha256": "sha256:3063abc849939514837b9da4a7064123bc612c74973138d0af36d9bba4e5c1e6"
+    },
+    {
+      "name": "get_public_evidence_receipt",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"synthetic\":true,\"evidenceCredited\":false,\"readOnly\":true,\"sourcePolicyOfficiallyVerified\":false,\"sourceVersions\":{\"before\":\"synthetic-policy-v1\",\"after\":\"synthetic-policy-v2\"},\"receiptHash\":\"sha256:4660af87aba787437b5812ca96ce049e6bf8e69324022360bf8f554fb6880126\",\"disclaimer\":\"Synthetic, precomputed first-party demonstration; no government compliance or TRL claim\"}"
+          }
+        ]
+      },
+      "contentSha256": "sha256:f1c2640bb8a5ab8884059676af0829d4ec6ed12c6ae35d8f292a4ef114e0e1db"
+    },
+    {
+      "name": "get_public_reassessment_queue",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"synthetic\":true,\"readOnly\":true,\"evidenceCredited\":false,\"sourceVersions\":{\"before\":\"synthetic-policy-v1\",\"after\":\"synthetic-policy-v2\"},\"receiptHash\":\"sha256:4660af87aba787437b5812ca96ce049e6bf8e69324022360bf8f554fb6880126\",\"reassessmentQueue\":[{\"workItemId\":\"assessment-A-v1\",\"systemId\":\"synthetic-A\",\"phase\":\"COMPLETED\",\"action\":\"SCHEDULE_HISTORICAL_NATIVE_REPLAY\",\"reviewRequired\":true},{\"workItemId\":\"pending-A\",\"systemId\":\"synthetic-A\",\"phase\":\"IN_PROGRESS\",\"action\":\"REBASE_AND_REASSESS_BEFORE_APPROVAL\",\"reviewRequired\":true},{\"workItemId\":\"planned-A\",\"systemId\":\"synthetic-A\",\"phase\":\"PLANNED\",\"action\":\"UPDATE_REQUIREMENTS_BEFORE_START\",\"reviewRequired\":true}],\"disclaimer\":\"Synthetic, precomputed first-party demonstration; no government compliance or TRL claim\"}"
+          }
+        ]
+      },
+      "contentSha256": "sha256:8b07e7cd5c2fb987aa60cfda49d19a296cf01710cd78088b645bd1f502f5dadc"
+    }
+  ],
+  "publicReadOnly": true,
+  "authenticationUsed": false,
+  "independentThirdPartyClientCertification": false,
+  "githubRunId": "47600106860",
+  "status": "PASS"
+}

@@ -1,0 +1,832 @@
+{
+  "claim": {
+    "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47433618000/artifacts/15894525981",
+    "commit": "566dc27e58867d1ff4cac8f6bdf7ed1365867e01",
+    "conditions": [
+      "cold",
+      "warm"
+    ],
+    "densities": [
+      0.05,
+      0.5
+    ],
+    "environment": {
+      "arch": "x64",
+      "availableParallelism": 4,
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "node": "v22.23.5",
+      "platform": "linux",
+      "totalMemory": 16759431168
+    },
+    "id": "paired-native-workload-grid",
+    "limitations": [
+      "Constructed observations attached to repeated public inventory contexts, not independent real federal models.",
+      "Cold and JIT-warmed processes use fresh metric caches per replay; warm reuse is measured inside event sequence, not a persistent cache.",
+      "Peak RSS is whole subprocess high-water mark including fixture allocation and warm-up, not incremental allocation. Paired ranges describe observed variation, not inferential confidence intervals.",
+      "Profiler runs excluded from timing; no monetary cost, actual inference, human productivity or commercial competitor claim."
+    ],
+    "profileObservations": {
+      "aegisSampledMs": 596.123,
+      "assessReplayControlHashStackMs": 85.44,
+      "canonicalSelfMs": 225.12,
+      "cellStateHashStackMs": 244.98,
+      "contentHashSelfMs": 149.27,
+      "scope": "Exclusive and stack-attributed sampled time, single separately profiled warm 48-system low-change run; includes inspector overhead; not a timing repetition"
+    },
+    "repetitions": 6,
+    "reproduce": "node scripts/profile-continuous-workload.mjs OUTPUT",
+    "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47433618000",
+    "schema": "aegis.native-workload-grid.v1",
+    "scope": "Constructed observations in 4/16/48 system inventory contexts, six native evaluators; actual measured process computation",
+    "sizes": [
+      4,
+      16,
+      48
+    ],
+    "summaries": [
+      {
+        "comparison": {
+          "aegis": {
+            "calls": 26,
+            "medianCpuMs": 112.292,
+            "medianElapsedMs": 77.44548700000001,
+            "medianPeakRssKiB": 79536,
+            "reassessments": 50
+          },
+          "full": {
+            "calls": 160,
+            "medianCpuMs": 216.14,
+            "medianElapsedMs": 118.261406,
+            "medianPeakRssKiB": 82578,
+            "reassessments": 162
+          },
+          "incremental": {
+            "calls": 26,
+            "medianCpuMs": 80.844,
+            "medianElapsedMs": 58.244390499999994,
+            "medianPeakRssKiB": 78046,
+            "reassessments": 50
+          }
+        },
+        "condition": "cold",
+        "density": 0.05,
+        "paired": [
+          {
+            "vsFullMs": 39.75665499999998,
+            "vsIncrementalMs": -16.634682000000012
+          },
+          {
+            "vsFullMs": 39.43865299999999,
+            "vsIncrementalMs": -20.331860000000006
+          },
+          {
+            "vsFullMs": 41.903301,
+            "vsIncrementalMs": -16.428776
+          },
+          {
+            "vsFullMs": 43.973256000000006,
+            "vsIncrementalMs": -20.778508999999985
+          },
+          {
+            "vsFullMs": 33.63965900000001,
+            "vsIncrementalMs": -26.623858999999996
+          },
+          {
+            "vsFullMs": 25.240948000000017,
+            "vsIncrementalMs": -34.570445999999976
+          }
+        ],
+        "pairedFullRangeMs": [
+          25.240948000000017,
+          43.973256000000006
+        ],
+        "pairedIncrementalRangeMs": [
+          -34.570445999999976,
+          -16.428776
+        ],
+        "pairedMedianFullBenefitMs": 39.597653999999984,
+        "pairedMedianIncrementalBenefitMs": -20.555184499999996,
+        "size": 4
+      },
+      {
+        "comparison": {
+          "aegis": {
+            "calls": 26,
+            "medianCpuMs": 78.44749999999999,
+            "medianElapsedMs": 55.786083500000004,
+            "medianPeakRssKiB": 80362,
+            "reassessments": 50
+          },
+          "full": {
+            "calls": 160,
+            "medianCpuMs": 150.51600000000002,
+            "medianElapsedMs": 85.41493249999998,
+            "medianPeakRssKiB": 83172,
+            "reassessments": 162
+          },
+          "incremental": {
+            "calls": 26,
+            "medianCpuMs": 63.5685,
+            "medianElapsedMs": 41.8605905,
+            "medianPeakRssKiB": 79092,
+            "reassessments": 50
+          }
+        },
+        "condition": "warm",
+        "density": 0.05,
+        "paired": [
+          {
+            "vsFullMs": 21.565246000000002,
+            "vsIncrementalMs": -17.239922000000007
+          },
+          {
+            "vsFullMs": 37.64518099999998,
+            "vsIncrementalMs": -13.58886799999999
+          },
+          {
+            "vsFullMs": 24.403831999999994,
+            "vsIncrementalMs": -15.535505999999998
+          },
+          {
+            "vsFullMs": 30.701249999999987,
+            "vsIncrementalMs": -11.73512199999999
+          },
+          {
+            "vsFullMs": 29.112701999999985,
+            "vsIncrementalMs": -14.631423000000012
+          },
+          {
+            "vsFullMs": 31.623644999999982,
+            "vsIncrementalMs": -13.951332000000008
+          }
+        ],
+        "pairedFullRangeMs": [
+          21.565246000000002,
+          37.64518099999998
+        ],
+        "pairedIncrementalRangeMs": [
+          -17.239922000000007,
+          -11.73512199999999
+        ],
+        "pairedMedianFullBenefitMs": 29.906975999999986,
+        "pairedMedianIncrementalBenefitMs": -14.29137750000001,
+        "size": 4
+      },
+      {
+        "comparison": {
+          "aegis": {
+            "calls": 28,
+            "medianCpuMs": 109.42750000000001,
+            "medianElapsedMs": 74.90330449999999,
+            "medianPeakRssKiB": 79378,
+            "reassessments": 52
+          },
+          "full": {
+            "calls": 160,
+            "medianCpuMs": 209.976,
+            "medianElapsedMs": 113.213322,
+            "medianPeakRssKiB": 82302,
+            "reassessments": 162
+          },
+          "incremental": {
+            "calls": 28,
+            "medianCpuMs": 76.74799999999999,
+            "medianElapsedMs": 55.605331,
+            "medianPeakRssKiB": 78056,
+            "reassessments": 52
+          }
+        },
+        "condition": "cold",
+        "density": 0.5,
+        "paired": [
+          {
+            "vsFullMs": 37.463442000000015,
+            "vsIncrementalMs": -16.98970899999999
+          },
+          {
+            "vsFullMs": 40.036776,
+            "vsIncrementalMs": -20.886730999999997
+          },
+          {
+            "vsFullMs": 33.27292900000002,
+            "vsIncrementalMs": -19.308051999999975
+          },
+          {
+            "vsFullMs": 46.915919,
+            "vsIncrementalMs": -17.480476000000024
+          },
+          {
+            "vsFullMs": 44.724047999999996,
+            "vsIncrementalMs": -15.050435000000007
+          },
+          {
+            "vsFullMs": 34.13860100000002,
+            "vsIncrementalMs": -20.274293000000014
+          }
+        ],
+        "pairedFullRangeMs": [
+          33.27292900000002,
+          46.915919
+        ],
+        "pairedIncrementalRangeMs": [
+          -20.886730999999997,
+          -15.050435000000007
+        ],
+        "pairedMedianFullBenefitMs": 38.75010900000001,
+        "pairedMedianIncrementalBenefitMs": -18.394264,
+        "size": 4
+      },
+      {
+        "comparison": {
+          "aegis": {
+            "calls": 28,
+            "medianCpuMs": 79.627,
+            "medianElapsedMs": 56.39085300000001,
+            "medianPeakRssKiB": 80266,
+            "reassessments": 52
+          },
+          "full": {
+            "calls": 160,
+            "medianCpuMs": 156.2525,
+            "medianElapsedMs": 90.7021995,
+            "medianPeakRssKiB": 82874,
+            "reassessments": 162
+          },
+          "incremental": {
+            "calls": 28,
+            "medianCpuMs": 66.52350000000001,
+            "medianElapsedMs": 43.650293000000005,
+            "medianPeakRssKiB": 78812,
+            "reassessments": 52
+          }
+        },
+        "condition": "warm",
+        "density": 0.5,
+        "paired": [
+          {
+            "vsFullMs": 27.67429599999997,
+            "vsIncrementalMs": -8.552053
+          },
+          {
+            "vsFullMs": 30.731888999999995,
+            "vsIncrementalMs": -11.579860999999994
+          },
+          {
+            "vsFullMs": 36.426063,
+            "vsIncrementalMs": -15.003523999999999
+          },
+          {
+            "vsFullMs": 36.79781400000002,
+            "vsIncrementalMs": -13.262126000000023
+          },
+          {
+            "vsFullMs": 36.48599200000001,
+            "vsIncrementalMs": -13.154302999999999
+          },
+          {
+            "vsFullMs": 31.01494599999998,
+            "vsIncrementalMs": -17.067128000000025
+          }
+        ],
+        "pairedFullRangeMs": [
+          27.67429599999997,
+          36.79781400000002
+        ],
+        "pairedIncrementalRangeMs": [
+          -17.067128000000025,
+          -8.552053
+        ],
+        "pairedMedianFullBenefitMs": 33.72050449999999,
+        "pairedMedianIncrementalBenefitMs": -13.208214500000011,
+        "size": 4
+      },
+      {
+        "comparison": {
+          "aegis": {
+            "calls": 98,
+            "medianCpuMs": 314.07550000000003,
+            "medianElapsedMs": 221.635327,
+            "medianPeakRssKiB": 116766,
+            "reassessments": 134
+          },
+          "full": {
+            "calls": 664,
+            "medianCpuMs": 582.3355,
+            "medianElapsedMs": 364.95234300000004,
+            "medianPeakRssKiB": 126870,
+            "reassessments": 666
+          },
+          "incremental": {
+            "calls": 98,
+            "medianCpuMs": 267.977,
+            "medianElapsedMs": 180.024591,
+            "medianPeakRssKiB": 116290,
+            "reassessments": 134
+          }
+        },
+        "condition": "cold",
+        "density": 0.05,
+        "paired": [
+          {
+            "vsFullMs": 193.310507,
+            "vsIncrementalMs": -34.875860999999986
+          },
+          {
+            "vsFullMs": 146.42639499999999,
+            "vsIncrementalMs": -35.47925200000003
+          },
+          {
+            "vsFullMs": 134.66765899999993,
+            "vsIncrementalMs": -47.911415000000034
+          },
+          {
+            "vsFullMs": 140.53971,
+            "vsIncrementalMs": -49.280321000000015
+          },
+          {
+            "vsFullMs": 127.13859000000005,
+            "vsIncrementalMs": -38.898019999999974
+          },
+          {
+            "vsFullMs": 157.40354400000007,
+            "vsIncrementalMs": -43.457077999999996
+          }
+        ],
+        "pairedFullRangeMs": [
+          127.13859000000005,
+          193.310507
+        ],
+        "pairedIncrementalRangeMs": [
+          -49.280321000000015,
+          -34.875860999999986
+        ],
+        "pairedMedianFullBenefitMs": 143.48305249999999,
+        "pairedMedianIncrementalBenefitMs": -41.177548999999985,
+        "size": 16
+      },
+      {
+        "comparison": {
+          "aegis": {
+            "calls": 98,
+            "medianCpuMs": 209.579,
+            "medianElapsedMs": 181.07448099999996,
+            "medianPeakRssKiB": 118588,
+            "reassessments": 134
+          },
+          "full": {
+            "calls": 664,
+            "medianCpuMs": 377.88599999999997,
+            "medianElapsedMs": 309.52482599999996,
+            "medianPeakRssKiB": 134126,
+            "reassessments": 666
+          },
+          "incremental": {
+            "calls": 98,
+            "medianCpuMs": 163.3855,
+            "medianElapsedMs": 139.14553949999998,
+            "medianPeakRssKiB": 117922,
+            "reassessments": 134
+          }
+        },
+        "condition": "warm",
+        "density": 0.05,
+        "paired": [
+          {
+            "vsFullMs": 126.63379199999997,
+            "vsIncrementalMs": -42.481322999999975
+          },
+          {
+            "vsFullMs": 130.50768800000003,
+            "vsIncrementalMs": -41.13576999999998
+          },
+          {
+            "vsFullMs": 115.17565599999989,
+            "vsIncrementalMs": -40.13304000000005
+          },
+          {
+            "vsFullMs": 135.776855,
+            "vsIncrementalMs": -31.506029999999953
+          },
+          {
+            "vsFullMs": 122.80483100000004,
+            "vsIncrementalMs": -47.54625499999992
+          },
+          {
+            "vsFullMs": 146.16324199999997,
+            "vsIncrementalMs": -33.05867999999998
+          }
+        ],
+        "pairedFullRangeMs": [
+          115.17565599999989,
+          146.16324199999997
+        ],
+        "pairedIncrementalRangeMs": [
+          -47.54625499999992,
+          -31.506029999999953
+        ],
+        "pairedMedianFullBenefitMs": 128.57074,
+        "pairedMedianIncrementalBenefitMs": -40.634405000000015,
+        "size": 16
+      },
+      {
+        "comparison": {
+          "aegis": {
+            "calls": 112,
+            "medianCpuMs": 316.8165,
+            "medianElapsedMs": 225.04692749999998,
+            "medianPeakRssKiB": 119140,
+            "reassessments": 148
+          },
+          "full": {
+            "calls": 664,
+            "medianCpuMs": 585.2574999999999,
+            "medianElapsedMs": 367.1820245,
+            "medianPeakRssKiB": 128932,
+            "reassessments": 666
+          },
+          "incremental": {
+            "calls": 112,
+            "medianCpuMs": 270.7385,
+            "medianElapsedMs": 181.6467295,
+            "medianPeakRssKiB": 118434,
+            "reassessments": 148
+          }
+        },
+        "condition": "cold",
+        "density": 0.5,
+        "paired": [
+          {
+            "vsFullMs": 161.70674400000007,
+            "vsIncrementalMs": -46.78577599999997
+          },
+          {
+            "vsFullMs": 126.06545,
+            "vsIncrementalMs": -61.332051000000035
+          },
+          {
+            "vsFullMs": 146.002268,
+            "vsIncrementalMs": -37.67082099999999
+          },
+          {
+            "vsFullMs": 152.6889359999999,
+            "vsIncrementalMs": -53.27634900000001
+          },
+          {
+            "vsFullMs": 141.63413800000006,
+            "vsIncrementalMs": -32.18175499999998
+          },
+          {
+            "vsFullMs": 140.750075,
+            "vsIncrementalMs": -41.654225000000025
+          }
+        ],
+        "pairedFullRangeMs": [
+          126.06545,
+          161.70674400000007
+        ],
+        "pairedIncrementalRangeMs": [
+          -61.332051000000035,
+          -32.18175499999998
+        ],
+        "pairedMedianFullBenefitMs": 143.81820300000004,
+        "pairedMedianIncrementalBenefitMs": -44.2200005,
+        "size": 16
+      },
+      {
+        "comparison": {
+          "aegis": {
+            "calls": 112,
+            "medianCpuMs": 209.8675,
+            "medianElapsedMs": 181.367248,
+            "medianPeakRssKiB": 121522,
+            "reassessments": 148
+          },
+          "full": {
+            "calls": 664,
+            "medianCpuMs": 362.501,
+            "medianElapsedMs": 297.588617,
+            "medianPeakRssKiB": 136158,
+            "reassessments": 666
+          },
+          "incremental": {
+            "calls": 112,
+            "medianCpuMs": 169.7525,
+            "medianElapsedMs": 142.72398000000007,
+            "medianPeakRssKiB": 121390,
+            "reassessments": 148
+          }
+        },
+        "condition": "warm",
+        "density": 0.5,
+        "paired": [
+          {
+            "vsFullMs": 114.970688,
+            "vsIncrementalMs": -42.135474999999985
+          },
+          {
+            "vsFullMs": 127.27291599999995,
+            "vsIncrementalMs": -31.983132999999953
+          },
+          {
+            "vsFullMs": 127.41906700000004,
+            "vsIncrementalMs": -33.126886999999954
+          },
+          {
+            "vsFullMs": 117.71770100000003,
+            "vsIncrementalMs": -39.773350999999934
+          },
+          {
+            "vsFullMs": 112.445402,
+            "vsIncrementalMs": -41.23019199999993
+          },
+          {
+            "vsFullMs": 105.684979,
+            "vsIncrementalMs": -38.854217000000006
+          }
+        ],
+        "pairedFullRangeMs": [
+          105.684979,
+          127.41906700000004
+        ],
+        "pairedIncrementalRangeMs": [
+          -42.135474999999985,
+          -31.983132999999953
+        ],
+        "pairedMedianFullBenefitMs": 116.34419450000001,
+        "pairedMedianIncrementalBenefitMs": -39.31378399999997,
+        "size": 16
+      },
+      {
+        "comparison": {
+          "aegis": {
+            "calls": 294,
+            "medianCpuMs": 700.4915,
+            "medianElapsedMs": 556.7449035,
+            "medianPeakRssKiB": 165862,
+            "reassessments": 362
+          },
+          "full": {
+            "calls": 2008,
+            "medianCpuMs": 1153.5014999999999,
+            "medianElapsedMs": 914.244633,
+            "medianPeakRssKiB": 183898,
+            "reassessments": 2010
+          },
+          "incremental": {
+            "calls": 294,
+            "medianCpuMs": 571.788,
+            "medianElapsedMs": 446.876317,
+            "medianPeakRssKiB": 164024,
+            "reassessments": 362
+          }
+        },
+        "condition": "cold",
+        "density": 0.05,
+        "paired": [
+          {
+            "vsFullMs": 373.49503200000004,
+            "vsIncrementalMs": -97.29085500000002
+          },
+          {
+            "vsFullMs": 366.7038880000001,
+            "vsIncrementalMs": -39.78074099999981
+          },
+          {
+            "vsFullMs": 366.783101,
+            "vsIncrementalMs": -112.60394699999995
+          },
+          {
+            "vsFullMs": 352.99020300000007,
+            "vsIncrementalMs": -112.114599
+          },
+          {
+            "vsFullMs": 346.310422,
+            "vsIncrementalMs": -108.10230100000007
+          },
+          {
+            "vsFullMs": 347.48196099999996,
+            "vsIncrementalMs": -108.45263199999994
+          }
+        ],
+        "pairedFullRangeMs": [
+          346.310422,
+          373.49503200000004
+        ],
+        "pairedIncrementalRangeMs": [
+          -112.60394699999995,
+          -39.78074099999981
+        ],
+        "pairedMedianFullBenefitMs": 359.8470455000001,
+        "pairedMedianIncrementalBenefitMs": -108.2774665,
+        "size": 48
+      },
+      {
+        "comparison": {
+          "aegis": {
+            "calls": 294,
+            "medianCpuMs": 590.913,
+            "medianElapsedMs": 520.3428324999999,
+            "medianPeakRssKiB": 172328,
+            "reassessments": 362
+          },
+          "full": {
+            "calls": 2008,
+            "medianCpuMs": 936.938,
+            "medianElapsedMs": 865.3349639999999,
+            "medianPeakRssKiB": 205502,
+            "reassessments": 2010
+          },
+          "incremental": {
+            "calls": 294,
+            "medianCpuMs": 481.59749999999997,
+            "medianElapsedMs": 419.22455,
+            "medianPeakRssKiB": 171190,
+            "reassessments": 362
+          }
+        },
+        "condition": "warm",
+        "density": 0.05,
+        "paired": [
+          {
+            "vsFullMs": 340.5131739999997,
+            "vsIncrementalMs": -98.72548700000004
+          },
+          {
+            "vsFullMs": 346.40191400000003,
+            "vsIncrementalMs": -93.86302
+          },
+          {
+            "vsFullMs": 343.72059699999977,
+            "vsIncrementalMs": -106.06503900000018
+          },
+          {
+            "vsFullMs": 340.05411200000003,
+            "vsIncrementalMs": -105.35299299999986
+          },
+          {
+            "vsFullMs": 373.6898720000004,
+            "vsIncrementalMs": -89.27176499999973
+          },
+          {
+            "vsFullMs": 364.13070800000014,
+            "vsIncrementalMs": -105.77167399999996
+          }
+        ],
+        "pairedFullRangeMs": [
+          340.05411200000003,
+          373.6898720000004
+        ],
+        "pairedIncrementalRangeMs": [
+          -106.06503900000018,
+          -89.27176499999973
+        ],
+        "pairedMedianFullBenefitMs": 345.0612554999999,
+        "pairedMedianIncrementalBenefitMs": -102.03923999999995,
+        "size": 48
+      },
+      {
+        "comparison": {
+          "aegis": {
+            "calls": 336,
+            "medianCpuMs": 700.7815,
+            "medianElapsedMs": 565.3663875,
+            "medianPeakRssKiB": 165818,
+            "reassessments": 404
+          },
+          "full": {
+            "calls": 2008,
+            "medianCpuMs": 1136.8220000000001,
+            "medianElapsedMs": 912.9729485,
+            "medianPeakRssKiB": 183476,
+            "reassessments": 2010
+          },
+          "incremental": {
+            "calls": 336,
+            "medianCpuMs": 585.5509999999999,
+            "medianElapsedMs": 459.0757065,
+            "medianPeakRssKiB": 164716,
+            "reassessments": 404
+          }
+        },
+        "condition": "cold",
+        "density": 0.5,
+        "paired": [
+          {
+            "vsFullMs": 349.46215899999993,
+            "vsIncrementalMs": -110.1864720000001
+          },
+          {
+            "vsFullMs": 342.80365900000004,
+            "vsIncrementalMs": -101.35364299999992
+          },
+          {
+            "vsFullMs": 357.6663050000002,
+            "vsIncrementalMs": -110.43189999999987
+          },
+          {
+            "vsFullMs": 315.79720199999997,
+            "vsIncrementalMs": -136.99330599999996
+          },
+          {
+            "vsFullMs": 361.98830399999997,
+            "vsIncrementalMs": -99.94122799999991
+          },
+          {
+            "vsFullMs": 346.77744000000007,
+            "vsIncrementalMs": -95.96300299999996
+          }
+        ],
+        "pairedFullRangeMs": [
+          315.79720199999997,
+          361.98830399999997
+        ],
+        "pairedIncrementalRangeMs": [
+          -136.99330599999996,
+          -95.96300299999996
+        ],
+        "pairedMedianFullBenefitMs": 348.1197995,
+        "pairedMedianIncrementalBenefitMs": -105.77005750000001,
+        "size": 48
+      },
+      {
+        "comparison": {
+          "aegis": {
+            "calls": 336,
+            "medianCpuMs": 607.8105,
+            "medianElapsedMs": 540.1883515,
+            "medianPeakRssKiB": 172678,
+            "reassessments": 404
+          },
+          "full": {
+            "calls": 2008,
+            "medianCpuMs": 940.0554999999999,
+            "medianElapsedMs": 865.259182,
+            "medianPeakRssKiB": 204378,
+            "reassessments": 2010
+          },
+          "incremental": {
+            "calls": 336,
+            "medianCpuMs": 481.20550000000003,
+            "medianElapsedMs": 424.8090909999999,
+            "medianPeakRssKiB": 170888,
+            "reassessments": 404
+          }
+        },
+        "condition": "warm",
+        "density": 0.5,
+        "paired": [
+          {
+            "vsFullMs": 318.688758,
+            "vsIncrementalMs": -109.74874
+          },
+          {
+            "vsFullMs": 330.97152200000005,
+            "vsIncrementalMs": -123.05885200000012
+          },
+          {
+            "vsFullMs": 320.8821740000001,
+            "vsIncrementalMs": -115.72669600000006
+          },
+          {
+            "vsFullMs": 341.6807640000002,
+            "vsIncrementalMs": -86.54409499999997
+          },
+          {
+            "vsFullMs": 344.48016199999984,
+            "vsIncrementalMs": -97.08531200000016
+          },
+          {
+            "vsFullMs": 323.82058500000016,
+            "vsIncrementalMs": -123.34423099999992
+          }
+        ],
+        "pairedFullRangeMs": [
+          318.688758,
+          344.48016199999984
+        ],
+        "pairedIncrementalRangeMs": [
+          -123.34423099999992,
+          -86.54409499999997
+        ],
+        "pairedMedianFullBenefitMs": 327.3960535000001,
+        "pairedMedianIncrementalBenefitMs": -112.73771800000003,
+        "size": 48
+      }
+    ]
+  },
+  "classification": "PUBLIC_TECHNICAL_EVIDENCE",
+  "generatedAt": "2026-12-06T02:50:40+00:00",
+  "manifestSourceCommit": "fc8afdbbe8dc477cbcbb3e4c373a6b12f444e6be",
+  "manifestVersion": "2026-12-05.2",
+  "recordType": "published-manifest-extract-not-raw-ci-artifact",
+  "schema": "aegis.public-experiment.v1",
+  "sharedLimitations": [
+    "AIA documents establish public context only; not actual departmental decisions or model accuracy.",
+    "Candidate policy mappings and translations require qualified human validation.",
+    "All benchmark labels are internal controlled reference labels. No independent human productivity, competitor superiority or legal compliance claim.",
+    "Named API identities are not human SSO. Actual production restore used isolated snapshot, not offsite disaster recovery.",
+    "Raw Actions artifacts may require GitHub access and expire; stable aggregate results and executable source are retained here.",
+    "Multi-event and held-out retrieval evidence are bounded experiments; no superiority over matched incremental reference, independent labels or actual government operation."
+  ],
+  "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306"
+}

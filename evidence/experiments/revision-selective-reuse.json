@@ -1,0 +1,47 @@
+{
+  "claim": {
+    "commit": "c5cc47af1ecd33c49f3e589bad1cb2860c2d4f7f",
+    "freezeHash": "sha256:6423b43bcdfb0d0b3ae7b148cdc146d3621a43b76daa88a0c77383f5a6b676fc",
+    "groups": [
+      {
+        "baselineCalls": 2016,
+        "baselineMedianMs": 257.456948,
+        "correctRowsPerStream": 4032,
+        "optimizedReferenceCalls": 292,
+        "optimizedReferenceMedianMs": 161.574037,
+        "revisionAwareCalls": 292,
+        "revisionAwareMedianMs": 170.302615,
+        "systems": 16
+      },
+      {
+        "baselineCalls": 8064,
+        "baselineMedianMs": 1002.077004,
+        "correctRowsPerStream": 16128,
+        "optimizedReferenceCalls": 1156,
+        "optimizedReferenceMedianMs": 636.710985,
+        "revisionAwareCalls": 1156,
+        "revisionAwareMedianMs": 661.952682,
+        "systems": 64
+      }
+    ],
+    "id": "revision-selective-reuse",
+    "measurements": 210,
+    "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47571575979",
+    "scope": "Five repetitions per arm/size; equivalent prefix and result reuse, internally constructed classifier streams. Faster than prior AEGIS, slower than equally optimized reference in both elapsed medians. In-memory only; no human or commercial advantage claimed."
+  },
+  "classification": "PUBLIC_TECHNICAL_EVIDENCE",
+  "generatedAt": "2026-12-06T02:50:40+00:00",
+  "manifestSourceCommit": "fc8afdbbe8dc477cbcbb3e4c373a6b12f444e6be",
+  "manifestVersion": "2026-12-05.2",
+  "recordType": "published-manifest-extract-not-raw-ci-artifact",
+  "schema": "aegis.public-experiment.v1",
+  "sharedLimitations": [
+    "AIA documents establish public context only; not actual departmental decisions or model accuracy.",
+    "Candidate policy mappings and translations require qualified human validation.",
+    "All benchmark labels are internal controlled reference labels. No independent human productivity, competitor superiority or legal compliance claim.",
+    "Named API identities are not human SSO. Actual production restore used isolated snapshot, not offsite disaster recovery.",
+    "Raw Actions artifacts may require GitHub access and expire; stable aggregate results and executable source are retained here.",
+    "Multi-event and held-out retrieval evidence are bounded experiments; no superiority over matched incremental reference, independent labels or actual government operation."
+  ],
+  "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306"
+}

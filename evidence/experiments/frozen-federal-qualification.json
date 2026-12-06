@@ -1,0 +1,128 @@
+{
+  "claim": {
+    "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47420372587/artifacts/15886575869",
+    "blocked": 0,
+    "cases": [
+      {
+        "affected": true,
+        "finding": "MET",
+        "id": "F01"
+      },
+      {
+        "affected": true,
+        "finding": "PARTIALLY_MET",
+        "id": "F02"
+      },
+      {
+        "affected": true,
+        "finding": "NOT_MET",
+        "id": "F03"
+      },
+      {
+        "affected": true,
+        "finding": "UNABLE_TO_DETERMINE",
+        "id": "F04"
+      },
+      {
+        "affected": true,
+        "finding": "MET",
+        "id": "F05"
+      },
+      {
+        "affected": false,
+        "finding": "NOT_APPLICABLE",
+        "id": "F06"
+      },
+      {
+        "affected": true,
+        "finding": "UNABLE_TO_DETERMINE",
+        "id": "F07"
+      },
+      {
+        "affected": true,
+        "finding": "UNABLE_TO_DETERMINE",
+        "id": "F08"
+      },
+      {
+        "affected": true,
+        "finding": "UNABLE_TO_DETERMINE",
+        "id": "F09"
+      },
+      {
+        "affected": true,
+        "finding": "UNABLE_TO_DETERMINE",
+        "id": "F10"
+      },
+      {
+        "affected": true,
+        "finding": "NOT_APPLICABLE",
+        "id": "F11"
+      },
+      {
+        "affected": false,
+        "finding": "MET",
+        "id": "F12"
+      }
+    ],
+    "documents": [
+      {
+        "bytes": 11562,
+        "digest": "sha256:104e38c5ac8abe8142972f0d148797418c69f545ac42c45a70935ae6626ef1f6",
+        "id": "TFWP",
+        "locale": "en"
+      },
+      {
+        "bytes": 13947,
+        "digest": "sha256:49aea061cfeb67a78fea7c97b29855fd6481bd75902f724cdafc919d6ff52533",
+        "id": "TFWP",
+        "locale": "fr"
+      },
+      {
+        "bytes": 11196,
+        "digest": "sha256:adf59e80756ca05591b9e79df1a5e497158b7c2c1f5f702b3fc2a07dc4d28a9d",
+        "id": "EI",
+        "locale": "en"
+      },
+      {
+        "bytes": 76795,
+        "digest": "sha256:83c27f574c3275b670d6447a826e83509a6e3d699b0ee5de45f9dc6bdc98ee07",
+        "id": "STAFF",
+        "locale": "en"
+      }
+    ],
+    "failed": 0,
+    "frozenCaseHash": "sha256:5c947eae764c297415095c91e3200ce9fd1d9ac90663e08aa451c20793e5f52f",
+    "id": "frozen-federal-qualification",
+    "passed": 12,
+    "receiptHash": "sha256:4407e68b00bc0c111dfec6c57b95bab336bc69f79378d2e7e10d85f4cfeb2e0c",
+    "repeatedIdentically": 12,
+    "reproduce": "node scripts/capture-agent03-aia.mjs SOURCES; node scripts/validate-agent03-federal.mjs SOURCES OUTPUT",
+    "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47420372587",
+    "scope": "Actual public AIA context; constructed checks and historical records; frozen internal reference labels",
+    "selectiveCoverage": {
+      "abstentions": 5,
+      "cases": 12,
+      "nonAbstentionRate": 0.5833333333333334,
+      "nonAbstentions": 7,
+      "notApplicable": 2,
+      "scope": "Descriptive coverage on internally frozen constructed cases; not population accuracy or independently measured selective risk.",
+      "substantiveTechnicalFindings": 5
+    },
+    "total": 12
+  },
+  "classification": "PUBLIC_TECHNICAL_EVIDENCE",
+  "generatedAt": "2026-12-06T02:50:40+00:00",
+  "manifestSourceCommit": "fc8afdbbe8dc477cbcbb3e4c373a6b12f444e6be",
+  "manifestVersion": "2026-12-05.2",
+  "recordType": "published-manifest-extract-not-raw-ci-artifact",
+  "schema": "aegis.public-experiment.v1",
+  "sharedLimitations": [
+    "AIA documents establish public context only; not actual departmental decisions or model accuracy.",
+    "Candidate policy mappings and translations require qualified human validation.",
+    "All benchmark labels are internal controlled reference labels. No independent human productivity, competitor superiority or legal compliance claim.",
+    "Named API identities are not human SSO. Actual production restore used isolated snapshot, not offsite disaster recovery.",
+    "Raw Actions artifacts may require GitHub access and expire; stable aggregate results and executable source are retained here.",
+    "Multi-event and held-out retrieval evidence are bounded experiments; no superiority over matched incremental reference, independent labels or actual government operation."
+  ],
+  "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306"
+}

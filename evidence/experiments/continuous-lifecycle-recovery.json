@@ -1,0 +1,43 @@
+{
+  "claim": {
+    "allRecoveredExactly": true,
+    "arms": {
+      "aegis": {
+        "calls": 39,
+        "correct": 78,
+        "medianMs": 5.161294
+      },
+      "full": {
+        "calls": 45,
+        "correct": 78,
+        "medianMs": 4.770405
+      },
+      "matched": {
+        "calls": 39,
+        "correct": 78,
+        "medianMs": 4.868693
+      }
+    },
+    "commit": "12e759a522c6aac898abfa5c6358ccff0d0ebec2",
+    "id": "continuous-lifecycle-recovery",
+    "rows": 78,
+    "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47570956182",
+    "scope": "Constructed lifecycle; identical canonical output, shared experimental recovery wrapper, one abrupt interruption per arm. No production recovery or state-of-art superiority claim.",
+    "sourceFreezeHash": "sha256:e8ce2af7b64ce3940994896127c1ee29733ea9845801edd808ffc4de8365ec7e"
+  },
+  "classification": "PUBLIC_TECHNICAL_EVIDENCE",
+  "generatedAt": "2026-12-06T02:50:40+00:00",
+  "manifestSourceCommit": "fc8afdbbe8dc477cbcbb3e4c373a6b12f444e6be",
+  "manifestVersion": "2026-12-05.2",
+  "recordType": "published-manifest-extract-not-raw-ci-artifact",
+  "schema": "aegis.public-experiment.v1",
+  "sharedLimitations": [
+    "AIA documents establish public context only; not actual departmental decisions or model accuracy.",
+    "Candidate policy mappings and translations require qualified human validation.",
+    "All benchmark labels are internal controlled reference labels. No independent human productivity, competitor superiority or legal compliance claim.",
+    "Named API identities are not human SSO. Actual production restore used isolated snapshot, not offsite disaster recovery.",
+    "Raw Actions artifacts may require GitHub access and expire; stable aggregate results and executable source are retained here.",
+    "Multi-event and held-out retrieval evidence are bounded experiments; no superiority over matched incremental reference, independent labels or actual government operation."
+  ],
+  "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306"
+}

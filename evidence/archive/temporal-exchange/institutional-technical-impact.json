@@ -1,0 +1,67 @@
+{
+  "statement": {
+    "_type": "https://in-toto.io/Statement/v1",
+    "subject": [
+      {
+        "name": "prior.json",
+        "digest": {
+          "sha256": "b3c6724e61e4f0544702a50ed7fc4fb20927c8c2ca95b962271851a2619da51b"
+        }
+      },
+      {
+        "name": "current.json",
+        "digest": {
+          "sha256": "262519daee213cc4166cd1ac0992abbfd84d7c480f8cc18ce8902e47d317014a"
+        }
+      }
+    ],
+    "predicateType": "https://github.com/Noetfield-Systems/AEGIS/blob/main/docs/TECHNICAL_REASSESSMENT_PREDICATE_V1.md",
+    "predicate": {
+      "schema": "aegis.technical-reassessment.v1",
+      "validOn": "2026-12-05",
+      "previousKnownAt": "2026-12-05T12:00:00.000Z",
+      "knownAt": "2026-12-06T12:00:00.000Z",
+      "priorReceipt": "sha256:85138df398adf433dcdad87e01301ce7a914c94c9b2877f6e256bc6cec82f2ce",
+      "currentReceipt": "sha256:d4fda882197b3c8a41d816c6b9299d3d54658f7c880ff7bf3991d995148db76c",
+      "priorStatus": "TECHNICAL_RECONSTRUCTION",
+      "currentStatus": "TECHNICAL_RECONSTRUCTION",
+      "changes": [
+        {
+          "systemId": "external-model",
+          "controlId": "C-MODEL",
+          "disposition": "REASSESSMENT_REQUIRED",
+          "reasonFields": [
+            "evidenceHash",
+            "evidenceState",
+            "finding",
+            "measurement",
+            "action"
+          ],
+          "prior": {
+            "finding": "NOT_MET",
+            "evidenceState": "VALID",
+            "review": "PENDING_HUMAN_REVIEW",
+            "receiptHash": "sha256:a8c2c948ea456360fdba5fea1bc191a9b8719766b12eb8c12452fe60d4243cb5"
+          },
+          "current": {
+            "finding": "UNABLE_TO_DETERMINE",
+            "evidenceState": "REVOKED",
+            "review": "PENDING_HUMAN_REVIEW",
+            "receiptHash": "sha256:c41c5147732d39ddd2adea9a836a52c006eca2dde5530f701fc6a83e919c901d"
+          }
+        }
+      ],
+      "sourceTimeExternallyVerified": false,
+      "legalApplicability": "UNDETERMINED",
+      "signaturePresent": false,
+      "iscEvidenceCredited": false
+    }
+  },
+  "artifacts": {
+    "prior.json": "{\"kind\":\"bitemporal-assurance-query\",\"schema\":\"aegis.bitemporal-query.v1\",\"validOn\":\"2026-12-05\",\"knownAt\":\"2026-12-05T12:00:00.000Z\",\"context\":{\"sourceDigest\":\"sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3\",\"policyNoticeDigest\":\"sha256:aac5f3715456883b17460b5573f7dce02e112e28103cb78a99297b8d7172bf7c\"},\"knowledgeReceiptHash\":\"sha256:61bef27fd32b8b329043e5b411050cc970fdb5dd9ceea6de15c1d89bba15ce47\",\"knownObservations\":2,\"selectedEvent\":{\"id\":\"replacement-model\",\"revision\":1,\"effectiveOn\":\"2026-12-05\",\"recordedAt\":\"2026-12-05T12:00:00.000Z\",\"snapshotHash\":\"sha256:159923e3516e40cd6e03e72ccdcaa379e9c423a8eeb68eeacbf7dcccf6a0e11b\"},\"projected\":false,\"history\":[{\"event\":\"initial-model\",\"dirty\":[\"external-model:C-MODEL\"],\"rows\":[{\"systemId\":\"external-model\",\"controlId\":\"C-MODEL\",\"control\":{\"id\":\"C-MODEL\",\"kind\":\"classifier\",\"metric\":\"accuracy\",\"operator\":\">=\",\"threshold\":0.9,\"requireExternalIdentity\":true},\"inputHash\":\"sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358\",\"inputVersion\":\"sha256:91f6a957a5c03309db058a263beb078ef7e9d47a1b94f72e29e2b21e6d639c0d\",\"evidenceHash\":\"sha256:fea5bd69c2e728b94cd2112c082fc85971ee086d043f3c28bc16ff309e8e988a\",\"evidenceState\":\"VALID\",\"review\":\"PENDING_HUMAN_REVIEW\",\"finding\":\"NOT_MET\",\"measurement\":0.6,\"action\":\"REMEDIATE\",\"event\":\"initial-model\",\"sourceDigest\":\"sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3\",\"policyNoticeDigest\":\"sha256:aac5f3715456883b17460b5573f7dce02e112e28103cb78a99297b8d7172bf7c\",\"policyVersion\":\"simulated-v1\",\"priorSnapshotHash\":\"sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"receiptHash\":\"sha256:6cd5bf6c10f9c39f5a307beddfe4b82a23be67a70a3939e498bd7c8e3b35cf46\"}],\"evaluationCalls\":1,\"eventReceipt\":{\"schema\":\"aegis.continuous-event.v1\",\"sequence\":0,\"event\":\"initial-model\",\"asOf\":\"2026-12-04\",\"policyVersion\":\"simulated-v1\",\"sourceDigest\":\"sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3\",\"policyNoticeDigest\":\"sha256:aac5f3715456883b17460b5573f7dce02e112e28103cb78a99297b8d7172bf7c\",\"rowsHash\":\"sha256:7ccebac39d8e6f4f56ddfd7ebaea363bb0ff6583a2e4d3fe8197b4fbf2d67cf7\",\"previousEventHash\":null,\"receiptHash\":\"sha256:c80b9549bd041e2bbe8c9f1644180e0c34a682c3045fc7471683a05a3373cc3d\"}},{\"event\":\"replacement-model\",\"dirty\":[\"external-model:C-MODEL\"],\"rows\":[{\"systemId\":\"external-model\",\"controlId\":\"C-MODEL\",\"control\":{\"id\":\"C-MODEL\",\"kind\":\"classifier\",\"metric\":\"accuracy\",\"operator\":\">=\",\"threshold\":0.9,\"requireExternalIdentity\":true},\"inputHash\":\"sha256:d76a20675cadd076260e7acc875ff4dc1b918485b2f22ac7ff54efa349bcf586\",\"inputVersion\":\"sha256:00aefdb00b88405ba20f4a5f685a3bc450a261ced345bb3960d2f373e7328f02\",\"evidenceHash\":\"sha256:60352257df191cc0b9fd07858b5891199adfd619a25da5262d407499d212825b\",\"evidenceState\":\"VALID\",\"review\":\"PENDING_HUMAN_REVIEW\",\"finding\":\"NOT_MET\",\"measurement\":0.555556,\"action\":\"REMEDIATE\",\"event\":\"replacement-model\",\"sourceDigest\":\"sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3\",\"policyNoticeDigest\":\"sha256:aac5f3715456883b17460b5573f7dce02e112e28103cb78a99297b8d7172bf7c\",\"policyVersion\":\"simulated-v1\",\"priorSnapshotHash\":\"sha256:7ccebac39d8e6f4f56ddfd7ebaea363bb0ff6583a2e4d3fe8197b4fbf2d67cf7\",\"receiptHash\":\"sha256:a8c2c948ea456360fdba5fea1bc191a9b8719766b12eb8c12452fe60d4243cb5\"}],\"evaluationCalls\":1,\"eventReceipt\":{\"schema\":\"aegis.continuous-event.v1\",\"sequence\":1,\"event\":\"replacement-model\",\"asOf\":\"2026-12-05\",\"policyVersion\":\"simulated-v1\",\"sourceDigest\":\"sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3\",\"policyNoticeDigest\":\"sha256:aac5f3715456883b17460b5573f7dce02e112e28103cb78a99297b8d7172bf7c\",\"rowsHash\":\"sha256:6a4540c0f6c1f152bb944b983249495f7d2d984d0c0305c6fd315d41c2a477ef\",\"previousEventHash\":\"sha256:c80b9549bd041e2bbe8c9f1644180e0c34a682c3045fc7471683a05a3373cc3d\",\"receiptHash\":\"sha256:dafb23f9d93dda8a0f0f3736727d7e35b04223e5627cbf912e01836f463643f2\"}}],\"journal\":[{\"index\":0,\"recordedAt\":\"2026-12-04T12:00:00.000Z\",\"eventId\":\"initial-model\",\"revision\":1,\"snapshotHash\":\"sha256:02c7bc13fd111cb86dc16702dc010faa826976707e05259e9eeae929a94109fa\",\"disposition\":\"ACCEPTED\",\"previousReceiptHash\":null,\"receiptHash\":\"sha256:518bad176d5b8d7d455659c986afd3655d19c3b8b2b83132e527086f195d0a68\"},{\"index\":1,\"recordedAt\":\"2026-12-05T12:00:00.000Z\",\"eventId\":\"replacement-model\",\"revision\":1,\"snapshotHash\":\"sha256:159923e3516e40cd6e03e72ccdcaa379e9c423a8eeb68eeacbf7dcccf6a0e11b\",\"disposition\":\"ACCEPTED\",\"previousReceiptHash\":\"sha256:518bad176d5b8d7d455659c986afd3655d19c3b8b2b83132e527086f195d0a68\",\"receiptHash\":\"sha256:61bef27fd32b8b329043e5b411050cc970fdb5dd9ceea6de15c1d89bba15ce47\"}],\"status\":\"TECHNICAL_RECONSTRUCTION\",\"sourceTimeExternallyVerified\":false,\"regulatoryStatus\":\"UNABLE_TO_DETERMINE\",\"iscEvidenceCredited\":false,\"receiptHash\":\"sha256:85138df398adf433dcdad87e01301ce7a914c94c9b2877f6e256bc6cec82f2ce\"}\n",
+    "current.json": "{\"kind\":\"bitemporal-assurance-query\",\"schema\":\"aegis.bitemporal-query.v1\",\"validOn\":\"2026-12-05\",\"knownAt\":\"2026-12-06T12:00:00.000Z\",\"context\":{\"sourceDigest\":\"sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3\",\"policyNoticeDigest\":\"sha256:aac5f3715456883b17460b5573f7dce02e112e28103cb78a99297b8d7172bf7c\"},\"knowledgeReceiptHash\":\"sha256:16be3e85efdc339f81d886f865619cd2e9fd0c89ec5aac1b9ee7186115be72f5\",\"knownObservations\":3,\"selectedEvent\":{\"id\":\"replacement-model\",\"revision\":2,\"effectiveOn\":\"2026-12-05\",\"recordedAt\":\"2026-12-06T12:00:00.000Z\",\"snapshotHash\":\"sha256:1ed99d76c809375d8a20625235ba6534d01fcea7def6181800a7ff928ae60764\"},\"projected\":false,\"history\":[{\"event\":\"initial-model\",\"dirty\":[\"external-model:C-MODEL\"],\"rows\":[{\"systemId\":\"external-model\",\"controlId\":\"C-MODEL\",\"control\":{\"id\":\"C-MODEL\",\"kind\":\"classifier\",\"metric\":\"accuracy\",\"operator\":\">=\",\"threshold\":0.9,\"requireExternalIdentity\":true},\"inputHash\":\"sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358\",\"inputVersion\":\"sha256:91f6a957a5c03309db058a263beb078ef7e9d47a1b94f72e29e2b21e6d639c0d\",\"evidenceHash\":\"sha256:fea5bd69c2e728b94cd2112c082fc85971ee086d043f3c28bc16ff309e8e988a\",\"evidenceState\":\"VALID\",\"review\":\"PENDING_HUMAN_REVIEW\",\"finding\":\"NOT_MET\",\"measurement\":0.6,\"action\":\"REMEDIATE\",\"event\":\"initial-model\",\"sourceDigest\":\"sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3\",\"policyNoticeDigest\":\"sha256:aac5f3715456883b17460b5573f7dce02e112e28103cb78a99297b8d7172bf7c\",\"policyVersion\":\"simulated-v1\",\"priorSnapshotHash\":\"sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"receiptHash\":\"sha256:6cd5bf6c10f9c39f5a307beddfe4b82a23be67a70a3939e498bd7c8e3b35cf46\"}],\"evaluationCalls\":1,\"eventReceipt\":{\"schema\":\"aegis.continuous-event.v1\",\"sequence\":0,\"event\":\"initial-model\",\"asOf\":\"2026-12-04\",\"policyVersion\":\"simulated-v1\",\"sourceDigest\":\"sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3\",\"policyNoticeDigest\":\"sha256:aac5f3715456883b17460b5573f7dce02e112e28103cb78a99297b8d7172bf7c\",\"rowsHash\":\"sha256:7ccebac39d8e6f4f56ddfd7ebaea363bb0ff6583a2e4d3fe8197b4fbf2d67cf7\",\"previousEventHash\":null,\"receiptHash\":\"sha256:c80b9549bd041e2bbe8c9f1644180e0c34a682c3045fc7471683a05a3373cc3d\"}},{\"event\":\"replacement-model\",\"dirty\":[\"external-model:C-MODEL\"],\"rows\":[{\"systemId\":\"external-model\",\"controlId\":\"C-MODEL\",\"control\":{\"id\":\"C-MODEL\",\"kind\":\"classifier\",\"metric\":\"accuracy\",\"operator\":\">=\",\"threshold\":0.9,\"requireExternalIdentity\":true},\"inputHash\":\"sha256:d76a20675cadd076260e7acc875ff4dc1b918485b2f22ac7ff54efa349bcf586\",\"inputVersion\":\"sha256:00aefdb00b88405ba20f4a5f685a3bc450a261ced345bb3960d2f373e7328f02\",\"evidenceHash\":\"sha256:1501db0638b32413816dd539e39e5d86607c7cd54b2592f157bd28ca921e997d\",\"evidenceState\":\"REVOKED\",\"review\":\"PENDING_HUMAN_REVIEW\",\"finding\":\"UNABLE_TO_DETERMINE\",\"measurement\":null,\"action\":\"REVIEW_EVIDENCE_OR_AUTHORIZATION\",\"event\":\"replacement-model\",\"sourceDigest\":\"sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3\",\"policyNoticeDigest\":\"sha256:aac5f3715456883b17460b5573f7dce02e112e28103cb78a99297b8d7172bf7c\",\"policyVersion\":\"simulated-v1\",\"priorSnapshotHash\":\"sha256:7ccebac39d8e6f4f56ddfd7ebaea363bb0ff6583a2e4d3fe8197b4fbf2d67cf7\",\"receiptHash\":\"sha256:c41c5147732d39ddd2adea9a836a52c006eca2dde5530f701fc6a83e919c901d\"}],\"evaluationCalls\":0,\"eventReceipt\":{\"schema\":\"aegis.continuous-event.v1\",\"sequence\":1,\"event\":\"replacement-model\",\"asOf\":\"2026-12-05\",\"policyVersion\":\"simulated-v1\",\"sourceDigest\":\"sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3\",\"policyNoticeDigest\":\"sha256:aac5f3715456883b17460b5573f7dce02e112e28103cb78a99297b8d7172bf7c\",\"rowsHash\":\"sha256:fd9c4691f326a052b575ed6857ddf2f92e2ffd21a0059ee985a5487c19186af0\",\"previousEventHash\":\"sha256:c80b9549bd041e2bbe8c9f1644180e0c34a682c3045fc7471683a05a3373cc3d\",\"receiptHash\":\"sha256:a73ae19ebacdfd82cdc141577ddb7ed911fa76528e647dc0584face12299fec4\"}}],\"journal\":[{\"index\":0,\"recordedAt\":\"2026-12-04T12:00:00.000Z\",\"eventId\":\"initial-model\",\"revision\":1,\"snapshotHash\":\"sha256:02c7bc13fd111cb86dc16702dc010faa826976707e05259e9eeae929a94109fa\",\"disposition\":\"ACCEPTED\",\"previousReceiptHash\":null,\"receiptHash\":\"sha256:518bad176d5b8d7d455659c986afd3655d19c3b8b2b83132e527086f195d0a68\"},{\"index\":1,\"recordedAt\":\"2026-12-05T12:00:00.000Z\",\"eventId\":\"replacement-model\",\"revision\":1,\"snapshotHash\":\"sha256:159923e3516e40cd6e03e72ccdcaa379e9c423a8eeb68eeacbf7dcccf6a0e11b\",\"disposition\":\"ACCEPTED\",\"previousReceiptHash\":\"sha256:518bad176d5b8d7d455659c986afd3655d19c3b8b2b83132e527086f195d0a68\",\"receiptHash\":\"sha256:61bef27fd32b8b329043e5b411050cc970fdb5dd9ceea6de15c1d89bba15ce47\"},{\"index\":2,\"recordedAt\":\"2026-12-06T12:00:00.000Z\",\"eventId\":\"replacement-model\",\"revision\":2,\"snapshotHash\":\"sha256:1ed99d76c809375d8a20625235ba6534d01fcea7def6181800a7ff928ae60764\",\"disposition\":\"ACCEPTED\",\"previousReceiptHash\":\"sha256:61bef27fd32b8b329043e5b411050cc970fdb5dd9ceea6de15c1d89bba15ce47\",\"receiptHash\":\"sha256:16be3e85efdc339f81d886f865619cd2e9fd0c89ec5aac1b9ee7186115be72f5\"}],\"status\":\"TECHNICAL_RECONSTRUCTION\",\"sourceTimeExternallyVerified\":false,\"regulatoryStatus\":\"UNABLE_TO_DETERMINE\",\"iscEvidenceCredited\":false,\"receiptHash\":\"sha256:d4fda882197b3c8a41d816c6b9299d3d54658f7c880ff7bf3991d995148db76c\"}\n"
+  },
+  "statementHash": "sha256:d6c98698fb80f0d34593165d9a2ab6e79dde344233a53d6c3551a365f0545743",
+  "signed": false,
+  "openVexConformant": false
+}

@@ -1,0 +1,2124 @@
+{
+  "schema": "aegis.heldout-source-retrieval.v1",
+  "queryHash": "71682cd6ad1185518a656d4c34a87cf14dfd885977f6008687a148e682480774",
+  "labelProvenance": "Agent01 authored pilot; not independent Agent03 or blinded labels; frozen before execution",
+  "documents": 392,
+  "heldOutRelevantSections": 13,
+  "methods": {
+    "keyword": {
+      "queries": 26,
+      "positive": 22,
+      "negative": 4,
+      "top1Correct": 11,
+      "precisionAt3": 0.24242424242424238,
+      "recallAt3": 0.6363636363636364,
+      "mrr": 0.5909090909090909,
+      "ndcgAt3": 0.5686107992420699,
+      "abstained": 5,
+      "negativeAbstentions": 4,
+      "incorrectSourceAttribution": 1,
+      "selectiveTop1Accuracy": 0.5238095238095238,
+      "medianQueryMs": 2.74431,
+      "rows": [
+        {
+          "id": "scope-exception-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:5.2"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:4.1",
+            "DIRECTIVE_ADM:5.1",
+            "DIRECTIVE_ADM:5.2"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 0.3333333333333333,
+          "ndcg3": 0.5,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 3.297977
+        },
+        {
+          "id": "scope-exception-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:5.2"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:10.2",
+            "DIRECTIVE_ADM:5.1",
+            "DIRECTIVE_ADM:6.2.6.1"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": 0.0,
+          "rr": 0,
+          "ndcg3": 0.0,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.85331
+        },
+        {
+          "id": "initial-publication-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.1.1"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.1",
+            "DIRECTIVE_ADM:8.3.4",
+            "DIRECTIVE_ADM:1.1"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": 0.0,
+          "rr": 0,
+          "ndcg3": 0.0,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.827311
+        },
+        {
+          "id": "initial-publication-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.1.1"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.1",
+            "DIRECTIVE_ADM:6.3.7",
+            "DIRECTIVE_ADM:6.1.1"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 0.3333333333333333,
+          "ndcg3": 0.5,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.640922
+        },
+        {
+          "id": "explain-decision-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.3"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:4.1",
+            "DIRECTIVE_ADM:4.2.3",
+            "DIRECTIVE_ADM:5.1"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": 0.0,
+          "rr": 0,
+          "ndcg3": 0.0,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 3.089795
+        },
+        {
+          "id": "explain-decision-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.3"
+          ],
+          "retrieved": [
+            "POLICY_SERVICE_DIGITAL:4.1.28",
+            "DIRECTIVE_ADM:1.2.1",
+            "DIRECTIVE_ADM:4.2.3"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": 0.0,
+          "rr": 0,
+          "ndcg3": 0.0,
+          "wrongSource": true,
+          "top1": false,
+          "ms": 2.833025
+        },
+        {
+          "id": "software-versions-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.5"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.2.5",
+            "DIRECTIVE_ADM:6.2.6.1",
+            "DIRECTIVE_ADM:6.2.4"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.282801
+        },
+        {
+          "id": "software-versions-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.5"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.2.5",
+            "DIRECTIVE_ADM:6.2.6.1",
+            "DIRECTIVE_ADM:6.2.4"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.216978
+        },
+        {
+          "id": "external-audit-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.6.2"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.2.6.2",
+            "DIRECTIVE_ADM:6.2.6.1",
+            "POLICY_SERVICE_DIGITAL:5.3.2"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.638018
+        },
+        {
+          "id": "external-audit-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.6.2"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.2.6.2",
+            "POLICY_SERVICE_DIGITAL:5.3.2",
+            "DIRECTIVE_ADM:6.2.6.1"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.558111
+        },
+        {
+          "id": "corrective-action-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.4.1"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.4",
+            "DIRECTIVE_ADM:6.3.4.1",
+            "DIRECTIVE_ADM:6.3.1"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 0.5,
+          "ndcg3": 0.6309297535714575,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.67167
+        },
+        {
+          "id": "corrective-action-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.4.1"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.4.1",
+            "POLICY_SERVICE_DIGITAL:4.1.39",
+            "POLICY_SERVICE_DIGITAL:4.3.1"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.89385
+        },
+        {
+          "id": "staff-training-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.9"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:4.1",
+            "DIRECTIVE_ADM:6.2.7",
+            "DIRECTIVE_ADM:6.3.9"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 0.3333333333333333,
+          "ndcg3": 0.5,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.814368
+        },
+        {
+          "id": "staff-training-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.9"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:4.2.3",
+            "DIRECTIVE_ADM:1.2",
+            "DIRECTIVE_ADM:4.1"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": 0.0,
+          "rr": 0,
+          "ndcg3": 0.0,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.924639
+        },
+        {
+          "id": "legal-services-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.12"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.12",
+            "POLICY_SERVICE_DIGITAL:4.1.13",
+            "POLICY_SERVICE_DIGITAL:4.1.30.2"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.455751
+        },
+        {
+          "id": "legal-services-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.12"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.12",
+            "POLICY_SERVICE_DIGITAL:3.2.3",
+            "POLICY_SERVICE_DIGITAL:4.1.10"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.299328
+        },
+        {
+          "id": "recourse-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.4.1",
+            "DIRECTIVE_ADM:6.4.1.1"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.4.1",
+            "POLICY_SERVICE_DIGITAL:4.1.10",
+            "POLICY_SERVICE_DIGITAL:4.1.26"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 0.5,
+          "rr": 1.0,
+          "ndcg3": 0.6131471927654584,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.238499
+        },
+        {
+          "id": "recourse-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.4.1",
+            "DIRECTIVE_ADM:6.4.1.1"
+          ],
+          "retrieved": [],
+          "abstained": true,
+          "precision3": 0.0,
+          "recall3": 0.0,
+          "rr": 0,
+          "ndcg3": 0.0,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.111268
+        },
+        {
+          "id": "parliament-exception-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:8.3.4"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:8.3.4",
+            "DIRECTIVE_ADM:6.1.1",
+            "DIRECTIVE_ADM:6.5.1"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.818313
+        },
+        {
+          "id": "parliament-exception-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:8.3.4"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:8.3.4",
+            "DIRECTIVE_ADM:6.1.1",
+            "DIRECTIVE_ADM:6.5.1"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 3.218201
+        },
+        {
+          "id": "ambiguous-publication-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.1.1",
+            "DIRECTIVE_ADM:6.5.1",
+            "DIRECTIVE_ADM:6.5.2",
+            "DIRECTIVE_ADM:8.3.4"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:10.2",
+            "DIRECTIVE_ADM:6.1.1",
+            "DIRECTIVE_ADM:6.1.3"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 0.25,
+          "rr": 0.5,
+          "ndcg3": 0.2960819109658652,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.933213
+        },
+        {
+          "id": "ambiguous-publication-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.1.1",
+            "DIRECTIVE_ADM:6.5.1",
+            "DIRECTIVE_ADM:6.5.2",
+            "DIRECTIVE_ADM:8.3.4"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:8.3.4",
+            "POLICY_SERVICE_DIGITAL:4.1",
+            "POLICY_SERVICE_DIGITAL:5.2.2"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 0.25,
+          "rr": 1.0,
+          "ndcg3": 0.46927872602275644,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.71955
+        },
+        {
+          "id": "unknown-price-en",
+          "locale": "en",
+          "expected": [],
+          "retrieved": [],
+          "abstained": true,
+          "precision3": 0.0,
+          "recall3": null,
+          "rr": 0,
+          "ndcg3": null,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.278062
+        },
+        {
+          "id": "unknown-price-fr",
+          "locale": "fr",
+          "expected": [],
+          "retrieved": [],
+          "abstained": true,
+          "precision3": 0.0,
+          "recall3": null,
+          "rr": 0,
+          "ndcg3": null,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.183147
+        },
+        {
+          "id": "unknown-weather-en",
+          "locale": "en",
+          "expected": [],
+          "retrieved": [],
+          "abstained": true,
+          "precision3": 0.0,
+          "recall3": null,
+          "rr": 0,
+          "ndcg3": null,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.166969
+        },
+        {
+          "id": "unknown-weather-fr",
+          "locale": "fr",
+          "expected": [],
+          "retrieved": [],
+          "abstained": true,
+          "precision3": 0.0,
+          "recall3": null,
+          "rr": 0,
+          "ndcg3": null,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.312741
+        }
+      ],
+      "reproducibility": 5,
+      "outputHash": "b5d0a3c4245c9a330d5df9107e72d182b15cf9ed38e9b29f7a68ceafd8561af1"
+    },
+    "bm25": {
+      "queries": 26,
+      "positive": 22,
+      "negative": 4,
+      "top1Correct": 13,
+      "precisionAt3": 0.303030303030303,
+      "recallAt3": 0.7386363636363636,
+      "mrr": 0.6893939393939393,
+      "ndcgAt3": 0.6817702680867579,
+      "abstained": 3,
+      "negativeAbstentions": 3,
+      "incorrectSourceAttribution": 3,
+      "selectiveTop1Accuracy": 0.5652173913043478,
+      "medianQueryMs": 2.602776,
+      "rows": [
+        {
+          "id": "scope-exception-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:5.2"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.6",
+            "DIRECTIVE_ADM:5.1",
+            "DIRECTIVE_ADM:5.2"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 0.3333333333333333,
+          "ndcg3": 0.5,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.831128
+        },
+        {
+          "id": "scope-exception-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:5.2"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:10.2",
+            "DIRECTIVE_ADM:6.2.6.1",
+            "DIRECTIVE_ADM:5.1"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": 0.0,
+          "rr": 0,
+          "ndcg3": 0.0,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.730796
+        },
+        {
+          "id": "initial-publication-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.1.1"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:8.3.4",
+            "DIRECTIVE_ADM:6.3.1",
+            "POLICY_SERVICE_DIGITAL:4.1.35"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": 0.0,
+          "rr": 0,
+          "ndcg3": 0.0,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.530827
+        },
+        {
+          "id": "initial-publication-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.1.1"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.7",
+            "DIRECTIVE_ADM:6.3.1",
+            "DIRECTIVE_ADM:6.1.1"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 0.3333333333333333,
+          "ndcg3": 0.5,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.566198
+        },
+        {
+          "id": "explain-decision-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.3"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.2.3",
+            "DIRECTIVE_ADM:6.3.4",
+            "DIRECTIVE_ADM:5.1"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.941124
+        },
+        {
+          "id": "explain-decision-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.3"
+          ],
+          "retrieved": [
+            "POLICY_SERVICE_DIGITAL:4.1.28",
+            "POLICY_SERVICE_DIGITAL:3.1.1",
+            "POLICY_SERVICE_DIGITAL:5.5.4"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": 0.0,
+          "rr": 0,
+          "ndcg3": 0.0,
+          "wrongSource": true,
+          "top1": false,
+          "ms": 2.792247
+        },
+        {
+          "id": "software-versions-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.5"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.2.5",
+            "DIRECTIVE_ADM:6.2.6.1",
+            "DIRECTIVE_ADM:6.2.4"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.22839
+        },
+        {
+          "id": "software-versions-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.5"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.2.5",
+            "DIRECTIVE_ADM:6.2.6.1",
+            "DIRECTIVE_ADM:6.2.4"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.193531
+        },
+        {
+          "id": "external-audit-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.6.2"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.2.6.2",
+            "DIRECTIVE_ADM:6.2.6.1",
+            "POLICY_SERVICE_DIGITAL:5.3.2"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.55536
+        },
+        {
+          "id": "external-audit-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.6.2"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.2.6.2",
+            "POLICY_SERVICE_DIGITAL:5.3.2",
+            "DIRECTIVE_ADM:6.2.4"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.539286
+        },
+        {
+          "id": "corrective-action-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.4.1"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.4",
+            "DIRECTIVE_ADM:6.3.4.1",
+            "DIRECTIVE_ADM:6.3.2"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 0.5,
+          "ndcg3": 0.6309297535714575,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.649843
+        },
+        {
+          "id": "corrective-action-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.4.1"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.4.1",
+            "POLICY_SERVICE_DIGITAL:4.3.1",
+            "POLICY_SERVICE_DIGITAL:4.1.39"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.904629
+        },
+        {
+          "id": "staff-training-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.9"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.9",
+            "DIRECTIVE_ADM:7.3",
+            "POLICY_SERVICE_DIGITAL:4.1.20"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.811817
+        },
+        {
+          "id": "staff-training-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.9"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:4.2.3",
+            "DIRECTIVE_ADM:7.1",
+            "DIRECTIVE_ADM:4.2"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": 0.0,
+          "rr": 0,
+          "ndcg3": 0.0,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.89377
+        },
+        {
+          "id": "legal-services-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.12"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.12",
+            "POLICY_SERVICE_DIGITAL:4.1.30.2",
+            "POLICY_SERVICE_DIGITAL:4.1.9"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.426288
+        },
+        {
+          "id": "legal-services-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.12"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.12",
+            "POLICY_SERVICE_DIGITAL:3.2.3",
+            "POLICY_SERVICE_DIGITAL:4.4.1.1"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.296637
+        },
+        {
+          "id": "recourse-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.4.1",
+            "DIRECTIVE_ADM:6.4.1.1"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.4.1",
+            "POLICY_SERVICE_DIGITAL:4.1.10",
+            "POLICY_SERVICE_DIGITAL:4.1.26"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 0.5,
+          "rr": 1.0,
+          "ndcg3": 0.6131471927654584,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.255268
+        },
+        {
+          "id": "recourse-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.4.1",
+            "DIRECTIVE_ADM:6.4.1.1"
+          ],
+          "retrieved": [
+            "POLICY_SERVICE_DIGITAL:3.1.1",
+            "DIRECTIVE_ADM:6.4.1.1",
+            "DIRECTIVE_ADM:6.4.1"
+          ],
+          "abstained": false,
+          "precision3": 0.6666666666666666,
+          "recall3": 1.0,
+          "rr": 0.5,
+          "ndcg3": 0.6934264036172708,
+          "wrongSource": true,
+          "top1": false,
+          "ms": 2.013206
+        },
+        {
+          "id": "parliament-exception-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:8.3.4"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:8.3.4",
+            "POLICY_SERVICE_DIGITAL:4.1.23",
+            "DIRECTIVE_ADM:8.3.3"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.80226
+        },
+        {
+          "id": "parliament-exception-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:8.3.4"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:8.3.4",
+            "DIRECTIVE_ADM:6.1.1",
+            "DIRECTIVE_ADM:6.5.1"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 3.193957
+        },
+        {
+          "id": "ambiguous-publication-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.1.1",
+            "DIRECTIVE_ADM:6.5.1",
+            "DIRECTIVE_ADM:6.5.2",
+            "DIRECTIVE_ADM:8.3.4"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:8.3.4",
+            "DIRECTIVE_ADM:6.1.1",
+            "DIRECTIVE_ADM:1.2"
+          ],
+          "abstained": false,
+          "precision3": 0.6666666666666666,
+          "recall3": 0.5,
+          "rr": 1.0,
+          "ndcg3": 0.7653606369886217,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.995658
+        },
+        {
+          "id": "ambiguous-publication-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.1.1",
+            "DIRECTIVE_ADM:6.5.1",
+            "DIRECTIVE_ADM:6.5.2",
+            "DIRECTIVE_ADM:8.3.4"
+          ],
+          "retrieved": [
+            "POLICY_SERVICE_DIGITAL:5.6.1",
+            "DIRECTIVE_ADM:8.3.4",
+            "POLICY_SERVICE_DIGITAL:4.1"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 0.25,
+          "rr": 0.5,
+          "ndcg3": 0.2960819109658652,
+          "wrongSource": true,
+          "top1": false,
+          "ms": 2.791231
+        },
+        {
+          "id": "unknown-price-en",
+          "locale": "en",
+          "expected": [],
+          "retrieved": [],
+          "abstained": true,
+          "precision3": 0.0,
+          "recall3": null,
+          "rr": 0,
+          "ndcg3": null,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.30156
+        },
+        {
+          "id": "unknown-price-fr",
+          "locale": "fr",
+          "expected": [],
+          "retrieved": [],
+          "abstained": true,
+          "precision3": 0.0,
+          "recall3": null,
+          "rr": 0,
+          "ndcg3": null,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.205831
+        },
+        {
+          "id": "unknown-weather-en",
+          "locale": "en",
+          "expected": [],
+          "retrieved": [],
+          "abstained": true,
+          "precision3": 0.0,
+          "recall3": null,
+          "rr": 0,
+          "ndcg3": null,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.087845
+        },
+        {
+          "id": "unknown-weather-fr",
+          "locale": "fr",
+          "expected": [],
+          "retrieved": [
+            "DIRECTIVE_ADM:1.3",
+            "DIRECTIVE_ADM:1.1",
+            "DIRECTIVE_ADM:1.2"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": null,
+          "rr": 0,
+          "ndcg3": null,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.283951
+        }
+      ],
+      "reproducibility": 5,
+      "outputHash": "7845655eea1836132f4d73a36e752514cad76f623fa831205ac1d83d36e9c5d2"
+    },
+    "trigram": {
+      "queries": 26,
+      "positive": 22,
+      "negative": 4,
+      "top1Correct": 15,
+      "precisionAt3": 0.28787878787878785,
+      "recallAt3": 0.75,
+      "mrr": 0.7424242424242423,
+      "ndcgAt3": 0.7160688422573842,
+      "abstained": 0,
+      "negativeAbstentions": 0,
+      "incorrectSourceAttribution": 3,
+      "selectiveTop1Accuracy": 0.5769230769230769,
+      "medianQueryMs": 2.556009,
+      "rows": [
+        {
+          "id": "scope-exception-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:5.2"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.6",
+            "DIRECTIVE_ADM:5.2",
+            "DIRECTIVE_ADM:4.2"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 0.5,
+          "ndcg3": 0.6309297535714575,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.7067
+        },
+        {
+          "id": "scope-exception-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:5.2"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.6",
+            "DIRECTIVE_ADM:6.2.6.1",
+            "DIRECTIVE_ADM:5.2"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 0.3333333333333333,
+          "ndcg3": 0.5,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.720906
+        },
+        {
+          "id": "initial-publication-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.1.1"
+          ],
+          "retrieved": [
+            "POLICY_SERVICE_DIGITAL:2.2",
+            "POLICY_SERVICE_DIGITAL:6.2",
+            "DIRECTIVE_ADM:8.3.4"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": 0.0,
+          "rr": 0,
+          "ndcg3": 0.0,
+          "wrongSource": true,
+          "top1": false,
+          "ms": 2.57828
+        },
+        {
+          "id": "initial-publication-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.1.1"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.1",
+            "DIRECTIVE_ADM:10.2",
+            "POLICY_SERVICE_DIGITAL:5.3.2"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": 0.0,
+          "rr": 0,
+          "ndcg3": 0.0,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.567537
+        },
+        {
+          "id": "explain-decision-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.3"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.2.3",
+            "DIRECTIVE_ADM:6.2.6.1",
+            "DIRECTIVE_ADM:5.1"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.962213
+        },
+        {
+          "id": "explain-decision-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.3"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:5.1",
+            "POLICY_SERVICE_DIGITAL:4.1.28",
+            "POLICY_SERVICE_DIGITAL:4.4.20"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": 0.0,
+          "rr": 0,
+          "ndcg3": 0.0,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.793394
+        },
+        {
+          "id": "software-versions-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.5"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.2.5",
+            "DIRECTIVE_ADM:6.2.6.1",
+            "POLICY_SERVICE_DIGITAL:4.1.26"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.248807
+        },
+        {
+          "id": "software-versions-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.5"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.2.5",
+            "DIRECTIVE_ADM:6.2.6.1",
+            "DIRECTIVE_ADM:6.2.4"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.197864
+        },
+        {
+          "id": "external-audit-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.6.2"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.2.6.2",
+            "DIRECTIVE_ADM:6.2.6.1",
+            "POLICY_SERVICE_DIGITAL:4.1.29"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.556188
+        },
+        {
+          "id": "external-audit-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.6.2"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.2.6.2",
+            "DIRECTIVE_ADM:6.2.6.1",
+            "DIRECTIVE_ADM:6.3.2"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.534593
+        },
+        {
+          "id": "corrective-action-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.4.1"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.4.1",
+            "POLICY_SERVICE_DIGITAL:2.2",
+            "DIRECTIVE_ADM:6.3.4"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.62156
+        },
+        {
+          "id": "corrective-action-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.4.1"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.4.1",
+            "POLICY_SERVICE_DIGITAL:4.3.1",
+            "DIRECTIVE_ADM:6.3.2"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.894851
+        },
+        {
+          "id": "staff-training-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.9"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.9",
+            "DIRECTIVE_ADM:6.2.5",
+            "DIRECTIVE_ADM:6.3.12"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.824535
+        },
+        {
+          "id": "staff-training-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.9"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.9",
+            "DIRECTIVE_ADM:4.2.3",
+            "DIRECTIVE_ADM:6.2.7"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.869736
+        },
+        {
+          "id": "legal-services-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.12"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.12",
+            "POLICY_SERVICE_DIGITAL:4.1.12",
+            "POLICY_SERVICE_DIGITAL:5.3.1"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.461885
+        },
+        {
+          "id": "legal-services-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.12"
+          ],
+          "retrieved": [
+            "POLICY_SERVICE_DIGITAL:3.2.3",
+            "DIRECTIVE_ADM:6.3.12",
+            "POLICY_SERVICE_DIGITAL:4.4.6"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 0.5,
+          "ndcg3": 0.6309297535714575,
+          "wrongSource": true,
+          "top1": false,
+          "ms": 2.295438
+        },
+        {
+          "id": "recourse-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.4.1",
+            "DIRECTIVE_ADM:6.4.1.1"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.4.1",
+            "POLICY_SERVICE_DIGITAL:4.1.10",
+            "POLICY_SERVICE_DIGITAL:4.4.8"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 0.5,
+          "rr": 1.0,
+          "ndcg3": 0.6131471927654584,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.249181
+        },
+        {
+          "id": "recourse-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.4.1",
+            "DIRECTIVE_ADM:6.4.1.1"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.4.1.1",
+            "POLICY_SERVICE_DIGITAL:4.1.10",
+            "POLICY_SERVICE_DIGITAL:4.4.8"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 0.5,
+          "rr": 1.0,
+          "ndcg3": 0.6131471927654584,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.025427
+        },
+        {
+          "id": "parliament-exception-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:8.3.4"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:8.3.4",
+            "POLICY_SERVICE_DIGITAL:4.1.23",
+            "POLICY_SERVICE_DIGITAL:6.4.1"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.767155
+        },
+        {
+          "id": "parliament-exception-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:8.3.4"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:8.3.4",
+            "DIRECTIVE_ADM:6.5.1",
+            "POLICY_SERVICE_DIGITAL:4.1.23"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.931064
+        },
+        {
+          "id": "ambiguous-publication-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.1.1",
+            "DIRECTIVE_ADM:6.5.1",
+            "DIRECTIVE_ADM:6.5.2",
+            "DIRECTIVE_ADM:8.3.4"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:8.3.4",
+            "DIRECTIVE_ADM:6.1.1",
+            "POLICY_SERVICE_DIGITAL:4.4.2"
+          ],
+          "abstained": false,
+          "precision3": 0.6666666666666666,
+          "recall3": 0.5,
+          "rr": 1.0,
+          "ndcg3": 0.7653606369886217,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.839782
+        },
+        {
+          "id": "ambiguous-publication-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.1.1",
+            "DIRECTIVE_ADM:6.5.1",
+            "DIRECTIVE_ADM:6.5.2",
+            "DIRECTIVE_ADM:8.3.4"
+          ],
+          "retrieved": [
+            "POLICY_SERVICE_DIGITAL:4.4.9",
+            "POLICY_SERVICE_DIGITAL:3.2.3",
+            "POLICY_SERVICE_DIGITAL:4.1.28.2"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": 0.0,
+          "rr": 0,
+          "ndcg3": 0.0,
+          "wrongSource": true,
+          "top1": false,
+          "ms": 2.733497
+        },
+        {
+          "id": "unknown-price-en",
+          "locale": "en",
+          "expected": [],
+          "retrieved": [
+            "POLICY_SERVICE_DIGITAL:6.4.3",
+            "POLICY_SERVICE_DIGITAL:4.1.26",
+            "POLICY_SERVICE_DIGITAL:5.7.3"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": null,
+          "rr": 0,
+          "ndcg3": null,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.281898
+        },
+        {
+          "id": "unknown-price-fr",
+          "locale": "fr",
+          "expected": [],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.9",
+            "POLICY_SERVICE_DIGITAL:4.1.26",
+            "DIRECTIVE_ADM:6.3.10"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": null,
+          "rr": 0,
+          "ndcg3": null,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.198885
+        },
+        {
+          "id": "unknown-weather-en",
+          "locale": "en",
+          "expected": [],
+          "retrieved": [
+            "POLICY_SERVICE_DIGITAL:4.4.6",
+            "POLICY_SERVICE_DIGITAL:4.1.24",
+            "DIRECTIVE_ADM:5.2"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": null,
+          "rr": 0,
+          "ndcg3": null,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.09592
+        },
+        {
+          "id": "unknown-weather-fr",
+          "locale": "fr",
+          "expected": [],
+          "retrieved": [
+            "POLICY_SERVICE_DIGITAL:4.4.1.1",
+            "POLICY_SERVICE_DIGITAL:4.4.6",
+            "DIRECTIVE_ADM:5.1"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": null,
+          "rr": 0,
+          "ndcg3": null,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.292796
+        }
+      ],
+      "reproducibility": 5,
+      "outputHash": "2056d22f6b328ec22b51c691e7562fe340c2f75f663d4ad0d2fbca93feaa640c"
+    },
+    "hybrid": {
+      "queries": 26,
+      "positive": 22,
+      "negative": 4,
+      "top1Correct": 15,
+      "precisionAt3": 0.28787878787878785,
+      "recallAt3": 0.75,
+      "mrr": 0.7424242424242423,
+      "ndcgAt3": 0.7160688422573842,
+      "abstained": 4,
+      "negativeAbstentions": 4,
+      "incorrectSourceAttribution": 2,
+      "selectiveTop1Accuracy": 0.6818181818181818,
+      "medianQueryMs": 2.754854,
+      "rows": [
+        {
+          "id": "scope-exception-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:5.2"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.6",
+            "DIRECTIVE_ADM:5.2",
+            "DIRECTIVE_ADM:5.1"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 0.5,
+          "ndcg3": 0.6309297535714575,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.921536
+        },
+        {
+          "id": "scope-exception-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:5.2"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.2.6.1",
+            "DIRECTIVE_ADM:6.3.6",
+            "DIRECTIVE_ADM:5.1"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": 0.0,
+          "rr": 0,
+          "ndcg3": 0.0,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.86279
+        },
+        {
+          "id": "initial-publication-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.1.1"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:8.3.4",
+            "DIRECTIVE_ADM:6.3.1",
+            "POLICY_SERVICE_DIGITAL:4.1.27"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": 0.0,
+          "rr": 0,
+          "ndcg3": 0.0,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.75534
+        },
+        {
+          "id": "initial-publication-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.1.1"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.1",
+            "DIRECTIVE_ADM:6.3.7",
+            "DIRECTIVE_ADM:6.1.1"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 0.3333333333333333,
+          "ndcg3": 0.5,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.733463
+        },
+        {
+          "id": "explain-decision-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.3"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.2.3",
+            "DIRECTIVE_ADM:5.1",
+            "DIRECTIVE_ADM:4.2.3"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 3.123117
+        },
+        {
+          "id": "explain-decision-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.3"
+          ],
+          "retrieved": [
+            "POLICY_SERVICE_DIGITAL:4.1.28",
+            "DIRECTIVE_ADM:5.1",
+            "POLICY_SERVICE_DIGITAL:4.4.11"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": 0.0,
+          "rr": 0,
+          "ndcg3": 0.0,
+          "wrongSource": true,
+          "top1": false,
+          "ms": 2.969576
+        },
+        {
+          "id": "software-versions-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.5"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.2.5",
+            "DIRECTIVE_ADM:6.2.6.1",
+            "DIRECTIVE_ADM:6.2.4"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.405562
+        },
+        {
+          "id": "software-versions-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.5"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.2.5",
+            "DIRECTIVE_ADM:6.2.6.1",
+            "DIRECTIVE_ADM:6.2.4"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.368541
+        },
+        {
+          "id": "external-audit-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.6.2"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.2.6.2",
+            "DIRECTIVE_ADM:6.2.6.1",
+            "POLICY_SERVICE_DIGITAL:4.1.12"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.834982
+        },
+        {
+          "id": "external-audit-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.2.6.2"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.2.6.2",
+            "DIRECTIVE_ADM:6.2.6.1",
+            "POLICY_SERVICE_DIGITAL:5.3.2"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 4.523267
+        },
+        {
+          "id": "corrective-action-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.4.1"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.4.1",
+            "DIRECTIVE_ADM:6.3.4",
+            "DIRECTIVE_ADM:6.3.2"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 3.228622
+        },
+        {
+          "id": "corrective-action-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.4.1"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.4.1",
+            "POLICY_SERVICE_DIGITAL:4.3.1",
+            "POLICY_SERVICE_DIGITAL:4.1.39"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 3.155741
+        },
+        {
+          "id": "staff-training-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.9"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.9",
+            "DIRECTIVE_ADM:7.3",
+            "DIRECTIVE_ADM:6.2.7"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 3.026554
+        },
+        {
+          "id": "staff-training-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.9"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:4.2.3",
+            "DIRECTIVE_ADM:6.3.9",
+            "DIRECTIVE_ADM:7.1"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 0.5,
+          "ndcg3": 0.6309297535714575,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 3.073537
+        },
+        {
+          "id": "legal-services-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.12"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.12",
+            "POLICY_SERVICE_DIGITAL:4.1.30.2",
+            "POLICY_SERVICE_DIGITAL:4.1.12"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.625283
+        },
+        {
+          "id": "legal-services-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.3.12"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.3.12",
+            "POLICY_SERVICE_DIGITAL:3.2.3",
+            "POLICY_SERVICE_DIGITAL:4.4.1.1"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.523791
+        },
+        {
+          "id": "recourse-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.4.1",
+            "DIRECTIVE_ADM:6.4.1.1"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.4.1",
+            "POLICY_SERVICE_DIGITAL:4.1.10",
+            "POLICY_SERVICE_DIGITAL:4.1.26"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 0.5,
+          "rr": 1.0,
+          "ndcg3": 0.6131471927654584,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.473419
+        },
+        {
+          "id": "recourse-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.4.1",
+            "DIRECTIVE_ADM:6.4.1.1"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:6.4.1.1",
+            "POLICY_SERVICE_DIGITAL:4.1.10",
+            "POLICY_SERVICE_DIGITAL:4.4.8"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 0.5,
+          "rr": 1.0,
+          "ndcg3": 0.6131471927654584,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.214947
+        },
+        {
+          "id": "parliament-exception-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:8.3.4"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:8.3.4",
+            "POLICY_SERVICE_DIGITAL:4.1.23",
+            "POLICY_SERVICE_DIGITAL:6.4.1"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 2.977874
+        },
+        {
+          "id": "parliament-exception-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:8.3.4"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:8.3.4",
+            "DIRECTIVE_ADM:6.5.1",
+            "DIRECTIVE_ADM:6.1.1"
+          ],
+          "abstained": false,
+          "precision3": 0.3333333333333333,
+          "recall3": 1.0,
+          "rr": 1.0,
+          "ndcg3": 1.0,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 3.262034
+        },
+        {
+          "id": "ambiguous-publication-en",
+          "locale": "en",
+          "expected": [
+            "DIRECTIVE_ADM:6.1.1",
+            "DIRECTIVE_ADM:6.5.1",
+            "DIRECTIVE_ADM:6.5.2",
+            "DIRECTIVE_ADM:8.3.4"
+          ],
+          "retrieved": [
+            "DIRECTIVE_ADM:8.3.4",
+            "DIRECTIVE_ADM:6.1.1",
+            "DIRECTIVE_ADM:6.1.3"
+          ],
+          "abstained": false,
+          "precision3": 0.6666666666666666,
+          "recall3": 0.5,
+          "rr": 1.0,
+          "ndcg3": 0.7653606369886217,
+          "wrongSource": false,
+          "top1": true,
+          "ms": 3.018719
+        },
+        {
+          "id": "ambiguous-publication-fr",
+          "locale": "fr",
+          "expected": [
+            "DIRECTIVE_ADM:6.1.1",
+            "DIRECTIVE_ADM:6.5.1",
+            "DIRECTIVE_ADM:6.5.2",
+            "DIRECTIVE_ADM:8.3.4"
+          ],
+          "retrieved": [
+            "POLICY_SERVICE_DIGITAL:4.1.28.2",
+            "POLICY_SERVICE_DIGITAL:5.6.1",
+            "POLICY_SERVICE_DIGITAL:3.2.1"
+          ],
+          "abstained": false,
+          "precision3": 0.0,
+          "recall3": 0.0,
+          "rr": 0,
+          "ndcg3": 0.0,
+          "wrongSource": true,
+          "top1": false,
+          "ms": 2.966843
+        },
+        {
+          "id": "unknown-price-en",
+          "locale": "en",
+          "expected": [],
+          "retrieved": [],
+          "abstained": true,
+          "precision3": 0.0,
+          "recall3": null,
+          "rr": 0,
+          "ndcg3": null,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.413128
+        },
+        {
+          "id": "unknown-price-fr",
+          "locale": "fr",
+          "expected": [],
+          "retrieved": [],
+          "abstained": true,
+          "precision3": 0.0,
+          "recall3": null,
+          "rr": 0,
+          "ndcg3": null,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.346666
+        },
+        {
+          "id": "unknown-weather-en",
+          "locale": "en",
+          "expected": [],
+          "retrieved": [],
+          "abstained": true,
+          "precision3": 0.0,
+          "recall3": null,
+          "rr": 0,
+          "ndcg3": null,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.26329
+        },
+        {
+          "id": "unknown-weather-fr",
+          "locale": "fr",
+          "expected": [],
+          "retrieved": [],
+          "abstained": true,
+          "precision3": 0.0,
+          "recall3": null,
+          "rr": 0,
+          "ndcg3": null,
+          "wrongSource": false,
+          "top1": false,
+          "ms": 2.442432
+        }
+      ],
+      "reproducibility": 5,
+      "outputHash": "b8130ce63109a4dd6f62ee457141e6548d0de99912696f78fa77bbd17d474f7f"
+    }
+  },
+  "embeddingBaseline": "NOT_EXECUTED: no qualified pretrained model available in existing runner; trigram is lexical, not semantic",
+  "limitations": [
+    "Frozen before execution by implementation agent, not independent or blind.",
+    "No tuning on held-out queries. Ranking corpus includes target sections because this is retrieval, not a training split.",
+    "Relevance labels identify source locations, not legal answers; incomplete judgments may penalize legitimate alternative sections.",
+    "Only two policy instruments, both languages; no assertion of full federal corpus coverage."
+  ]
+}

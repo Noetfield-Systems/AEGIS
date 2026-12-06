@@ -1,0 +1,93 @@
+{
+  "schema": "aegis.directive-controlled-pair-qualification.v1",
+  "sourcePairFileSha256": "sha256:0497977d559c6a73138865524786fa50e49cfcb1f24cf7031216d2bd8f2d5532",
+  "lexicalAlignment": [
+    {
+      "locale": "en",
+      "side": "before",
+      "sourceDigest": "sha256:b7ffc2e90a0d46323a47bdc18d36596d759a88fc6a019e01f1bc1efffaa24e4e",
+      "clauses": 60,
+      "identicalChanges": 0,
+      "knownEditChanges": 1,
+      "knownEditStatus": "LEXICAL_CHANGE_CANDIDATE_SAME_ID"
+    },
+    {
+      "locale": "en",
+      "side": "after",
+      "sourceDigest": "sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3",
+      "clauses": 61,
+      "identicalChanges": 0,
+      "knownEditChanges": 1,
+      "knownEditStatus": "LEXICAL_CHANGE_CANDIDATE_SAME_ID"
+    },
+    {
+      "locale": "fr",
+      "side": "before",
+      "sourceDigest": "sha256:eb0e57e9e39f7d35a6416cc967ca7ceb10df7bfb1cae0ea6921eafe222206c0b",
+      "clauses": 60,
+      "identicalChanges": 0,
+      "knownEditChanges": 1,
+      "knownEditStatus": "LEXICAL_CHANGE_CANDIDATE_SAME_ID"
+    },
+    {
+      "locale": "fr",
+      "side": "after",
+      "sourceDigest": "sha256:156a0108786cb31fab3f5f1789d4fad926c6e769d207ea1044c3ab9a4fa2b287",
+      "clauses": 61,
+      "identicalChanges": 0,
+      "knownEditChanges": 1,
+      "knownEditStatus": "LEXICAL_CHANGE_CANDIDATE_SAME_ID"
+    }
+  ],
+  "nativeSameIdDiff": [
+    {
+      "locale": "en",
+      "side": "before",
+      "sourceDigest": "sha256:b7ffc2e90a0d46323a47bdc18d36596d759a88fc6a019e01f1bc1efffaa24e4e",
+      "clauses": 60,
+      "identicalChanges": 0,
+      "knownEditChanges": 1,
+      "identicalReceipt": "sha256:c802d4bf7283c50815a9d0ae5dbec8a250bee8db7cda9d58d7d5d07e20f40fee",
+      "knownEditReceipt": "sha256:d9b4adc020e874a0802c5946eec31a0b04fc810544b4fa6c18ff0c37760b773c"
+    },
+    {
+      "locale": "en",
+      "side": "after",
+      "sourceDigest": "sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3",
+      "clauses": 61,
+      "identicalChanges": 0,
+      "knownEditChanges": 1,
+      "identicalReceipt": "sha256:7dfb3ba43a2e21047b7d0ccb23bb72518822ade32d65da2da8d71ff50b3cd98e",
+      "knownEditReceipt": "sha256:d877e21a7fbca201a5a6b212f4faab1fa5fc9f75d83a394ec2536306667783d2"
+    },
+    {
+      "locale": "fr",
+      "side": "before",
+      "sourceDigest": "sha256:eb0e57e9e39f7d35a6416cc967ca7ceb10df7bfb1cae0ea6921eafe222206c0b",
+      "clauses": 60,
+      "identicalChanges": 0,
+      "knownEditChanges": 1,
+      "identicalReceipt": "sha256:53397beec49840e7df35dc6a671610748bbe938e603523d332e5a8c73f73aca6",
+      "knownEditReceipt": "sha256:dcf9755fc56bf71279f2f5c70090036bb7ed73ea275eb18826b57f8f28ae0015"
+    },
+    {
+      "locale": "fr",
+      "side": "after",
+      "sourceDigest": "sha256:156a0108786cb31fab3f5f1789d4fad926c6e769d207ea1044c3ab9a4fa2b287",
+      "clauses": 61,
+      "identicalChanges": 0,
+      "knownEditChanges": 1,
+      "identicalReceipt": "sha256:c1535d04e3e0067fcbf5b6d8580729aa6c869db9d659d522547c5c08702cd7b3",
+      "knownEditReceipt": "sha256:cd95bd756529b7a474fbae5be06ba2506ac8d65b4d6082abf46d1b24bd4021ef"
+    }
+  ],
+  "controlledChecks": 16,
+  "passed": 16,
+  "independentLabels": false,
+  "semanticLegalAccuracyEstablished": false,
+  "limitations": [
+    "Identical and single constructed text edits on preserved bilingual extracted clauses; not independent legal ground truth.",
+    "No conclusion about actual historical semantic changes, extraction completeness or bilingual equivalence.",
+    "The historical 81 candidate records remain textual same-ID records, not adjudicated changed obligations."
+  ]
+}

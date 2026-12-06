@@ -1,0 +1,159 @@
+{
+  "entries": [
+    {
+      "artifactId": 15957823977,
+      "encoding": "identity",
+      "experimentCommit": "5b857200a4c7a70fcdcc6e960bc82261ccf252f8",
+      "originalBytes": 79409,
+      "originalFile": "alignment.json",
+      "originalSha256": "sha256:1a7e6f0c5b5bab5ea15af7e0122d64f0f3c98862f6454e478c09b833263809ac",
+      "path": "/evidence/archive/directive-controls/alignment.json",
+      "runId": 47580961508
+    },
+    {
+      "artifactId": 15957823977,
+      "encoding": "identity",
+      "experimentCommit": "5b857200a4c7a70fcdcc6e960bc82261ccf252f8",
+      "originalBytes": 3638,
+      "originalFile": "control-pair-qualification.json",
+      "originalSha256": "sha256:4661d4c4dd09981d17169f7eabb174eeafa11a5d9b0b470c4c349683aa7eeaaa",
+      "path": "/evidence/archive/directive-controls/control-pair-qualification.json",
+      "runId": 47580961508
+    },
+    {
+      "artifactId": 15892450873,
+      "encoding": "identity",
+      "experimentCommit": "417edaedc4fef8aef5aefc511b1cda11a01eb852",
+      "originalBytes": 70976,
+      "originalFile": "policy-version-pairs.json",
+      "originalSha256": "sha256:0497977d559c6a73138865524786fa50e49cfcb1f24cf7031216d2bd8f2d5532",
+      "path": "/evidence/archive/directive-input/policy-version-pairs.json",
+      "runId": 47428316668
+    },
+    {
+      "artifactId": 15892450873,
+      "encoding": "identity",
+      "experimentCommit": "417edaedc4fef8aef5aefc511b1cda11a01eb852",
+      "originalBytes": 86314,
+      "originalFile": "authoritative-policy-impact.json",
+      "originalSha256": "sha256:707a82cb80ee226396998fdf3b8072433d0e501998134e2bb183106ebd0f2ccb",
+      "path": "/evidence/archive/directive-input/authoritative-policy-impact.json",
+      "runId": 47428316668
+    },
+    {
+      "artifactId": 15958178325,
+      "encoding": "identity",
+      "experimentCommit": "280a69c40e1d6f904aad09457257f682f1f87a0a",
+      "originalBytes": 57507,
+      "originalFile": "heldout-source-retrieval.json",
+      "originalSha256": "sha256:01affce76e28dd86345d275831d0e355c8078e04ee1550a92e7f53390b8a3411",
+      "path": "/evidence/archive/retrieval/heldout-source-retrieval.json",
+      "runId": 47581189084
+    },
+    {
+      "artifactId": 15958178325,
+      "encoding": "identity",
+      "experimentCommit": "280a69c40e1d6f904aad09457257f682f1f87a0a",
+      "originalBytes": 42202,
+      "originalFile": "semantic-retrieval-comparison.json",
+      "originalSha256": "sha256:9e3c591e227f2ed7d8d47f912caccada19149dcd0fd208bf406acaaab0d7a67d",
+      "path": "/evidence/archive/retrieval/semantic-retrieval-comparison.json",
+      "runId": 47581189084
+    },
+    {
+      "artifactId": 15958178325,
+      "encoding": "identity",
+      "experimentCommit": "280a69c40e1d6f904aad09457257f682f1f87a0a",
+      "originalBytes": 199438,
+      "originalFile": "section-index.json",
+      "originalSha256": "sha256:5254d1bd515cc25afa83dbeead705a6a896b4a51ce0dd3260b097aea2ebae7c8",
+      "path": "/evidence/archive/retrieval/section-index.json",
+      "runId": 47581189084
+    },
+    {
+      "artifactId": 15892825015,
+      "encoding": "identity",
+      "experimentCommit": "7b4be6e0dabdb66c224aa8b72c0780a03274b671",
+      "originalBytes": 6929,
+      "originalFile": "continuous-assurance.json",
+      "originalSha256": "sha256:85d03922c10f41c4df9d51399a719cdfcaca8b668eb2a23a6cd0b97ae7bdf9cc",
+      "path": "/evidence/archive/continuous/continuous-assurance.json",
+      "runId": 47427443843
+    },
+    {
+      "artifactId": 15892825015,
+      "encoding": "gzip",
+      "experimentCommit": "7b4be6e0dabdb66c224aa8b72c0780a03274b671",
+      "originalBytes": 14429000,
+      "originalFile": "aegis-continuous-rows.json",
+      "originalSha256": "sha256:5794afe887a20491d7fdb0518eb34c67fa8601d9b46ac34b1755043dc16bf9f8",
+      "path": "/evidence/archive/continuous/aegis-continuous-rows.json.gz",
+      "runId": 47427443843
+    },
+    {
+      "artifactId": 15892825015,
+      "encoding": "gzip",
+      "experimentCommit": "7b4be6e0dabdb66c224aa8b72c0780a03274b671",
+      "originalBytes": 14771277,
+      "originalFile": "full-continuous-rows.json",
+      "originalSha256": "sha256:30cfaa8380cc3bfe198b9e012a280a341281c3b8f68fe1b4c61a53ba200716a5",
+      "path": "/evidence/archive/continuous/full-continuous-rows.json.gz",
+      "runId": 47427443843
+    },
+    {
+      "artifactId": 15892825015,
+      "encoding": "gzip",
+      "experimentCommit": "7b4be6e0dabdb66c224aa8b72c0780a03274b671",
+      "originalBytes": 14429000,
+      "originalFile": "incremental-continuous-rows.json",
+      "originalSha256": "sha256:5794afe887a20491d7fdb0518eb34c67fa8601d9b46ac34b1755043dc16bf9f8",
+      "path": "/evidence/archive/continuous/incremental-continuous-rows.json.gz",
+      "runId": 47427443843
+    },
+    {
+      "artifactId": 15963905398,
+      "encoding": "identity",
+      "experimentCommit": "4a17b9da9bdfd11a0f84e20f6e127743fa7bdf8b",
+      "originalBytes": 98513,
+      "originalFile": "semantic-directive-triage.json",
+      "originalSha256": "sha256:76e7fdbaf112030a485a369e880073d9bd0321f0656530a66d1e3527b5d06100",
+      "path": "/evidence/archive/semantic-directive/semantic-directive-triage.json",
+      "runId": 47592952554
+    },
+    {
+      "artifactId": 15964317577,
+      "encoding": "identity",
+      "experimentCommit": "756b4b17bfde2def20dd3dd569ed839dffe2b57d",
+      "originalBytes": 1424,
+      "originalFile": "institutional-temporal-exchange.json",
+      "originalSha256": "sha256:9b55aa5c55a2e529541510bd67ae169d95752f5560e513185e900a6d7a739b99",
+      "path": "/evidence/archive/temporal-exchange/institutional-temporal-exchange.json",
+      "runId": 47595679699
+    },
+    {
+      "artifactId": 15964317577,
+      "encoding": "identity",
+      "experimentCommit": "756b4b17bfde2def20dd3dd569ed839dffe2b57d",
+      "originalBytes": 13379,
+      "originalFile": "institutional-technical-impact.json",
+      "originalSha256": "sha256:e249e1906d32f04b56523ab9e50c0c74f50513b77af7c8b1c22f3e8a9f9b2895",
+      "path": "/evidence/archive/temporal-exchange/institutional-technical-impact.json",
+      "runId": 47595679699
+    },
+    {
+      "artifactId": 15964317577,
+      "encoding": "identity",
+      "experimentCommit": "756b4b17bfde2def20dd3dd569ed839dffe2b57d",
+      "originalBytes": 2172,
+      "originalFile": "institutional-oscal-observations.json",
+      "originalSha256": "sha256:685704ce4b45a3dee09e3ff7eb29ea7fc879323cb0e8a564e4f96e302b33c6b6",
+      "path": "/evidence/archive/temporal-exchange/institutional-oscal-observations.json",
+      "runId": 47595679699
+    }
+  ],
+  "independentValidation": false,
+  "limitations": [
+    "Pinned original CI output files, not independent ground truth. Large JSON rows are gzip-compressed; originalSha256 covers decompressed bytes. Government source excerpts remain attributed to Treasury Board of Canada Secretariat; no endorsement is implied."
+  ],
+  "schema": "aegis.original-ci-archive.v1"
+}

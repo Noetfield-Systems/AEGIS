@@ -1,0 +1,51 @@
+{
+  "fixedAlignmentReceipt": "sha256:e1c73090201b913b7acef5ead420eef6456534efbc135fe46c6bdb32ce302ee3",
+  "independentLabels": false,
+  "interpretation": "81 is the union of distinct same-ID textual candidate records (40 modified, 20 prior-only, 21 current-only), not a count of adjudicated legal changes. Diagnostic normalization of case and punctuation spacing is not semantic equivalence. Fixed alignment was rerun on the original pair and its receipt and rows are mirrored; unresolved mappings require expert review.",
+  "results": [
+    {
+      "caseAndPunctuationSpaceOnlyIds": [
+        "CLA-1.1",
+        "CLA-3.1",
+        "CLA-6.1.2"
+      ],
+      "currentOnlyIds": 21,
+      "exactSameIdText": 0,
+      "locale": "en",
+      "new": 61,
+      "old": 60,
+      "otherSharedIdTextDifferences": 37,
+      "priorOnlyIds": 20,
+      "rerunAlignmentCounts": {
+        "LEXICAL_CHANGE_CANDIDATE_RENUMBERED": 14,
+        "LEXICAL_CHANGE_CANDIDATE_SAME_ID": 7,
+        "SAME_ID_UNRESOLVED_TEXT_CHANGE": 18,
+        "UNRESOLVED_CURRENT_CLAUSE": 22,
+        "UNRESOLVED_PRIOR_CLAUSE": 21
+      },
+      "sharedIds": 40
+    },
+    {
+      "caseAndPunctuationSpaceOnlyIds": [
+        "CLA-3.1"
+      ],
+      "currentOnlyIds": 21,
+      "exactSameIdText": 0,
+      "locale": "fr",
+      "new": 61,
+      "old": 60,
+      "otherSharedIdTextDifferences": 39,
+      "priorOnlyIds": 20,
+      "rerunAlignmentCounts": {
+        "LEXICAL_CHANGE_CANDIDATE_RENUMBERED": 6,
+        "LEXICAL_CHANGE_CANDIDATE_SAME_ID": 3,
+        "SAME_ID_UNRESOLVED_TEXT_CHANGE": 30,
+        "UNRESOLVED_CURRENT_CLAUSE": 22,
+        "UNRESOLVED_PRIOR_CLAUSE": 21
+      },
+      "sharedIds": 40
+    }
+  ],
+  "schema": "aegis.directive-textual-diagnostic.v1",
+  "sourcePairSha256": "sha256:0497977d559c6a73138865524786fa50e49cfcb1f24cf7031216d2bd8f2d5532"
+}

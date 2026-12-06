@@ -1,0 +1,1948 @@
+{
+  "schema": "aegis.directive-clause-alignment.v1",
+  "sourcePairsDigest": "sha256:0497977d559c6a73138865524786fa50e49cfcb1f24cf7031216d2bd8f2d5532",
+  "results": [
+    {
+      "locale": "en",
+      "sourceDigests": [
+        "sha256:b7ffc2e90a0d46323a47bdc18d36596d759a88fc6a019e01f1bc1efffaa24e4e",
+        "sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3"
+      ],
+      "oldClauses": 60,
+      "newClauses": 61,
+      "sameIdExactTextBaseline": 0,
+      "counts": {
+        "LEXICAL_CHANGE_CANDIDATE_RENUMBERED": 14,
+        "LEXICAL_CHANGE_CANDIDATE_SAME_ID": 7,
+        "SAME_ID_UNRESOLVED_TEXT_CHANGE": 18,
+        "UNRESOLVED_CURRENT_CLAUSE": 22,
+        "UNRESOLVED_PRIOR_CLAUSE": 21
+      },
+      "rows": [
+        {
+          "beforeId": "CLA-1.1",
+          "afterId": "CLA-1.1",
+          "status": "LEXICAL_CHANGE_CANDIDATE_SAME_ID",
+          "similarity": 0.990291,
+          "beforeTextHash": "sha256:c1ea40f45ac60b1d00ca11460921caef39bc6276afbaaf32c6efa05328132513",
+          "afterTextHash": "sha256:ed36e1509ecebab0a677f398acf9a6de600f4d84ae117ff5ddddb2aceeb261d3",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-11.1",
+          "afterId": "CLA-10.1",
+          "status": "LEXICAL_CHANGE_CANDIDATE_RENUMBERED",
+          "similarity": 0.995652,
+          "beforeTextHash": "sha256:fd04a4c3d528848adc2937092791bd33ddafdb409f4bfe232fdc072bc83b62bd",
+          "afterTextHash": "sha256:b2ac0d9d73e81edec858873d5aef7414a583ab8d98f276d567bbe7e1b32a4acb",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-11.2",
+          "afterId": "CLA-10.2",
+          "status": "LEXICAL_CHANGE_CANDIDATE_RENUMBERED",
+          "similarity": 0.878333,
+          "beforeTextHash": "sha256:7b5f3e5a6ee3a06e44be46d63dd7c1ea6f366a863ba771ac56e2026438154abe",
+          "afterTextHash": "sha256:dcf6d058b4e19c650cf15a384ba4e223118cc7a18baa78fca38ba513f2ad413e",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-3.1",
+          "afterId": "CLA-3.1",
+          "status": "LEXICAL_CHANGE_CANDIDATE_SAME_ID",
+          "similarity": 0.994382,
+          "beforeTextHash": "sha256:bca16de0eeddd072d3a9342f99b8e90b3a78086ef6924ec118261ea0021c1b47",
+          "afterTextHash": "sha256:fa180156d39cc08b8e3f41d0287db50631728c0c36ced0c84e1f7f72c9e0e5e8",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-4.1",
+          "afterId": "CLA-4.1",
+          "status": "LEXICAL_CHANGE_CANDIDATE_SAME_ID",
+          "similarity": 0.829922,
+          "beforeTextHash": "sha256:dac6b6480a590b36eaede8cc40275b7f819863c6d952526adf2c4fb8690ff229",
+          "afterTextHash": "sha256:647cbe9fc874143a77acff4303019c63675c6e44a9768e3540cd01d20abeddeb",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-4.2.1",
+          "afterId": "CLA-4.2.1",
+          "status": "LEXICAL_CHANGE_CANDIDATE_SAME_ID",
+          "similarity": 0.900327,
+          "beforeTextHash": "sha256:42f687cdc0f75df3722a7d5ff86dbe470ce8d8080228292ceb5a9d9323fba17c",
+          "afterTextHash": "sha256:9d3ac42717bb90195eea8ac7dbe137e0bc223369881f9e68202089e4addc45a8",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-5.5",
+          "afterId": "CLA-1.2",
+          "status": "LEXICAL_CHANGE_CANDIDATE_RENUMBERED",
+          "similarity": 0.846999,
+          "beforeTextHash": "sha256:abffc3e0d6c246ce9861d3565cc355030fffb969da42d332c2efe35beb8d5ad5",
+          "afterTextHash": "sha256:12a5b8e7080f31389c25d8d34d6af4e448d933f84fa17c02f4a9ed8724e50116",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.1.2",
+          "afterId": "CLA-6.1.2",
+          "status": "LEXICAL_CHANGE_CANDIDATE_SAME_ID",
+          "similarity": 0.986486,
+          "beforeTextHash": "sha256:af7960f1f1a1f969cbee63a8ab9d898d1272828254ac60f1804415316b822bfc",
+          "afterTextHash": "sha256:dfd20a140c3713a3aafc82d040571087b3e06ffb68ec70d325c309dbd49c5cd3",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.1",
+          "afterId": "CLA-6.2.1",
+          "status": "LEXICAL_CHANGE_CANDIDATE_SAME_ID",
+          "similarity": 0.83158,
+          "beforeTextHash": "sha256:9e9f273b1b2c26876fe56354610d8ccef1bbf672be04104895476459eeae5a84",
+          "afterTextHash": "sha256:d1d797a4559f62be40ca968de11cc6c11a9b7cadca5a5b19d39412f735080089",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.2",
+          "afterId": "CLA-6.2.2.1",
+          "status": "LEXICAL_CHANGE_CANDIDATE_RENUMBERED",
+          "similarity": 0.727273,
+          "beforeTextHash": "sha256:f30479cb4dcaa4e43c9d9339911874f42b0573b11095c55bf5fc43257ca505e9",
+          "afterTextHash": "sha256:9d9641214e60ee222dada5907f2d5071c92eba0ee0f1231baefcbb515dc1e01c",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.3",
+          "afterId": "CLA-6.2.3",
+          "status": "LEXICAL_CHANGE_CANDIDATE_SAME_ID",
+          "similarity": 0.881961,
+          "beforeTextHash": "sha256:d2c5e647a08bbbeb1bcfa384fe71aa9c60bf17a56e100bddda749895f92f55c8",
+          "afterTextHash": "sha256:22fc2315d3358c905c228aaea522e2c8fc91842b1ca7a1e260ff0c0347170a6e",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.5",
+          "afterId": "CLA-6.2.6",
+          "status": "LEXICAL_CHANGE_CANDIDATE_RENUMBERED",
+          "similarity": 0.86413,
+          "beforeTextHash": "sha256:8522de172af149e1e89f6836df85690553318dd00a95ed831474499adf43fe9e",
+          "afterTextHash": "sha256:4ff0d06714107e99945ff93392a74291848a027c772626fb1805d8c82c04ff34",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.5.2",
+          "afterId": "CLA-6.2.6.1",
+          "status": "LEXICAL_CHANGE_CANDIDATE_RENUMBERED",
+          "similarity": 0.893424,
+          "beforeTextHash": "sha256:7fb83bc3972591b98fe0e79c68fc79644bb2aaf4e88e58369c7eb6570a7b6ab0",
+          "afterTextHash": "sha256:bc5f5cd61c0f329b3815ef875bcbafb0b22554ce245339a3763b0621783d02d1",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.5.3",
+          "afterId": "CLA-6.2.6.2",
+          "status": "LEXICAL_CHANGE_CANDIDATE_RENUMBERED",
+          "similarity": 0.723163,
+          "beforeTextHash": "sha256:4ed46817592a20c8b9d713dbf6f4f22279ff184c93ac0a3790a5ed3724d69fbe",
+          "afterTextHash": "sha256:2c7da57727d7302524858f94e85e965857866145071f04d70994b745d7aab6e3",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.8",
+          "afterId": "CLA-6.2.7",
+          "status": "LEXICAL_CHANGE_CANDIDATE_RENUMBERED",
+          "similarity": 0.775,
+          "beforeTextHash": "sha256:96cd8ecccfc73fda689482e4a746a31e828b9cbe8556345ea46656cae22ac02e",
+          "afterTextHash": "sha256:4cb65d81bcaa414c845e7fbd6b4ee46e36357a72c6198a4b859720d7acbe1aeb",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3.10",
+          "afterId": "CLA-6.3.14",
+          "status": "LEXICAL_CHANGE_CANDIDATE_RENUMBERED",
+          "similarity": 0.886916,
+          "beforeTextHash": "sha256:d4bbe3a818ecb5434320d8aeb0fdf52160bc23f040cd8b607f8b7a834e69a08b",
+          "afterTextHash": "sha256:f84a3b7326c9f691ab509f56179c5e0c568d41d86092e610f07bc2b1d0f380e8",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3.3",
+          "afterId": "CLA-6.3.5",
+          "status": "LEXICAL_CHANGE_CANDIDATE_RENUMBERED",
+          "similarity": 0.784011,
+          "beforeTextHash": "sha256:86e34818512235ff8e78c04c0965ca1e08b1f08d124aa7475b2a91239a5ca5f3",
+          "afterTextHash": "sha256:b4701bc1b51be29bb3ea27e7da1fe2c84d6d41545d1bba890b2721803cf4489c",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3.8",
+          "afterId": "CLA-6.3.12",
+          "status": "LEXICAL_CHANGE_CANDIDATE_RENUMBERED",
+          "similarity": 0.860093,
+          "beforeTextHash": "sha256:47359db16f526a6ed19edb5842d9056c3e929876ef1636943ecafd46771d3a77",
+          "afterTextHash": "sha256:bdbef1d1231021f1edc60250954ea797b641efa40c60ca4c1da11da21acfa5f6",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-8.1",
+          "afterId": "CLA-7.1",
+          "status": "LEXICAL_CHANGE_CANDIDATE_RENUMBERED",
+          "similarity": 0.980263,
+          "beforeTextHash": "sha256:9bc90868f7ce1ec8ad74098f9b3128deb55d4c8d43a447fc59e58f6324f8db9e",
+          "afterTextHash": "sha256:ae9e4304fb28ed24643a7eac59efb00762130922795160f1163ce2ef27ea5af2",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-8.3",
+          "afterId": "CLA-7.2",
+          "status": "LEXICAL_CHANGE_CANDIDATE_RENUMBERED",
+          "similarity": 0.941592,
+          "beforeTextHash": "sha256:8e0cb90a4850d94f555a8a40b8fa56358bd2201cfcdbe7a4aba78f3c5eb2bc5c",
+          "afterTextHash": "sha256:8f1b86cfdf5d7c0f85693a43b5e3381f5e4e3786e83d74c17e75045740a001d6",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-8.4",
+          "afterId": "CLA-7.3",
+          "status": "LEXICAL_CHANGE_CANDIDATE_RENUMBERED",
+          "similarity": 0.992958,
+          "beforeTextHash": "sha256:4895bd41ffe6e2e71b9902c9b0c3ba3a8b480750d7dfac111c09648cf4af06f6",
+          "afterTextHash": "sha256:070dfe15535e3f73f8ac59542af01fb4639905b22caa29d0bc9cbf2896fee919",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-2.1",
+          "afterId": "CLA-2.1",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.60491,
+          "beforeTextHash": "sha256:8113623e4c932a2f1be894c116a257fcc0f5c1ea55273e325c555f1c944110f5",
+          "afterTextHash": "sha256:99ecb43d63af1c4beaa007b079cdc3ab1c2e309b2e058e5a2828b987fb840bd8",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-4.2",
+          "afterId": "CLA-4.2",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.648684,
+          "beforeTextHash": "sha256:9b500f3eee6d061c15fbe61998fd32977472b4149c756cfa680cb85cec1fe342",
+          "afterTextHash": "sha256:8073555cb6b9ee8833f09cbc3bedb1073af884c74b02c44e071806c76370d422",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-4.2.2",
+          "afterId": "CLA-4.2.2",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.714141,
+          "beforeTextHash": "sha256:dee6d3395ae619c1903976bb90804b80368c1a671fff757cd14460d329b5a4e8",
+          "afterTextHash": "sha256:bb502276eaac165c6f3a7115aad0f917298360faf70959d6021ee1df1a799e08",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-4.2.3",
+          "afterId": "CLA-4.2.3",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.667264,
+          "beforeTextHash": "sha256:d3c4ec465f3a9900d5b5a2fa769e540520716b25e0944d48b6bc1d90b8925817",
+          "afterTextHash": "sha256:5778e8510e87170ac337eb97c0a460f6430899e994b76c8278d0b4699de92c73",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-5.1",
+          "afterId": "CLA-5.1",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.267559,
+          "beforeTextHash": "sha256:3a0735cc237b76301d98cc6c624b778abdd8f819f1abb136fac3f04fa5076db8",
+          "afterTextHash": "sha256:f62edd3a31de0b9b38b1b18f60e60ef086dd02101d484ec26eb950a7ed784ae2",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-5.2",
+          "afterId": "CLA-5.2",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.213631,
+          "beforeTextHash": "sha256:008cd0af3363e757d116cfa56263bfa364f6601da9fa907c8f96d898ed023f89",
+          "afterTextHash": "sha256:bf704a9b3e39f5d1e0a3368e2df087a3a8c85d57373c8c3bc71aa6a49137c04d",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.1.1",
+          "afterId": "CLA-6.1.1",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.582762,
+          "beforeTextHash": "sha256:49c22f332c7f7edc09c65ca91ea1a359365f3c7a0631799d2ecca3472cf136bf",
+          "afterTextHash": "sha256:47d8071a07e3d338f197713590233cb3328b5b27504ff7349cb0a76b182e21ad",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.1.3",
+          "afterId": "CLA-6.1.3",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.656139,
+          "beforeTextHash": "sha256:8662b25d12d075e6061b5a8f686e497334c97fcb683934308fa5368c1553d2dd",
+          "afterTextHash": "sha256:5a249d44fcf4c097946c8272b39ae9e3baa5d792aae156874aac13091e367274",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.4",
+          "afterId": "CLA-6.2.4",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.429511,
+          "beforeTextHash": "sha256:b0db321006dea84bd26f5705c00fcd881a041d1eb7845559f5a2594601fc50a3",
+          "afterTextHash": "sha256:96139c435d035b69facb25985c7458423d4effc7d0ed26d567ff54af7b1165f0",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3.1",
+          "afterId": "CLA-6.3.1",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.476992,
+          "beforeTextHash": "sha256:8f3d2dc94e49bb938e2eeb0337aa1bf2db8dfb1f2fe7691c74293c03df2e3262",
+          "afterTextHash": "sha256:01a26c8ef604b5529459dfe7bedce8b7419429592f28893258c32e0983012eb4",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3.2",
+          "afterId": "CLA-6.3.2",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.692082,
+          "beforeTextHash": "sha256:8ba40da4b0474eefbec4a1beae1e0adbe2e99570b2d9d39e255d249244f2d6b8",
+          "afterTextHash": "sha256:3a73985c797fd89d03945fea21f23f2cf0f9ccf89d1b1ff96a73d9613a28c8e6",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3.4",
+          "afterId": "CLA-6.3.4",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.169154,
+          "beforeTextHash": "sha256:b6ff7df64ee86f7963b0174f647131844ee13ea596e4a185d6acd5b95da439d8",
+          "afterTextHash": "sha256:3feb63ac8784796ef1756227da1a7f734b735dbb749810d8aa2962c2093e8e24",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3.6",
+          "afterId": "CLA-6.3.6",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.130307,
+          "beforeTextHash": "sha256:a3dca07d1fbb801ec3e5991d1f80e85d074bea1d2735ff7db1ddfdbd27b85fef",
+          "afterTextHash": "sha256:448de7d6ea0c3b9ef51559ca3cb731f0cc6ce85153f6bbc89096727def77ae6f",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3.7",
+          "afterId": "CLA-6.3.7",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.191302,
+          "beforeTextHash": "sha256:26db81e2d5f3daedb7541b96e8a3f6a02c1dd00da7f36921012814a953bec266",
+          "afterTextHash": "sha256:da6662cb9235badac03a39516d4c0303960bd0f6398e81f30c3ec271d0c35684",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3.9",
+          "afterId": "CLA-6.3.9",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.278765,
+          "beforeTextHash": "sha256:fea6c3bd0c23ed9b1d83d8990666384d6718333202c890594441b9f9467f7de7",
+          "afterTextHash": "sha256:405dad01c410c814fcae1964ddb58856b0959048dffd6c04ad0b03acfad5ac13",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.4.1",
+          "afterId": "CLA-6.4.1",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.578658,
+          "beforeTextHash": "sha256:6c25b82bab71ea276a37e6e3496709e548612cbb7837a744ead986df60492603",
+          "afterTextHash": "sha256:fac02687311969539fb0d40162ae1950ce2df4dab6f228ae03427c111a3102a4",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.5.1",
+          "afterId": "CLA-6.5.1",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.631924,
+          "beforeTextHash": "sha256:9a31b7b1ac5e115e0d48071a49051d91fb4f4afdfc6a703ea76924ed5b60803c",
+          "afterTextHash": "sha256:4da06411dc763a58cd93e2faec4f7fd711ada23b1edb9190489e5caed26d0208",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-8.2",
+          "afterId": "CLA-8.2",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.131868,
+          "beforeTextHash": "sha256:6b66f71be1a0c334f31b8384bc06599e82d82836852f8524717a93bcfe8c5e64",
+          "afterTextHash": "sha256:bd3aca48516d9fdd8c9bb426b1c3234637e7069427733743a590d402a1847d8b",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-1.2",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:24da7fe30e77a963d9cd012144664de18a2d34af832725b09e63a39358e4dd6c",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-5.3",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:84ec2e64dc8a7ee33bc73d93da24c57dc321cfefdbdfccd0cba8ef28d5061043",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-5.4",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:0fa43cf47a7f9a22f4ecd93d2591bbb91fc636c7714a56472d40ff4ec7c1a184",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.1",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:9d7a2fb127ba2cc9e652e85985f9e2d8d65518ff705239c5417b16a6d21aa1ee",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.1.4",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:325ed8bdb9011cfada3e455ffe42c67bbfce2ef15227d424dcc3708f31054d15",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:c2231128953cd0834593c508ce0e527a3243f78513c0df9e7da5d4e01d7922ed",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.5.1",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:7127025454143c4e602d49b3ae702dff98ed99a473c2c957f3465bffb9fc28e9",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.6",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:a78d43f5ff78b31e8495fb56cdd5d832d406de587e0c4501e6c627ff1c82f59f",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.6.1",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:e834407626584c3c3a06e2d4ac8347644c3569dec5c7dfc8d925114bb1612cc1",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.6.2",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:21622eb600a1524c68a273698715dbb7a681a94085877d3b9539c4b135dcb885",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.6.3",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:8c11e90f1525c2dc34b1f9cb5d10f26131e243c8b54b4255554cf9f64fb4020b",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.7",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:5e3b67e49bf520e9f868c10cc4972da8fa31d28e0164b434d792742634479693",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:ffef0cdfd97dea2981e1ba35fb4512c55f96a567eebe13646f6cba8201e6da13",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3.5",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:1f2562a2b66cdc01c304c2d68611545a90d3124e2cb125c7ef49d545c65300c3",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.4",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:0670e8d6fdfa91db7a50c0422e926e0e9d36c657360b487bbb009b179a334fa5",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.5",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:b1e04f345ff92d56e18569239b683024eb9beb2e24872a420b27545245734af1",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-7.1",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:ab80338e8d79b965376a2e3cf660631bc0bc837bacb1869c3c9c1b42531645f0",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-7.2",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:36be15d410c7bc71267f6e88e290dd884e744fec8a506d241c00c589cd32b610",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-9.1",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:ea1bc41e4572ba6f07bd89ff733e51d2094dd679ecb45a39672526f1a181dd0b",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-9.1.1",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:a91590f2e52a1413ac7959e4509169ff7a67c81076a5178a9388fbb9b322bd50",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-9.2",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:469136111f1be592e201e17a87d54dd756cc4706dcb7ae473bf92702feeddf0f",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-1.2.1",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:04dbef92ab0b3e5aa53e1f4da12d5deaf76227b44a2f2562afaf6954cd9d636a",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-1.2.2",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:fbc133a146612a8efa355be658d6fac7974ab8d1f05ad3b21025f9cb87f1180b",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-1.3",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:15648dea3f1dabd65632a9006c9cdbea61e64e6ee389d455bd5d1c87ccc48f05",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-6.2.2",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:b449535fc59bf0a7033512435c9d64a2bef19c6bcf80bd10d8a33816fb3ab4e7",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-6.2.5",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:b63bc2be4044eb15cfb4400a6feb98e959e13fd0119e38549a577e1389c98da4",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-6.3.10",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:1ea07251cea942978263eff341ab48b2a78ba6d075e3816c082d4dc6f5f1fce5",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-6.3.11",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:b9d6ada0b9492588d196741a5cadfff8640db7da2561f07c87b175bc4db581dc",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-6.3.13",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:c1cc9b465d88110d95f1cc15844a529e2009db678ca972f10f7306b61cc566e9",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-6.3.3",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:778acc0c4a4d14069484f003f1e7419804640d05ca003a8f2f6467d3f95a7d2a",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-6.3.4.1",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:8f3b0b825da15bb1a82a7bd6b33c04e06f2b8b9231e50179738f8c624a3183c5",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-6.3.8",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:28371d2690ca41d605578a85c82e4fa7409f0df021b29191c3b51957f59e3e44",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-6.4.1.1",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:ea689185fc6e47cac3afb860128803858546d5b5b9afbd88ccc228814ec48124",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-6.5.2",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:849ca9536831262b45ecef51fdc785ab6d6c1c9b506f4bc7b975e68c4bc059fa",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-7.4",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:0d2370f6b644ad6f2c8f0760800b4b57521cc6e4c936e3cc883a7adbb16b3ad9",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-7.5",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:7123221e7ff5f8abc4b929360cac29fa11f007f7276fecd327f74ec89fe52f0b",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-8.1",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:e86fb1ce491fd64ddc2def2f8d073d4573bd4e280d5efdbe812f79882566623e",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-8.3",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:933222dad21a19f4bb7268e10b9bb9a91bc90b3a1ab55e4d7ef93d8b3b997441",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-8.3.1",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:ae006483792e36727f3e214a4b1870a3f7f9aafbe6649730cd61ddfed5483267",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-8.3.2",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:380bd44b2400dd20abc99521bcb0e43632d51b8d49112062440ca66305d445b1",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-8.3.3",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:653369f86390a37edba400cb0fe705e67aa6399700862cdbe050b8f729c53c2a",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-8.3.4",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:b73c95ad387946348e74b1add799d86eba176c855b861c92b45e52240947e873",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-8.3.5",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:193a4e2a505ffdd0da1eb201d7988f7e96620ebac3a96edb9cdc2329b5c7d62d",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        }
+      ]
+    },
+    {
+      "locale": "fr",
+      "sourceDigests": [
+        "sha256:eb0e57e9e39f7d35a6416cc967ca7ceb10df7bfb1cae0ea6921eafe222206c0b",
+        "sha256:156a0108786cb31fab3f5f1789d4fad926c6e769d207ea1044c3ab9a4fa2b287"
+      ],
+      "oldClauses": 60,
+      "newClauses": 61,
+      "sameIdExactTextBaseline": 0,
+      "counts": {
+        "LEXICAL_CHANGE_CANDIDATE_RENUMBERED": 6,
+        "LEXICAL_CHANGE_CANDIDATE_SAME_ID": 3,
+        "SAME_ID_UNRESOLVED_TEXT_CHANGE": 30,
+        "UNRESOLVED_CURRENT_CLAUSE": 22,
+        "UNRESOLVED_PRIOR_CLAUSE": 21
+      },
+      "rows": [
+        {
+          "beforeId": "CLA-3.1",
+          "afterId": "CLA-3.1",
+          "status": "LEXICAL_CHANGE_CANDIDATE_SAME_ID",
+          "similarity": 0.994949,
+          "beforeTextHash": "sha256:8afb650a6b7aa7fcda7ae68f65065c84ab96833ed9613d7c1bc57158a1c94145",
+          "afterTextHash": "sha256:b035f76c08063bdbb2215e89cfe096a31e41c5da9959cfcce9dd7d263f7c82a5",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-4.2.1",
+          "afterId": "CLA-4.2.1",
+          "status": "LEXICAL_CHANGE_CANDIDATE_SAME_ID",
+          "similarity": 0.893504,
+          "beforeTextHash": "sha256:3656a3823f0b87489111306b2a4053e161c3dea1f885ae639d4c3ea2419df65c",
+          "afterTextHash": "sha256:116294890823961781bb36fb00000fa60a9f070fcfefcb53cdc6301d4c4dde58",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-4.2.2",
+          "afterId": "CLA-4.2.2",
+          "status": "LEXICAL_CHANGE_CANDIDATE_SAME_ID",
+          "similarity": 0.801266,
+          "beforeTextHash": "sha256:2b1ece0ba014f0b804142957ef9b049ac50a721d25388316da3eda5a9422d985",
+          "afterTextHash": "sha256:7c725ca265285634fee885b2809e23afd0cdae770e556013ae74d7dea81de54e",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.8",
+          "afterId": "CLA-6.2.7",
+          "status": "LEXICAL_CHANGE_CANDIDATE_RENUMBERED",
+          "similarity": 0.810397,
+          "beforeTextHash": "sha256:daed16d9ba4e34698f411b53282320917cf9fc0b2fb52de8baf60131779a7705",
+          "afterTextHash": "sha256:0ea68aaa631c703d62de8799e47798b8b53f038a5f4e7798ebf1b00328ea1abe",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3.10",
+          "afterId": "CLA-6.3.14",
+          "status": "LEXICAL_CHANGE_CANDIDATE_RENUMBERED",
+          "similarity": 0.896311,
+          "beforeTextHash": "sha256:a3b303035d81eb3c3af26e75538ce5127d241b71321766267a54812270bd410c",
+          "afterTextHash": "sha256:57bcd8ee27b365a90b45fc0bcca9afe81c4e285b883e0139dec8ef159fcf0329",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3.3",
+          "afterId": "CLA-6.3.5",
+          "status": "LEXICAL_CHANGE_CANDIDATE_RENUMBERED",
+          "similarity": 0.797842,
+          "beforeTextHash": "sha256:9717db25bcee3f26ffae2e0d5e2b87072db9f2af9f701ada7b30ddf3c525e157",
+          "afterTextHash": "sha256:0f2ef5a04b8bf7206f263d1fd2a418447062b04a1255a83d52433f28d0ca1a78",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3.8",
+          "afterId": "CLA-6.3.12",
+          "status": "LEXICAL_CHANGE_CANDIDATE_RENUMBERED",
+          "similarity": 0.860483,
+          "beforeTextHash": "sha256:c4e8869e56758435574ec351e078609053634725a9dee892e9d492f305af82c3",
+          "afterTextHash": "sha256:56a5edf7e3ff23cf9439c5bfa264666960f7a194547ac9e22af146c3c2758940",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-8.1",
+          "afterId": "CLA-7.1",
+          "status": "LEXICAL_CHANGE_CANDIDATE_RENUMBERED",
+          "similarity": 0.903976,
+          "beforeTextHash": "sha256:3f9ea0f78c43eda776eb30f0a40c3fe0f1c7a4553e9cf504d3880cd7e02ea49c",
+          "afterTextHash": "sha256:380b41ae92c7cfdc108ed14e5f21d88ddaaaa61495200afd4cc17dd71d9b3579",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-8.4",
+          "afterId": "CLA-7.3",
+          "status": "LEXICAL_CHANGE_CANDIDATE_RENUMBERED",
+          "similarity": 0.930023,
+          "beforeTextHash": "sha256:704357ae656ce865d37fe19f082bd2f4daa95fba3fa27ad9c71ae97bb48ef3b3",
+          "afterTextHash": "sha256:d6469e8e1c369892a48bf756d649b095cd0514deb905ac3b0acad692e5704164",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-1.1",
+          "afterId": "CLA-1.1",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.601695,
+          "beforeTextHash": "sha256:b6125cf6ed269e8f72b86e9b0141489f29f1821e2e2c80c38b12b90bbde6e8c6",
+          "afterTextHash": "sha256:a83ed6d791bfc36c720c762de2173288a45ab5c619d6aa38a42448762c3f8037",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-1.2",
+          "afterId": "CLA-1.2",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.210128,
+          "beforeTextHash": "sha256:9f124cd6ec4764e5869aceef126d5e732849ca90915492ed68dc491428a93990",
+          "afterTextHash": "sha256:a60f80aae9b334680816de03dcda212a50c33263976b9315f46cc8f1efe62bfc",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-2.1",
+          "afterId": "CLA-2.1",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.539411,
+          "beforeTextHash": "sha256:2ebdd75a182ef5cc1c38af879224712511a0552d870a303a3fbc36fc769180f7",
+          "afterTextHash": "sha256:70808c420e1413b3cd2400af3eef346191e731e5abf84a490a5c559219fd0370",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-4.1",
+          "afterId": "CLA-4.1",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.502728,
+          "beforeTextHash": "sha256:c34c492f39c8836722e3a1484b4ad6854b54ab55da1ae5e667350f312db97fa3",
+          "afterTextHash": "sha256:e1f625fa8a766b9030b3d4dce55daf835e38c8091a4643226642b37907ff1016",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-4.2",
+          "afterId": "CLA-4.2",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.544627,
+          "beforeTextHash": "sha256:99aa19bd5c071d26b11816f33cbbe286ff73beeb08f6ba3b78def64ce8320340",
+          "afterTextHash": "sha256:2f7daf013b41317a44fa31559c27ba455758689248961387c89fa1a393a7b113",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-4.2.3",
+          "afterId": "CLA-4.2.3",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.615249,
+          "beforeTextHash": "sha256:b09ced77f120235c902730b0e44509353b76b020dbe7604a7058f7a093118459",
+          "afterTextHash": "sha256:ff0e3435c6e1c3b746860fb6f046a12400e3d1ad466e47313d9b982f67909ca6",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-5.1",
+          "afterId": "CLA-5.1",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.283281,
+          "beforeTextHash": "sha256:7185d3d9397cd2332bd802e11d14b105f59aa9c9098f3d795a9a53c647fc8809",
+          "afterTextHash": "sha256:0d4dd5b6d50fee940478f09ae29fbea22cba659b23d03eff72ea3d378aad584f",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-5.2",
+          "afterId": "CLA-5.2",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.19987,
+          "beforeTextHash": "sha256:e30974dc5ecb423f651f471e59d9a35d6443928b56e24216dbdc2673f2379679",
+          "afterTextHash": "sha256:3252521e3b04cfe5933a841e2f3c18b1adcedece668e11e62dfbfa9529835f29",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.1.1",
+          "afterId": "CLA-6.1.1",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.511265,
+          "beforeTextHash": "sha256:9f8c5c49eefce77b30bceeb20f2566adae4dad396576197606e821c7b46d419a",
+          "afterTextHash": "sha256:268c9a6b08196280006b7d326c1900e2a1eb9697f2e7cd5eb4cd53c1f4f5324e",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.1.2",
+          "afterId": "CLA-6.1.2",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.598566,
+          "beforeTextHash": "sha256:54a9ad1113637916530f58eb64fc80019fa4f2fa544ff70bf0e69ed7b92d6032",
+          "afterTextHash": "sha256:57ab78a10c6092bb15ae370bdbab78df0ddb8ac0e1fec42c7bee48019df17818",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.1.3",
+          "afterId": "CLA-6.1.3",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.643934,
+          "beforeTextHash": "sha256:3c76e29d578dc24cb5cb19c754e04a0ac78fb50c77da7925d32bf0fe28629eb9",
+          "afterTextHash": "sha256:dceb41c5a0bde4e664b70ceabc16eb09537df0f88a474271c6c1a1cef8ef69d2",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.1",
+          "afterId": "CLA-6.2.1",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.672727,
+          "beforeTextHash": "sha256:92f56eebc671f3e14060049babacc946b5a3c9fd971baa35b50b6bfae954fe7a",
+          "afterTextHash": "sha256:5780789bd192735a7167a78961cdfa257837da9091a096a8e2de9c790a91cac3",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.2",
+          "afterId": "CLA-6.2.2",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.329246,
+          "beforeTextHash": "sha256:0974dc13076b674ef345bfc97a72de2721853fbdb41b8b5619619e4973d8cf56",
+          "afterTextHash": "sha256:7d5af2f62dc043b035bed1fd2bf28435c6d1ee48e81017b3fbf89bb48a7060eb",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.3",
+          "afterId": "CLA-6.2.3",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.701465,
+          "beforeTextHash": "sha256:92af0cf6ff7fa3c8904273481065e70f7c2189c1245d58aab5c4b3ce03644633",
+          "afterTextHash": "sha256:baca1e2fdd46e9aef2eb23d41fb1b39e6f27368b5fd3592a59ed8d09d662f516",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.4",
+          "afterId": "CLA-6.2.4",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.45073,
+          "beforeTextHash": "sha256:5e47adaaa723bf0464228101fbba79525a3b7a747144ec5e71209da1c011f3c6",
+          "afterTextHash": "sha256:40419fb26e7aba22caef0ec878f04f0287d38784236f91f4c91d47b73970dc63",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.5",
+          "afterId": "CLA-6.2.5",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.100529,
+          "beforeTextHash": "sha256:97f3f35bd148a792ab60b2811823eb2de272ff6cf465c2064d275b0ec58e6783",
+          "afterTextHash": "sha256:52128b51936d5772baa49ae90a80ad51ddb54d4c160cb111f00ef5339f0965c1",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.6",
+          "afterId": "CLA-6.2.6",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.116818,
+          "beforeTextHash": "sha256:00206de337b9a33b135eda88405b64743048a0b66162ca4f1e574a66de1e655e",
+          "afterTextHash": "sha256:dcfb3d8c6fecc6d3520cc5bbf030634ca4f51c64b9f99b60d33ad13de1bbd792",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.6.1",
+          "afterId": "CLA-6.2.6.1",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.083457,
+          "beforeTextHash": "sha256:b317bde4e98cd0df8062771faa3549024d432e376238927318b7cf156dc5421d",
+          "afterTextHash": "sha256:449622757812f563ef5804edd882a3949922902ee4bb1a68ea6439a0ca1b1bfc",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.6.2",
+          "afterId": "CLA-6.2.6.2",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.172083,
+          "beforeTextHash": "sha256:18563ac981169d974c345008646dce24d9d51b743d481a45cf2e1b838333a75e",
+          "afterTextHash": "sha256:afa29fda1440fde532a43ea98ef21e7a6b0b0331cb7dff2897d15cbd304148a8",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3.1",
+          "afterId": "CLA-6.3.1",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.280308,
+          "beforeTextHash": "sha256:4c0f0736bfefe20702d308ad9cd906717ff6ddf71d38b39012612d162654bc0f",
+          "afterTextHash": "sha256:e9e437df15541019ad1d5896250f1ae69c49d75deb815ba653225dd6aa2b3aa3",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3.2",
+          "afterId": "CLA-6.3.2",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.566404,
+          "beforeTextHash": "sha256:a1645ab70658af908b99d7f1ab422dd40a2f08fba4687c5214076939c0556390",
+          "afterTextHash": "sha256:d87dc0f3836cd95159d27b513abcbe387857bc23191347fdfcef091710e49c7b",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3.4",
+          "afterId": "CLA-6.3.4",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.253504,
+          "beforeTextHash": "sha256:2db178332e9b058611ef8acf101583cddc6931410c45ed31f6df0a5e042d7f3e",
+          "afterTextHash": "sha256:deacdb806e4c2e5f97f99c06caba5c102f039245efc6144090f824f17bf2293f",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3.6",
+          "afterId": "CLA-6.3.6",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.197118,
+          "beforeTextHash": "sha256:32afab48659ff04fc6d708ac68c58c202fe906fe58fd29ae648d330f867c1e87",
+          "afterTextHash": "sha256:a61bfe2e2d3549376bd6901e74b1877315afdd2a42e716601c69c70d87467baf",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3.7",
+          "afterId": "CLA-6.3.7",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.244389,
+          "beforeTextHash": "sha256:072074ede865fdf1f0df34da27eb1b94fea81b0f00ed1b4abbf5beaef3ef6b70",
+          "afterTextHash": "sha256:70af51473dfa0e22c44912dcc9f573cedef1723c4986bcaf4d2e054503711c91",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3.9",
+          "afterId": "CLA-6.3.9",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.346124,
+          "beforeTextHash": "sha256:2515b4370bbea5339b1af2377a595d4a305e5bc61be496b895533eae1695c493",
+          "afterTextHash": "sha256:068571393dbf8d4c43002240aaf18d954b1ba62553c2059efeb37e943b20fb78",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.4.1",
+          "afterId": "CLA-6.4.1",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.388512,
+          "beforeTextHash": "sha256:f6d8b9a4dd855b9dc1a172abef4af06ea6fb829573c1a880f69c26d3e4732d4c",
+          "afterTextHash": "sha256:a768aea9b922958bdff74e84013e3f6f00401778cffd1c6e402059cdd8ca10f1",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.5.1",
+          "afterId": "CLA-6.5.1",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.613134,
+          "beforeTextHash": "sha256:11ad6fd5ba1aeab9629f80e9e0473bd56a3699affeeb98e9b0a78e4a9d4602fa",
+          "afterTextHash": "sha256:92aceb4e75e6674052cefa8a4020057cd5ec5b992004909e4d184ea42067411e",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-7.2",
+          "afterId": "CLA-7.2",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.156746,
+          "beforeTextHash": "sha256:8b74f49792b8590eb17cc7dfbcecedceac61ba3bf454ec052dac62bcb5520305",
+          "afterTextHash": "sha256:a363f8ea116f9ed33a31343dcd6f05cc33054de2d6d99cbe1db63987c5b5e1dc",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-8.2",
+          "afterId": "CLA-8.2",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.114453,
+          "beforeTextHash": "sha256:fc3abda33b455fb5c50ace2e0a6239d140f7d85b6ac57bebc16781e4a8752d8d",
+          "afterTextHash": "sha256:d20355aa6ae18552d6711e4509efeccbeeaf9bcd901ef811debec6f938c23caa",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-8.3",
+          "afterId": "CLA-8.3",
+          "status": "SAME_ID_UNRESOLVED_TEXT_CHANGE",
+          "similarity": 0.086207,
+          "beforeTextHash": "sha256:b374584bb454ba903e35bc36fa8181a8ac2dede291ceb2c32a1cdc1ab3a20b82",
+          "afterTextHash": "sha256:a21bea6933b6b42ea8ed6f10ebdf0b6f0780db87dca46f4193696af2ff012199",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-11.1",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:d1169cae05a86180a5611893676b2db2bf098c39f4fe73da9bd7cdbf56d89a3f",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-11.2",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:b1685c4d5d9ce1fec51428e03901ab8cc7f537b8746fdfe27d7fe2508ecf4154",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-5.3",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:f0362bd6b4d3dbce2142a8066939f0dd0a885395df44e63ead2f0dba826bb801",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-5.4",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:035311fa8f4960fb909ebbdd30dc8e6816b22fd5f5a1d564ce5abaf5add7d802",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-5.5",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:4ce3b16d3cc7382eb3d9609cf6277467c3d93c821f4610115d8d3f39cee128c3",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.1",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:91c0dba35e63976d96c2c3499002a225b91ae99998eaa5a194899de72eb70e29",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.1.4",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:302147adc9409a26a98cb05a5df4485c6a4fc750581319cff779956cea046fe7",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:21c0286d6ad5be8867004aa27c66f8a43c9abc09ff1cac756e6d1efb1d5fc092",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.5.1",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:dfc92af016a0efff6c0415c2e5479e03419f1a897f95861b34a006e1fbe97e8b",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.5.2",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:ad1b9a10128fa205ec3244a8531cfd61fe27369b82fb66e2b1b8050b2e4ec389",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.5.3",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:a2be03e38f5d34d916b139ef84b8cd731d712b27945b866ab23d48ca25ac98d4",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.6.3",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:7cab24b4cb928f9cf91ba871ff1a4d8d46d0a44c80a01d25fdd7ccab28e4a51a",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.2.7",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:b76f79432fb4a96e8a84859b33994066ee9bc2ffef8b1cc8c8ca104177324299",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:338624cc94547826708bd3d07350389c24895b33ba1c18ef763b97b8a54b3208",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.3.5",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:e98aba342834bb8ceb5986d8d8eee576914c0b29206bee4fb74b9bebc8cbf020",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.4",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:95ade7e21bf373d8daa8262576c0bab46937465138d39177c6f00e11b1b6aac0",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-6.5",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:f98294d455b66f556df42dcae15471bd05b1e85794b1b374c38b0971c738c28e",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-7.1",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:a09b39015e448327e2feb8b6a4eb49c836e99b66ad6b5f26cc403ce2e0298600",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-9.1",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:8f2f43caf096d963eead5fe9b9b0ecf334a01a39f08aefe1a5922af8141d6cde",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-9.1.1",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:d9ec9bfeb4e02a3b8a212bb5c0383eb31b3b8d70f156f876841d97a1b3fe3670",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": "CLA-9.2",
+          "afterId": null,
+          "status": "UNRESOLVED_PRIOR_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": "sha256:4d7781feff55c3542124c778ed6244c033ba3a03394d435d08b77cbab5e6a1a2",
+          "afterTextHash": null,
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-1.2.1",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:31a537eec2e6d8aaaec2ba8918711282edfb1b95e6f0843bcd3bd9d2384b5e5d",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-1.2.2",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:7a1cfc5e6f2aaf64ebf763bbd7a8be5aaf46aead38f3fcf1865c5ab077661e78",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-1.3",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:e0b298db5a33ec91bafc375150916d7a7fed19b8aa580433e3f14846c07d3f0f",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-10.1",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:505b07c7cae7dcb2edb42b98f5ec192b6776ad348930afdf8bfdec139a155f2a",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-10.2",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:f61d5e68e366416c5987b789c4680fe6d2364af78862e433fa481b65d0ae6b32",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-6.2.2.1",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:dc0cb4959db54887194bb6254da2398fad3c844449d4c1fcdc02712ca031531d",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-6.3.10",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:76bac5a3ab9329de424f91a3f6983e6f87d69edf466a1b21dace1d436547c2b8",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-6.3.11",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:50b20712752b1e771082fe3167d50a85e3e7c3b9f0273fcc0fee414cda4c9f9a",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-6.3.13",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:9520933facb3616990fc70b22f4700862e75cd502fa50b2fec7e1928edb24510",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-6.3.3",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:ac4ee2d0b184971a71992a6e8d0a4cf737e00da38e8f9b680e4e9810cc0f8695",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-6.3.4.1",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:abe60c4c4ec2eeec0e49dda96530938d464226ccf80719c48c7eaf340944a2d2",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-6.3.8",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:7362e56b0d8b7dfbb39d10a2ae8785c5c759294bf712d7fa389f6af9ebcd4156",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-6.4.1.1",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:06ccf34aaa1c7830c3586e18d3cfa5e74d2f31e6c1e17caeb080273bbd692ba1",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-6.5.2",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:3626b99ac0bc8b7e2c73bfba7f156fc6e5e236917d2c91543293dd650e31527f",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-7.4",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:4e676d0bd502c1089967b12fd796344bf329448f36d3da1a9480b41b926eb4f2",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-7.5",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:a118cf0d97b1cc41227b6fdf02cbba7ddcf4951306cb09432bd7a8b15befe5e7",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-8.1",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:8ac60f431a720ec302c9f3b1afd4c61cfe7614193b8c5aa42753c8fe3ef57cec",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-8.3.1",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:0a388c2fb77c74ec92860226edc29e7b7e6c508b0ca68dbcff956c6a3efb918f",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-8.3.2",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:9f7bd60e6361e158285be74d76642188d3212a3c42125d3e00ae109b0a906013",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-8.3.3",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:f439207a145f6ec79e68f651138bf768b843c88b37413606d1e66ee20e2757c6",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-8.3.4",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:333dcb89859e07a39fa96c3055c9898c518f9804cea13514639723b5cf40957d",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        },
+        {
+          "beforeId": null,
+          "afterId": "CLA-8.3.5",
+          "status": "UNRESOLVED_CURRENT_CLAUSE",
+          "similarity": null,
+          "beforeTextHash": null,
+          "afterTextHash": "sha256:4d69e68c94dce3a00efb3222c2d5be0f520b578ca57bac7b9e83db574d741f1d",
+          "legalApplicability": "UNDETERMINED",
+          "semanticEquivalenceAsserted": false
+        }
+      ]
+    }
+  ],
+  "independentLabels": false,
+  "legalApplicabilityValidated": false,
+  "limitations": [
+    "Normalized textual identity is not legal or semantic equivalence; exact source bytes retained separately.",
+    "Lexical scores are candidates only; duplicates, split/merged clauses, exceptions and ambiguous matches require expert review.",
+    "Agent03 frozen cases evaluate controlled findings and authorization, not independently labelled clause alignment. No precision/recall or semantic-superiority claim."
+  ],
+  "bilingualReviewQueue": [
+    {
+      "beforeId": "CLA-1.1",
+      "afterId": "CLA-1.1",
+      "status": "SINGLE_LOCALE_ABSTAIN",
+      "locales": [
+        "en"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    },
+    {
+      "beforeId": "CLA-11.1",
+      "afterId": "CLA-10.1",
+      "status": "SINGLE_LOCALE_ABSTAIN",
+      "locales": [
+        "en"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    },
+    {
+      "beforeId": "CLA-11.2",
+      "afterId": "CLA-10.2",
+      "status": "SINGLE_LOCALE_ABSTAIN",
+      "locales": [
+        "en"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    },
+    {
+      "beforeId": "CLA-3.1",
+      "afterId": "CLA-3.1",
+      "status": "BILINGUAL_CANDIDATE_CORROBORATED",
+      "locales": [
+        "en",
+        "fr"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    },
+    {
+      "beforeId": "CLA-4.1",
+      "afterId": "CLA-4.1",
+      "status": "SINGLE_LOCALE_ABSTAIN",
+      "locales": [
+        "en"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    },
+    {
+      "beforeId": "CLA-4.2.1",
+      "afterId": "CLA-4.2.1",
+      "status": "BILINGUAL_CANDIDATE_CORROBORATED",
+      "locales": [
+        "en",
+        "fr"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    },
+    {
+      "beforeId": "CLA-4.2.2",
+      "afterId": "CLA-4.2.2",
+      "status": "SINGLE_LOCALE_ABSTAIN",
+      "locales": [
+        "fr"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    },
+    {
+      "beforeId": "CLA-5.5",
+      "afterId": "CLA-1.2",
+      "status": "SINGLE_LOCALE_ABSTAIN",
+      "locales": [
+        "en"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    },
+    {
+      "beforeId": "CLA-6.1.2",
+      "afterId": "CLA-6.1.2",
+      "status": "SINGLE_LOCALE_ABSTAIN",
+      "locales": [
+        "en"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    },
+    {
+      "beforeId": "CLA-6.2.1",
+      "afterId": "CLA-6.2.1",
+      "status": "SINGLE_LOCALE_ABSTAIN",
+      "locales": [
+        "en"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    },
+    {
+      "beforeId": "CLA-6.2.2",
+      "afterId": "CLA-6.2.2.1",
+      "status": "SINGLE_LOCALE_ABSTAIN",
+      "locales": [
+        "en"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    },
+    {
+      "beforeId": "CLA-6.2.3",
+      "afterId": "CLA-6.2.3",
+      "status": "SINGLE_LOCALE_ABSTAIN",
+      "locales": [
+        "en"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    },
+    {
+      "beforeId": "CLA-6.2.5",
+      "afterId": "CLA-6.2.6",
+      "status": "SINGLE_LOCALE_ABSTAIN",
+      "locales": [
+        "en"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    },
+    {
+      "beforeId": "CLA-6.2.5.2",
+      "afterId": "CLA-6.2.6.1",
+      "status": "SINGLE_LOCALE_ABSTAIN",
+      "locales": [
+        "en"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    },
+    {
+      "beforeId": "CLA-6.2.5.3",
+      "afterId": "CLA-6.2.6.2",
+      "status": "SINGLE_LOCALE_ABSTAIN",
+      "locales": [
+        "en"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    },
+    {
+      "beforeId": "CLA-6.2.8",
+      "afterId": "CLA-6.2.7",
+      "status": "BILINGUAL_CANDIDATE_CORROBORATED",
+      "locales": [
+        "en",
+        "fr"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    },
+    {
+      "beforeId": "CLA-6.3.10",
+      "afterId": "CLA-6.3.14",
+      "status": "BILINGUAL_CANDIDATE_CORROBORATED",
+      "locales": [
+        "en",
+        "fr"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    },
+    {
+      "beforeId": "CLA-6.3.3",
+      "afterId": "CLA-6.3.5",
+      "status": "BILINGUAL_CANDIDATE_CORROBORATED",
+      "locales": [
+        "en",
+        "fr"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    },
+    {
+      "beforeId": "CLA-6.3.8",
+      "afterId": "CLA-6.3.12",
+      "status": "BILINGUAL_CANDIDATE_CORROBORATED",
+      "locales": [
+        "en",
+        "fr"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    },
+    {
+      "beforeId": "CLA-8.1",
+      "afterId": "CLA-7.1",
+      "status": "BILINGUAL_CANDIDATE_CORROBORATED",
+      "locales": [
+        "en",
+        "fr"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    },
+    {
+      "beforeId": "CLA-8.3",
+      "afterId": "CLA-7.2",
+      "status": "SINGLE_LOCALE_ABSTAIN",
+      "locales": [
+        "en"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    },
+    {
+      "beforeId": "CLA-8.4",
+      "afterId": "CLA-7.3",
+      "status": "BILINGUAL_CANDIDATE_CORROBORATED",
+      "locales": [
+        "en",
+        "fr"
+      ],
+      "semanticEquivalenceAsserted": false,
+      "legalApplicability": "UNDETERMINED",
+      "requiresExpertReview": true
+    }
+  ],
+  "bilingualReviewCounts": {
+    "BILINGUAL_CANDIDATE_CORROBORATED": 8,
+    "SINGLE_LOCALE_ABSTAIN": 14
+  },
+  "receiptHash": "sha256:e1c73090201b913b7acef5ead420eef6456534efbc135fe46c6bdb32ce302ee3"
+}

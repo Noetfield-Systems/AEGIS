@@ -1,0 +1,2127 @@
+{
+  "schema": "aegis.authoritative-version-comparison.v1",
+  "acquisition": {
+    "currentLinkVerified": true,
+    "records": [
+      {
+        "id": "DIRECTIVE_ADM_ARCHIVE_2023_EN",
+        "kind": "DIRECTIVE_REQUIREMENT",
+        "requestedUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32746",
+        "finalUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32746",
+        "contentType": "text/html; charset=utf-8",
+        "byteLength": 54634,
+        "sourceDigest": "sha256:b7ffc2e90a0d46323a47bdc18d36596d759a88fc6a019e01f1bc1efffaa24e4e",
+        "capturedAt": "2026-12-04T21:24:39.587Z",
+        "etag": null,
+        "lastModified": null,
+        "effectiveVersion": null,
+        "applicabilityReview": "PENDING",
+        "status": "CAPTURED_ARCHIVED_PUBLICATION",
+        "locale": "en",
+        "filename": "DIRECTIVE_ADM_ARCHIVE_2023_EN.html"
+      },
+      {
+        "id": "DIRECTIVE_ADM_ARCHIVE_2023_FR",
+        "kind": "DIRECTIVE_REQUIREMENT",
+        "requestedUrl": "https://www.tbs-sct.canada.ca/pol/doc-fra.aspx?id=32746",
+        "finalUrl": "https://www.tbs-sct.canada.ca/pol/doc-fra.aspx?id=32746",
+        "contentType": "text/html; charset=utf-8",
+        "byteLength": 59705,
+        "sourceDigest": "sha256:eb0e57e9e39f7d35a6416cc967ca7ceb10df7bfb1cae0ea6921eafe222206c0b",
+        "capturedAt": "2026-12-04T21:24:39.674Z",
+        "etag": null,
+        "lastModified": null,
+        "effectiveVersion": null,
+        "applicabilityReview": "PENDING",
+        "status": "CAPTURED_ARCHIVED_PUBLICATION",
+        "locale": "fr",
+        "filename": "DIRECTIVE_ADM_ARCHIVE_2023_FR.html"
+      }
+    ]
+  },
+  "results": [
+    {
+      "locale": "en",
+      "changed": [
+        {
+          "clauseId": "CLA-1.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "1.1",
+          "afterSection": "1.1",
+          "beforeClauseHash": "sha256:5918ced44b682bbccfbb6dbe6b9c447aef887c79c968b76de70145a77775f2b4",
+          "afterClauseHash": "sha256:55473d220b0e734f7334cd404f60980e946cad56c4577bde162093d83264018a"
+        },
+        {
+          "clauseId": "CLA-1.2",
+          "changeType": "MODIFIED",
+          "beforeSection": "1.2",
+          "afterSection": "1.2",
+          "beforeClauseHash": "sha256:73a98c4d2cec146dded82dc7a9dd215b832157eb823ccb56220cba998e8cb203",
+          "afterClauseHash": "sha256:a54ec2a48b3a895133cb8d53d7799e884b2fe104eb1ec4d818c041368018f15a"
+        },
+        {
+          "clauseId": "CLA-1.2.1",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "1.2.1",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:55f0791cef6028d621ec21e99792d85b3a1e75f6e424aec262f29f1a6f53ca72"
+        },
+        {
+          "clauseId": "CLA-1.2.2",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "1.2.2",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:e84c574ab06c3e4467e7443d25d826261635e11216f49ca88c62afb0c9f2acb9"
+        },
+        {
+          "clauseId": "CLA-1.3",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "1.3",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:2793bbbe4df911c139106b490437288009f5d76d0c37a68df81c857a5620560c"
+        },
+        {
+          "clauseId": "CLA-10.1",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "10.1",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:f80e35bc92e0f5c6d431ecb9a4280761e2623dd768e92f070044d00f7d74aa1c"
+        },
+        {
+          "clauseId": "CLA-10.2",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "10.2",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:dab0986fc4dc0c7d2f55ecc3d0220d3cb8db03363403f9db9b86b63023fd635c"
+        },
+        {
+          "clauseId": "CLA-11.1",
+          "changeType": "RETIRED",
+          "beforeSection": "11.1",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:c32ccb3455d67cff7b0310a13ee771471dc6c50a394b0b944fee0b1ff475271d",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-11.2",
+          "changeType": "RETIRED",
+          "beforeSection": "11.2",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:e232436832e688eadbd7eb18efbd6d2ec302bc49e94e444a73b6be0ef9b32037",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-2.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "2.1",
+          "afterSection": "2.1",
+          "beforeClauseHash": "sha256:9103b363724b196daa69212d41f6465466966f343f5fde7e4b4cd496a18536f3",
+          "afterClauseHash": "sha256:d5f023ccc4645ff958ed12c9db1810a1cba3a31d7bdca5522bdcfea4f9dde53b"
+        },
+        {
+          "clauseId": "CLA-3.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "3.1",
+          "afterSection": "3.1",
+          "beforeClauseHash": "sha256:e17dfc402f40731990045b5d476a2c38a85354cb0a3d39732dcebd2c35595d9c",
+          "afterClauseHash": "sha256:f8a6185cc705707b922c7f422e0efa27d743bba1a04d801856d3c8104dda52c9"
+        },
+        {
+          "clauseId": "CLA-4.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "4.1",
+          "afterSection": "4.1",
+          "beforeClauseHash": "sha256:3d0b6958671a53a6f1e1d768098a729a62ee684ec07b3c3205a28d8b556e2bbb",
+          "afterClauseHash": "sha256:e5ec017e5c260073371980ae400823a598e4d0ff3325b6c2b8aecd40120ca921"
+        },
+        {
+          "clauseId": "CLA-4.2",
+          "changeType": "MODIFIED",
+          "beforeSection": "4.2",
+          "afterSection": "4.2",
+          "beforeClauseHash": "sha256:58a17e30819fa01d15375e42c4a029c78ab99e99b0c3a6a4851de56f55297ae1",
+          "afterClauseHash": "sha256:07642673fca158ea12a14f838630c3ea312c3795160a5c1fa13ee33ba87fa24a"
+        },
+        {
+          "clauseId": "CLA-4.2.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "4.2.1",
+          "afterSection": "4.2.1",
+          "beforeClauseHash": "sha256:43b68bfa1803553bcbe3b77878a14994093d63ad6230b3667728991bd1e7c154",
+          "afterClauseHash": "sha256:b11104e4ff7e21349a147a9a80852aea7a097329228b58d51440b15fb9217327"
+        },
+        {
+          "clauseId": "CLA-4.2.2",
+          "changeType": "MODIFIED",
+          "beforeSection": "4.2.2",
+          "afterSection": "4.2.2",
+          "beforeClauseHash": "sha256:1617276d8769f49bb63cfb21dc45037e17276cab2567e2be0a3819f6d3b6c066",
+          "afterClauseHash": "sha256:05c842599a0f4a0fe04e4d9a5401796f8d9c3513d4e81773ea357de8aec38bdc"
+        },
+        {
+          "clauseId": "CLA-4.2.3",
+          "changeType": "MODIFIED",
+          "beforeSection": "4.2.3",
+          "afterSection": "4.2.3",
+          "beforeClauseHash": "sha256:824bc1ecc31234a5b2ba613ef8d3de92478ccd15f4afaf9baafbea1863690270",
+          "afterClauseHash": "sha256:959b6e6062dfc9ad2884854fb1514ba8224a1e5504101fbb5459dc299ff4255d"
+        },
+        {
+          "clauseId": "CLA-5.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "5.1",
+          "afterSection": "5.1",
+          "beforeClauseHash": "sha256:742322cd1f9e2f5610d75e3009bc314d5161103aa5485b7adffcfccafd2790e8",
+          "afterClauseHash": "sha256:486b6126eb036d2bafaa1d1b40eb714c45e3c55a9afb883d212eba09c7ac4d7f"
+        },
+        {
+          "clauseId": "CLA-5.2",
+          "changeType": "MODIFIED",
+          "beforeSection": "5.2",
+          "afterSection": "5.2",
+          "beforeClauseHash": "sha256:1a5b4423723de8aa7f5bd80840bc7f0154f721591d36887f4455af90854cd3e6",
+          "afterClauseHash": "sha256:dbfdf68926b649fc287c7bcc91c5fa0399cb6917113cfabbb13717db9cdb89e4"
+        },
+        {
+          "clauseId": "CLA-5.3",
+          "changeType": "RETIRED",
+          "beforeSection": "5.3",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:e5e3d9bab8edce9d2e0b45043098c79b68d0bded4ed121e1facf61b6f255a1d4",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-5.4",
+          "changeType": "RETIRED",
+          "beforeSection": "5.4",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:abdc5183458cc2c4dc61e719d6376ef6ff73a7c4632f626a5cc14a489bdcd177",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-5.5",
+          "changeType": "RETIRED",
+          "beforeSection": "5.5",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:fe379ec8ea8d357c218060fbb3888fc1feefa7a39c6cffaaa6ce9038fdcd80a1",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.1",
+          "changeType": "RETIRED",
+          "beforeSection": "6.1",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:2a8fc8727afa1661992ee4ea4e568eaf701336b2596ba1bc2da6cc0a57f08c22",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.1.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.1.1",
+          "afterSection": "6.1.1",
+          "beforeClauseHash": "sha256:05698b4a447afadc3ac7db8496f604621fb4bc0242113810002bcd830b15e720",
+          "afterClauseHash": "sha256:25ec387c36dd419edc9549ea9e72c339a1e5404dedca3a0b6238c82565fce4cb"
+        },
+        {
+          "clauseId": "CLA-6.1.2",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.1.2",
+          "afterSection": "6.1.2",
+          "beforeClauseHash": "sha256:6e0ff6407195ecb52d90c220ce9ee03ea1bc6b85f9f82e06f76b5d534a7b3edd",
+          "afterClauseHash": "sha256:798b8791f53756f509908ca7ca2dc7842bd2a84eeb43cd6506d7f24dfa73a3aa"
+        },
+        {
+          "clauseId": "CLA-6.1.3",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.1.3",
+          "afterSection": "6.1.3",
+          "beforeClauseHash": "sha256:63a4e62f327778ebae5ffc1615872b0d379a75208dcca527df1cbff20290a227",
+          "afterClauseHash": "sha256:6f7e0158ce90f03089d289935e015c19346ba4535112c628ef823a456dc606d6"
+        },
+        {
+          "clauseId": "CLA-6.1.4",
+          "changeType": "RETIRED",
+          "beforeSection": "6.1.4",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:d3a11ffb1a0cf2599d5bd0563e4aa489818f9671de46286fe6a5c71cc508f212",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.2",
+          "changeType": "RETIRED",
+          "beforeSection": "6.2",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:bb27947ec271697b05a4cf00c2309be57368cdb7a625194d3e5da1b687e96147",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.2.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.2.1",
+          "afterSection": "6.2.1",
+          "beforeClauseHash": "sha256:e3573af4f1db8e3f0d0c8461e47152c58b4b7ce672436ba301c83e4b0801ea3e",
+          "afterClauseHash": "sha256:d7c687deed1b9706166bd84bbbd4b2d144ff8dff3b0eb0f27f11900351c62f98"
+        },
+        {
+          "clauseId": "CLA-6.2.2",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.2.2",
+          "afterSection": "6.2.2",
+          "beforeClauseHash": "sha256:fdd7cfa56ca3632492f0dbfc36456a72f778a955c9cea33dfb33c01e68d31fa8",
+          "afterClauseHash": "sha256:7bbc0b40f6f9732d4b045fda9cb0afbc420497cafa390ef4f42cadb7f4c41925"
+        },
+        {
+          "clauseId": "CLA-6.2.2.1",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "6.2.2.1",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:cfa95d7bed29b122c526bcbc805472b9a9ccb0b7eeeace15feece3041ef5fe60"
+        },
+        {
+          "clauseId": "CLA-6.2.3",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.2.3",
+          "afterSection": "6.2.3",
+          "beforeClauseHash": "sha256:b1c28c19d023d54f4cec7fb79ebf5eff915911d17c0aff905803562f723882c9",
+          "afterClauseHash": "sha256:667223fe162fa04ae1b2ec1d6fdd6e6234c66935baa0172c57421120b3cfb4e4"
+        },
+        {
+          "clauseId": "CLA-6.2.4",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.2.4",
+          "afterSection": "6.2.4",
+          "beforeClauseHash": "sha256:fa2c2bc6aa86496464d917450f4902feb3cef230a1e99d36de02a0b281fa7439",
+          "afterClauseHash": "sha256:fca3486e8749361e1ccef3485f8294581901025d9991c19ad43e36a5177cc4c6"
+        },
+        {
+          "clauseId": "CLA-6.2.5",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.2.5",
+          "afterSection": "6.2.5",
+          "beforeClauseHash": "sha256:ba19c4eabc5777df28d9373bdeae402366d20ae85e0e13657e5e166b08a0f3d9",
+          "afterClauseHash": "sha256:9de5ebb442c478f85483214841634f51cb59964e9d46e98308548fdde0242d55"
+        },
+        {
+          "clauseId": "CLA-6.2.5.1",
+          "changeType": "RETIRED",
+          "beforeSection": "6.2.5.1",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:ddf9ba9f40f388d4db8afddd1b4f859bbe0f37e718f9db8da589fecccc7e1ee1",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.2.5.2",
+          "changeType": "RETIRED",
+          "beforeSection": "6.2.5.2",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:4af9721da78844b814aa88ee3e854ef5be1d4f0c4c4cb098d00ef6bd6064dd18",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.2.5.3",
+          "changeType": "RETIRED",
+          "beforeSection": "6.2.5.3",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:fbec5e30e06cb4a97b136fef1d3fcd91e726cbf9895b0e27c6d11e7a95fcff53",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.2.6",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.2.6",
+          "afterSection": "6.2.6",
+          "beforeClauseHash": "sha256:fe1711231324744b2db1e169bc7ccb4659b69bd678a2f63dff71775aaaaaead6",
+          "afterClauseHash": "sha256:8ef1f4ab29be99cea236ef185b4858e99237deac6347a300dc9b5a478d52ed10"
+        },
+        {
+          "clauseId": "CLA-6.2.6.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.2.6.1",
+          "afterSection": "6.2.6.1",
+          "beforeClauseHash": "sha256:0b6b6543159bb76021b65e570154e05bf118ddb03459db529d884d960f8ad9ce",
+          "afterClauseHash": "sha256:08ed2b320c82eda48e3a4f12b37162455b80fcc428c3c89f77c12ec2918ca3fd"
+        },
+        {
+          "clauseId": "CLA-6.2.6.2",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.2.6.2",
+          "afterSection": "6.2.6.2",
+          "beforeClauseHash": "sha256:16d8a13fda2324ab486091de0a5fb4364c3df0d3586901a5f7a979469f95fec2",
+          "afterClauseHash": "sha256:ddace6652bdb9d711873655c1b897f14122e903f4416ef3de4f4afa37ffd0e20"
+        },
+        {
+          "clauseId": "CLA-6.2.6.3",
+          "changeType": "RETIRED",
+          "beforeSection": "6.2.6.3",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:17f33725d9d6e8b7c98c7d69b7ba5af9d6f8cd56664b1668afb70b98ad5dcbe8",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.2.7",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.2.7",
+          "afterSection": "6.2.7",
+          "beforeClauseHash": "sha256:a833020e5797a33d4ae6262fab3088fa8e38ae9dd63ee7aa0dfa39919567af9d",
+          "afterClauseHash": "sha256:fef0d4feab50eae93abee5b020513134ff6d768a7e6d9772159b3e6bd593f77c"
+        },
+        {
+          "clauseId": "CLA-6.2.8",
+          "changeType": "RETIRED",
+          "beforeSection": "6.2.8",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:f8554f5da7f7e71a27d504614fe79359e6f4f9d37067dcb4ff665e45d95d61e6",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.3",
+          "changeType": "RETIRED",
+          "beforeSection": "6.3",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:f5891bd2dd1436a3696c53d03411e02e2d08a17baa6ee22cacd22e37f9f7630c",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.3.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.3.1",
+          "afterSection": "6.3.1",
+          "beforeClauseHash": "sha256:9b71308dda934d2dfbd1684f0c27f50e6b823d29acae6b336b329aee18281948",
+          "afterClauseHash": "sha256:b16e9f46b30f3479fe79a2cd86cb365d3bfdcceb03f79ec3cc7388e315bbacc5"
+        },
+        {
+          "clauseId": "CLA-6.3.10",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.3.10",
+          "afterSection": "6.3.10",
+          "beforeClauseHash": "sha256:5b1dde122122829879c9713f3b353dd16583c3d24fd1c00488e568bb437ad892",
+          "afterClauseHash": "sha256:5e96b4dce21e8dcfdf26dac73cb84b19693c7d267c7146023026540344c77f39"
+        },
+        {
+          "clauseId": "CLA-6.3.11",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "6.3.11",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:823adf3b741836acc1b24aab61596efcd693b97276a9049dcf4a69e445b19c40"
+        },
+        {
+          "clauseId": "CLA-6.3.12",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "6.3.12",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:389cdf298a24004e0346c9ae1ee1373f0d9e7a816f3f130dddc142835d5ce61e"
+        },
+        {
+          "clauseId": "CLA-6.3.13",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "6.3.13",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:89f42ff7f0cba945123a339edb9addc8d7c49c8d7a7f091c57428e694202f4df"
+        },
+        {
+          "clauseId": "CLA-6.3.14",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "6.3.14",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:def1281b4440d91a22d73f85e7f6dfb947951f5099beee6e7113f384b92668d2"
+        },
+        {
+          "clauseId": "CLA-6.3.2",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.3.2",
+          "afterSection": "6.3.2",
+          "beforeClauseHash": "sha256:d0690410fe0e57948616b6d344853893e24bb603f519c20a57ec136ac9e4e96c",
+          "afterClauseHash": "sha256:22f55002b7490ee411372c78f29f09859b3664971837d71617c79ba2f53a3a95"
+        },
+        {
+          "clauseId": "CLA-6.3.3",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.3.3",
+          "afterSection": "6.3.3",
+          "beforeClauseHash": "sha256:39421d5747644d0f5dc2983686aa2041a3b92efcee56384611ac0374c205276e",
+          "afterClauseHash": "sha256:3f61a57ae4756208ba216ba1d7ce39e54c6e7e8a6a6401bbeaa4a6592157fc69"
+        },
+        {
+          "clauseId": "CLA-6.3.4",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.3.4",
+          "afterSection": "6.3.4",
+          "beforeClauseHash": "sha256:6f0e8d5044258a94ff7f81f541a4eed040192b2b23257f4a925b12245080cfe8",
+          "afterClauseHash": "sha256:de583efed7e55c056170c23ba0082106b577d5db2130fb8502673455c8680989"
+        },
+        {
+          "clauseId": "CLA-6.3.4.1",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "6.3.4.1",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:33beff0b82e54212b67cbc96624d720cc3eeac8d2b92a3f8a44bbbca5d04831f"
+        },
+        {
+          "clauseId": "CLA-6.3.5",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.3.5",
+          "afterSection": "6.3.5",
+          "beforeClauseHash": "sha256:46c1bd1a530ef82e83935bfada5d3ba4b180022fc1c168a3944c4650e93ecdcc",
+          "afterClauseHash": "sha256:2572789188f529014c6bfdf9782daf8d674c7fdd56eb25995f83059ef6b0aa8f"
+        },
+        {
+          "clauseId": "CLA-6.3.6",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.3.6",
+          "afterSection": "6.3.6",
+          "beforeClauseHash": "sha256:de8645fc428eae4585a70d54191aaedd18f5daa8e12538cba36572d479065bb9",
+          "afterClauseHash": "sha256:f24e11bda421bc226f6da14a35246621f52d22e5a71ba0ab2af633258f7f921f"
+        },
+        {
+          "clauseId": "CLA-6.3.7",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.3.7",
+          "afterSection": "6.3.7",
+          "beforeClauseHash": "sha256:1356038ecc5fd80eca75db971b13f40898d9ba0545324b03dc9034d16abb898c",
+          "afterClauseHash": "sha256:74219b424b7cbfbebc1d8987e6e2a2bf02d932539b5ef5bf72556e0d9affecd1"
+        },
+        {
+          "clauseId": "CLA-6.3.8",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.3.8",
+          "afterSection": "6.3.8",
+          "beforeClauseHash": "sha256:ff27c3f9836a9b47e3b7e06ac51fbe7b98f1dd78e8f43d8fc210cd281bbe3158",
+          "afterClauseHash": "sha256:fdda55a85f9f3c765c2179795198dca1c3637689751925cadc4e84251f3b489c"
+        },
+        {
+          "clauseId": "CLA-6.3.9",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.3.9",
+          "afterSection": "6.3.9",
+          "beforeClauseHash": "sha256:b74ffd9b745cf8f647105a1ebc028cea1ed8e58a86405bf3d92f49cbb434c58e",
+          "afterClauseHash": "sha256:585ae3518eb0c4a6c9f283473200dc531518b2e8f8ed12e1adf3c33aa32f24f8"
+        },
+        {
+          "clauseId": "CLA-6.4",
+          "changeType": "RETIRED",
+          "beforeSection": "6.4",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:52989017573e6527b8e34f9c17649b15418f190f5900a4a2a5d4dac5570bb9f8",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.4.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.4.1",
+          "afterSection": "6.4.1",
+          "beforeClauseHash": "sha256:000f98281109345c6ccb3569fbcf3c9f047c17eca5c10c7fa83800d3130b3830",
+          "afterClauseHash": "sha256:6f85a456529612020d1253483c61b159c7ce3225ce537960d95f2f774b601ab2"
+        },
+        {
+          "clauseId": "CLA-6.4.1.1",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "6.4.1.1",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:233d31466a671fb2e5e543220a7ec01ef9c545b8a11737ba7b95c49a6a0f89cc"
+        },
+        {
+          "clauseId": "CLA-6.5",
+          "changeType": "RETIRED",
+          "beforeSection": "6.5",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:a19f2d914005b12593ab8dee4d1e20a10aae778aab94b6e8eb0529bed39efbd0",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.5.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.5.1",
+          "afterSection": "6.5.1",
+          "beforeClauseHash": "sha256:05e7a676fca31e89b2d51c06031c9debd794e7bdbe3e0d1f00658942eb7ab7ec",
+          "afterClauseHash": "sha256:4a492bcf068d34a12c9fda74accef514816850c8d47b74d0067a0eec193deb3f"
+        },
+        {
+          "clauseId": "CLA-6.5.2",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "6.5.2",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:25cd7f428b8f90a21961cc0f5b8beb50df13e2366b8a9ad384e3b9600548d2d4"
+        },
+        {
+          "clauseId": "CLA-7.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "7.1",
+          "afterSection": "7.1",
+          "beforeClauseHash": "sha256:cbdde4a073ed79d50577b29432a969ee14f431c3e8e4701af9ff7926dc65b16b",
+          "afterClauseHash": "sha256:30bf73952e8a1c47a2465e1daa516425ec730df5a3e6a3eb4fd0790c39fc3dc3"
+        },
+        {
+          "clauseId": "CLA-7.2",
+          "changeType": "MODIFIED",
+          "beforeSection": "7.2",
+          "afterSection": "7.2",
+          "beforeClauseHash": "sha256:4f35f9ee6d685b51450c4cc3eedd2ebc87c093d8dd62d9cbdc70c60bec041635",
+          "afterClauseHash": "sha256:23bc2d057b37c8985e628511611cc076485ab8fbd0d420dbf75a8596cad83a83"
+        },
+        {
+          "clauseId": "CLA-7.3",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "7.3",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:13b7741d41fb92ad13daf6f9fc0e9d8789b5498cec1ee43407d962a463ecd1ff"
+        },
+        {
+          "clauseId": "CLA-7.4",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "7.4",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:31fba7d4a3d1920fc89e826d429d9c1521a02b6e663ef44ec6b180d316e5b24c"
+        },
+        {
+          "clauseId": "CLA-7.5",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "7.5",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:1a95d12413b11e5f8120f4521efb7d5e4083fcf5fe1d0dd09a09801c9f92399c"
+        },
+        {
+          "clauseId": "CLA-8.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "8.1",
+          "afterSection": "8.1",
+          "beforeClauseHash": "sha256:55b1eea8cf42bd7fad534031ec9ec84efd20a3c4186a9f793f4f695f4bca4fec",
+          "afterClauseHash": "sha256:73ca8cad8e884cec1085f614e5bf43536573ffaa86f98ea1aa29ecb7ade79b1c"
+        },
+        {
+          "clauseId": "CLA-8.2",
+          "changeType": "MODIFIED",
+          "beforeSection": "8.2",
+          "afterSection": "8.2",
+          "beforeClauseHash": "sha256:63c7f87d925daf40d6c0c9bd040c9ad2ac8dda5f09ee99ad82078ce74d21bf6d",
+          "afterClauseHash": "sha256:9161d5c77ba6622ae3217a2d283a358ebf8ca8d053f0cb68f8b9467f5f4b988a"
+        },
+        {
+          "clauseId": "CLA-8.3",
+          "changeType": "MODIFIED",
+          "beforeSection": "8.3",
+          "afterSection": "8.3",
+          "beforeClauseHash": "sha256:4edeceed003183789a565a15165c8e75a0b2487a3958a513aacb12210cd6a2b7",
+          "afterClauseHash": "sha256:a6e7d2ed8ad351f29cc1ba7f05487a78b5d0d6d3a3b00931c750785d683dd638"
+        },
+        {
+          "clauseId": "CLA-8.3.1",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "8.3.1",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:55e56f1f4b15fcbd73f160557f6a7431a1e9e452545729f3a010ed2b40d2367c"
+        },
+        {
+          "clauseId": "CLA-8.3.2",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "8.3.2",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:a7cebc5c266e7b07408e99f56d7517258e92ac93d3a6e0e1cb783e1eadde1037"
+        },
+        {
+          "clauseId": "CLA-8.3.3",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "8.3.3",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:3614fd43485f729b81dfe8cfcfa790ab91b5be86f78a51e2f412c77676c1e0fa"
+        },
+        {
+          "clauseId": "CLA-8.3.4",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "8.3.4",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:6d995f8e4e67efc826defcb64fd13c2c457c859a260b2981e8c254efc8e6595e"
+        },
+        {
+          "clauseId": "CLA-8.3.5",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "8.3.5",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:3dd7d5116c73f6c42f73182d24ca0ab2bb0983251a0922c9574f2387e5f4391e"
+        },
+        {
+          "clauseId": "CLA-8.4",
+          "changeType": "RETIRED",
+          "beforeSection": "8.4",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:ca35f9c8d3f0c1c8e37354407633094e0edcfe3055d50c992501b7698e6313dc",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-9.1",
+          "changeType": "RETIRED",
+          "beforeSection": "9.1",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:9f625f9029fa0328d38d069c5fbef37299a6fc8ab63922baaea47ec1428266c0",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-9.1.1",
+          "changeType": "RETIRED",
+          "beforeSection": "9.1.1",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:349fe5e986b30446d85240150bd3a2d8477a842a66242d227e561659d24fc545",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-9.2",
+          "changeType": "RETIRED",
+          "beforeSection": "9.2",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:d6226a9de41bcc2ea08c8e985eeb2d140a5fddf5e1ac602fe005386405b1f044",
+          "afterClauseHash": null
+        }
+      ],
+      "proposedControls": [
+        {
+          "controlId": "C-CANDIDATE-1.2.1",
+          "clauseId": "CLA-1.2.1",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "1.2.1",
+          "mappingHash": "sha256:d3cafaa09883534b43e2d87e0b36f88df58520dd726912f2febc837b9f9ac36f",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-1.2.2",
+          "clauseId": "CLA-1.2.2",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "1.2.2",
+          "mappingHash": "sha256:adf2afb74e144d7ee950d259bf13d39a5d90b391d6ceed6a7fb33964c24b419d",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-5.1",
+          "clauseId": "CLA-5.1",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "5.1",
+          "mappingHash": "sha256:a7f6f06a8ec98214af2a8d809f4e0017ad57bcee76e8eff710eb2ec132cf219d",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-5.2",
+          "clauseId": "CLA-5.2",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "5.2",
+          "mappingHash": "sha256:7d1c4daa19765c1717f0858504e9eebcd80c4be44932466b3db7bd2dd974b88e",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-6.1.1",
+          "clauseId": "CLA-6.1.1",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "6.1.1",
+          "mappingHash": "sha256:0c6b71bd9798482868ceddb18104699df419f990913fa1a1f7fbe2ab5832e050",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-6.1.3",
+          "clauseId": "CLA-6.1.3",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "6.1.3",
+          "mappingHash": "sha256:a13df6040cbc407d2c3e801554144325f36d0ccfb89724ef1360cbaa329dd56f",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-6.2.7",
+          "clauseId": "CLA-6.2.7",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "6.2.7",
+          "mappingHash": "sha256:35ce1e938c1b23de6d96b3cec3e32887581d1c98843d860a2cb4e6c654ea3b6f",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-6.3.1",
+          "clauseId": "CLA-6.3.1",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "6.3.1",
+          "mappingHash": "sha256:bcf3c0939fa2ffcecd7d9a82580e5d329b3138cc362e23675cd55adafa972f17",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-6.3.11",
+          "clauseId": "CLA-6.3.11",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "6.3.11",
+          "mappingHash": "sha256:6db88c185bde33904a61e2df4b59dd9898d1cc520818c2074b898e7c360821ea",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-6.3.5",
+          "clauseId": "CLA-6.3.5",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "6.3.5",
+          "mappingHash": "sha256:dce5d05ee828ef71bae3b812a94234ed5c7d6b2413c138291ee0f20f27ff4c4f",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-6.3.6",
+          "clauseId": "CLA-6.3.6",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "6.3.6",
+          "mappingHash": "sha256:6efdc969c24e3c6c965bc761544978b7e5da4ddefdc65381c0ffef1c297c3a44",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-6.3.7",
+          "clauseId": "CLA-6.3.7",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "6.3.7",
+          "mappingHash": "sha256:44aa5fc08dbab991e3c3d3c1453e735b0ca45e99cb8df06b74f5839e2b15b17a",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-8.3.4",
+          "clauseId": "CLA-8.3.4",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "8.3.4",
+          "mappingHash": "sha256:d1603456ce8dc8fe8abeded4e9ba80af82fff372b7212f2a4428def02b49c875",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        }
+      ],
+      "impactedSystems": [
+        {
+          "systemId": "EI",
+          "controlIds": [
+            "C-CANDIDATE-1.2.1",
+            "C-CANDIDATE-1.2.2",
+            "C-CANDIDATE-5.1",
+            "C-CANDIDATE-5.2",
+            "C-CANDIDATE-6.1.1",
+            "C-CANDIDATE-6.1.3",
+            "C-CANDIDATE-6.2.7",
+            "C-CANDIDATE-6.3.1",
+            "C-CANDIDATE-6.3.11",
+            "C-CANDIDATE-6.3.5",
+            "C-CANDIDATE-6.3.6",
+            "C-CANDIDATE-6.3.7",
+            "C-CANDIDATE-8.3.4"
+          ],
+          "provisionalFinding": "UNABLE_TO_DETERMINE",
+          "reason": "Policy mapping must be reviewed and historical native evaluation rerun"
+        },
+        {
+          "systemId": "STAFF",
+          "controlIds": [
+            "C-CANDIDATE-1.2.1",
+            "C-CANDIDATE-1.2.2",
+            "C-CANDIDATE-5.1",
+            "C-CANDIDATE-5.2",
+            "C-CANDIDATE-6.1.1",
+            "C-CANDIDATE-6.1.3",
+            "C-CANDIDATE-6.2.7",
+            "C-CANDIDATE-6.3.1",
+            "C-CANDIDATE-6.3.11",
+            "C-CANDIDATE-6.3.5",
+            "C-CANDIDATE-6.3.6",
+            "C-CANDIDATE-6.3.7",
+            "C-CANDIDATE-8.3.4"
+          ],
+          "provisionalFinding": "UNABLE_TO_DETERMINE",
+          "reason": "Policy mapping must be reviewed and historical native evaluation rerun"
+        },
+        {
+          "systemId": "TFWP",
+          "controlIds": [
+            "C-CANDIDATE-1.2.1",
+            "C-CANDIDATE-1.2.2",
+            "C-CANDIDATE-5.1",
+            "C-CANDIDATE-5.2",
+            "C-CANDIDATE-6.1.1",
+            "C-CANDIDATE-6.1.3",
+            "C-CANDIDATE-6.2.7",
+            "C-CANDIDATE-6.3.1",
+            "C-CANDIDATE-6.3.11",
+            "C-CANDIDATE-6.3.5",
+            "C-CANDIDATE-6.3.6",
+            "C-CANDIDATE-6.3.7",
+            "C-CANDIDATE-8.3.4"
+          ],
+          "provisionalFinding": "UNABLE_TO_DETERMINE",
+          "reason": "Policy mapping must be reviewed and historical native evaluation rerun"
+        }
+      ],
+      "queue": [
+        {
+          "workItemId": "EI-COMPLETED",
+          "systemId": "EI",
+          "phase": "COMPLETED",
+          "action": "SCHEDULE_HISTORICAL_NATIVE_REPLAY",
+          "reviewRequired": true
+        },
+        {
+          "workItemId": "EI-IN_PROGRESS",
+          "systemId": "EI",
+          "phase": "IN_PROGRESS",
+          "action": "REBASE_AND_REASSESS_BEFORE_APPROVAL",
+          "reviewRequired": true
+        },
+        {
+          "workItemId": "EI-PLANNED",
+          "systemId": "EI",
+          "phase": "PLANNED",
+          "action": "UPDATE_REQUIREMENTS_BEFORE_START",
+          "reviewRequired": true
+        },
+        {
+          "workItemId": "STAFF-COMPLETED",
+          "systemId": "STAFF",
+          "phase": "COMPLETED",
+          "action": "SCHEDULE_HISTORICAL_NATIVE_REPLAY",
+          "reviewRequired": true
+        },
+        {
+          "workItemId": "STAFF-IN_PROGRESS",
+          "systemId": "STAFF",
+          "phase": "IN_PROGRESS",
+          "action": "REBASE_AND_REASSESS_BEFORE_APPROVAL",
+          "reviewRequired": true
+        },
+        {
+          "workItemId": "STAFF-PLANNED",
+          "systemId": "STAFF",
+          "phase": "PLANNED",
+          "action": "UPDATE_REQUIREMENTS_BEFORE_START",
+          "reviewRequired": true
+        },
+        {
+          "workItemId": "TFWP-COMPLETED",
+          "systemId": "TFWP",
+          "phase": "COMPLETED",
+          "action": "SCHEDULE_HISTORICAL_NATIVE_REPLAY",
+          "reviewRequired": true
+        },
+        {
+          "workItemId": "TFWP-IN_PROGRESS",
+          "systemId": "TFWP",
+          "phase": "IN_PROGRESS",
+          "action": "REBASE_AND_REASSESS_BEFORE_APPROVAL",
+          "reviewRequired": true
+        },
+        {
+          "workItemId": "TFWP-PLANNED",
+          "systemId": "TFWP",
+          "phase": "PLANNED",
+          "action": "UPDATE_REQUIREMENTS_BEFORE_START",
+          "reviewRequired": true
+        }
+      ],
+      "receiptHash": "sha256:313f70b13ba6ae213bce1e423b7f7f5a733f41fcbeeb53b295c4a68f5c3be543",
+      "sourceDigests": [
+        "sha256:b7ffc2e90a0d46323a47bdc18d36596d759a88fc6a019e01f1bc1efffaa24e4e",
+        "sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3"
+      ]
+    },
+    {
+      "locale": "fr",
+      "changed": [
+        {
+          "clauseId": "CLA-1.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "1.1",
+          "afterSection": "1.1",
+          "beforeClauseHash": "sha256:1c324a362bae670e60e18a0f3a80a66875d7b69380758085f07466dbfa1dd3a6",
+          "afterClauseHash": "sha256:c0c8d6cbc19e94ef19a6ce080a8a083674641220e90640931568b520c82c6589"
+        },
+        {
+          "clauseId": "CLA-1.2",
+          "changeType": "MODIFIED",
+          "beforeSection": "1.2",
+          "afterSection": "1.2",
+          "beforeClauseHash": "sha256:ed485af09c9405a7c82700a5392c9812b7fdd91595f701f3808f501704f843f1",
+          "afterClauseHash": "sha256:47fdc1deda7e159dc5d908c0d4b407e2769ee6f2fbe3474c4df92bc659633355"
+        },
+        {
+          "clauseId": "CLA-1.2.1",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "1.2.1",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:20935da94e6f5dc1498d632a5c6150cc56efd0aba593aea6264f5d21702b6c24"
+        },
+        {
+          "clauseId": "CLA-1.2.2",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "1.2.2",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:235cfb9ceff2df25ab6206e9b93560e0dcd977ba68aca1a1976297e30ae987bd"
+        },
+        {
+          "clauseId": "CLA-1.3",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "1.3",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:32c7b475e179563dbc0d25723eb587ba56dbdd5388b34d5b259073c198bdb492"
+        },
+        {
+          "clauseId": "CLA-10.1",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "10.1",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:6bf73a067ea4b46107342476b4cdcef5d28843a47ee643a7b641b6c073a48f13"
+        },
+        {
+          "clauseId": "CLA-10.2",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "10.2",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:0eedde6a0c7d23aeb43ec9acb82b21be2f87b735b6fa22477d9df7b43e7baae1"
+        },
+        {
+          "clauseId": "CLA-11.1",
+          "changeType": "RETIRED",
+          "beforeSection": "11.1",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:3506f439d03faa29cf67f8025f5fc540f05eabf00e4d605a7de8f346d5c742e8",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-11.2",
+          "changeType": "RETIRED",
+          "beforeSection": "11.2",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:0e72a007fba4056fcc7680282990049896f23a4b974f3dbcda78812e7433798b",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-2.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "2.1",
+          "afterSection": "2.1",
+          "beforeClauseHash": "sha256:730d8744f964ffe5007f13cebe089559355df4d1844cb797ff0e7f1cf4816e7f",
+          "afterClauseHash": "sha256:602710bf8564fc8269c43e0cc2c18c49bf8e394b10e9205e9e590460b51b9791"
+        },
+        {
+          "clauseId": "CLA-3.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "3.1",
+          "afterSection": "3.1",
+          "beforeClauseHash": "sha256:4a852f5f9ac43593031f2d3c556b71cd5907617cc2807cddcb4cafd92f187b98",
+          "afterClauseHash": "sha256:45cedb942aa01a4abacb752e50bb782fce3ec27ebcd38640119f7d88b7db81ca"
+        },
+        {
+          "clauseId": "CLA-4.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "4.1",
+          "afterSection": "4.1",
+          "beforeClauseHash": "sha256:08dca062bdd843911681f6646a3a452219bc48cff8cb5e18d587fb87f9d1866e",
+          "afterClauseHash": "sha256:0fd9c9c069eb378d329cd8b2cc71a19edc829832d349d75085b4ac81e92e5952"
+        },
+        {
+          "clauseId": "CLA-4.2",
+          "changeType": "MODIFIED",
+          "beforeSection": "4.2",
+          "afterSection": "4.2",
+          "beforeClauseHash": "sha256:7889e59b065c8be16b668a0157710c04d85605171a5418e7b2ce2f2cafb6eef7",
+          "afterClauseHash": "sha256:0728dfad7b38f3c7df1fbdd9393c211dfa22b31bc3d85bdd87c4e37a49c4d4eb"
+        },
+        {
+          "clauseId": "CLA-4.2.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "4.2.1",
+          "afterSection": "4.2.1",
+          "beforeClauseHash": "sha256:52609664884da0ba90949347be9298409bdebd82d5668ba4e758a2261304c813",
+          "afterClauseHash": "sha256:48f74ad2214216313dcfb363cc87d824c88f8643e1498c9ebfec3ddf72a0f4f9"
+        },
+        {
+          "clauseId": "CLA-4.2.2",
+          "changeType": "MODIFIED",
+          "beforeSection": "4.2.2",
+          "afterSection": "4.2.2",
+          "beforeClauseHash": "sha256:8c82b9385f5ccff6afe328f95978c5f37bbe06a9cf9876b66222e15ccc7f8698",
+          "afterClauseHash": "sha256:ab41982794926732388e2b37608e2a34161f8dea201d5a5ce146360f7b991cb9"
+        },
+        {
+          "clauseId": "CLA-4.2.3",
+          "changeType": "MODIFIED",
+          "beforeSection": "4.2.3",
+          "afterSection": "4.2.3",
+          "beforeClauseHash": "sha256:3996c99f2efce40f75057994415f1a59a2d65db8de3476f1908052fecbd14f81",
+          "afterClauseHash": "sha256:8573e5d4665209ef03aa35a71689c10a623fa59abd9a29bbbb4ba73212d6d151"
+        },
+        {
+          "clauseId": "CLA-5.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "5.1",
+          "afterSection": "5.1",
+          "beforeClauseHash": "sha256:1dd41e5beceb625436094a2cdda5602a8b4b4301098629887e31f3a534110014",
+          "afterClauseHash": "sha256:218aff9c0073771be719d8d3353d81dcad1c9e1c14d98f61b98848789e23296c"
+        },
+        {
+          "clauseId": "CLA-5.2",
+          "changeType": "MODIFIED",
+          "beforeSection": "5.2",
+          "afterSection": "5.2",
+          "beforeClauseHash": "sha256:afcf4dd351371a197595d7862d5c290217d9671844c7a524b4a2b43d5f561e0c",
+          "afterClauseHash": "sha256:621cd76d3ca70734ebe80d674bb060e54700330c2623655ce563278d1e36c79e"
+        },
+        {
+          "clauseId": "CLA-5.3",
+          "changeType": "RETIRED",
+          "beforeSection": "5.3",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:d365c16621028c9aa4c61365712847e5a60a4a29bc21a469df54744ceeef5ef8",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-5.4",
+          "changeType": "RETIRED",
+          "beforeSection": "5.4",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:90e1779103224c221abcd96d4af2b6af2e1c988312971b199e72a0763a8e56e0",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-5.5",
+          "changeType": "RETIRED",
+          "beforeSection": "5.5",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:4d4a3f51f22032f7a23de3e6524f78ac486cc543ca26d8430e7ce07992bbb14f",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.1",
+          "changeType": "RETIRED",
+          "beforeSection": "6.1",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:201fc6789914f069a23739c5f6477b537e49d17704cbc2054a93dab3db594983",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.1.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.1.1",
+          "afterSection": "6.1.1",
+          "beforeClauseHash": "sha256:0335c8d5f348e3ed09bacd0f40b93b6aa60e8406c546c0dc165c918b93190415",
+          "afterClauseHash": "sha256:57101b2b0878fbfcefd0faa64182c6e502080669b5cd8c48550c1144e07b8bd4"
+        },
+        {
+          "clauseId": "CLA-6.1.2",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.1.2",
+          "afterSection": "6.1.2",
+          "beforeClauseHash": "sha256:b8c2793ca9df5dfc073e43a2177c19ca887f09821ead3eedb3ae1076796e37c1",
+          "afterClauseHash": "sha256:034976bb8d0b716e661d2eeb270b6031b8d646256b810d5c0f5b765fe4a336cd"
+        },
+        {
+          "clauseId": "CLA-6.1.3",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.1.3",
+          "afterSection": "6.1.3",
+          "beforeClauseHash": "sha256:d86bbd55e709d7cf2effe0af9e07306c1841e9a7860ebbb0d3d48c12f7123f48",
+          "afterClauseHash": "sha256:dcad95497238eea944d61a2e808fd4ee38df639201df277fd341c8f35980d645"
+        },
+        {
+          "clauseId": "CLA-6.1.4",
+          "changeType": "RETIRED",
+          "beforeSection": "6.1.4",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:03efce5f9c0a4ff5d8a65c50267b4f890e0d95b79e7003250dc6a5aca79439ea",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.2",
+          "changeType": "RETIRED",
+          "beforeSection": "6.2",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:31b365ddffbfb6254dfc0b0f669030556666c3932390940ff44897b103d16dd7",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.2.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.2.1",
+          "afterSection": "6.2.1",
+          "beforeClauseHash": "sha256:8e3144becfa325941584f802e5c2ba53633987874a52394ded5794666b24a7a8",
+          "afterClauseHash": "sha256:2ae3850498abc03b70c59bdf81222eef99f577ae7d4f9f89d7830cae63445a5d"
+        },
+        {
+          "clauseId": "CLA-6.2.2",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.2.2",
+          "afterSection": "6.2.2",
+          "beforeClauseHash": "sha256:c68f3ddc284282f25011e15f968ca9d3ae1453880d9869b2e45893fbb77d0bdd",
+          "afterClauseHash": "sha256:de89f3a5e7893bd78610ad4ee9dbaeaacdc9952067abe00a8f33d0cf947c5a08"
+        },
+        {
+          "clauseId": "CLA-6.2.2.1",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "6.2.2.1",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:480746602adec7c3ac117bafa44f981991a1438970189f4050dc52870ff124b8"
+        },
+        {
+          "clauseId": "CLA-6.2.3",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.2.3",
+          "afterSection": "6.2.3",
+          "beforeClauseHash": "sha256:88c3061f365bfa9ff19c617eab697e92da47175ceefcec58df85288a764eb9f5",
+          "afterClauseHash": "sha256:f65727b13b2137375be8513beaf0a8a3c2bd6b2afa495bca791b3f6c3441ef0d"
+        },
+        {
+          "clauseId": "CLA-6.2.4",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.2.4",
+          "afterSection": "6.2.4",
+          "beforeClauseHash": "sha256:e5fb1f12e2b801c5c4116659b837cfb326f4de1116236ecae9d64b2939181530",
+          "afterClauseHash": "sha256:df5e5feeb091185d6420974688a49940517d26eaab84e39c9217a62dc390e4d2"
+        },
+        {
+          "clauseId": "CLA-6.2.5",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.2.5",
+          "afterSection": "6.2.5",
+          "beforeClauseHash": "sha256:af513cf8cac051bf33cd892063e38e7641dbe01ad2e7190fe541331f979dde70",
+          "afterClauseHash": "sha256:d30b8c877ff1958623a553aee1f4d8d81e7612a8d6ecda105852f47042382e47"
+        },
+        {
+          "clauseId": "CLA-6.2.5.1",
+          "changeType": "RETIRED",
+          "beforeSection": "6.2.5.1",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:7879fc235a3f117df16acd9e39fc2c9dcc3cc96b48152d633eb57b786116febf",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.2.5.2",
+          "changeType": "RETIRED",
+          "beforeSection": "6.2.5.2",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:bc06a644a9350460dff5f82514593d3d434319298fb075a9aa2feeeccea018a4",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.2.5.3",
+          "changeType": "RETIRED",
+          "beforeSection": "6.2.5.3",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:06504f96ad62e1806b4c35878ca4049aab31e9e74ead6242e44bb72f301ff0a5",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.2.6",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.2.6",
+          "afterSection": "6.2.6",
+          "beforeClauseHash": "sha256:05173e4ac1ba8f916ac25c1378658a75d2004c4c5867a8bdaa92c97ffa305be0",
+          "afterClauseHash": "sha256:5fb9b8c8eea176799da6bb546edc563b42f0734b9133f9594cc94934c958b29e"
+        },
+        {
+          "clauseId": "CLA-6.2.6.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.2.6.1",
+          "afterSection": "6.2.6.1",
+          "beforeClauseHash": "sha256:ac31a7653a7eac32487efed6df0203a4933f1c45cb9fa15030375cb4b131f8bf",
+          "afterClauseHash": "sha256:b87a5db627064abef2500a3a3eef1264f2a3bd1c85787f5fd084ac850d38af16"
+        },
+        {
+          "clauseId": "CLA-6.2.6.2",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.2.6.2",
+          "afterSection": "6.2.6.2",
+          "beforeClauseHash": "sha256:52c087761f0c26b5a44321eac87b6b261dae8f3ec8cff4294f89347e76da7aa5",
+          "afterClauseHash": "sha256:ea9604374791c084695bd63794af98d86b4b2379b24c212fca8dc9688c945204"
+        },
+        {
+          "clauseId": "CLA-6.2.6.3",
+          "changeType": "RETIRED",
+          "beforeSection": "6.2.6.3",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:c34043bb98440ab5ff056f30706d65789158cd8bf707c57e2541e57e86444bab",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.2.7",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.2.7",
+          "afterSection": "6.2.7",
+          "beforeClauseHash": "sha256:0ca6c9e67150fab264ee8624e6663364d5d73fdc5159635d9f0f2638e9046f37",
+          "afterClauseHash": "sha256:273a370d4a24675bcfb28e5b5722517239904f3137c1989a35cf5914bc48480f"
+        },
+        {
+          "clauseId": "CLA-6.2.8",
+          "changeType": "RETIRED",
+          "beforeSection": "6.2.8",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:bcaadec68d60562eb26823cc46ec50ea19b11d8f9b424ff6e7a8e5f880653f89",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.3",
+          "changeType": "RETIRED",
+          "beforeSection": "6.3",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:c9db70ce838a27af54aa2d67366cea5fd46e956f1c1d7d62c888af34e2624fd0",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.3.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.3.1",
+          "afterSection": "6.3.1",
+          "beforeClauseHash": "sha256:7c76b95c5cb48dbb23a3e3de4298874e60195b24aed029b3cfb304b619cd9708",
+          "afterClauseHash": "sha256:106973fef9c9d2549656a045ba893cb5e62e0396a568f3cbe3e208f7994cc043"
+        },
+        {
+          "clauseId": "CLA-6.3.10",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.3.10",
+          "afterSection": "6.3.10",
+          "beforeClauseHash": "sha256:9a58443d048ef3913d092a65f3729fa34909a4cbb2fac4e3f24e958f89a3f06d",
+          "afterClauseHash": "sha256:0a599719de20434b65dbbaba30c546a95a098f3a6434c8cb20ae82fff8ae9e92"
+        },
+        {
+          "clauseId": "CLA-6.3.11",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "6.3.11",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:8b2b4e4e33ca55a335683caf7c692aae43fee9484947fa08b5c4b9d176b44e9f"
+        },
+        {
+          "clauseId": "CLA-6.3.12",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "6.3.12",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:86eb02e8af1c0a583cb84c8595e8a073f5dca579e76a98c15f372699d4a6c43a"
+        },
+        {
+          "clauseId": "CLA-6.3.13",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "6.3.13",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:944367f7df5c8a5c29866b9aad3383ab93ef787a91c609f03398cfec3a334226"
+        },
+        {
+          "clauseId": "CLA-6.3.14",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "6.3.14",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:f395662d71f324f9b7cebee2c7e83b750365468bf877e08ca8201432701fe40f"
+        },
+        {
+          "clauseId": "CLA-6.3.2",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.3.2",
+          "afterSection": "6.3.2",
+          "beforeClauseHash": "sha256:6ee8eb55c8df10c9cd4b4d81465921e075645e80afc9e113d761d165a480c16f",
+          "afterClauseHash": "sha256:9c848001408524da7e6313b8835c70777939ac4f8f655e6fd7b388291d088f6d"
+        },
+        {
+          "clauseId": "CLA-6.3.3",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.3.3",
+          "afterSection": "6.3.3",
+          "beforeClauseHash": "sha256:8d3fe44c493b1187240c7812bbead8217944bb18007f761f38cd02072d78b925",
+          "afterClauseHash": "sha256:f599d38505fa2aa1517ebb1c327223a4aabf90135db7e6f7190cf745e8ab6f5b"
+        },
+        {
+          "clauseId": "CLA-6.3.4",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.3.4",
+          "afterSection": "6.3.4",
+          "beforeClauseHash": "sha256:ab7fecd3cb609fd833715fdc2c0707f41ac2cfa22b1e6352a548bf8d3ed25d35",
+          "afterClauseHash": "sha256:5e7250a998225b99be68deb33681cc5707be0fad1103fc4b5860b0144ec3e8d1"
+        },
+        {
+          "clauseId": "CLA-6.3.4.1",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "6.3.4.1",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:a84ae30f7111c811048c63fe7cff3e7200f3fc1d46cc4d6ddb46335264018e32"
+        },
+        {
+          "clauseId": "CLA-6.3.5",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.3.5",
+          "afterSection": "6.3.5",
+          "beforeClauseHash": "sha256:9bf5a164eaec5874476e651339e1cbe46ebe5713a28f931881af72af7a2b9b4e",
+          "afterClauseHash": "sha256:382f63da9912f1faa7be5f93c8593a4de8193dc52a3cf99a10180866979750a5"
+        },
+        {
+          "clauseId": "CLA-6.3.6",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.3.6",
+          "afterSection": "6.3.6",
+          "beforeClauseHash": "sha256:7368675ae300adfaf566b842171ee6bd60c5670e2c79ac754ae83d9ee978019b",
+          "afterClauseHash": "sha256:6b78d442dfede48143cdc2c9269dd55e22e7182c53c16d0779abd451afd20364"
+        },
+        {
+          "clauseId": "CLA-6.3.7",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.3.7",
+          "afterSection": "6.3.7",
+          "beforeClauseHash": "sha256:fdca5faaf1a9fec7785ca405a7c50863df128ff7e3e899f0b98700d2a74487df",
+          "afterClauseHash": "sha256:4dfa59ac0ee6ee87eced7604364b5113aba462ef1c1faa85c37f49e7bd818299"
+        },
+        {
+          "clauseId": "CLA-6.3.8",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.3.8",
+          "afterSection": "6.3.8",
+          "beforeClauseHash": "sha256:f9d314385fff8c42732170c08011d247a295d3a91d8353a6c7ce83f1b56206fe",
+          "afterClauseHash": "sha256:094cb2f0a39c929a8bb07a80a0d440dee530cc824888c8e8908eda9009258548"
+        },
+        {
+          "clauseId": "CLA-6.3.9",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.3.9",
+          "afterSection": "6.3.9",
+          "beforeClauseHash": "sha256:400f9d36113cc3d12b2ee5ffe88528666b730fd350c4c14632bb0c64070c34d6",
+          "afterClauseHash": "sha256:0396baffc1afdaa30a3908f0d54f1aa100bf53d1cd48239a4d0e621f05d34ec7"
+        },
+        {
+          "clauseId": "CLA-6.4",
+          "changeType": "RETIRED",
+          "beforeSection": "6.4",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:c259e7f23961b7c71851d13b7fa00ce8820df72d496b7df2ac32b7ca0b4a2fc4",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.4.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.4.1",
+          "afterSection": "6.4.1",
+          "beforeClauseHash": "sha256:ade6b7d7e26b63000f4f20d13406c729e3034cd6cf9d1e3f74f9eafffc8d7140",
+          "afterClauseHash": "sha256:f55ff664ffc8648c57cd901a38372afe9c495821ffd76309c4c497f0c0b6713c"
+        },
+        {
+          "clauseId": "CLA-6.4.1.1",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "6.4.1.1",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:3210ef7f8bcd2b6b462b859ae59771f8d7a972e6b6160113998c666a666e08e9"
+        },
+        {
+          "clauseId": "CLA-6.5",
+          "changeType": "RETIRED",
+          "beforeSection": "6.5",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:8a33576cff944486b132b55dc15e46de6ab99bbc164ae90256feb67b40a51526",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-6.5.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "6.5.1",
+          "afterSection": "6.5.1",
+          "beforeClauseHash": "sha256:202c168e8b63ee75559a9fc9f28bc4932a67650b2353e521cb8303359ed90436",
+          "afterClauseHash": "sha256:7d60ce3217ca4ad828b02cadb4c3d870cb6552612a13d7f1129fef7bc759021c"
+        },
+        {
+          "clauseId": "CLA-6.5.2",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "6.5.2",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:9be832c1d6afb9fb1c5f68da7822c45c643acfe49344ce3936a92ca15288196b"
+        },
+        {
+          "clauseId": "CLA-7.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "7.1",
+          "afterSection": "7.1",
+          "beforeClauseHash": "sha256:c5fa6a0974afc54cfda6c24e8e8fa6deb852af584639dd0f17c67fcedbda75e0",
+          "afterClauseHash": "sha256:b968a7174bd810e94919d27c1f97640298d6315d4ed01eb506068b7c002ca750"
+        },
+        {
+          "clauseId": "CLA-7.2",
+          "changeType": "MODIFIED",
+          "beforeSection": "7.2",
+          "afterSection": "7.2",
+          "beforeClauseHash": "sha256:7264b4c62204734a9336a8dcf0c848dee814c0c089ab269ede4e050ed6435991",
+          "afterClauseHash": "sha256:b04b6b5dc244e82731705ac7fd3cd33b026c808f4cc670b486f7708e57ec11d4"
+        },
+        {
+          "clauseId": "CLA-7.3",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "7.3",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:08381eb25f404dd23a95deeef2525d7192294d52bbb135610eb79f7bb4ace3e7"
+        },
+        {
+          "clauseId": "CLA-7.4",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "7.4",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:e54d1d9b6bd549ad5d12738746fa5e2ce9a27b2e84bf6238d255857d0cdc6984"
+        },
+        {
+          "clauseId": "CLA-7.5",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "7.5",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:73a4a5c65af1e588991ff2f97eaaf790560b908dd0eb4dae8b16841469c7ebfa"
+        },
+        {
+          "clauseId": "CLA-8.1",
+          "changeType": "MODIFIED",
+          "beforeSection": "8.1",
+          "afterSection": "8.1",
+          "beforeClauseHash": "sha256:19aabcc35e6c019c58fd69b3c8be0d479cd606bad5a542607f392886207eba66",
+          "afterClauseHash": "sha256:ac1c59e7f3735f1f50c869b3cba50020a0e14419a49fd896e3b9764a585a5b75"
+        },
+        {
+          "clauseId": "CLA-8.2",
+          "changeType": "MODIFIED",
+          "beforeSection": "8.2",
+          "afterSection": "8.2",
+          "beforeClauseHash": "sha256:cc11a7eb28dd95fcf12f8f201d4bfc91835642b7f322d3fe59bcd0700b719f3f",
+          "afterClauseHash": "sha256:38d8348c0f2d49b2ed280d73af6447bd4cce047a8483546e532ab8fb62df4203"
+        },
+        {
+          "clauseId": "CLA-8.3",
+          "changeType": "MODIFIED",
+          "beforeSection": "8.3",
+          "afterSection": "8.3",
+          "beforeClauseHash": "sha256:912355cdc0ae2da83778a8fcfa12db07aa62aea3552bb1590a8864f052900af5",
+          "afterClauseHash": "sha256:14f5d974a9793fed16e121304d2b39e638e8620a1cdab1625d30e223fb766ca8"
+        },
+        {
+          "clauseId": "CLA-8.3.1",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "8.3.1",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:8831c5ca23d676000cc8c8d96153d975b70ab6deac159126f17ae4d4ae36c86c"
+        },
+        {
+          "clauseId": "CLA-8.3.2",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "8.3.2",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:34c1148a5e09313f907959ce02eff86d203270e6a6eecf2bd6e66d3caa62e449"
+        },
+        {
+          "clauseId": "CLA-8.3.3",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "8.3.3",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:e4fc8d1443fab96b4d14bc60582517389ff54c031718adcd039fe8abe47ae034"
+        },
+        {
+          "clauseId": "CLA-8.3.4",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "8.3.4",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:0c1d48093f1ed49a88e47f4884c81c2b4ae8d1faf12bcdc7ef79f41e989c9d62"
+        },
+        {
+          "clauseId": "CLA-8.3.5",
+          "changeType": "ADDED",
+          "beforeSection": null,
+          "afterSection": "8.3.5",
+          "beforeClauseHash": null,
+          "afterClauseHash": "sha256:48ec0c15b5657cfbca577e64406218a5c61db9a9349e646b5714ad06c7187e49"
+        },
+        {
+          "clauseId": "CLA-8.4",
+          "changeType": "RETIRED",
+          "beforeSection": "8.4",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:e41b807bd1d6eaf8eeb189509626291a3192062f57103f838bc7ba32905c5d66",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-9.1",
+          "changeType": "RETIRED",
+          "beforeSection": "9.1",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:66fb7c13852edc5b6a6f1c7f8962939bf1fe71083b2c3451804946e0b7b41862",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-9.1.1",
+          "changeType": "RETIRED",
+          "beforeSection": "9.1.1",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:8353e9422b20b7427be7ebe5c0350fc4f1e8a0dc3ef494cd586d4c3061e63603",
+          "afterClauseHash": null
+        },
+        {
+          "clauseId": "CLA-9.2",
+          "changeType": "RETIRED",
+          "beforeSection": "9.2",
+          "afterSection": null,
+          "beforeClauseHash": "sha256:264d46210b7507c10de04e1070d9bd6aa37c9b6f4e17bbe0f18588f03af4f92d",
+          "afterClauseHash": null
+        }
+      ],
+      "proposedControls": [
+        {
+          "controlId": "C-CANDIDATE-1.2.1",
+          "clauseId": "CLA-1.2.1",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "1.2.1",
+          "mappingHash": "sha256:d3cafaa09883534b43e2d87e0b36f88df58520dd726912f2febc837b9f9ac36f",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-1.2.2",
+          "clauseId": "CLA-1.2.2",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "1.2.2",
+          "mappingHash": "sha256:adf2afb74e144d7ee950d259bf13d39a5d90b391d6ceed6a7fb33964c24b419d",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-5.1",
+          "clauseId": "CLA-5.1",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "5.1",
+          "mappingHash": "sha256:a7f6f06a8ec98214af2a8d809f4e0017ad57bcee76e8eff710eb2ec132cf219d",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-5.2",
+          "clauseId": "CLA-5.2",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "5.2",
+          "mappingHash": "sha256:7d1c4daa19765c1717f0858504e9eebcd80c4be44932466b3db7bd2dd974b88e",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-6.1.1",
+          "clauseId": "CLA-6.1.1",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "6.1.1",
+          "mappingHash": "sha256:0c6b71bd9798482868ceddb18104699df419f990913fa1a1f7fbe2ab5832e050",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-6.1.3",
+          "clauseId": "CLA-6.1.3",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "6.1.3",
+          "mappingHash": "sha256:a13df6040cbc407d2c3e801554144325f36d0ccfb89724ef1360cbaa329dd56f",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-6.2.7",
+          "clauseId": "CLA-6.2.7",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "6.2.7",
+          "mappingHash": "sha256:35ce1e938c1b23de6d96b3cec3e32887581d1c98843d860a2cb4e6c654ea3b6f",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-6.3.1",
+          "clauseId": "CLA-6.3.1",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "6.3.1",
+          "mappingHash": "sha256:bcf3c0939fa2ffcecd7d9a82580e5d329b3138cc362e23675cd55adafa972f17",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-6.3.11",
+          "clauseId": "CLA-6.3.11",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "6.3.11",
+          "mappingHash": "sha256:6db88c185bde33904a61e2df4b59dd9898d1cc520818c2074b898e7c360821ea",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-6.3.5",
+          "clauseId": "CLA-6.3.5",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "6.3.5",
+          "mappingHash": "sha256:dce5d05ee828ef71bae3b812a94234ed5c7d6b2413c138291ee0f20f27ff4c4f",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-6.3.6",
+          "clauseId": "CLA-6.3.6",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "6.3.6",
+          "mappingHash": "sha256:6efdc969c24e3c6c965bc761544978b7e5da4ddefdc65381c0ffef1c297c3a44",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-6.3.7",
+          "clauseId": "CLA-6.3.7",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "6.3.7",
+          "mappingHash": "sha256:44aa5fc08dbab991e3c3d3c1453e735b0ca45e99cb8df06b74f5839e2b15b17a",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        },
+        {
+          "controlId": "C-CANDIDATE-8.3.4",
+          "clauseId": "CLA-8.3.4",
+          "sourceId": "DIRECTIVE_ADM",
+          "sourceUrl": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+          "fromVersion": "archive-2023-04-24",
+          "toVersion": "current-captured-2025-06-24",
+          "currentSection": "8.3.4",
+          "mappingHash": "sha256:d1603456ce8dc8fe8abeded4e9ba80af82fff372b7212f2a4428def02b49c875",
+          "nativeEvaluator": "data",
+          "metric": "missingRate",
+          "reviewerStatus": "PENDING_POLICY_AND_TECHNICAL_REVIEW",
+          "complianceFinding": "UNABLE_TO_DETERMINE",
+          "isActive": false
+        }
+      ],
+      "impactedSystems": [
+        {
+          "systemId": "EI",
+          "controlIds": [
+            "C-CANDIDATE-1.2.1",
+            "C-CANDIDATE-1.2.2",
+            "C-CANDIDATE-5.1",
+            "C-CANDIDATE-5.2",
+            "C-CANDIDATE-6.1.1",
+            "C-CANDIDATE-6.1.3",
+            "C-CANDIDATE-6.2.7",
+            "C-CANDIDATE-6.3.1",
+            "C-CANDIDATE-6.3.11",
+            "C-CANDIDATE-6.3.5",
+            "C-CANDIDATE-6.3.6",
+            "C-CANDIDATE-6.3.7",
+            "C-CANDIDATE-8.3.4"
+          ],
+          "provisionalFinding": "UNABLE_TO_DETERMINE",
+          "reason": "Policy mapping must be reviewed and historical native evaluation rerun"
+        },
+        {
+          "systemId": "STAFF",
+          "controlIds": [
+            "C-CANDIDATE-1.2.1",
+            "C-CANDIDATE-1.2.2",
+            "C-CANDIDATE-5.1",
+            "C-CANDIDATE-5.2",
+            "C-CANDIDATE-6.1.1",
+            "C-CANDIDATE-6.1.3",
+            "C-CANDIDATE-6.2.7",
+            "C-CANDIDATE-6.3.1",
+            "C-CANDIDATE-6.3.11",
+            "C-CANDIDATE-6.3.5",
+            "C-CANDIDATE-6.3.6",
+            "C-CANDIDATE-6.3.7",
+            "C-CANDIDATE-8.3.4"
+          ],
+          "provisionalFinding": "UNABLE_TO_DETERMINE",
+          "reason": "Policy mapping must be reviewed and historical native evaluation rerun"
+        },
+        {
+          "systemId": "TFWP",
+          "controlIds": [
+            "C-CANDIDATE-1.2.1",
+            "C-CANDIDATE-1.2.2",
+            "C-CANDIDATE-5.1",
+            "C-CANDIDATE-5.2",
+            "C-CANDIDATE-6.1.1",
+            "C-CANDIDATE-6.1.3",
+            "C-CANDIDATE-6.2.7",
+            "C-CANDIDATE-6.3.1",
+            "C-CANDIDATE-6.3.11",
+            "C-CANDIDATE-6.3.5",
+            "C-CANDIDATE-6.3.6",
+            "C-CANDIDATE-6.3.7",
+            "C-CANDIDATE-8.3.4"
+          ],
+          "provisionalFinding": "UNABLE_TO_DETERMINE",
+          "reason": "Policy mapping must be reviewed and historical native evaluation rerun"
+        }
+      ],
+      "queue": [
+        {
+          "workItemId": "EI-COMPLETED",
+          "systemId": "EI",
+          "phase": "COMPLETED",
+          "action": "SCHEDULE_HISTORICAL_NATIVE_REPLAY",
+          "reviewRequired": true
+        },
+        {
+          "workItemId": "EI-IN_PROGRESS",
+          "systemId": "EI",
+          "phase": "IN_PROGRESS",
+          "action": "REBASE_AND_REASSESS_BEFORE_APPROVAL",
+          "reviewRequired": true
+        },
+        {
+          "workItemId": "EI-PLANNED",
+          "systemId": "EI",
+          "phase": "PLANNED",
+          "action": "UPDATE_REQUIREMENTS_BEFORE_START",
+          "reviewRequired": true
+        },
+        {
+          "workItemId": "STAFF-COMPLETED",
+          "systemId": "STAFF",
+          "phase": "COMPLETED",
+          "action": "SCHEDULE_HISTORICAL_NATIVE_REPLAY",
+          "reviewRequired": true
+        },
+        {
+          "workItemId": "STAFF-IN_PROGRESS",
+          "systemId": "STAFF",
+          "phase": "IN_PROGRESS",
+          "action": "REBASE_AND_REASSESS_BEFORE_APPROVAL",
+          "reviewRequired": true
+        },
+        {
+          "workItemId": "STAFF-PLANNED",
+          "systemId": "STAFF",
+          "phase": "PLANNED",
+          "action": "UPDATE_REQUIREMENTS_BEFORE_START",
+          "reviewRequired": true
+        },
+        {
+          "workItemId": "TFWP-COMPLETED",
+          "systemId": "TFWP",
+          "phase": "COMPLETED",
+          "action": "SCHEDULE_HISTORICAL_NATIVE_REPLAY",
+          "reviewRequired": true
+        },
+        {
+          "workItemId": "TFWP-IN_PROGRESS",
+          "systemId": "TFWP",
+          "phase": "IN_PROGRESS",
+          "action": "REBASE_AND_REASSESS_BEFORE_APPROVAL",
+          "reviewRequired": true
+        },
+        {
+          "workItemId": "TFWP-PLANNED",
+          "systemId": "TFWP",
+          "phase": "PLANNED",
+          "action": "UPDATE_REQUIREMENTS_BEFORE_START",
+          "reviewRequired": true
+        }
+      ],
+      "receiptHash": "sha256:58a49775c9f7711ee75fdb0bb1ce152a41f20851dfe66be4d9af4bb900d98c4d",
+      "sourceDigests": [
+        "sha256:eb0e57e9e39f7d35a6416cc967ca7ceb10df7bfb1cae0ea6921eafe222206c0b",
+        "sha256:156a0108786cb31fab3f5f1789d4fad926c6e769d207ea1044c3ab9a4fa2b287"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "TFWP",
+      "sourceDigest": "sha256:104e38c5ac8abe8142972f0d148797418c69f545ac42c45a70935ae6626ef1f6",
+      "nativeData": {
+        "kind": "data",
+        "experimental": true,
+        "iscEvidenceCredited": false,
+        "generatedAt": null,
+        "methodVersion": "native-metrics-v0.1.0",
+        "inputHash": "sha256:e675ee666f07da6ec8f0ea0b0b1de0c8d450f33f7ec5b8138f99131312714c93",
+        "metrics": {
+          "records": 1,
+          "duplicateCount": 0,
+          "duplicateRate": 0,
+          "fields": {
+            "version": {
+              "missing": 0,
+              "typeErrors": 0,
+              "missingRate": 0,
+              "typeErrorRate": 0
+            },
+            "data": {
+              "missing": 0,
+              "typeErrors": 0,
+              "missingRate": 0,
+              "typeErrorRate": 0
+            }
+          }
+        },
+        "limitations": [
+          "Schema and duplicate checks only; does not establish data validity, representativeness, fairness, drift, privacy or regulatory compliance.",
+          "Empty data produces null rates, not false certainty."
+        ]
+      },
+      "fixtureHash": "sha256:4e665e2624a8234ac8c92681ac884deb2ebf606669f882bd1b62f9ddefa35dda"
+    },
+    {
+      "id": "EI",
+      "sourceDigest": "sha256:adf59e80756ca05591b9e79df1a5e497158b7c2c1f5f702b3fc2a07dc4d28a9d",
+      "nativeData": {
+        "kind": "data",
+        "experimental": true,
+        "iscEvidenceCredited": false,
+        "generatedAt": null,
+        "methodVersion": "native-metrics-v0.1.0",
+        "inputHash": "sha256:e675ee666f07da6ec8f0ea0b0b1de0c8d450f33f7ec5b8138f99131312714c93",
+        "metrics": {
+          "records": 1,
+          "duplicateCount": 0,
+          "duplicateRate": 0,
+          "fields": {
+            "version": {
+              "missing": 0,
+              "typeErrors": 0,
+              "missingRate": 0,
+              "typeErrorRate": 0
+            },
+            "data": {
+              "missing": 0,
+              "typeErrors": 0,
+              "missingRate": 0,
+              "typeErrorRate": 0
+            }
+          }
+        },
+        "limitations": [
+          "Schema and duplicate checks only; does not establish data validity, representativeness, fairness, drift, privacy or regulatory compliance.",
+          "Empty data produces null rates, not false certainty."
+        ]
+      },
+      "fixtureHash": "sha256:4e665e2624a8234ac8c92681ac884deb2ebf606669f882bd1b62f9ddefa35dda"
+    },
+    {
+      "id": "STAFF",
+      "sourceDigest": "sha256:83c27f574c3275b670d6447a826e83509a6e3d699b0ee5de45f9dc6bdc98ee07",
+      "nativeData": {
+        "kind": "data",
+        "experimental": true,
+        "iscEvidenceCredited": false,
+        "generatedAt": null,
+        "methodVersion": "native-metrics-v0.1.0",
+        "inputHash": "sha256:e675ee666f07da6ec8f0ea0b0b1de0c8d450f33f7ec5b8138f99131312714c93",
+        "metrics": {
+          "records": 1,
+          "duplicateCount": 0,
+          "duplicateRate": 0,
+          "fields": {
+            "version": {
+              "missing": 0,
+              "typeErrors": 0,
+              "missingRate": 0,
+              "typeErrorRate": 0
+            },
+            "data": {
+              "missing": 0,
+              "typeErrors": 0,
+              "missingRate": 0,
+              "typeErrorRate": 0
+            }
+          }
+        },
+        "limitations": [
+          "Schema and duplicate checks only; does not establish data validity, representativeness, fairness, drift, privacy or regulatory compliance.",
+          "Empty data produces null rates, not false certainty."
+        ]
+      },
+      "fixtureHash": "sha256:4e665e2624a8234ac8c92681ac884deb2ebf606669f882bd1b62f9ddefa35dda"
+    }
+  ],
+  "legalApplicabilityValidated": false,
+  "actualDepartmentReassessments": false,
+  "limitations": [
+    "Prior version selected from exact link in preserved current official publication.",
+    "Same-ID textual clause diff excludes tables/appendices and is not semantic renumbering analysis.",
+    "Public AIA documents are real; dependencies, work items and metadata check are constructed review scenarios, not actual departmental action or legal thresholds.",
+    "No candidate is activated. Human interpretation required."
+  ],
+  "receiptHash": "sha256:8caf3f2b5a86237a5316567ecc6207561c6e03a9c387ba3c76981d6a27ccb084"
+}

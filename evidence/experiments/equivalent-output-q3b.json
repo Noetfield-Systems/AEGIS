@@ -1,0 +1,43 @@
+{
+  "claim": {
+    "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47420954837/artifacts/15887107749",
+    "engine": {
+      "medianMs": 11.0728,
+      "reproducibilityRuns": 7,
+      "validAuditRows": 412
+    },
+    "fn": 0,
+    "fp": 0,
+    "id": "equivalent-output-q3b",
+    "matched": 412,
+    "outputHash": "sha256:61f97c86ee3fdc6c9255455632c3788c1f4011fde959a70d69997c1a0190f6da",
+    "pairedMedianDifferenceMs": 7.0914,
+    "receiptHash": "sha256:7c9020cf8de1bb65b22785ec36dd9c0096c659ac7ee0c30bf5764b9dc3f15b6f",
+    "reference": {
+      "medianMs": 3.733,
+      "reproducibilityRuns": 7,
+      "validAuditRows": 412
+    },
+    "reproduce": "node scripts/equivalent-output-q3b.mjs ORIGINAL_CAPTURE OUTPUT",
+    "rows": 412,
+    "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47420954837",
+    "scope": "Actual federal inventory metadata; hypothetical rule; matched machine workflow, not human timing or competitor test",
+    "tn": 332,
+    "tp": 80
+  },
+  "classification": "PUBLIC_TECHNICAL_EVIDENCE",
+  "generatedAt": "2026-12-06T02:50:40+00:00",
+  "manifestSourceCommit": "fc8afdbbe8dc477cbcbb3e4c373a6b12f444e6be",
+  "manifestVersion": "2026-12-05.2",
+  "recordType": "published-manifest-extract-not-raw-ci-artifact",
+  "schema": "aegis.public-experiment.v1",
+  "sharedLimitations": [
+    "AIA documents establish public context only; not actual departmental decisions or model accuracy.",
+    "Candidate policy mappings and translations require qualified human validation.",
+    "All benchmark labels are internal controlled reference labels. No independent human productivity, competitor superiority or legal compliance claim.",
+    "Named API identities are not human SSO. Actual production restore used isolated snapshot, not offsite disaster recovery.",
+    "Raw Actions artifacts may require GitHub access and expire; stable aggregate results and executable source are retained here.",
+    "Multi-event and held-out retrieval evidence are bounded experiments; no superiority over matched incremental reference, independent labels or actual government operation."
+  ],
+  "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306"
+}

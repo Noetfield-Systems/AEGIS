@@ -1,0 +1,67 @@
+{
+  "claim": {
+    "archiveMarked": "2023-04-24",
+    "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47428316668/artifacts/15892450873",
+    "countInterpretation": "The 81 English entries count candidate textual change records across old and new versions (21 added, 40 modified, 20 absent), not 81 distinct changed legal obligations.",
+    "currentPublicationDate": "2025-06-24",
+    "id": "authoritative-version-comparison",
+    "limitations": [
+      "Clause renumbering is not resolved; not adjacent version chronology or a count of legal changes.",
+      "Actual published AIA metadata is context only. Review dependencies and lifecycle actions are constructed; no legal approval, actual departmental action or activated obligation."
+    ],
+    "publicAiaContexts": 3,
+    "receiptHash": "sha256:8caf3f2b5a86237a5316567ecc6207561c6e03a9c387ba3c76981d6a27ccb084",
+    "results": [
+      {
+        "absent": 20,
+        "added": 21,
+        "changed": 81,
+        "constructedActions": 9,
+        "impactedContexts": 3,
+        "locale": "en",
+        "modified": 40,
+        "newClauses": 61,
+        "oldClauses": 60,
+        "proposed": 13,
+        "sourceDigests": [
+          "sha256:b7ffc2e90a0d46323a47bdc18d36596d759a88fc6a019e01f1bc1efffaa24e4e",
+          "sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3"
+        ]
+      },
+      {
+        "absent": 20,
+        "added": 21,
+        "changed": 81,
+        "constructedActions": 9,
+        "impactedContexts": 3,
+        "locale": "fr",
+        "modified": 40,
+        "newClauses": 61,
+        "oldClauses": 60,
+        "proposed": 13,
+        "sourceDigests": [
+          "sha256:eb0e57e9e39f7d35a6416cc967ca7ceb10df7bfb1cae0ea6921eafe222206c0b",
+          "sha256:156a0108786cb31fab3f5f1789d4fad926c6e769d207ea1044c3ab9a4fa2b287"
+        ]
+      }
+    ],
+    "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47428316668",
+    "scope": "Actual captured prior/current official publications; same-ID textual candidates include additions, unmatched prior IDs and modifications, not adjudicated legal changes.",
+    "versionPairs": 2
+  },
+  "classification": "PUBLIC_TECHNICAL_EVIDENCE",
+  "generatedAt": "2026-12-06T02:50:40+00:00",
+  "manifestSourceCommit": "fc8afdbbe8dc477cbcbb3e4c373a6b12f444e6be",
+  "manifestVersion": "2026-12-05.2",
+  "recordType": "published-manifest-extract-not-raw-ci-artifact",
+  "schema": "aegis.public-experiment.v1",
+  "sharedLimitations": [
+    "AIA documents establish public context only; not actual departmental decisions or model accuracy.",
+    "Candidate policy mappings and translations require qualified human validation.",
+    "All benchmark labels are internal controlled reference labels. No independent human productivity, competitor superiority or legal compliance claim.",
+    "Named API identities are not human SSO. Actual production restore used isolated snapshot, not offsite disaster recovery.",
+    "Raw Actions artifacts may require GitHub access and expire; stable aggregate results and executable source are retained here.",
+    "Multi-event and held-out retrieval evidence are bounded experiments; no superiority over matched incremental reference, independent labels or actual government operation."
+  ],
+  "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306"
+}

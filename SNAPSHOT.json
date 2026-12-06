@@ -1,0 +1,10 @@
+{
+  "schema": "aegis.immutable-public-evidence-snapshot.v1",
+  "publisherCommit": "331b95d3e4ff7ed2fdb0c602e2e1de20b7931087",
+  "productSourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+  "manifestVersion": "2026-12-05.2",
+  "indexSha256": "sha256:c5d66084f3ea475937405b1bdc703e181978bd086a23f930f2a0986b908a859c",
+  "verifiedEntries": 88,
+  "totalBytes": 5455570,
+  "independentCertification": false
+}

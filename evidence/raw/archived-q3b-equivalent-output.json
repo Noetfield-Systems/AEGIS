@@ -1,0 +1,155 @@
+{
+  "schema": "aegis.q3b.equivalent-output.v1",
+  "sourceDigest": "sha256:de0a5d2961fac0fb81c0c552104c21bea2c87a0b9c18ad58e2380199b4bfb313",
+  "policy": {
+    "id": "LAB-NOTICE",
+    "before": "lab-v1",
+    "after": "lab-v2",
+    "rule": "production or development AND personal Y; missing notification -> reassessment",
+    "thresholdBefore": 1,
+    "thresholdAfter": 0
+  },
+  "policyHash": "sha256:0f2fc2cbc0fe2abb8fdee4e3aa84754e60610cee007731988777b768bdc16916",
+  "rows": 412,
+  "matched": 412,
+  "impact": {
+    "n": 412,
+    "tp": 80,
+    "tn": 332,
+    "fp": 0,
+    "fn": 0,
+    "accuracy": 1,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "positiveSupport": 80,
+    "negativeSupport": 332
+  },
+  "methods": {
+    "engine": {
+      "outputHash": "sha256:61f97c86ee3fdc6c9255455632c3788c1f4011fde959a70d69997c1a0190f6da",
+      "validAuditRows": 412,
+      "possibleAuditRows": 412,
+      "reproducibilityRuns": 7,
+      "medianMs": 11.0728,
+      "supplementalNativeReceipts": [
+        "sha256:d856e5d48fc33817ef07e9f7d15241d6f52aebe1fc13cde217cba3165b01b9e7",
+        "sha256:4e3357364a3565eeafd05356de03a7a62589c967b29380d1a11e18fbd691e582",
+        "sha256:3edd0b35a40856650995c98af30396657e6e3fee6d0addc79b388684d5a4324c",
+        "sha256:e9e08ab46ae7346e9fa93470ac4b51fe28c48351ecb2ba9b9a23ff6093042c76",
+        "sha256:a79ad08b5e1ecb45b6bafce176df27fc923d486506b5e07a93cd3236360614b8",
+        "sha256:2622d3ecd85c8ce4977785bb420b72d8732175e21a94ae94093fd519fb736832",
+        "sha256:4bec3994185a41630473da36d9a2f47e8fb2fa06e7f55355c38eb8fea012b5a4",
+        "sha256:7f938a189cf2490cb50b4a1c452c9c88ff38893748c781892c55e60145a5e39e",
+        "sha256:eebda46bae4a91e0079242ad7c61d70a8ff14b283df5b46f9d15de63089d7f37",
+        "sha256:4237ed135d491700f79f7dbf50337c87f38ae9a0d849fce81a7b25c7f518de1f",
+        "sha256:0e00424376075d48cb1878489fbaa5f7e8967c5d5907af8f9e77d22da423ea1b"
+      ]
+    },
+    "reference": {
+      "outputHash": "sha256:61f97c86ee3fdc6c9255455632c3788c1f4011fde959a70d69997c1a0190f6da",
+      "validAuditRows": 412,
+      "possibleAuditRows": 412,
+      "reproducibilityRuns": 7,
+      "medianMs": 3.733,
+      "supplementalNativeReceipts": []
+    }
+  },
+  "pairedMedianDifferenceMs": 7.0914,
+  "trials": [
+    {
+      "iteration": 1,
+      "method": "engine",
+      "ms": 30.5532,
+      "bytes": 215185
+    },
+    {
+      "iteration": 1,
+      "method": "reference",
+      "ms": 6.8155,
+      "bytes": 215185
+    },
+    {
+      "iteration": 2,
+      "method": "reference",
+      "ms": 4.3526,
+      "bytes": 215185
+    },
+    {
+      "iteration": 2,
+      "method": "engine",
+      "ms": 11.3925,
+      "bytes": 215185
+    },
+    {
+      "iteration": 3,
+      "method": "engine",
+      "ms": 10.3154,
+      "bytes": 215185
+    },
+    {
+      "iteration": 3,
+      "method": "reference",
+      "ms": 3.6593,
+      "bytes": 215185
+    },
+    {
+      "iteration": 4,
+      "method": "reference",
+      "ms": 3.733,
+      "bytes": 215185
+    },
+    {
+      "iteration": 4,
+      "method": "engine",
+      "ms": 10.8244,
+      "bytes": 215185
+    },
+    {
+      "iteration": 5,
+      "method": "engine",
+      "ms": 10.6884,
+      "bytes": 215185
+    },
+    {
+      "iteration": 5,
+      "method": "reference",
+      "ms": 3.6453,
+      "bytes": 215185
+    },
+    {
+      "iteration": 6,
+      "method": "reference",
+      "ms": 3.6717,
+      "bytes": 215185
+    },
+    {
+      "iteration": 6,
+      "method": "engine",
+      "ms": 11.0728,
+      "bytes": 215185
+    },
+    {
+      "iteration": 7,
+      "method": "engine",
+      "ms": 11.7667,
+      "bytes": 215185
+    },
+    {
+      "iteration": 7,
+      "method": "reference",
+      "ms": 4.1652,
+      "bytes": 215185
+    }
+  ],
+  "humanAnalystEffortMeasured": false,
+  "interpretationAccuracyMeasured": false,
+  "independentLabels": false,
+  "limitations": [
+    "Equivalent machine-generated row-level output and content receipt for both arms. No structural disadvantage imposed on comparator.",
+    "Audit validation checks source, input, policy, lifecycle, review state and receipt reconstruction, not semantic legal approval.",
+    "Native supplemental batch traces are retained but not scored as comparator omissions.",
+    "Hypothetical metadata policy; no actual federal decisions, competitor or human timing."
+  ],
+  "receiptHash": "sha256:7c9020cf8de1bb65b22785ec36dd9c0096c659ac7ee0c30bf5764b9dc3f15b6f"
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "aegis.institutional-temporal-exchange.v1",
+  "sourceLinkedCaseReceipt": "sha256:a89a3f3e226fcc1719c8f0e6f99755629c9d21a51c08ff2f5a8f9bac93e5303e",
+  "originalModelReceipt": "sha256:3b5948a6a047e81bee4ca670daffc150cc1ff714748ac64fbacacef728e891e7",
+  "closureEventHash": "sha256:38c790d06642d14e89b18d4f4443f40ec10f5a9c71f5c2f2dde8e56ac01bd0f3",
+  "priorReceipt": "sha256:85138df398adf433dcdad87e01301ce7a914c94c9b2877f6e256bc6cec82f2ce",
+  "currentReceipt": "sha256:d4fda882197b3c8a41d816c6b9299d3d54658f7c880ff7bf3991d995148db76c",
+  "priorFinding": "NOT_MET",
+  "currentFinding": "UNABLE_TO_DETERMINE",
+  "impactStatementHash": "sha256:d6c98698fb80f0d34593165d9a2ab6e79dde344233a53d6c3551a365f0545743",
+  "oscalDocumentSha256": "685704ce4b45a3dee09e3ff7eb29ea7fc879323cb0e8a564e4f96e302b33c6b6",
+  "checks": [
+    "authenticated native query",
+    "anonymous denial",
+    "no future knowledge leakage",
+    "late revocation",
+    "exact in-toto subjects",
+    "mapped OSCAL observation",
+    "abrupt restart deterministic readback"
+  ],
+  "observationsPersisted": false,
+  "independentReviewer": false,
+  "sovereignHostingVerified": false,
+  "scope": "Original model inference bytes; simulated effective and knowledge dates; caller-supplied observation journal; no formal OSCAL assessment or external acceptance",
+  "receiptHash": "sha256:f4d475cbbbd6b6d73f16f17ccbd35e118ef23672e7699d82ab2c0386c8f12328"
+}

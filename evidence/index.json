@@ -1,0 +1,974 @@
+{
+  "canonicalOrigin": "https://aegis.noetfield.com",
+  "classification": "PUBLIC_ONLY",
+  "entries": [
+    {
+      "bytes": 1879,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/bilingual-corpus.json",
+      "sha256": "sha256:670a9500ab673f1a8570bd1bd2623825dc70cbabad3b5adf2b39df4e6f19a7e1",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/bilingual-corpus.json"
+    },
+    {
+      "bytes": 4282,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/frozen-federal-qualification.json",
+      "sha256": "sha256:5c84845391fff3ba8fe9df95100926ac7fa75137f9c6dad02d96efa044b62c95",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/frozen-federal-qualification.json"
+    },
+    {
+      "bytes": 2187,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/equivalent-output-q3b.json",
+      "sha256": "sha256:7457d020b3c81143097dc619919015c6f4a2244a3a7eefa1c9a8c69eb32f0b33",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/equivalent-output-q3b.json"
+    },
+    {
+      "bytes": 1761,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/source-aware-retrieval.json",
+      "sha256": "sha256:247fa0b4b3dd0042c1728edeb169d717b6eeb817910b147fb6fe52cb7d7db6a8",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/source-aware-retrieval.json"
+    },
+    {
+      "bytes": 1660,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/public-browser.json",
+      "sha256": "sha256:f4f4f0b02ad81657a874b3b40ae7ca338c0d3db3201c6c2f2aa4484c4913ad14",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/public-browser.json"
+    },
+    {
+      "bytes": 1824,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/runtime-authorization.json",
+      "sha256": "sha256:84f319de6fe5b01ac6dbdedf7a255df06fe8ea51d3b4d64aefa5abdffed416a2",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/runtime-authorization.json"
+    },
+    {
+      "bytes": 2975,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/multi-event-continuous-assurance.json",
+      "sha256": "sha256:2b72d170fe6e5a7f2082725938b1a9c984da744b054adb3482d0d9578fd408d5",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/multi-event-continuous-assurance.json"
+    },
+    {
+      "bytes": 3379,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/heldout-source-retrieval.json",
+      "sha256": "sha256:88e04552d19928b40c393498248b4a9838911bcd8e8f1428d251cc27890106ec",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/heldout-source-retrieval.json"
+    },
+    {
+      "bytes": 3347,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/authoritative-version-comparison.json",
+      "sha256": "sha256:8d66df33104f2643dccf5d7f0e8618441599cc748027cac71322d471486a0bcc",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/authoritative-version-comparison.json"
+    },
+    {
+      "bytes": 5889,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/native-workload-continuous-assurance.json",
+      "sha256": "sha256:7a53f6af4ae6de9caa49af5e20f8175d2c1ddd48d4a1616ff2746f859ab77a4e",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/native-workload-continuous-assurance.json"
+    },
+    {
+      "bytes": 25267,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/paired-native-workload-grid.json",
+      "sha256": "sha256:29da7cd90af7cb7cfbdfe9773b69f9b0587052a166a0dc73aafacdfc984b22c8",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/paired-native-workload-grid.json"
+    },
+    {
+      "bytes": 3220,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/captured-directive-clause-alignment.json",
+      "sha256": "sha256:dfbd8e5057b466e57aa2814cf99ad4bafbaf5eeecd6de61222127b5c5c52e4a5",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/captured-directive-clause-alignment.json"
+    },
+    {
+      "bytes": 25169,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/optimized-native-workload-grid.json",
+      "sha256": "sha256:a8af0b2ca6d88210d3f4b212849819047c463d0033ecb52af9d8c511c10bd263",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/optimized-native-workload-grid.json"
+    },
+    {
+      "bytes": 4303,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/institutional-remediation-closure.json",
+      "sha256": "sha256:f8b9abc6e9efa005cffd4ee8fed8f945ddbe98b0f7eb1f3e1976911e94c75aae",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/institutional-remediation-closure.json"
+    },
+    {
+      "bytes": 4016,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/mainstream-portable-ml-exchange.json",
+      "sha256": "sha256:34e22ae7cb7bcb13b67e39bc6d4837051ff421e430e7348f9e7c83eef9326885",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/mainstream-portable-ml-exchange.json"
+    },
+    {
+      "bytes": 2248,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/frozen-practitioner-experiment-readiness.json",
+      "sha256": "sha256:9ed0fb404c88b0c1c8eb789caf8daa6f6eac635a81e4563d57323671a745b57f",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/frozen-practitioner-experiment-readiness.json"
+    },
+    {
+      "bytes": 2051,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/evidence-freshness-comparison.json",
+      "sha256": "sha256:f807b5bd581b21d48cd74ec29cdc9860da59286e02680d63c75240b35846df31",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/evidence-freshness-comparison.json"
+    },
+    {
+      "bytes": 2051,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/continuous-lifecycle-recovery.json",
+      "sha256": "sha256:d2f2f308e417d25cd11690db917f77c8cefc8efbf1ff98cd4f337e4bcfdb3cb4",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/continuous-lifecycle-recovery.json"
+    },
+    {
+      "bytes": 2438,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/revision-selective-reuse.json",
+      "sha256": "sha256:05df00395e176637894e926e306a4662e2f37a671286bcba56e7148401775b0b",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/revision-selective-reuse.json"
+    },
+    {
+      "bytes": 1612,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/named-institutional-workbench-qualification.json",
+      "sha256": "sha256:884190287fad3f311dc9b7f504d24a6db014bf108cb413173da59b145ab6a14b",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/named-institutional-workbench-qualification.json"
+    },
+    {
+      "bytes": 5358,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/controlled-directive-diff-qualification.json",
+      "sha256": "sha256:36ba33d256663af0290f1348c64ee6149124dcc7d2f40abc3e16264c5f69e2d6",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/controlled-directive-diff-qualification.json"
+    },
+    {
+      "bytes": 4840,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "experiment",
+      "path": "/evidence/experiments/semantic-source-retrieval-comparison.json",
+      "sha256": "sha256:ae0dc06a2f9c763106cd10608cff64bd1cb86943c43a4cbb44d4881d918627ed",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "public/technical-evidence-v1.json",
+      "url": "https://aegis.noetfield.com/evidence/experiments/semantic-source-retrieval-comparison.json"
+    },
+    {
+      "bytes": 12422,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "public-source",
+      "path": "/evidence/source/assurance/replay.mjs",
+      "sha256": "sha256:133906aae6cb82f0a88a87100202452575cfea6560f809ed601eda30e6124d45",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "assurance/replay.mjs",
+      "url": "https://aegis.noetfield.com/evidence/source/assurance/replay.mjs"
+    },
+    {
+      "bytes": 9072,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "public-source",
+      "path": "/evidence/source/assurance/native.mjs",
+      "sha256": "sha256:3f37284f49932df2552c68769c6f0fd00998c911f9be513d45dedd6945a2a840",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "assurance/native.mjs",
+      "url": "https://aegis.noetfield.com/evidence/source/assurance/native.mjs"
+    },
+    {
+      "bytes": 6843,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "public-source",
+      "path": "/evidence/source/assurance/continuous-replay.mjs",
+      "sha256": "sha256:97d4cffaabfdc4239a4917d55df20057f43545825a5a7c5ea0bef78accb2f0d2",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "assurance/continuous-replay.mjs",
+      "url": "https://aegis.noetfield.com/evidence/source/assurance/continuous-replay.mjs"
+    },
+    {
+      "bytes": 3097,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "public-source",
+      "path": "/evidence/source/assurance/public-mcp.mjs",
+      "sha256": "sha256:39859ba932604dcba3ab7b37f1d3661dae2413a9da920045792b89e4875c563c",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "assurance/public-mcp.mjs",
+      "url": "https://aegis.noetfield.com/evidence/source/assurance/public-mcp.mjs"
+    },
+    {
+      "bytes": 7170,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "public-source",
+      "path": "/evidence/source/scripts/align_directive_clauses.py",
+      "sha256": "sha256:bd3260d9884e996223d9cedc6ec2d91ec19c55c3f0bcc0507d5d66e59597f5f6",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "scripts/align_directive_clauses.py",
+      "url": "https://aegis.noetfield.com/evidence/source/scripts/align_directive_clauses.py"
+    },
+    {
+      "bytes": 2123,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "public-source",
+      "path": "/evidence/source/scripts/qualify-directive-controls.py",
+      "sha256": "sha256:e0f587a800284d1f5810038f5eba4877dfc6171b3bf13aabba776a780abd18a9",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "scripts/qualify-directive-controls.py",
+      "url": "https://aegis.noetfield.com/evidence/source/scripts/qualify-directive-controls.py"
+    },
+    {
+      "bytes": 1496,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "public-source",
+      "path": "/evidence/source/scripts/control-native-policy-diff.mjs",
+      "sha256": "sha256:369a577461b2395d66e833122403914aa34f23c1900c388c1c67d5dde16c575b",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "scripts/control-native-policy-diff.mjs",
+      "url": "https://aegis.noetfield.com/evidence/source/scripts/control-native-policy-diff.mjs"
+    },
+    {
+      "bytes": 8810,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "public-source",
+      "path": "/evidence/source/assurance/policy.mjs",
+      "sha256": "sha256:3663933ee499d1d8692b8793b361b18ee49856eab6fb60d74aaa40e0ef4424ae",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "sourcePath": "assurance/policy.mjs",
+      "url": "https://aegis.noetfield.com/evidence/source/assurance/policy.mjs"
+    },
+    {
+      "bytes": 458,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "pr-receipt",
+      "path": "/evidence/pr/76.md",
+      "sha256": "sha256:bdbbbe9ca5a59ef69ff4bd6450f757132a84fc7f6e047242a253d30bd7eebb07",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/pr/76.md"
+    },
+    {
+      "bytes": 502,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "pr-receipt",
+      "path": "/evidence/pr/90.md",
+      "sha256": "sha256:96533cc46df1c4f4967b1787bd10f465631d59e0b989e4cf40dec86283649d51",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/pr/90.md"
+    },
+    {
+      "bytes": 529,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "pr-receipt",
+      "path": "/evidence/pr/92.md",
+      "sha256": "sha256:7bf752275d16ded630090eb7fdebc25faada4855532fc4c260bde38faeadeeb3",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/pr/92.md"
+    },
+    {
+      "bytes": 494,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "pr-receipt",
+      "path": "/evidence/pr/93.md",
+      "sha256": "sha256:aad2b1656d502d9a6e02911b76533e5bd19065445a3d8bf7f7c7d2e791812599",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/pr/93.md"
+    },
+    {
+      "bytes": 436,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "pr-receipt",
+      "path": "/evidence/pr/94.md",
+      "sha256": "sha256:ae0d1a9ea120e38b5f207f20f761db3236daf80d1ff7a0754ad4668e98da1d82",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/pr/94.md"
+    },
+    {
+      "bytes": 532,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "pr-receipt",
+      "path": "/evidence/pr/95.md",
+      "sha256": "sha256:571ef0b84ea59dbd019d880e2b21e36600a6c693cccf2bb5fce9c4867e6da582",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/pr/95.md"
+    },
+    {
+      "bytes": 533,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "pr-receipt",
+      "path": "/evidence/pr/98.md",
+      "sha256": "sha256:8d125ddf20781523cd014b3089263655a3c5ef735306bedac5ea5f4b6e118305",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/pr/98.md"
+    },
+    {
+      "bytes": 603,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "pr-receipt",
+      "path": "/evidence/pr/100.md",
+      "sha256": "sha256:3bf72a849d869eb827afac4ec57b0fb0ba0d324caab51115ee2c9d1a2ee6f669",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/pr/100.md"
+    },
+    {
+      "bytes": 704,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "pr-receipt",
+      "path": "/evidence/pr/108.md",
+      "sha256": "sha256:d4c54dc003af7b737de4c38ab4bbfc885cab3a9d73a2d1fbd8391055513e6213",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/pr/108.md"
+    },
+    {
+      "bytes": 578,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "pr-receipt",
+      "path": "/evidence/pr/110.md",
+      "sha256": "sha256:ea0eb153be5124f503ebc12dac31d7b4819e6c33fb26218bcdf86d0d82d76b32",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/pr/110.md"
+    },
+    {
+      "bytes": 652,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "pr-receipt",
+      "path": "/evidence/pr/111.md",
+      "sha256": "sha256:68051ab6587082c7289e4bdf505794df3e022af7e29df49b0654a9b4df34213e",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/pr/111.md"
+    },
+    {
+      "bytes": 656,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "pr-receipt",
+      "path": "/evidence/pr/112.md",
+      "sha256": "sha256:97c54f2a4ad9573be8b5dccc9a74dfa20e48d29edaff8a71579db5f7d181a2f2",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/pr/112.md"
+    },
+    {
+      "bytes": 690,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "pr-receipt",
+      "path": "/evidence/pr/114.md",
+      "sha256": "sha256:083461b3e5390f17b330f191c130952d13cd8497cae1eb5722ad0a428c8d39d8",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/pr/114.md"
+    },
+    {
+      "bytes": 10519,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "evaluator-map",
+      "path": "/evidence/evaluator-pack.md",
+      "sha256": "sha256:7150d6c2ffc20b5e17f2b7145f1d08b4c1cc2bb5ae71c7bb884ad7401562850e",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/evaluator-pack.md"
+    },
+    {
+      "bytes": 1149,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "documentation",
+      "path": "/tour.md",
+      "sha256": "sha256:cf53692bb700c8112d886cfb5bf31814272d56a2d75c90ee56a777fb39c7d6c5",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/tour.md"
+    },
+    {
+      "bytes": 1626,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "documentation",
+      "path": "/trust.md",
+      "sha256": "sha256:35885650f3815e7ab76c69e88f150c66055548cafe9233313438c1980407b70c",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/trust.md"
+    },
+    {
+      "bytes": 1016,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "documentation",
+      "path": "/developers.md",
+      "sha256": "sha256:9cd28fd024d803e498a8c8c65580c14be5a859d0078a3225a3516b6ca0bd3e31",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/developers.md"
+    },
+    {
+      "bytes": 517,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "mcp-descriptor",
+      "path": "/.well-known/server.json",
+      "sha256": "sha256:1e19f3895fbbadec5f6fb2697ff26ecd88557a28cff987573d90185597574f12",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/.well-known/server.json"
+    },
+    {
+      "bytes": 6998,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "live-sdk-observation",
+      "path": "/evidence/mcp-conformance.json",
+      "sha256": "sha256:1d8754ac23d0d4a7540c2dd30a3a131cec51944778305284664968710c6fbc21",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/mcp-conformance.json"
+    },
+    {
+      "bytes": 2028,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "reproduction",
+      "path": "/evidence/reproduction-receipt.json",
+      "sha256": "sha256:af1a3f776bf37f778df4db9dfedec66c2b561fb4c7beb58f6ff1834fe99a3189",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/reproduction-receipt.json"
+    },
+    {
+      "bytes": 231814,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "reproduction",
+      "path": "/evidence/source-bundle.tar.gz",
+      "sha256": "sha256:6746a8d7d3ce6afc1b18226d7c2ede479f5dde253da22088859b251827471064",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/source-bundle.tar.gz"
+    },
+    {
+      "bytes": 845,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "reproduction",
+      "path": "/evidence/reproduce.md",
+      "sha256": "sha256:b6224076382f1089d7fda2f254a4e4126ae20ee5b9752d30a24e0e6a44ff1ac1",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/reproduce.md"
+    },
+    {
+      "bytes": 247323,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "archived-experiment",
+      "path": "/evidence/raw/archived-q3b-engine-rows.json",
+      "sha256": "sha256:6415890591614e910cfc585d56460203bac5ce3e85c2e67cb81184113572911e",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/raw/archived-q3b-engine-rows.json"
+    },
+    {
+      "bytes": 4416,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "archived-experiment",
+      "path": "/evidence/raw/archived-q3b-equivalent-output.json",
+      "sha256": "sha256:4d5f4ed7458bc58a9b59f100d26aee7081fe22f4ceffefff71678c6a1d2e1bdc",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/raw/archived-q3b-equivalent-output.json"
+    },
+    {
+      "bytes": 247323,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "archived-experiment",
+      "path": "/evidence/raw/archived-q3b-reference-rows.json",
+      "sha256": "sha256:6415890591614e910cfc585d56460203bac5ce3e85c2e67cb81184113572911e",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/raw/archived-q3b-reference-rows.json"
+    },
+    {
+      "bytes": 247323,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "fresh-reproduction",
+      "path": "/evidence/raw/reproduced-q3b-engine-rows.json",
+      "sha256": "sha256:6415890591614e910cfc585d56460203bac5ce3e85c2e67cb81184113572911e",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/raw/reproduced-q3b-engine-rows.json"
+    },
+    {
+      "bytes": 4418,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "fresh-reproduction",
+      "path": "/evidence/raw/reproduced-q3b-equivalent-output.json",
+      "sha256": "sha256:c3c8f89aa3a2cce0e0361e0e0b54792b4bb1acfd5a6e646e2818c630234618d9",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/raw/reproduced-q3b-equivalent-output.json"
+    },
+    {
+      "bytes": 247323,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "fresh-reproduction",
+      "path": "/evidence/raw/reproduced-q3b-reference-rows.json",
+      "sha256": "sha256:6415890591614e910cfc585d56460203bac5ce3e85c2e67cb81184113572911e",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/raw/reproduced-q3b-reference-rows.json"
+    },
+    {
+      "bytes": 5405,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "public-verification-script",
+      "path": "/evidence/archive/verify-temporal-semantic.py",
+      "sha256": "sha256:68ec10a11e9aeec63a0bb2fa098672dd173abccafc0c7a0e1ae276d9cc2fc81f",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/archive/verify-temporal-semantic.py"
+    },
+    {
+      "bytes": 1280,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "public-verification-guide",
+      "path": "/evidence/archive/verification.md",
+      "sha256": "sha256:bf6e77704b9fef73fef55b4aa3698d605d1d37169a820ee226ef20cf4c3444ad",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/archive/verification.md"
+    },
+    {
+      "artifactOrigin": {
+        "artifactId": 15957823977,
+        "encoding": "identity",
+        "experimentCommit": "5b857200a4c7a70fcdcc6e960bc82261ccf252f8",
+        "originalBytes": 79409,
+        "originalFile": "alignment.json",
+        "originalSha256": "sha256:1a7e6f0c5b5bab5ea15af7e0122d64f0f3c98862f6454e478c09b833263809ac",
+        "runId": 47580961508
+      },
+      "bytes": 79409,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "original-ci-artifact",
+      "path": "/evidence/archive/directive-controls/alignment.json",
+      "sha256": "sha256:1a7e6f0c5b5bab5ea15af7e0122d64f0f3c98862f6454e478c09b833263809ac",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/archive/directive-controls/alignment.json"
+    },
+    {
+      "artifactOrigin": {
+        "artifactId": 15957823977,
+        "encoding": "identity",
+        "experimentCommit": "5b857200a4c7a70fcdcc6e960bc82261ccf252f8",
+        "originalBytes": 3638,
+        "originalFile": "control-pair-qualification.json",
+        "originalSha256": "sha256:4661d4c4dd09981d17169f7eabb174eeafa11a5d9b0b470c4c349683aa7eeaaa",
+        "runId": 47580961508
+      },
+      "bytes": 3638,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "original-ci-artifact",
+      "path": "/evidence/archive/directive-controls/control-pair-qualification.json",
+      "sha256": "sha256:4661d4c4dd09981d17169f7eabb174eeafa11a5d9b0b470c4c349683aa7eeaaa",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/archive/directive-controls/control-pair-qualification.json"
+    },
+    {
+      "artifactOrigin": {
+        "artifactId": 15892450873,
+        "encoding": "identity",
+        "experimentCommit": "417edaedc4fef8aef5aefc511b1cda11a01eb852",
+        "originalBytes": 70976,
+        "originalFile": "policy-version-pairs.json",
+        "originalSha256": "sha256:0497977d559c6a73138865524786fa50e49cfcb1f24cf7031216d2bd8f2d5532",
+        "runId": 47428316668
+      },
+      "bytes": 70976,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "original-ci-artifact",
+      "path": "/evidence/archive/directive-input/policy-version-pairs.json",
+      "sha256": "sha256:0497977d559c6a73138865524786fa50e49cfcb1f24cf7031216d2bd8f2d5532",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/archive/directive-input/policy-version-pairs.json"
+    },
+    {
+      "artifactOrigin": {
+        "artifactId": 15892450873,
+        "encoding": "identity",
+        "experimentCommit": "417edaedc4fef8aef5aefc511b1cda11a01eb852",
+        "originalBytes": 86314,
+        "originalFile": "authoritative-policy-impact.json",
+        "originalSha256": "sha256:707a82cb80ee226396998fdf3b8072433d0e501998134e2bb183106ebd0f2ccb",
+        "runId": 47428316668
+      },
+      "bytes": 86314,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "original-ci-artifact",
+      "path": "/evidence/archive/directive-input/authoritative-policy-impact.json",
+      "sha256": "sha256:707a82cb80ee226396998fdf3b8072433d0e501998134e2bb183106ebd0f2ccb",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/archive/directive-input/authoritative-policy-impact.json"
+    },
+    {
+      "artifactOrigin": {
+        "artifactId": 15958178325,
+        "encoding": "identity",
+        "experimentCommit": "280a69c40e1d6f904aad09457257f682f1f87a0a",
+        "originalBytes": 57507,
+        "originalFile": "heldout-source-retrieval.json",
+        "originalSha256": "sha256:01affce76e28dd86345d275831d0e355c8078e04ee1550a92e7f53390b8a3411",
+        "runId": 47581189084
+      },
+      "bytes": 57507,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "original-ci-artifact",
+      "path": "/evidence/archive/retrieval/heldout-source-retrieval.json",
+      "sha256": "sha256:01affce76e28dd86345d275831d0e355c8078e04ee1550a92e7f53390b8a3411",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/archive/retrieval/heldout-source-retrieval.json"
+    },
+    {
+      "artifactOrigin": {
+        "artifactId": 15958178325,
+        "encoding": "identity",
+        "experimentCommit": "280a69c40e1d6f904aad09457257f682f1f87a0a",
+        "originalBytes": 42202,
+        "originalFile": "semantic-retrieval-comparison.json",
+        "originalSha256": "sha256:9e3c591e227f2ed7d8d47f912caccada19149dcd0fd208bf406acaaab0d7a67d",
+        "runId": 47581189084
+      },
+      "bytes": 42202,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "original-ci-artifact",
+      "path": "/evidence/archive/retrieval/semantic-retrieval-comparison.json",
+      "sha256": "sha256:9e3c591e227f2ed7d8d47f912caccada19149dcd0fd208bf406acaaab0d7a67d",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/archive/retrieval/semantic-retrieval-comparison.json"
+    },
+    {
+      "artifactOrigin": {
+        "artifactId": 15958178325,
+        "encoding": "identity",
+        "experimentCommit": "280a69c40e1d6f904aad09457257f682f1f87a0a",
+        "originalBytes": 199438,
+        "originalFile": "section-index.json",
+        "originalSha256": "sha256:5254d1bd515cc25afa83dbeead705a6a896b4a51ce0dd3260b097aea2ebae7c8",
+        "runId": 47581189084
+      },
+      "bytes": 199438,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "original-ci-artifact",
+      "path": "/evidence/archive/retrieval/section-index.json",
+      "sha256": "sha256:5254d1bd515cc25afa83dbeead705a6a896b4a51ce0dd3260b097aea2ebae7c8",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/archive/retrieval/section-index.json"
+    },
+    {
+      "artifactOrigin": {
+        "artifactId": 15892825015,
+        "encoding": "identity",
+        "experimentCommit": "7b4be6e0dabdb66c224aa8b72c0780a03274b671",
+        "originalBytes": 6929,
+        "originalFile": "continuous-assurance.json",
+        "originalSha256": "sha256:85d03922c10f41c4df9d51399a719cdfcaca8b668eb2a23a6cd0b97ae7bdf9cc",
+        "runId": 47427443843
+      },
+      "bytes": 6929,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "original-ci-artifact",
+      "path": "/evidence/archive/continuous/continuous-assurance.json",
+      "sha256": "sha256:85d03922c10f41c4df9d51399a719cdfcaca8b668eb2a23a6cd0b97ae7bdf9cc",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/archive/continuous/continuous-assurance.json"
+    },
+    {
+      "artifactOrigin": {
+        "artifactId": 15892825015,
+        "encoding": "gzip",
+        "experimentCommit": "7b4be6e0dabdb66c224aa8b72c0780a03274b671",
+        "originalBytes": 14429000,
+        "originalFile": "aegis-continuous-rows.json",
+        "originalSha256": "sha256:5794afe887a20491d7fdb0518eb34c67fa8601d9b46ac34b1755043dc16bf9f8",
+        "runId": 47427443843
+      },
+      "bytes": 1080271,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "original-ci-artifact",
+      "path": "/evidence/archive/continuous/aegis-continuous-rows.json.gz",
+      "sha256": "sha256:fff9b70fca953e1274dabd82bc33de32d5c4dbbc553cde1fd7808f4c291007f7",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/archive/continuous/aegis-continuous-rows.json.gz"
+    },
+    {
+      "artifactOrigin": {
+        "artifactId": 15892825015,
+        "encoding": "gzip",
+        "experimentCommit": "7b4be6e0dabdb66c224aa8b72c0780a03274b671",
+        "originalBytes": 14771277,
+        "originalFile": "full-continuous-rows.json",
+        "originalSha256": "sha256:30cfaa8380cc3bfe198b9e012a280a341281c3b8f68fe1b4c61a53ba200716a5",
+        "runId": 47427443843
+      },
+      "bytes": 1119777,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "original-ci-artifact",
+      "path": "/evidence/archive/continuous/full-continuous-rows.json.gz",
+      "sha256": "sha256:cf28483143ca52c353cb0777ba59d2e1828e7b509fc3d1aef6abfbb334481459",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/archive/continuous/full-continuous-rows.json.gz"
+    },
+    {
+      "artifactOrigin": {
+        "artifactId": 15892825015,
+        "encoding": "gzip",
+        "experimentCommit": "7b4be6e0dabdb66c224aa8b72c0780a03274b671",
+        "originalBytes": 14429000,
+        "originalFile": "incremental-continuous-rows.json",
+        "originalSha256": "sha256:5794afe887a20491d7fdb0518eb34c67fa8601d9b46ac34b1755043dc16bf9f8",
+        "runId": 47427443843
+      },
+      "bytes": 1080271,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "original-ci-artifact",
+      "path": "/evidence/archive/continuous/incremental-continuous-rows.json.gz",
+      "sha256": "sha256:fff9b70fca953e1274dabd82bc33de32d5c4dbbc553cde1fd7808f4c291007f7",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/archive/continuous/incremental-continuous-rows.json.gz"
+    },
+    {
+      "artifactOrigin": {
+        "artifactId": 15963905398,
+        "encoding": "identity",
+        "experimentCommit": "4a17b9da9bdfd11a0f84e20f6e127743fa7bdf8b",
+        "originalBytes": 98513,
+        "originalFile": "semantic-directive-triage.json",
+        "originalSha256": "sha256:76e7fdbaf112030a485a369e880073d9bd0321f0656530a66d1e3527b5d06100",
+        "runId": 47592952554
+      },
+      "bytes": 98513,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "original-ci-artifact",
+      "path": "/evidence/archive/semantic-directive/semantic-directive-triage.json",
+      "sha256": "sha256:76e7fdbaf112030a485a369e880073d9bd0321f0656530a66d1e3527b5d06100",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/archive/semantic-directive/semantic-directive-triage.json"
+    },
+    {
+      "artifactOrigin": {
+        "artifactId": 15964317577,
+        "encoding": "identity",
+        "experimentCommit": "756b4b17bfde2def20dd3dd569ed839dffe2b57d",
+        "originalBytes": 1424,
+        "originalFile": "institutional-temporal-exchange.json",
+        "originalSha256": "sha256:9b55aa5c55a2e529541510bd67ae169d95752f5560e513185e900a6d7a739b99",
+        "runId": 47595679699
+      },
+      "bytes": 1424,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "original-ci-artifact",
+      "path": "/evidence/archive/temporal-exchange/institutional-temporal-exchange.json",
+      "sha256": "sha256:9b55aa5c55a2e529541510bd67ae169d95752f5560e513185e900a6d7a739b99",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/archive/temporal-exchange/institutional-temporal-exchange.json"
+    },
+    {
+      "artifactOrigin": {
+        "artifactId": 15964317577,
+        "encoding": "identity",
+        "experimentCommit": "756b4b17bfde2def20dd3dd569ed839dffe2b57d",
+        "originalBytes": 13379,
+        "originalFile": "institutional-technical-impact.json",
+        "originalSha256": "sha256:e249e1906d32f04b56523ab9e50c0c74f50513b77af7c8b1c22f3e8a9f9b2895",
+        "runId": 47595679699
+      },
+      "bytes": 13379,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "original-ci-artifact",
+      "path": "/evidence/archive/temporal-exchange/institutional-technical-impact.json",
+      "sha256": "sha256:e249e1906d32f04b56523ab9e50c0c74f50513b77af7c8b1c22f3e8a9f9b2895",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/archive/temporal-exchange/institutional-technical-impact.json"
+    },
+    {
+      "artifactOrigin": {
+        "artifactId": 15964317577,
+        "encoding": "identity",
+        "experimentCommit": "756b4b17bfde2def20dd3dd569ed839dffe2b57d",
+        "originalBytes": 2172,
+        "originalFile": "institutional-oscal-observations.json",
+        "originalSha256": "sha256:685704ce4b45a3dee09e3ff7eb29ea7fc879323cb0e8a564e4f96e302b33c6b6",
+        "runId": 47595679699
+      },
+      "bytes": 2172,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "original-ci-artifact",
+      "path": "/evidence/archive/temporal-exchange/institutional-oscal-observations.json",
+      "sha256": "sha256:685704ce4b45a3dee09e3ff7eb29ea7fc879323cb0e8a564e4f96e302b33c6b6",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/archive/temporal-exchange/institutional-oscal-observations.json"
+    },
+    {
+      "bytes": 6923,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "archive-catalogue",
+      "path": "/evidence/archive/catalogue.json",
+      "sha256": "sha256:785affcfc5163ffb7be3b96848cefa47e9ddf48be07b7dbcd62ec63a612fda4f",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/archive/catalogue.json"
+    },
+    {
+      "bytes": 1828,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "textual-diagnostic",
+      "path": "/evidence/archive/directive-comparison-explanation.json",
+      "sha256": "sha256:0f36a5bb4ce30a3027a02689acd0d8e912aab51d91fbb6777deb6eeca7bb9e7f",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/archive/directive-comparison-explanation.json"
+    },
+    {
+      "bytes": 2394,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "retrieval-diagnostic",
+      "path": "/evidence/archive/retrieval-language-slices.json",
+      "sha256": "sha256:4d234bb0bef81940244916d004f5d6b07e5085732789807feebcc0d7c5b7d7e6",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/archive/retrieval-language-slices.json"
+    },
+    {
+      "bytes": 2705,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "archive-guide",
+      "path": "/evidence/archive/README.md",
+      "sha256": "sha256:2e7d5c846d0262b4d19b5d6dd99de681b724aaecf8da1a7a11d9020cbc313235",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/archive/README.md"
+    },
+    {
+      "bytes": 10994,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "signed-provenance",
+      "path": "/evidence/provenance/technical-evidence.sigstore.json",
+      "sha256": "sha256:4e2b8c6b03808c7906f72c9e1e8131687893342243b2fb21aa6a6e923969f661",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/provenance/technical-evidence.sigstore.json"
+    },
+    {
+      "bytes": 779,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "signed-provenance-index",
+      "path": "/evidence/provenance/manifest.json",
+      "sha256": "sha256:7f9e7ca546224e9dd64a46424d3ac0b78d7209a3ca87e485aea6778f870006ae",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/provenance/manifest.json"
+    },
+    {
+      "bytes": 14005,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "signed-provenance",
+      "path": "/evidence/provenance/verification.json",
+      "sha256": "sha256:30d991ff1a11f2bdbab236a15a21f6c23b8909b81961ef916170173f464a202a",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/provenance/verification.json"
+    },
+    {
+      "bytes": 1266,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "provenance-guide",
+      "path": "/evidence/provenance/README.md",
+      "sha256": "sha256:7a0d6099579c0baa90e2b5c1fb465ca83aa067836ab6e77cd9f07a53c8ccf643",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/evidence/provenance/README.md"
+    },
+    {
+      "bytes": 5224,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "external-review",
+      "path": "/review.md",
+      "sha256": "sha256:6a3a9b6196271abc349305783cbf196816cd0fbbdf906cf172d4974e3f4fd7cc",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/review.md"
+    },
+    {
+      "bytes": 5606,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "external-review-html",
+      "path": "/review.html",
+      "sha256": "sha256:c31e37cd86ac6a625e483898855d4e39b0098ace7751d1f53f9f00deaad4d798",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/review.html"
+    },
+    {
+      "bytes": 1950,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "external-review-style",
+      "path": "/review.css",
+      "sha256": "sha256:47a4b7b89629b3d4e8ea0da3fb6dcc1b05cab8795f595691ec938dd1979cb10f",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/review.css"
+    },
+    {
+      "bytes": 1856,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "discovery",
+      "path": "/llms.txt",
+      "sha256": "sha256:a684ba71a6727c00d83e6cd9150b3c71f9af1cf7c2fe9010afbe938786ac9af6",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/llms.txt"
+    },
+    {
+      "bytes": 26341,
+      "generatedAt": "2026-12-06T02:50:40+00:00",
+      "kind": "combined-documentation",
+      "path": "/llms-full.txt",
+      "sha256": "sha256:50e39aea76707367ce5d3780fb239e499d65216957b201e698fde23b2de6330f",
+      "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+      "url": "https://aegis.noetfield.com/llms-full.txt"
+    }
+  ],
+  "generatedAt": "2026-12-06T02:50:40+00:00",
+  "governmentApproval": false,
+  "hashSemantics": "SHA-256 of exact served bytes; index does not hash itself; original scientific receipts retained separately",
+  "independentCertification": false,
+  "manifestSourceCommit": "fc8afdbbe8dc477cbcbb3e4c373a6b12f444e6be",
+  "manifestVersion": "2026-12-05.2",
+  "privateEvidenceIncluded": false,
+  "publisherCommit": "331b95d3e4ff7ed2fdb0c602e2e1de20b7931087",
+  "schema": "aegis.public-evidence-index.v1",
+  "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306",
+  "versionNote": "sourceCommit is deployed product source; manifestSourceCommit is historical evidence manifest provenance, not a claim every experiment was executed at deployed HEAD. Additional receipts are separately dated."
+}

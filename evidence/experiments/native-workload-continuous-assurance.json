@@ -1,0 +1,161 @@
+{
+  "claim": {
+    "arms": {
+      "aegis": {
+        "auditRows": 162,
+        "evaluationCalls": 22,
+        "medianCpuMs": 80.178,
+        "medianMs": 80.5330550000001,
+        "reassessments": 50,
+        "repetitions": 3
+      },
+      "full": {
+        "auditRows": 162,
+        "evaluationCalls": 139,
+        "medianCpuMs": 176.964,
+        "medianMs": 150.7667960000001,
+        "reassessments": 162,
+        "repetitions": 3
+      },
+      "incremental": {
+        "auditRows": 162,
+        "evaluationCalls": 22,
+        "medianCpuMs": 58.388,
+        "medianMs": 58.570571000000086,
+        "reassessments": 50,
+        "repetitions": 3
+      }
+    },
+    "commit": "049a327ab1913b57ec5ff0ad0aba52c9ade7cf58",
+    "controls": 6,
+    "events": 7,
+    "id": "native-workload-continuous-assurance",
+    "limitations": [
+      "Three rotated repetitions, no explicit warm-up exclusion or confidence interval.",
+      "AEGIS reduces elapsed and CPU time versus full recomputation but remains slower than matched incremental reference; equal evaluator calls and reassessments versus incremental.",
+      "Constructed observations; no actual inference cost, dollar savings, human effort, external competitor, independent labels or government approval."
+    ],
+    "outputHash": "sha256:688d68c23cc42d87be14d093ee5117e5080a94142771990735bcd3ac277bcaf6",
+    "processPeakRssKiB": 101260,
+    "rawMeasurements": [
+      {
+        "auditRows": 162,
+        "calls": 22,
+        "cpuMs": 158.682,
+        "elapsedMs": 132.031374,
+        "iteration": 1,
+        "name": "aegis",
+        "outputHash": "sha256:688d68c23cc42d87be14d093ee5117e5080a94142771990735bcd3ac277bcaf6",
+        "reassessments": 50
+      },
+      {
+        "auditRows": 162,
+        "calls": 139,
+        "cpuMs": 215.044,
+        "elapsedMs": 156.88961,
+        "iteration": 1,
+        "name": "full",
+        "outputHash": "sha256:688d68c23cc42d87be14d093ee5117e5080a94142771990735bcd3ac277bcaf6",
+        "reassessments": 162
+      },
+      {
+        "auditRows": 162,
+        "calls": 22,
+        "cpuMs": 60.78,
+        "elapsedMs": 60.96668800000003,
+        "iteration": 1,
+        "name": "incremental",
+        "outputHash": "sha256:688d68c23cc42d87be14d093ee5117e5080a94142771990735bcd3ac277bcaf6",
+        "reassessments": 50
+      },
+      {
+        "auditRows": 162,
+        "calls": 139,
+        "cpuMs": 176.964,
+        "elapsedMs": 150.7667960000001,
+        "iteration": 2,
+        "name": "full",
+        "outputHash": "sha256:688d68c23cc42d87be14d093ee5117e5080a94142771990735bcd3ac277bcaf6",
+        "reassessments": 162
+      },
+      {
+        "auditRows": 162,
+        "calls": 22,
+        "cpuMs": 58.388,
+        "elapsedMs": 58.570571000000086,
+        "iteration": 2,
+        "name": "incremental",
+        "outputHash": "sha256:688d68c23cc42d87be14d093ee5117e5080a94142771990735bcd3ac277bcaf6",
+        "reassessments": 50
+      },
+      {
+        "auditRows": 162,
+        "calls": 22,
+        "cpuMs": 80.178,
+        "elapsedMs": 80.5330550000001,
+        "iteration": 2,
+        "name": "aegis",
+        "outputHash": "sha256:688d68c23cc42d87be14d093ee5117e5080a94142771990735bcd3ac277bcaf6",
+        "reassessments": 50
+      },
+      {
+        "auditRows": 162,
+        "calls": 22,
+        "cpuMs": 46.027,
+        "elapsedMs": 45.724226000000044,
+        "iteration": 3,
+        "name": "incremental",
+        "outputHash": "sha256:688d68c23cc42d87be14d093ee5117e5080a94142771990735bcd3ac277bcaf6",
+        "reassessments": 50
+      },
+      {
+        "auditRows": 162,
+        "calls": 22,
+        "cpuMs": 63.516,
+        "elapsedMs": 66.56250699999998,
+        "iteration": 3,
+        "name": "aegis",
+        "outputHash": "sha256:688d68c23cc42d87be14d093ee5117e5080a94142771990735bcd3ac277bcaf6",
+        "reassessments": 50
+      },
+      {
+        "auditRows": 162,
+        "calls": 139,
+        "cpuMs": 92.375,
+        "elapsedMs": 92.13912499999992,
+        "iteration": 3,
+        "name": "full",
+        "outputHash": "sha256:688d68c23cc42d87be14d093ee5117e5080a94142771990735bcd3ac277bcaf6",
+        "reassessments": 162
+      }
+    ],
+    "reproduce": "node --test test/continuous-native-workload.test.mjs",
+    "resourceScope": "shared process high-water mark, not per-arm memory",
+    "rowsPerFixture": {
+      "calibration": 1000,
+      "classifier": 500,
+      "data": 300,
+      "grounding": 100,
+      "output": 300,
+      "shift": 2000
+    },
+    "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47430832306",
+    "scope": "4 actual public inventory metadata references; constructed model/data/output observations and policy changes",
+    "systems": 4
+  },
+  "classification": "PUBLIC_TECHNICAL_EVIDENCE",
+  "generatedAt": "2026-12-06T02:50:40+00:00",
+  "manifestSourceCommit": "fc8afdbbe8dc477cbcbb3e4c373a6b12f444e6be",
+  "manifestVersion": "2026-12-05.2",
+  "recordType": "published-manifest-extract-not-raw-ci-artifact",
+  "schema": "aegis.public-experiment.v1",
+  "sharedLimitations": [
+    "AIA documents establish public context only; not actual departmental decisions or model accuracy.",
+    "Candidate policy mappings and translations require qualified human validation.",
+    "All benchmark labels are internal controlled reference labels. No independent human productivity, competitor superiority or legal compliance claim.",
+    "Named API identities are not human SSO. Actual production restore used isolated snapshot, not offsite disaster recovery.",
+    "Raw Actions artifacts may require GitHub access and expire; stable aggregate results and executable source are retained here.",
+    "Multi-event and held-out retrieval evidence are bounded experiments; no superiority over matched incremental reference, independent labels or actual government operation."
+  ],
+  "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306"
+}

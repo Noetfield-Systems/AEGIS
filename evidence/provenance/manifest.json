@@ -1,0 +1,14 @@
+{
+  "attestationUrl": "https://github.com/Noetfield-Systems/AEGIS/attestations/76961087",
+  "bundle": "/evidence/provenance/technical-evidence.sigstore.json",
+  "bundleSha256": "sha256:4e2b8c6b03808c7906f72c9e1e8131687893342243b2fb21aa6a6e923969f661",
+  "independentScientificValidation": false,
+  "publisherVerified": true,
+  "runUrl": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47590131411",
+  "schema": "aegis.public-signed-provenance.v1",
+  "signerRepository": "Noetfield-Systems/AEGIS",
+  "signerWorkflow": ".github/workflows/public-proof-verification.yml",
+  "signingCommit": "f707e71401d0d6e57002ba87984aa68b347ad896",
+  "subject": "/technical-evidence-v1.json",
+  "subjectSha256": "sha256:9ab55986440c4114d745a84dd650ce28a86e09f8e6f56f16b9ccc30e6cbcd3a9"
+}

@@ -1,0 +1,343 @@
+# AEGIS public technical documentation
+
+Source release: 7e9ee12643985a1f232aeb7e6e11983afa839306
+
+Generated: 2026-12-06T02:50:40+00:00
+
+AEGIS is a decision-assurance engine: versioned policy changes identify affected AI systems, re-execute selected native data/model/output checks, retain provenance and support reviewer decisions. The public demonstration uses fixed synthetic data, not customer cases, official decisions or independent evidence.
+
+- [Public native result](https://aegis.noetfield.com/api/public/demo)
+- [Public Workbench catalog](https://aegis.noetfield.com/api/public/workbench)
+- [English sample report](https://aegis.noetfield.com/api/public/workbench-report?lang=en&scenario=combined)
+- [French sample report](https://aegis.noetfield.com/api/public/workbench-report?lang=fr&scenario=combined)
+- [Evidence map](https://aegis.noetfield.com/evidence/evaluator-pack.md)
+
+FR : AEGIS relie les changements de politique aux systèmes d'IA touchés, aux réévaluations techniques et aux traces de preuve. La démonstration publique est fictive et ne constitue ni une décision gouvernementale ni une validation indépendante.
+
+
+Public MCP and evidence endpoints are read-only and contain no customer records. Named private credentials are separate. The evidence hash proves byte equality against the published index, not identity, independent certification, legal compliance or completeness. No public write operation is offered. The named tenant product and production QA use separate authentication; no claim of external institutional customer acceptance, Canadian residency or final private migration.
+
+Published technical limitations:
+- AIA documents establish public context only; not actual departmental decisions or model accuracy.
+- Candidate policy mappings and translations require qualified human validation.
+- All benchmark labels are internal controlled reference labels. No independent human productivity, competitor superiority or legal compliance claim.
+- Named API identities are not human SSO. Actual production restore used isolated snapshot, not offsite disaster recovery.
+- Raw Actions artifacts may require GitHub access and expire; stable aggregate results and executable source are retained here.
+- Multi-event and held-out retrieval evidence are bounded experiments; no superiority over matched incremental reference, independent labels or actual government operation.
+
+FR : Les interfaces publiques sont en lecture seule et ne contiennent aucun dossier client. Les empreintes vérifient les octets, pas une certification, une décision juridique ou une validation indépendante.
+
+
+Remote Streamable HTTP MCP: https://aegis.noetfield.com/mcp. No token is needed for the three public read-only synthetic tools: get_public_assurance_scenario, get_public_evidence_receipt, get_public_reassessment_queue. Current verified legacy handshake uses protocol 2025-11-25. Discover using initialize then tools/list; use Accept: application/json, text/event-stream and Content-Type: application/json. The descriptor is supplied for discovery only, not evidence of official registry listing.
+
+- [OpenAPI](https://aegis.noetfield.com/openapi.json)
+- [Server descriptor](https://aegis.noetfield.com/.well-known/server.json)
+- [Public result](https://aegis.noetfield.com/api/public/demo)
+
+FR : Le serveur MCP public est en lecture seule. Les outils renvoient uniquement les scénarios fictifs et leurs preuves; aucune opération privée authentifiée n'est exposée.
+
+
+This is a public technical navigation aid, not an ISC application, score, certification, legal opinion or new maturity claim. The six outcomes below are the existing self-assessed engineering matrix, projected without company eligibility, commercial, personnel or application records. It describes bounded evidence and missing qualification, not government acceptance.
+
+## E1 — Continuously align AI systems with Canadian governance requirements; identify affected systems and reassessment triggers
+
+Status: PARTIAL_REPRESENTATIVE_SIMULATION
+
+Published supporting evidence:
+- [authoritative-version-comparison](https://aegis.noetfield.com/evidence/experiments/authoritative-version-comparison.json): Actual captured prior/current official publications; same-ID textual candidates include additions, unmatched prior IDs and modifications, not adjudicated legal changes.
+- [multi-event-continuous-assurance](https://aegis.noetfield.com/evidence/experiments/multi-event-continuous-assurance.json): Actual public inventory metadata and change notice; controlled laboratory policies, model and output observations; matched output and audit requirements
+- [native-workload-continuous-assurance](https://aegis.noetfield.com/evidence/experiments/native-workload-continuous-assurance.json): 4 actual public inventory metadata references; constructed model/data/output observations and policy changes
+
+Unresolved limitations:
+- Broader expert-reviewed applicability and effective dates; independent reference labels
+- Representative departmental use cases beyond constructed threshold rules
+
+## E2 — Interoperability through standards-based APIs, connectors and exchange of AI governance information
+
+Status: PARTIAL_ACTUAL_OPERATIONAL_AND_MODEL_EXCHANGE
+
+Published supporting evidence:
+- [mainstream-portable-ml-exchange](https://aegis.noetfield.com/evidence/experiments/mainstream-portable-ml-exchange.json): Actual scikit-learn training, ONNX export, ONNX Runtime execution, authenticated isolated AEGIS tenant native reassessment and separate-process readback; public non-federal Iris dataset
+- [runtime-authorization](https://aegis.noetfield.com/evidence/experiments/runtime-authorization.json): Actual deployed process; temporary QA identities and synthetic input, no real customer data or human SSO
+
+Unresolved limitations:
+- Representative Canadian sovereign model execution, ownership/design control/hosting evidence
+- Independent external organization and broader target task validation
+
+## E3 — Controlled administration and access including residency, retention, export, deletion and monitoring
+
+Status: PARTIAL_TENANT_ISOLATION_AND_RESTORE
+
+Published supporting evidence:
+- [runtime-authorization](https://aegis.noetfield.com/evidence/experiments/runtime-authorization.json): Actual deployed process; temporary QA identities and synthetic input, no real customer data or human SSO
+- [institutional-remediation-closure](https://aegis.noetfield.com/evidence/experiments/institutional-remediation-closure.json): Actual isolated HTTP service and persistent journal; simulated named roles, public federal source bytes and constructed corrective record
+
+Unresolved limitations:
+- Organization retention/deletion qualification beyond current journal; backup/log lifecycle
+- Canadian residency across storage, processing, replicas, backups and logs; enterprise identity and administrative controls
+
+## E4 — Versioned governance controls, five-state evidence-backed assessments, add/modify/replace/retire and impact explanation
+
+Status: PARTIAL_SOURCE_BOUND_FIVE_STATE
+
+Published supporting evidence:
+- [frozen-federal-qualification](https://aegis.noetfield.com/evidence/experiments/frozen-federal-qualification.json): Actual public AIA context; constructed checks and historical records; frozen internal reference labels
+- [captured-directive-clause-alignment](https://aegis.noetfield.com/evidence/experiments/captured-directive-clause-alignment.json): Conservative lexical candidates over captured EN/FR official prior/current publications; no semantic equivalence or legal determination
+- [bilingual-corpus](https://aegis.noetfield.com/evidence/experiments/bilingual-corpus.json): Public federal document capture and same-section alignment; not adjudicated interpretation
+- [authoritative-version-comparison](https://aegis.noetfield.com/evidence/experiments/authoritative-version-comparison.json): Actual captured prior/current official publications; same-ID textual candidates include additions, unmatched prior IDs and modifications, not adjudicated legal changes.
+
+Unresolved limitations:
+- Complete executable reviewed mappings across five required instruments; strategy and ethics index links are not substantive obligations
+- Independent legal/source applicability and effective-date adjudication
+
+## E5 — Authorized reviewer validation/rejection/modification/annotation with auditable decision history
+
+Status: PARTIAL_NAMED_AUTHORIZED_SIMULATED_REVIEW
+
+Published supporting evidence:
+- [institutional-remediation-closure](https://aegis.noetfield.com/evidence/experiments/institutional-remediation-closure.json): Actual isolated HTTP service and persistent journal; simulated named roles, public federal source bytes and constructed corrective record
+- [runtime-authorization](https://aegis.noetfield.com/evidence/experiments/runtime-authorization.json): Actual deployed process; temporary QA identities and synthetic input, no real customer data or human SSO
+
+Unresolved limitations:
+- External qualified practitioner and independent reviewer identity; broader exception and delegation validation
+
+## E6 — First-party data, model and AI-generated-output risk/quality assessments and reassessment
+
+Status: PARTIAL_NATIVE_MODEL_DATA_OUTPUT_EVALUATION
+
+Published supporting evidence:
+- [mainstream-portable-ml-exchange](https://aegis.noetfield.com/evidence/experiments/mainstream-portable-ml-exchange.json): Actual scikit-learn training, ONNX export, ONNX Runtime execution, authenticated isolated AEGIS tenant native reassessment and separate-process readback; public non-federal Iris dataset
+- [optimized-native-workload-grid](https://aegis.noetfield.com/evidence/experiments/optimized-native-workload-grid.json): Profile-guided implementation change; same matched grid protocol as preceding experiment
+- [native-workload-continuous-assurance](https://aegis.noetfield.com/evidence/experiments/native-workload-continuous-assurance.json): 4 actual public inventory metadata references; constructed model/data/output observations and policy changes
+
+Unresolved limitations:
+- Representative task-specific risk/quality measures and independent labels; practitioner and installed competitor comparison not measured
+
+## Q3b — comparative evidence and limits
+
+- [Multi-event replay](https://aegis.noetfield.com/evidence/experiments/multi-event-continuous-assurance.json): 12,360 equivalent audit rows; 420 versus 4,033 evaluator calls against full recomputation; matches incremental reference at 420. Recorded elapsed time slower than both references.
+- [Native workload](https://aegis.noetfield.com/evidence/experiments/native-workload-continuous-assurance.json): controlled workload; improved elapsed and CPU time against full recomputation but slower than matched incremental reference.
+- [Optimized grid](https://aegis.noetfield.com/evidence/experiments/optimized-native-workload-grid.json): consult measured condition summaries and limitations.
+- [Freshness PR92](https://aegis.noetfield.com/evidence/pr/92.md): 26/26 native and dependency-aware versus 17/26 conventional; no matched-reference superiority.
+- [Practitioner readiness](https://aegis.noetfield.com/evidence/experiments/frozen-practitioner-experiment-readiness.json): protocol only; no human observations or human productivity result.
+
+## Later engineering qualifications (separate from the signed historical manifest)
+
+- E4 and Q3b: [PR108](https://aegis.noetfield.com/evidence/pr/108.md), constructed mapping comparison: all three methods matched 206/206 pairs (ceiling effect; this controlled test does not distinguish the methods or establish a semantic advantage). Actual historical mappings are candidates only (8 bilingual candidates; 13 single-locale review cases).
+- E1: [PR111](https://aegis.noetfield.com/evidence/pr/111.md), explicit effective date and knowledge-time cutoff with corrections, expiry and tamper-evident receipts. Source timestamps and durable observation storage are not verified.
+- E2/E6: [PR112](https://aegis.noetfield.com/evidence/pr/112.md), unsigned technical-change exchange and schema-valid OSCAL v1.2.3 observations, not OpenVEX or an externally validated assessment plan.
+- E3/E5: [PR110](https://aegis.noetfield.com/evidence/pr/110.md) and [PR114](https://aegis.noetfield.com/evidence/pr/114.md), named reviewer workflow and source-linked remediation closure in controlled QA, not independent institutional operation.
+
+See the [original CI archive guide](https://aegis.noetfield.com/evidence/archive/README.md) for original semantic and temporal experiment outputs when included in the release. These curated merged-source receipts do not establish that the newer PR source is the pinned public demo version, independent ground truth, government acceptance, sovereign residency, or TRL7/8. Do not infer state-of-the-art superiority from equal controlled results or schema validity.
+
+Other application question answers, eligibility and scoring are deliberately not reproduced. No independent TRL certification or complete E1–E6 acceptance is claimed. Production cutover, Canadian residency, sovereign integration and external customer qualification are not established by this bundle.
+
+## Reproduction and integrity
+
+The experiment JSON files are exact claim records extracted from the published manifest, not original raw Actions artifacts. See the evidence index and archive guide when available for separately mirrored original artifacts. Each contains scope, available measurements, original receipt and provenance links and limitations. The source files are exact bytes from the pinned public release. Verify bytes against [index](https://aegis.noetfield.com/evidence/index.json) using SHA-256. A file digest is not an independently signed attestation or proof of scientific validity. Underlying CI logs and original artifacts may still require GitHub access.
+
+
+## Published experiments
+
+### bilingual-corpus
+Public federal document capture and same-section alignment; not adjudicated interpretation
+
+https://aegis.noetfield.com/evidence/experiments/bilingual-corpus.json
+
+
+
+### frozen-federal-qualification
+Actual public AIA context; constructed checks and historical records; frozen internal reference labels
+
+https://aegis.noetfield.com/evidence/experiments/frozen-federal-qualification.json
+
+
+
+### equivalent-output-q3b
+Actual federal inventory metadata; hypothetical rule; matched machine workflow, not human timing or competitor test
+
+https://aegis.noetfield.com/evidence/experiments/equivalent-output-q3b.json
+
+
+
+### source-aware-retrieval
+Internal candidate labels; not independent legal ground truth; sparse lexical vectors
+
+https://aegis.noetfield.com/evidence/experiments/source-aware-retrieval.json
+
+
+
+### public-browser
+Observed signed-out public routes, report downloads, mobile drawer; no booking submission
+
+https://aegis.noetfield.com/evidence/experiments/public-browser.json
+
+
+
+### runtime-authorization
+Actual deployed process; temporary QA identities and synthetic input, no real customer data or human SSO
+
+https://aegis.noetfield.com/evidence/experiments/runtime-authorization.json
+
+
+
+### multi-event-continuous-assurance
+Actual public inventory metadata and change notice; controlled laboratory policies, model and output observations; matched output and audit requirements
+
+https://aegis.noetfield.com/evidence/experiments/multi-event-continuous-assurance.json
+
+- Avoids 3613 evaluator invocations against full reassessment; matches incremental reference, does not beat it.
+- Slower measured elapsed and CPU time than both references. No measured human effort or dollar savings.
+
+### heldout-source-retrieval
+Source section retrieval across two bilingual official instruments; labels authored by implementation agent, frozen before execution, not independent
+
+https://aegis.noetfield.com/evidence/experiments/heldout-source-retrieval.json
+
+- No pretrained semantic embedding baseline, independent labels, legal interpretation accuracy or direct comparability to the earlier 33-passage control-mapping benchmark.
+
+### authoritative-version-comparison
+Actual captured prior/current official publications; same-ID textual candidates include additions, unmatched prior IDs and modifications, not adjudicated legal changes.
+
+https://aegis.noetfield.com/evidence/experiments/authoritative-version-comparison.json
+
+- Clause renumbering is not resolved; not adjacent version chronology or a count of legal changes.
+- Actual published AIA metadata is context only. Review dependencies and lifecycle actions are constructed; no legal approval, actual departmental action or activated obligation.
+
+### native-workload-continuous-assurance
+4 actual public inventory metadata references; constructed model/data/output observations and policy changes
+
+https://aegis.noetfield.com/evidence/experiments/native-workload-continuous-assurance.json
+
+- Three rotated repetitions, no explicit warm-up exclusion or confidence interval.
+- AEGIS reduces elapsed and CPU time versus full recomputation but remains slower than matched incremental reference; equal evaluator calls and reassessments versus incremental.
+- Constructed observations; no actual inference cost, dollar savings, human effort, external competitor, independent labels or government approval.
+
+### paired-native-workload-grid
+Constructed observations in 4/16/48 system inventory contexts, six native evaluators; actual measured process computation
+
+https://aegis.noetfield.com/evidence/experiments/paired-native-workload-grid.json
+
+- Constructed observations attached to repeated public inventory contexts, not independent real federal models.
+- Cold and JIT-warmed processes use fresh metric caches per replay; warm reuse is measured inside event sequence, not a persistent cache.
+- Peak RSS is whole subprocess high-water mark including fixture allocation and warm-up, not incremental allocation. Paired ranges describe observed variation, not inferential confidence intervals.
+- Profiler runs excluded from timing; no monetary cost, actual inference, human productivity or commercial competitor claim.
+
+### captured-directive-clause-alignment
+Conservative lexical candidates over captured EN/FR official prior/current publications; no semantic equivalence or legal determination
+
+https://aegis.noetfield.com/evidence/experiments/captured-directive-clause-alignment.json
+
+- Candidate counts differ across languages; no expert-adjudicated alignment labels or accuracy claim.
+- Same-ID unresolved text and unpaired clauses remain explicitly unresolved; no obligation activation.
+
+### optimized-native-workload-grid
+Profile-guided implementation change; same matched grid protocol as preceding experiment
+
+https://aegis.noetfield.com/evidence/experiments/optimized-native-workload-grid.json
+
+- Constructed observations attached to repeated public inventory contexts, not independent real federal models.
+- Cold and JIT-warmed processes use fresh metric caches per replay; warm reuse is measured inside event sequence, not a persistent cache.
+- Peak RSS is whole subprocess high-water mark including fixture allocation and warm-up, not incremental allocation. Paired ranges describe observed variation, not inferential confidence intervals.
+- Profiler runs excluded from timing; no monetary cost, actual inference, human productivity or commercial competitor claim.
+- 72/72 paired wins versus full recomputation; 9/72 paired wins versus incremental comparator; all 12 AEGIS median elapsed times still higher than incremental.
+- Cross-run before/after differences descriptive only, not paired causal estimates.
+
+### institutional-remediation-closure
+Actual isolated HTTP service and persistent journal; simulated named roles, public federal source bytes and constructed corrective record
+
+https://aegis.noetfield.com/evidence/experiments/institutional-remediation-closure.json
+
+- Simulated departmental roles and hypothetical metadata threshold; not legally approved or actual departmental model evaluation.
+- Accountable simulated remediation assignment, failed resolution, escalation, evidence refresh and closure exercised; no external sovereign/vendor integration or source attestation.
+- Captured current/archive comparison is not complete semantic or effective-date adjudication.
+
+### mainstream-portable-ml-exchange
+Actual scikit-learn training, ONNX export, ONNX Runtime execution, authenticated isolated AEGIS tenant native reassessment and separate-process readback; public non-federal Iris dataset
+
+https://aegis.noetfield.com/evidence/experiments/mainstream-portable-ml-exchange.json
+
+- Low model accuracy is a retained negative result; no model-quality or commercial comparator superiority claim.
+- Open portable runtime exchange, not a hosted Canadian sovereign AI service or a federal system.
+- Actual model/data/output hashes and native computation, constructed policy threshold changes and simulated roles.
+- On the 45-row stratified binary holdout, a majority-negative classifier would attain 30/45 (66.7%) accuracy; measured 27/45 (60%) is intentionally retained as an adverse model-quality result. This tests model interchange and correct assurance detection, not classifier superiority.
+
+### frozen-practitioner-experiment-readiness
+Runnable controlled case study, frozen Agent03 internal case labels and preserved three public AIA source files; protocol preparation only
+
+https://aegis.noetfield.com/evidence/experiments/frozen-practitioner-experiment-readiness.json
+
+- No human trial results, no actual manual productivity improvement measured.
+- Frozen internal labels are publicly accessible; no full blinding claim.
+
+### evidence-freshness-comparison
+Internal labels; conventional checksum/status/expiry/authorization comparison and matched four-digest reference. Parity with stronger reference; no comparative timing or independent scientific superiority claim.
+
+https://aegis.noetfield.com/evidence/experiments/evidence-freshness-comparison.json
+
+
+
+### continuous-lifecycle-recovery
+Constructed lifecycle; identical canonical output, shared experimental recovery wrapper, one abrupt interruption per arm. No production recovery or state-of-art superiority claim.
+
+https://aegis.noetfield.com/evidence/experiments/continuous-lifecycle-recovery.json
+
+
+
+### revision-selective-reuse
+Five repetitions per arm/size; equivalent prefix and result reuse, internally constructed classifier streams. Faster than prior AEGIS, slower than equally optimized reference in both elapsed medians. In-memory only; no human or commercial advantage claimed.
+
+https://aegis.noetfield.com/evidence/experiments/revision-selective-reuse.json
+
+
+
+### named-institutional-workbench-qualification
+Named tenant Workbench, retained cases, review and reports; branch verification passed. No real institutional customer, independent study, production routing or Canadian residency established.
+
+https://aegis.noetfield.com/evidence/experiments/named-institutional-workbench-qualification.json
+
+
+
+### controlled-directive-diff-qualification
+Controlled identical and single-edit variants of preserved EN/FR clause captures; not independent semantic or legal accuracy.
+
+https://aegis.noetfield.com/evidence/experiments/controlled-directive-diff-qualification.json
+
+- Identical and single constructed text edits on preserved bilingual extracted clauses; not independent legal ground truth.
+- No conclusion about actual historical semantic changes, extraction completeness or bilingual equivalence.
+- The historical 81 candidate records remain textual same-ID records, not adjudicated changed obligations.
+
+### semantic-source-retrieval-comparison
+392 captured public sections, 26 internally labelled frozen queries; local multilingual E5 baseline and conservative section consensus, exploratory.
+
+https://aegis.noetfield.com/evidence/experiments/semantic-source-retrieval-comparison.json
+
+- Frozen historical internally authored query set, not independent prospective ground truth. No fine tuning or threshold fit. Results exploratory because earlier lexical scores were known.
+- Semantic arm always returns candidates; consensus abstains unless exact top section agrees. Report coverage and wrong-source errors together; abstention is not a correct positive.
+- Local pretrained model reads only already public captured text. Retrieval candidates are not legal interpretations or approved evidence. No production integration implied.
+- Model truncates at 512 tokens; no claim of complete instrument coverage.
+
+# AEGIS Decision Assurance
+
+> Evidence-linked AI governance, selective native reassessment, and reviewer traceability. Public evidence only; synthetic demonstration; no government approval or independent certification.
+
+## Start here
+
+- [Single independent human/agent review brief](https://aegis.noetfield.com/review.md)
+- [Human-facing independent review gateway](https://aegis.noetfield.com/review)
+- [Combined technical notes; no JavaScript](https://aegis.noetfield.com/llms-full.txt)
+- [E1–E6 and Q3b evidence map with limitations](https://aegis.noetfield.com/evidence/evaluator-pack.md)
+- [Machine-readable catalogue and SHA-256 byte digests](https://aegis.noetfield.com/evidence/index.json)
+- [Public scenario and sample reports](https://aegis.noetfield.com/tour.md)
+- [Trust, access and limitations](https://aegis.noetfield.com/trust.md)
+- [REST/MCP connection](https://aegis.noetfield.com/developers.md)
+- [MCP discovery descriptor](https://aegis.noetfield.com/.well-known/server.json)
+- [Original published technical manifest](https://aegis.noetfield.com/technical-evidence-v1.json)
+- [Public product evidence](https://aegis.noetfield.com/product-evidence.json)
+- [Fixed synthetic native result](https://aegis.noetfield.com/api/public/demo)
+- [Public REST specification](https://aegis.noetfield.com/openapi.json)
+- [Public read-only remote MCP](https://aegis.noetfield.com/mcp)
+- [Observed live SDK initialize, tools/list and all three tool calls](https://aegis.noetfield.com/evidence/mcp-conformance.json)
+- [Executable exact-source 412-row reproduction and raw output](https://aegis.noetfield.com/evidence/reproduce.md)
+- [Original CI outputs and historical directive comparison](https://aegis.noetfield.com/evidence/archive/README.md)
+- [Signed technical manifest and verification](https://aegis.noetfield.com/evidence/provenance/README.md)

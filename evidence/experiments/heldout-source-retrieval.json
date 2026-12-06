@@ -1,0 +1,75 @@
+{
+  "claim": {
+    "artifact": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47427959903/artifacts/15892905358",
+    "documents": 392,
+    "heldOutRelevantSections": 13,
+    "id": "heldout-source-retrieval",
+    "limitations": [
+      "No pretrained semantic embedding baseline, independent labels, legal interpretation accuracy or direct comparability to the earlier 33-passage control-mapping benchmark."
+    ],
+    "methods": {
+      "bm25": {
+        "incorrectSourceAttribution": 3,
+        "medianQueryMs": 2.152178,
+        "mrr": 0.6893939393939393,
+        "negativeAbstentions": 3,
+        "precisionAt3": 0.303030303030303,
+        "recallAt3": 0.7386363636363636,
+        "reproducibility": 5,
+        "top1Correct": 13
+      },
+      "hybrid": {
+        "incorrectSourceAttribution": 2,
+        "medianQueryMs": 2.22784,
+        "mrr": 0.7424242424242423,
+        "negativeAbstentions": 4,
+        "precisionAt3": 0.28787878787878785,
+        "recallAt3": 0.75,
+        "reproducibility": 5,
+        "top1Correct": 15
+      },
+      "keyword": {
+        "incorrectSourceAttribution": 1,
+        "medianQueryMs": 2.190625,
+        "mrr": 0.5909090909090909,
+        "negativeAbstentions": 4,
+        "precisionAt3": 0.2424242424242424,
+        "recallAt3": 0.6363636363636364,
+        "reproducibility": 5,
+        "top1Correct": 11
+      },
+      "trigram": {
+        "incorrectSourceAttribution": 3,
+        "medianQueryMs": 2.065386,
+        "mrr": 0.7424242424242423,
+        "negativeAbstentions": 0,
+        "precisionAt3": 0.28787878787878785,
+        "recallAt3": 0.75,
+        "reproducibility": 5,
+        "top1Correct": 15
+      }
+    },
+    "negative": 4,
+    "positive": 22,
+    "queries": 26,
+    "queryHash": "71682cd6ad1185518a656d4c34a87cf14dfd885977f6008687a148e682480774",
+    "reproduce": "python3 scripts/benchmark-heldout-source-retrieval.py ORIGINAL_CAPTURE FRENCH_CAPTURE CORPUS_JSON OUTPUT",
+    "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47427959903",
+    "scope": "Source section retrieval across two bilingual official instruments; labels authored by implementation agent, frozen before execution, not independent"
+  },
+  "classification": "PUBLIC_TECHNICAL_EVIDENCE",
+  "generatedAt": "2026-12-06T02:50:40+00:00",
+  "manifestSourceCommit": "fc8afdbbe8dc477cbcbb3e4c373a6b12f444e6be",
+  "manifestVersion": "2026-12-05.2",
+  "recordType": "published-manifest-extract-not-raw-ci-artifact",
+  "schema": "aegis.public-experiment.v1",
+  "sharedLimitations": [
+    "AIA documents establish public context only; not actual departmental decisions or model accuracy.",
+    "Candidate policy mappings and translations require qualified human validation.",
+    "All benchmark labels are internal controlled reference labels. No independent human productivity, competitor superiority or legal compliance claim.",
+    "Named API identities are not human SSO. Actual production restore used isolated snapshot, not offsite disaster recovery.",
+    "Raw Actions artifacts may require GitHub access and expire; stable aggregate results and executable source are retained here.",
+    "Multi-event and held-out retrieval evidence are bounded experiments; no superiority over matched incremental reference, independent labels or actual government operation."
+  ],
+  "sourceCommit": "7e9ee12643985a1f232aeb7e6e11983afa839306"
+}
