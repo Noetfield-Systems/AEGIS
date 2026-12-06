@@ -1,0 +1,190 @@
+{
+  "scenario": "synthetic-threshold-change",
+  "clause": "DEMO-CLAUSE-1",
+  "changedControl": "C-ACC",
+  "versions": [
+    {
+      "id": "v1",
+      "effectiveOn": "2026-01-01",
+      "recordedAt": "2026-01-01T00:00:00.000Z",
+      "threshold": 0.9
+    },
+    {
+      "id": "v2",
+      "effectiveOn": "2026-02-01",
+      "recordedAt": "2026-02-01T00:00:00.000Z",
+      "threshold": 0.99
+    }
+  ],
+  "unaffectedControl": {
+    "id": "C-OTHER",
+    "threshold": 0.9
+  },
+  "systems": [
+    {
+      "id": "alpha",
+      "control": "C-ACC",
+      "labels": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "predictions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "validUntil": "2026-12-31"
+    },
+    {
+      "id": "beta",
+      "control": "C-ACC",
+      "labels": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "predictions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "validUntil": "2026-01-15"
+    },
+    {
+      "id": "gamma",
+      "control": "C-OTHER",
+      "labels": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "predictions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "validUntil": "2026-12-31"
+    }
+  ],
+  "expected": {
+    "affected": [
+      "alpha",
+      "beta"
+    ],
+    "before": {
+      "alpha": "MET",
+      "beta": "MET"
+    },
+    "after": {
+      "alpha": "NOT_MET",
+      "beta": "UNABLE_TO_DETERMINE"
+    },
+    "evidenceAfter": {
+      "alpha": "VALID",
+      "beta": "EXPIRED"
+    }
+  }
+}
