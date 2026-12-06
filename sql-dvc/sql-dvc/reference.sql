@@ -1,0 +1,2 @@
+WITH conventional AS (SELECT *, CASE WHEN present=1 AND reviewer=1 AND status='VALID' AND fixture=current_fixture AND valid_date(expiry)=1 AND expiry>=asof THEN 1 ELSE 0 END AS basic FROM evidence)
+SELECT event,origin,expected,present AS stored_only,basic,CASE WHEN basic=1 AND valid_identity(claimed_identity)=1 AND valid_identity(current_identity)=1 AND claimed_identity=current_identity THEN 1 ELSE 0 END AS bound FROM conventional

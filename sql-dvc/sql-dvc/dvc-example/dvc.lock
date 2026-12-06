@@ -1,0 +1,34 @@
+schema: '2.0'
+stages:
+  policy-a:
+    cmd: python evaluate.py policy-a.txt result-a.txt executions.log
+    deps:
+    - path: evaluate.py
+      hash: md5
+      md5: 9ea6290e4d205293eeaded8ac11ae6b5
+      size: 169
+    - path: policy-a.txt
+      hash: md5
+      md5: 2aae2ae4405c539a9fbc8f7b8d8960e2
+      size: 17
+    outs:
+    - path: result-a.txt
+      hash: md5
+      md5: 49c84de6f32e28eba953806d57e82801
+      size: 65
+  policy-b:
+    cmd: python evaluate.py policy-b.txt result-b.txt executions.log
+    deps:
+    - path: evaluate.py
+      hash: md5
+      md5: 9ea6290e4d205293eeaded8ac11ae6b5
+      size: 169
+    - path: policy-b.txt
+      hash: md5
+      md5: 4cd803835ff65ebb55155d5b652e6643
+      size: 24
+    outs:
+    - path: result-b.txt
+      hash: md5
+      md5: 0e29544988eacccaa2c327097841f982
+      size: 65

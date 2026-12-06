@@ -1,0 +1,350 @@
+{
+  "schema": "aegis.mlflow-tracking-reference.v1",
+  "tool": "MLflow Tracking",
+  "version": "3.1.4",
+  "sourceReceiptHash": "sha256:3b5948a6a047e81bee4ca670daffc150cc1ff714748ac64fbacacef728e891e7",
+  "caseExchangeSha256": "f0af49288763bd3064aedec981732e58c8a4eb1747be0d1aa82b2da9b458dd3b",
+  "actualRestRunReadbacks": 25,
+  "cases": 26,
+  "scores": {
+    "aegis": {
+      "correct": 26,
+      "falseAccept": 0,
+      "falseReject": 0
+    },
+    "finishedOnlyConsumer": {
+      "correct": 11,
+      "falseAccept": 15,
+      "falseReject": 0
+    },
+    "trackingPlusConventionalPolicy": {
+      "correct": 17,
+      "falseAccept": 9,
+      "falseReject": 0
+    },
+    "trackingPlusMatchedPolicy": {
+      "correct": 26,
+      "falseAccept": 0,
+      "falseReject": 0
+    }
+  },
+  "rows": [
+    {
+      "event": "original",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expectedFresh": true,
+      "aegis": true,
+      "mlflowRunId": "12645178d9d64819893993779089ab46",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": true,
+      "trackingPlusMatchedPolicy": true
+    },
+    {
+      "event": "model-replaced-stale",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expectedFresh": false,
+      "aegis": false,
+      "mlflowRunId": "2f10138b99f64283935b4c2204274d23",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": true,
+      "trackingPlusMatchedPolicy": false
+    },
+    {
+      "event": "model-refresh",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expectedFresh": true,
+      "aegis": true,
+      "mlflowRunId": "7bf3840ac8f84df297f471759a2f3117",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": true,
+      "trackingPlusMatchedPolicy": true
+    },
+    {
+      "event": "cohort-changed-stale",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expectedFresh": false,
+      "aegis": false,
+      "mlflowRunId": "9682193537014ba0a8bbf69b2962be7b",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": true,
+      "trackingPlusMatchedPolicy": false
+    },
+    {
+      "event": "cohort-refresh",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expectedFresh": true,
+      "aegis": true,
+      "mlflowRunId": "feb5d7f6168b400bad199470ef7b2a9c",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": true,
+      "trackingPlusMatchedPolicy": true
+    },
+    {
+      "event": "revoked",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expectedFresh": false,
+      "aegis": false,
+      "mlflowRunId": "faf339089f8f4b54bd6feca4d7bf967e",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": false,
+      "trackingPlusMatchedPolicy": false
+    },
+    {
+      "event": "restored",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expectedFresh": true,
+      "aegis": true,
+      "mlflowRunId": "f1897d6c74d940f4b2ce0cd1f840f147",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": true,
+      "trackingPlusMatchedPolicy": true
+    },
+    {
+      "event": "stale-modelHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "mlflowRunId": "7e5a74c6ffb149d2ace2dff61c002e2c",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": true,
+      "trackingPlusMatchedPolicy": false
+    },
+    {
+      "event": "refreshed-modelHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": true,
+      "aegis": true,
+      "mlflowRunId": "77fa8132e4b2489481af0c8c1148a22c",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": true,
+      "trackingPlusMatchedPolicy": true
+    },
+    {
+      "event": "stale-datasetHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "mlflowRunId": "13ede791516e46358eefd8ae40f64e75",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": true,
+      "trackingPlusMatchedPolicy": false
+    },
+    {
+      "event": "refreshed-datasetHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": true,
+      "aegis": true,
+      "mlflowRunId": "66d8c1dba7de4c29a75a08a8d36ea252",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": true,
+      "trackingPlusMatchedPolicy": true
+    },
+    {
+      "event": "stale-evaluationInputHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "mlflowRunId": "24b8c1778d8d4138820ed8aa8b7ca825",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": true,
+      "trackingPlusMatchedPolicy": false
+    },
+    {
+      "event": "refreshed-evaluationInputHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": true,
+      "aegis": true,
+      "mlflowRunId": "9a2f4b87f05542ada771807b267d5c28",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": true,
+      "trackingPlusMatchedPolicy": true
+    },
+    {
+      "event": "stale-actualOutputHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "mlflowRunId": "45b6b2dce9e5411a97ec52198d05917e",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": true,
+      "trackingPlusMatchedPolicy": false
+    },
+    {
+      "event": "refreshed-actualOutputHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": true,
+      "aegis": true,
+      "mlflowRunId": "0b66c5086f71450da4771e8063f5d082",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": true,
+      "trackingPlusMatchedPolicy": true
+    },
+    {
+      "event": "missing-evidence",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "mlflowRunId": null,
+      "mlflowRunStatus": null,
+      "restReadback": false,
+      "finishedOnlyConsumer": false,
+      "trackingPlusConventionalPolicy": false,
+      "trackingPlusMatchedPolicy": false
+    },
+    {
+      "event": "missing-identity",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "mlflowRunId": "6108546d8ac440549d5ad47336f5bf6b",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": true,
+      "trackingPlusMatchedPolicy": false
+    },
+    {
+      "event": "extra-identity-field",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "mlflowRunId": "c5033112fcb646bba1e406f3520343c8",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": true,
+      "trackingPlusMatchedPolicy": false
+    },
+    {
+      "event": "bad-identity-format",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "mlflowRunId": "942d7e0576a14d1387c8640ae72e0136",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": true,
+      "trackingPlusMatchedPolicy": false
+    },
+    {
+      "event": "expired",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "mlflowRunId": "1130d10d6c7b458287518e7ff5749e1d",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": false,
+      "trackingPlusMatchedPolicy": false
+    },
+    {
+      "event": "expires-today",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": true,
+      "aegis": true,
+      "mlflowRunId": "213b8e6d473d474d9ff3dd4d2a53a52d",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": true,
+      "trackingPlusMatchedPolicy": true
+    },
+    {
+      "event": "malformed-expiry",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "mlflowRunId": "8eb9d741301c4565888b89dc12ef5438",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": false,
+      "trackingPlusMatchedPolicy": false
+    },
+    {
+      "event": "input-hash-mismatch",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "mlflowRunId": "0a5305169ff34ad4817043ab2980191f",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": false,
+      "trackingPlusMatchedPolicy": false
+    },
+    {
+      "event": "reviewer-revoked",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "mlflowRunId": "f6b70a56b922495ab9d70d062540f12a",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": false,
+      "trackingPlusMatchedPolicy": false
+    },
+    {
+      "event": "evidence-revoked",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "mlflowRunId": "48aeb94e019a40f49ceb3568e863a8e6",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": false,
+      "trackingPlusMatchedPolicy": false
+    },
+    {
+      "event": "duplicate-valid",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": true,
+      "aegis": true,
+      "mlflowRunId": "8df699a474b34f17a4bb3813e508e6fd",
+      "mlflowRunStatus": "FINISHED",
+      "restReadback": true,
+      "finishedOnlyConsumer": true,
+      "trackingPlusConventionalPolicy": true,
+      "trackingPlusMatchedPolicy": true
+    }
+  ],
+  "limitations": [
+    "MLflow Tracking is not a regulatory assurance product. FINISHED is a run lifecycle state, not a native evidence-validity verdict. The finished-only consumer is a deliberately limited integration assumption, not an MLflow defect or accuracy metric.",
+    "Both explicit consumer policies are test code over persisted native tracking tags. The matched policy may equal AEGIS. No claim of superiority over MLflow as a whole or commercial governance competitors.",
+    "The 26 labels are internal; seven actual frozen model events and nineteen controlled perturbations. No independent ground truth. No elapsed comparison."
+  ]
+}

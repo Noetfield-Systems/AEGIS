@@ -1,0 +1,15 @@
+stages:
+  policy-a:
+    cmd: python evaluate.py policy-a.txt result-a.txt executions.log
+    deps:
+    - evaluate.py
+    - policy-a.txt
+    outs:
+    - result-a.txt
+  policy-b:
+    cmd: python evaluate.py policy-b.txt result-b.txt executions.log
+    deps:
+    - evaluate.py
+    - policy-b.txt
+    outs:
+    - result-b.txt

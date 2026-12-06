@@ -1,0 +1,641 @@
+{
+  "schema": "aegis.freshness-case-exchange.v1",
+  "sourceReceiptHash": "sha256:3b5948a6a047e81bee4ca670daffc150cc1ff714748ac64fbacacef728e891e7",
+  "cases": [
+    {
+      "event": "original",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expectedFresh": true,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+      "currentIdentity": {
+        "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+        "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+        "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+        "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+        "externalIdentity": {
+          "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+          "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+          "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+          "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+        },
+        "validUntil": "2027-01-01"
+      }
+    },
+    {
+      "event": "model-replaced-stale",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expectedFresh": false,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:d76a20675cadd076260e7acc875ff4dc1b918485b2f22ac7ff54efa349bcf586",
+      "currentIdentity": {
+        "modelHash": "sha256:01daba13f928f58746f9d273ef806056dc0523a88f256bfec47d7fa31808b843",
+        "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+        "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+        "actualOutputHash": "sha256:7f0e1ec7d6c1c0c85f5febee43073890fa065c1395d4f04ba12974532b5ce587"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:d76a20675cadd076260e7acc875ff4dc1b918485b2f22ac7ff54efa349bcf586",
+        "externalIdentity": {
+          "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+          "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+          "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+          "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+        },
+        "validUntil": "2027-01-01"
+      }
+    },
+    {
+      "event": "model-refresh",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expectedFresh": true,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:d76a20675cadd076260e7acc875ff4dc1b918485b2f22ac7ff54efa349bcf586",
+      "currentIdentity": {
+        "modelHash": "sha256:01daba13f928f58746f9d273ef806056dc0523a88f256bfec47d7fa31808b843",
+        "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+        "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+        "actualOutputHash": "sha256:7f0e1ec7d6c1c0c85f5febee43073890fa065c1395d4f04ba12974532b5ce587"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:d76a20675cadd076260e7acc875ff4dc1b918485b2f22ac7ff54efa349bcf586",
+        "externalIdentity": {
+          "modelHash": "sha256:01daba13f928f58746f9d273ef806056dc0523a88f256bfec47d7fa31808b843",
+          "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+          "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+          "actualOutputHash": "sha256:7f0e1ec7d6c1c0c85f5febee43073890fa065c1395d4f04ba12974532b5ce587"
+        },
+        "validUntil": "2027-01-01"
+      }
+    },
+    {
+      "event": "cohort-changed-stale",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expectedFresh": false,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:264de927fe1671a8556262b4e3a5510971c71b0f3f59e34ca72b78e3e1937775",
+      "currentIdentity": {
+        "modelHash": "sha256:01daba13f928f58746f9d273ef806056dc0523a88f256bfec47d7fa31808b843",
+        "datasetHash": "sha256:3d5b49be367ad73ba46242badbc023142308facc81018114f3dfc211da9ad432",
+        "evaluationInputHash": "sha256:258599aa01d02173360de0071ed7a230ab5d540482a3441ba6b7781e0477767d",
+        "actualOutputHash": "sha256:ca91e9029e6d9dcb6df779823fca423e3f69038f6a7611aa7ab8dfcd95f505a6"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:264de927fe1671a8556262b4e3a5510971c71b0f3f59e34ca72b78e3e1937775",
+        "externalIdentity": {
+          "modelHash": "sha256:01daba13f928f58746f9d273ef806056dc0523a88f256bfec47d7fa31808b843",
+          "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+          "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+          "actualOutputHash": "sha256:7f0e1ec7d6c1c0c85f5febee43073890fa065c1395d4f04ba12974532b5ce587"
+        },
+        "validUntil": "2027-01-01"
+      }
+    },
+    {
+      "event": "cohort-refresh",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expectedFresh": true,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:264de927fe1671a8556262b4e3a5510971c71b0f3f59e34ca72b78e3e1937775",
+      "currentIdentity": {
+        "modelHash": "sha256:01daba13f928f58746f9d273ef806056dc0523a88f256bfec47d7fa31808b843",
+        "datasetHash": "sha256:3d5b49be367ad73ba46242badbc023142308facc81018114f3dfc211da9ad432",
+        "evaluationInputHash": "sha256:258599aa01d02173360de0071ed7a230ab5d540482a3441ba6b7781e0477767d",
+        "actualOutputHash": "sha256:ca91e9029e6d9dcb6df779823fca423e3f69038f6a7611aa7ab8dfcd95f505a6"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:264de927fe1671a8556262b4e3a5510971c71b0f3f59e34ca72b78e3e1937775",
+        "externalIdentity": {
+          "modelHash": "sha256:01daba13f928f58746f9d273ef806056dc0523a88f256bfec47d7fa31808b843",
+          "datasetHash": "sha256:3d5b49be367ad73ba46242badbc023142308facc81018114f3dfc211da9ad432",
+          "evaluationInputHash": "sha256:258599aa01d02173360de0071ed7a230ab5d540482a3441ba6b7781e0477767d",
+          "actualOutputHash": "sha256:ca91e9029e6d9dcb6df779823fca423e3f69038f6a7611aa7ab8dfcd95f505a6"
+        },
+        "validUntil": "2027-01-01"
+      }
+    },
+    {
+      "event": "revoked",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expectedFresh": false,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:264de927fe1671a8556262b4e3a5510971c71b0f3f59e34ca72b78e3e1937775",
+      "currentIdentity": {
+        "modelHash": "sha256:01daba13f928f58746f9d273ef806056dc0523a88f256bfec47d7fa31808b843",
+        "datasetHash": "sha256:3d5b49be367ad73ba46242badbc023142308facc81018114f3dfc211da9ad432",
+        "evaluationInputHash": "sha256:258599aa01d02173360de0071ed7a230ab5d540482a3441ba6b7781e0477767d",
+        "actualOutputHash": "sha256:ca91e9029e6d9dcb6df779823fca423e3f69038f6a7611aa7ab8dfcd95f505a6"
+      },
+      "evidence": {
+        "status": "REVOKED",
+        "fixtureHash": "sha256:264de927fe1671a8556262b4e3a5510971c71b0f3f59e34ca72b78e3e1937775",
+        "externalIdentity": {
+          "modelHash": "sha256:01daba13f928f58746f9d273ef806056dc0523a88f256bfec47d7fa31808b843",
+          "datasetHash": "sha256:3d5b49be367ad73ba46242badbc023142308facc81018114f3dfc211da9ad432",
+          "evaluationInputHash": "sha256:258599aa01d02173360de0071ed7a230ab5d540482a3441ba6b7781e0477767d",
+          "actualOutputHash": "sha256:ca91e9029e6d9dcb6df779823fca423e3f69038f6a7611aa7ab8dfcd95f505a6"
+        },
+        "validUntil": "2027-01-01"
+      }
+    },
+    {
+      "event": "restored",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expectedFresh": true,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:264de927fe1671a8556262b4e3a5510971c71b0f3f59e34ca72b78e3e1937775",
+      "currentIdentity": {
+        "modelHash": "sha256:01daba13f928f58746f9d273ef806056dc0523a88f256bfec47d7fa31808b843",
+        "datasetHash": "sha256:3d5b49be367ad73ba46242badbc023142308facc81018114f3dfc211da9ad432",
+        "evaluationInputHash": "sha256:258599aa01d02173360de0071ed7a230ab5d540482a3441ba6b7781e0477767d",
+        "actualOutputHash": "sha256:ca91e9029e6d9dcb6df779823fca423e3f69038f6a7611aa7ab8dfcd95f505a6"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:264de927fe1671a8556262b4e3a5510971c71b0f3f59e34ca72b78e3e1937775",
+        "externalIdentity": {
+          "modelHash": "sha256:01daba13f928f58746f9d273ef806056dc0523a88f256bfec47d7fa31808b843",
+          "datasetHash": "sha256:3d5b49be367ad73ba46242badbc023142308facc81018114f3dfc211da9ad432",
+          "evaluationInputHash": "sha256:258599aa01d02173360de0071ed7a230ab5d540482a3441ba6b7781e0477767d",
+          "actualOutputHash": "sha256:ca91e9029e6d9dcb6df779823fca423e3f69038f6a7611aa7ab8dfcd95f505a6"
+        },
+        "validUntil": "2027-01-01"
+      }
+    },
+    {
+      "event": "stale-modelHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:ca8ec15be8b9cb7c64e93117de37c8d538cd39f0423869ce5ccbcc2b0113132c",
+      "currentIdentity": {
+        "modelHash": "sha256:2e69290eac314e146d0388c388d7475485fd45fce7b3c618f98344cb1c190197",
+        "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+        "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+        "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:ca8ec15be8b9cb7c64e93117de37c8d538cd39f0423869ce5ccbcc2b0113132c",
+        "externalIdentity": {
+          "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+          "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+          "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+          "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+        },
+        "validUntil": "2027-01-01"
+      }
+    },
+    {
+      "event": "refreshed-modelHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": true,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:ca8ec15be8b9cb7c64e93117de37c8d538cd39f0423869ce5ccbcc2b0113132c",
+      "currentIdentity": {
+        "modelHash": "sha256:2e69290eac314e146d0388c388d7475485fd45fce7b3c618f98344cb1c190197",
+        "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+        "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+        "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:ca8ec15be8b9cb7c64e93117de37c8d538cd39f0423869ce5ccbcc2b0113132c",
+        "externalIdentity": {
+          "modelHash": "sha256:2e69290eac314e146d0388c388d7475485fd45fce7b3c618f98344cb1c190197",
+          "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+          "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+          "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+        },
+        "validUntil": "2027-01-01"
+      }
+    },
+    {
+      "event": "stale-datasetHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:455fe8cdccd72f141a79bc555e0113a1698c3c98be0ffd4b9ba818dbab0e6505",
+      "currentIdentity": {
+        "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+        "datasetHash": "sha256:ffad0627330bf6786535531457cd60dd1884b74afb144d6e631a0990eb20b5ce",
+        "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+        "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:455fe8cdccd72f141a79bc555e0113a1698c3c98be0ffd4b9ba818dbab0e6505",
+        "externalIdentity": {
+          "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+          "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+          "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+          "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+        },
+        "validUntil": "2027-01-01"
+      }
+    },
+    {
+      "event": "refreshed-datasetHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": true,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:455fe8cdccd72f141a79bc555e0113a1698c3c98be0ffd4b9ba818dbab0e6505",
+      "currentIdentity": {
+        "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+        "datasetHash": "sha256:ffad0627330bf6786535531457cd60dd1884b74afb144d6e631a0990eb20b5ce",
+        "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+        "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:455fe8cdccd72f141a79bc555e0113a1698c3c98be0ffd4b9ba818dbab0e6505",
+        "externalIdentity": {
+          "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+          "datasetHash": "sha256:ffad0627330bf6786535531457cd60dd1884b74afb144d6e631a0990eb20b5ce",
+          "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+          "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+        },
+        "validUntil": "2027-01-01"
+      }
+    },
+    {
+      "event": "stale-evaluationInputHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:dafc7be316763cdec10e4ff7285511e30274814035ea07bf30b4418395f1ee8b",
+      "currentIdentity": {
+        "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+        "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+        "evaluationInputHash": "sha256:c15c88526c6cf0b3f1169c32bbc98908e93eaad534bd84cd1e1661b47c285877",
+        "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:dafc7be316763cdec10e4ff7285511e30274814035ea07bf30b4418395f1ee8b",
+        "externalIdentity": {
+          "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+          "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+          "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+          "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+        },
+        "validUntil": "2027-01-01"
+      }
+    },
+    {
+      "event": "refreshed-evaluationInputHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": true,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:dafc7be316763cdec10e4ff7285511e30274814035ea07bf30b4418395f1ee8b",
+      "currentIdentity": {
+        "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+        "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+        "evaluationInputHash": "sha256:c15c88526c6cf0b3f1169c32bbc98908e93eaad534bd84cd1e1661b47c285877",
+        "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:dafc7be316763cdec10e4ff7285511e30274814035ea07bf30b4418395f1ee8b",
+        "externalIdentity": {
+          "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+          "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+          "evaluationInputHash": "sha256:c15c88526c6cf0b3f1169c32bbc98908e93eaad534bd84cd1e1661b47c285877",
+          "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+        },
+        "validUntil": "2027-01-01"
+      }
+    },
+    {
+      "event": "stale-actualOutputHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:42be629065ddb4ccc24c9013b71f1afcd050b45dc57d448d5e986c1dbe110c6f",
+      "currentIdentity": {
+        "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+        "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+        "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+        "actualOutputHash": "sha256:c72783276890ff5be766d638fe4da8e7edc8772cb36bddcb2e4123389e1a82e5"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:42be629065ddb4ccc24c9013b71f1afcd050b45dc57d448d5e986c1dbe110c6f",
+        "externalIdentity": {
+          "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+          "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+          "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+          "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+        },
+        "validUntil": "2027-01-01"
+      }
+    },
+    {
+      "event": "refreshed-actualOutputHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": true,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:42be629065ddb4ccc24c9013b71f1afcd050b45dc57d448d5e986c1dbe110c6f",
+      "currentIdentity": {
+        "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+        "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+        "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+        "actualOutputHash": "sha256:c72783276890ff5be766d638fe4da8e7edc8772cb36bddcb2e4123389e1a82e5"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:42be629065ddb4ccc24c9013b71f1afcd050b45dc57d448d5e986c1dbe110c6f",
+        "externalIdentity": {
+          "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+          "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+          "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+          "actualOutputHash": "sha256:c72783276890ff5be766d638fe4da8e7edc8772cb36bddcb2e4123389e1a82e5"
+        },
+        "validUntil": "2027-01-01"
+      }
+    },
+    {
+      "event": "missing-evidence",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+      "currentIdentity": {
+        "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+        "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+        "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+        "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+      },
+      "evidence": null
+    },
+    {
+      "event": "missing-identity",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+      "currentIdentity": {
+        "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+        "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+        "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+        "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+        "validUntil": "2027-01-01"
+      }
+    },
+    {
+      "event": "extra-identity-field",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+      "currentIdentity": {
+        "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+        "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+        "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+        "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+        "externalIdentity": {
+          "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+          "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+          "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+          "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b",
+          "extra": "sha256:ed1bf81af2770769b227f9147587bb5a7ea38ce575b13bc3da416e1a544cefd9"
+        },
+        "validUntil": "2027-01-01"
+      }
+    },
+    {
+      "event": "bad-identity-format",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+      "currentIdentity": {
+        "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+        "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+        "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+        "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+        "externalIdentity": {
+          "modelHash": "invalid",
+          "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+          "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+          "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+        },
+        "validUntil": "2027-01-01"
+      }
+    },
+    {
+      "event": "expired",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+      "currentIdentity": {
+        "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+        "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+        "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+        "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+        "externalIdentity": {
+          "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+          "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+          "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+          "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+        },
+        "validUntil": "2026-12-03"
+      }
+    },
+    {
+      "event": "expires-today",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": true,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+      "currentIdentity": {
+        "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+        "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+        "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+        "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+        "externalIdentity": {
+          "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+          "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+          "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+          "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+        },
+        "validUntil": "2026-12-04"
+      }
+    },
+    {
+      "event": "malformed-expiry",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+      "currentIdentity": {
+        "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+        "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+        "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+        "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+        "externalIdentity": {
+          "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+          "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+          "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+          "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+        },
+        "validUntil": "2026-02-31"
+      }
+    },
+    {
+      "event": "input-hash-mismatch",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+      "currentIdentity": {
+        "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+        "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+        "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+        "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:2450f64270654465e88e4836338445a5405d9c91f8b0533f8e1e7fe599104d4e",
+        "externalIdentity": {
+          "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+          "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+          "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+          "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+        },
+        "validUntil": "2027-01-01"
+      }
+    },
+    {
+      "event": "reviewer-revoked",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": false,
+      "expectedFixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+      "currentIdentity": {
+        "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+        "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+        "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+        "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+        "externalIdentity": {
+          "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+          "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+          "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+          "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+        },
+        "validUntil": "2027-01-01"
+      }
+    },
+    {
+      "event": "evidence-revoked",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+      "currentIdentity": {
+        "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+        "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+        "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+        "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+      },
+      "evidence": {
+        "status": "REVOKED",
+        "fixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+        "externalIdentity": {
+          "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+          "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+          "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+          "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+        },
+        "validUntil": "2027-01-01"
+      }
+    },
+    {
+      "event": "duplicate-valid",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": true,
+      "asOf": "2026-12-04",
+      "reviewerAuthorized": true,
+      "expectedFixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+      "currentIdentity": {
+        "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+        "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+        "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+        "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+      },
+      "evidence": {
+        "status": "VALID",
+        "fixtureHash": "sha256:a08e0970f091be1c5a97d284fe447d6db7f804f444abd1402f298d3561077358",
+        "externalIdentity": {
+          "modelHash": "sha256:060080517acf16163c6ce67359b33d73811f19a6e033227bdeecba54ebce84ec",
+          "datasetHash": "sha256:ceaa557d2a45a391517f67691563b2230c0a384a0e219ef996c2b47ccbb88ca7",
+          "evaluationInputHash": "sha256:0ee9df711896a595c4092b3a514bcfa19b92c5d1c318fa31ecb459f9efdb3c43",
+          "actualOutputHash": "sha256:58addf1ca1e99a2b08bbd89775931eb9167be0587762fa9cd0f257d549c1439b"
+        },
+        "validUntil": "2027-01-01"
+      }
+    }
+  ]
+}

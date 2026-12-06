@@ -1,0 +1,327 @@
+{
+  "schema": "aegis.evidence-freshness-comparison.v1",
+  "sourceReceiptHash": "sha256:3b5948a6a047e81bee4ca670daffc150cc1ff714748ac64fbacacef728e891e7",
+  "referenceLabelsIndependentlyVerified": false,
+  "scope": "Evidence eligibility, not model accuracy, compliance certification or vendor comparison",
+  "scores": {
+    "aegis": {
+      "cases": 26,
+      "falseAccept": 0,
+      "falseReject": 0,
+      "correct": 26
+    },
+    "conventional": {
+      "cases": 26,
+      "falseAccept": 9,
+      "falseReject": 0,
+      "correct": 17
+    },
+    "dependencyAware": {
+      "cases": 26,
+      "falseAccept": 0,
+      "falseReject": 0,
+      "correct": 26
+    }
+  },
+  "rows": [
+    {
+      "event": "original",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expectedFresh": true,
+      "aegis": true,
+      "conventional": true,
+      "dependencyAware": true,
+      "evidenceState": "VALID",
+      "finding": "NOT_MET",
+      "receiptHash": "sha256:d8cfcc82e1ac3f790f983cda7f8f161781686c0a43c3d2ca0b73b78f16763761"
+    },
+    {
+      "event": "model-replaced-stale",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expectedFresh": false,
+      "aegis": false,
+      "conventional": true,
+      "dependencyAware": false,
+      "evidenceState": "EXTERNAL_IDENTITY_MISMATCH",
+      "finding": "UNABLE_TO_DETERMINE",
+      "receiptHash": "sha256:e91c10a611fc8074ad0288315a9319f5baeda1306dc9ab005ea1489323734ae8"
+    },
+    {
+      "event": "model-refresh",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expectedFresh": true,
+      "aegis": true,
+      "conventional": true,
+      "dependencyAware": true,
+      "evidenceState": "VALID",
+      "finding": "NOT_MET",
+      "receiptHash": "sha256:4d51e006f661a97ae4d2b7b16fce78aa2088557bef3455197be033fc58d6f5ca"
+    },
+    {
+      "event": "cohort-changed-stale",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expectedFresh": false,
+      "aegis": false,
+      "conventional": true,
+      "dependencyAware": false,
+      "evidenceState": "EXTERNAL_IDENTITY_MISMATCH",
+      "finding": "UNABLE_TO_DETERMINE",
+      "receiptHash": "sha256:2a83795e86a5623c3757984978fbbbf4e466b257b05695e95acaa32b642a54e3"
+    },
+    {
+      "event": "cohort-refresh",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expectedFresh": true,
+      "aegis": true,
+      "conventional": true,
+      "dependencyAware": true,
+      "evidenceState": "VALID",
+      "finding": "NOT_MET",
+      "receiptHash": "sha256:ef4cd25616135c0d13937952e33f9fb64dccb6e6a0cddd2c57d3bfff43c6cee5"
+    },
+    {
+      "event": "revoked",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expectedFresh": false,
+      "aegis": false,
+      "conventional": false,
+      "dependencyAware": false,
+      "evidenceState": "REVOKED",
+      "finding": "UNABLE_TO_DETERMINE",
+      "receiptHash": "sha256:13b2cf9bef3ea555c4abac9951bf9aade0fbef0a2ee331832d8f61ffae842d3a"
+    },
+    {
+      "event": "restored",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expectedFresh": true,
+      "aegis": true,
+      "conventional": true,
+      "dependencyAware": true,
+      "evidenceState": "VALID",
+      "finding": "NOT_MET",
+      "receiptHash": "sha256:e367423895ead73c03f1297b490967a22dfb04bacd9d78c76aa7d9af70d45428"
+    },
+    {
+      "event": "stale-modelHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "conventional": true,
+      "dependencyAware": false,
+      "evidenceState": "EXTERNAL_IDENTITY_MISMATCH",
+      "finding": "UNABLE_TO_DETERMINE",
+      "receiptHash": "sha256:537c1136ffdfe4bd456d2cec209a28c4146e2cb1937ec6f02d2a95e02d0479ae"
+    },
+    {
+      "event": "refreshed-modelHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": true,
+      "aegis": true,
+      "conventional": true,
+      "dependencyAware": true,
+      "evidenceState": "VALID",
+      "finding": "NOT_MET",
+      "receiptHash": "sha256:e843c4947726b762501e4b7870ee32518e40259743c1bd10acef8ad1727766da"
+    },
+    {
+      "event": "stale-datasetHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "conventional": true,
+      "dependencyAware": false,
+      "evidenceState": "EXTERNAL_IDENTITY_MISMATCH",
+      "finding": "UNABLE_TO_DETERMINE",
+      "receiptHash": "sha256:6d9f75b12521a20a7a0ea8699b44c583e7161245970ccac300547121f48c850b"
+    },
+    {
+      "event": "refreshed-datasetHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": true,
+      "aegis": true,
+      "conventional": true,
+      "dependencyAware": true,
+      "evidenceState": "VALID",
+      "finding": "NOT_MET",
+      "receiptHash": "sha256:bc9bc167e402cbf817e3e6585e1af1413aa70004eabc109dab8c5bcb8c4c285c"
+    },
+    {
+      "event": "stale-evaluationInputHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "conventional": true,
+      "dependencyAware": false,
+      "evidenceState": "EXTERNAL_IDENTITY_MISMATCH",
+      "finding": "UNABLE_TO_DETERMINE",
+      "receiptHash": "sha256:4e13fe94a5da561455aecf389a39c195315ebee413b85aefb948ed06914cf1af"
+    },
+    {
+      "event": "refreshed-evaluationInputHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": true,
+      "aegis": true,
+      "conventional": true,
+      "dependencyAware": true,
+      "evidenceState": "VALID",
+      "finding": "NOT_MET",
+      "receiptHash": "sha256:5c38a1ffba4cbffeacc659e30828db13e6ac0f97824acb3da0c48e0b170cb0d3"
+    },
+    {
+      "event": "stale-actualOutputHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "conventional": true,
+      "dependencyAware": false,
+      "evidenceState": "EXTERNAL_IDENTITY_MISMATCH",
+      "finding": "UNABLE_TO_DETERMINE",
+      "receiptHash": "sha256:924191f3819599c093bb99167d3bc2d15e6f9ffcb0e233658ce8ae8365d0ee0e"
+    },
+    {
+      "event": "refreshed-actualOutputHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": true,
+      "aegis": true,
+      "conventional": true,
+      "dependencyAware": true,
+      "evidenceState": "VALID",
+      "finding": "NOT_MET",
+      "receiptHash": "sha256:9f20563008ea692a75d863c7b131352a5200a96ed39c427647b8d28c642d6f4d"
+    },
+    {
+      "event": "missing-evidence",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "conventional": false,
+      "dependencyAware": false,
+      "evidenceState": "MISSING",
+      "finding": "UNABLE_TO_DETERMINE",
+      "receiptHash": "sha256:d0570051100344b49a2ac00f0454409fab1139adbf26f868a752d3e05b267959"
+    },
+    {
+      "event": "missing-identity",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "conventional": true,
+      "dependencyAware": false,
+      "evidenceState": "EXTERNAL_IDENTITY_MISMATCH",
+      "finding": "UNABLE_TO_DETERMINE",
+      "receiptHash": "sha256:9f924a4dc9f86f2ca9151f982bd4acba8f29aea2babda26e552e78e3827ad3ea"
+    },
+    {
+      "event": "extra-identity-field",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "conventional": true,
+      "dependencyAware": false,
+      "evidenceState": "EXTERNAL_IDENTITY_MISMATCH",
+      "finding": "UNABLE_TO_DETERMINE",
+      "receiptHash": "sha256:d857d12d98f22b0dc6fe5e0a14f9defe927c5c51c540fc0c20383ef7d789d547"
+    },
+    {
+      "event": "bad-identity-format",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "conventional": true,
+      "dependencyAware": false,
+      "evidenceState": "EXTERNAL_IDENTITY_MISMATCH",
+      "finding": "UNABLE_TO_DETERMINE",
+      "receiptHash": "sha256:bec067708e7465d920e4d0f896d990a8ec08260c8a9274979a6ccdc26b907094"
+    },
+    {
+      "event": "expired",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "conventional": false,
+      "dependencyAware": false,
+      "evidenceState": "EXPIRED",
+      "finding": "UNABLE_TO_DETERMINE",
+      "receiptHash": "sha256:59ffa56b8ff96ecd01ca41bff9d816275cdba2916233070b8b25d8c1fc0748e8"
+    },
+    {
+      "event": "expires-today",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": true,
+      "aegis": true,
+      "conventional": true,
+      "dependencyAware": true,
+      "evidenceState": "VALID",
+      "finding": "NOT_MET",
+      "receiptHash": "sha256:51d0c5a1a8dc85d5cbcf5ed20798c60b0e82d0edb53b0754922af2f9e0baa813"
+    },
+    {
+      "event": "malformed-expiry",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "conventional": false,
+      "dependencyAware": false,
+      "evidenceState": "INVALID_EXPIRATION",
+      "finding": "UNABLE_TO_DETERMINE",
+      "receiptHash": "sha256:88b2156daa6632221660a3f3b8fa75cadedc82a908aa4a6a00e437961ef2383f"
+    },
+    {
+      "event": "input-hash-mismatch",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "conventional": false,
+      "dependencyAware": false,
+      "evidenceState": "INPUT_MISMATCH",
+      "finding": "UNABLE_TO_DETERMINE",
+      "receiptHash": "sha256:eb3214c1683b0d39c51e8503ef0a4084bb00a581d2b2417908a06d2b14ca1216"
+    },
+    {
+      "event": "reviewer-revoked",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "conventional": false,
+      "dependencyAware": false,
+      "evidenceState": "VALID",
+      "finding": "UNABLE_TO_DETERMINE",
+      "receiptHash": "sha256:a3d7f815ab95663f1a9516b524436870afb2acbf0f3af236b6cffb8de04ff184"
+    },
+    {
+      "event": "evidence-revoked",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": false,
+      "aegis": false,
+      "conventional": false,
+      "dependencyAware": false,
+      "evidenceState": "REVOKED",
+      "finding": "UNABLE_TO_DETERMINE",
+      "receiptHash": "sha256:20e1789d56b3fddac53923e88b9dde711bf006179a5e669166fa0dd00d7a6412"
+    },
+    {
+      "event": "duplicate-valid",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expectedFresh": true,
+      "aegis": true,
+      "conventional": true,
+      "dependencyAware": true,
+      "evidenceState": "VALID",
+      "finding": "NOT_MET",
+      "receiptHash": "sha256:739b613dd0d8ccd87979da30637d22df5b3ef4445fa4c9634d51de39e30de79c"
+    }
+  ],
+  "aegisHistoricalReceiptChainVerified": true,
+  "aegisDeterministicReconstructionVerified": true,
+  "elapsedMs": {
+    "aegisFullReplay": 3.3539390000000004,
+    "conventionalEligibilityOnly": 0.3545650000000009,
+    "dependencyAwareEligibilityOnly": 0.5459229999999948
+  },
+  "limitations": [
+    "Seven frozen actual-model events; additional perturbations are constructed, not actual new inference.",
+    "Labels internally specified before execution; independent adjudication absent.",
+    "Matched reference performs only eligibility checks, so timing is descriptive and not a speed comparison with full AEGIS replay.",
+    "No commercial product comparison or general superiority claim; dependency-aware reference may match AEGIS."
+  ]
+}

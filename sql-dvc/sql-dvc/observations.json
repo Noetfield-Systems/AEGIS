@@ -1,0 +1,322 @@
+{
+  "schema": "aegis.capability-comparator-observations.v1",
+  "sourceReceiptHash": "sha256:3b5948a6a047e81bee4ca670daffc150cc1ff714748ac64fbacacef728e891e7",
+  "caseExchangeSha256": "f0af49288763bd3064aedec981732e58c8a4eb1747be0d1aa82b2da9b458dd3b",
+  "sqliteVersion": "3.46.1",
+  "sqliteRows": [
+    {
+      "event": "original",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expected": 1,
+      "stored_only": 1,
+      "basic": 1,
+      "bound": 1
+    },
+    {
+      "event": "model-replaced-stale",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expected": 0,
+      "stored_only": 1,
+      "basic": 1,
+      "bound": 0
+    },
+    {
+      "event": "model-refresh",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expected": 1,
+      "stored_only": 1,
+      "basic": 1,
+      "bound": 1
+    },
+    {
+      "event": "cohort-changed-stale",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expected": 0,
+      "stored_only": 1,
+      "basic": 1,
+      "bound": 0
+    },
+    {
+      "event": "cohort-refresh",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expected": 1,
+      "stored_only": 1,
+      "basic": 1,
+      "bound": 1
+    },
+    {
+      "event": "revoked",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expected": 0,
+      "stored_only": 1,
+      "basic": 0,
+      "bound": 0
+    },
+    {
+      "event": "restored",
+      "origin": "FROZEN_ACTUAL_MODEL_EVENT",
+      "expected": 1,
+      "stored_only": 1,
+      "basic": 1,
+      "bound": 1
+    },
+    {
+      "event": "stale-modelHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expected": 0,
+      "stored_only": 1,
+      "basic": 1,
+      "bound": 0
+    },
+    {
+      "event": "refreshed-modelHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expected": 1,
+      "stored_only": 1,
+      "basic": 1,
+      "bound": 1
+    },
+    {
+      "event": "stale-datasetHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expected": 0,
+      "stored_only": 1,
+      "basic": 1,
+      "bound": 0
+    },
+    {
+      "event": "refreshed-datasetHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expected": 1,
+      "stored_only": 1,
+      "basic": 1,
+      "bound": 1
+    },
+    {
+      "event": "stale-evaluationInputHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expected": 0,
+      "stored_only": 1,
+      "basic": 1,
+      "bound": 0
+    },
+    {
+      "event": "refreshed-evaluationInputHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expected": 1,
+      "stored_only": 1,
+      "basic": 1,
+      "bound": 1
+    },
+    {
+      "event": "stale-actualOutputHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expected": 0,
+      "stored_only": 1,
+      "basic": 1,
+      "bound": 0
+    },
+    {
+      "event": "refreshed-actualOutputHash",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expected": 1,
+      "stored_only": 1,
+      "basic": 1,
+      "bound": 1
+    },
+    {
+      "event": "missing-evidence",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expected": 0,
+      "stored_only": 0,
+      "basic": 0,
+      "bound": 0
+    },
+    {
+      "event": "missing-identity",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expected": 0,
+      "stored_only": 1,
+      "basic": 1,
+      "bound": 0
+    },
+    {
+      "event": "extra-identity-field",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expected": 0,
+      "stored_only": 1,
+      "basic": 1,
+      "bound": 0
+    },
+    {
+      "event": "bad-identity-format",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expected": 0,
+      "stored_only": 1,
+      "basic": 1,
+      "bound": 0
+    },
+    {
+      "event": "expired",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expected": 0,
+      "stored_only": 1,
+      "basic": 0,
+      "bound": 0
+    },
+    {
+      "event": "expires-today",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expected": 1,
+      "stored_only": 1,
+      "basic": 1,
+      "bound": 1
+    },
+    {
+      "event": "malformed-expiry",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expected": 0,
+      "stored_only": 1,
+      "basic": 0,
+      "bound": 0
+    },
+    {
+      "event": "input-hash-mismatch",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expected": 0,
+      "stored_only": 1,
+      "basic": 0,
+      "bound": 0
+    },
+    {
+      "event": "reviewer-revoked",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expected": 0,
+      "stored_only": 1,
+      "basic": 0,
+      "bound": 0
+    },
+    {
+      "event": "evidence-revoked",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expected": 0,
+      "stored_only": 1,
+      "basic": 0,
+      "bound": 0
+    },
+    {
+      "event": "duplicate-valid",
+      "origin": "CONTROLLED_SYNTHETIC_PERTURBATION",
+      "expected": 1,
+      "stored_only": 1,
+      "basic": 1,
+      "bound": 1
+    }
+  ],
+  "dvc": {
+    "commands": [
+      {
+        "argv": [
+          "dvc",
+          "--version"
+        ],
+        "output": "3.59.2\n"
+      },
+      {
+        "argv": [
+          "dvc",
+          "init",
+          "--no-scm"
+        ],
+        "output": "Initialized DVC repository.\n\n+---------------------------------------------------------------------+\n|                                                                     |\n|        DVC has enabled anonymous aggregate usage analytics.         |\n|     Read the analytics documentation (and how to opt-out) here:     |\n|             <https://dvc.org/doc/user-guide/analytics>              |\n|                                                                     |\n+---------------------------------------------------------------------+\n\nWhat's next?\n------------\n- Check out the documentation: <https://dvc.org/doc>\n- Get help and share ideas: <https://dvc.org/chat>\n- Star us on GitHub: <https://github.com/iterative/dvc>\n"
+      },
+      {
+        "argv": [
+          "dvc",
+          "stage",
+          "add",
+          "-n",
+          "policy-a",
+          "-d",
+          "evaluate.py",
+          "-d",
+          "policy-a.txt",
+          "-o",
+          "result-a.txt",
+          "python",
+          "evaluate.py",
+          "policy-a.txt",
+          "result-a.txt",
+          "executions.log"
+        ],
+        "output": "Added stage 'policy-a' in 'dvc.yaml'\n"
+      },
+      {
+        "argv": [
+          "dvc",
+          "stage",
+          "add",
+          "-n",
+          "policy-b",
+          "-d",
+          "evaluate.py",
+          "-d",
+          "policy-b.txt",
+          "-o",
+          "result-b.txt",
+          "python",
+          "evaluate.py",
+          "policy-b.txt",
+          "result-b.txt",
+          "executions.log"
+        ],
+        "output": "Added stage 'policy-b' in 'dvc.yaml'\n"
+      },
+      {
+        "argv": [
+          "dvc",
+          "repro"
+        ],
+        "output": "Running stage 'policy-a':\n> python evaluate.py policy-a.txt result-a.txt executions.log\nGenerating lock file 'dvc.lock'\nUpdating lock file 'dvc.lock'\n\nRunning stage 'policy-b':\n> python evaluate.py policy-b.txt result-b.txt executions.log\nUpdating lock file 'dvc.lock'\nUse `dvc push` to send your updates to remote storage.\n"
+      },
+      {
+        "argv": [
+          "dvc",
+          "repro"
+        ],
+        "output": "Stage 'policy-a' didn't change, skipping\nStage 'policy-b' didn't change, skipping\nData and pipelines are up to date.\n"
+      },
+      {
+        "argv": [
+          "dvc",
+          "repro"
+        ],
+        "output": "Running stage 'policy-a':\n> python evaluate.py policy-a.txt result-a.txt executions.log\nUpdating lock file 'dvc.lock'\n\nStage 'policy-b' didn't change, skipping\nUse `dvc push` to send your updates to remote storage.\n"
+      }
+    ],
+    "before": {
+      "a": "4d7f7e5a10c3bd111e1125a05300d2499e4376630b7a71b4be1bfe2ded440b56\n",
+      "b": "9eb46d48e0142ee9a9dd389b9c429fedbc75b491913ca03322304e90c7035681\n"
+    },
+    "after": {
+      "a": "cf29bb5b04c897304931326f610f048210c3b4e690ba590010c128a1d2410823\n",
+      "b": "9eb46d48e0142ee9a9dd389b9c429fedbc75b491913ca03322304e90c7035681\n"
+    },
+    "initialExecutions": [
+      "policy-a.txt",
+      "policy-b.txt"
+    ],
+    "finalExecutions": [
+      "policy-a.txt",
+      "policy-b.txt",
+      "policy-a.txt"
+    ],
+    "nativeDependencyReproductionObserved": true,
+    "customHashEvaluator": true
+  },
+  "limitations": [
+    "SQL eligibility is authored logic with SQLite storage/query and CSV export, not a native regulatory assessment. CSV is a spreadsheet-compatible handoff, not a tested Excel UI.",
+    "DVC test demonstrates native dependency-triggered reproduction of a custom hash stage, not legal mapping, reviewer authorization or model quality.",
+    "No comparative speed or accuracy superiority; independent labels absent."
+  ]
+}
