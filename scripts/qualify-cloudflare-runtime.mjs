@@ -49,8 +49,6 @@ try{
  const finalReceipt=await(await request('/__migration/import',{headers:{Authorization:'Bearer '+migrationSecret},body:finalSnapshot})).json();
  assert.equal(finalReceipt.receiptHash,finalSnapshot.receiptHash);
  assert.deepEqual(finalReceipt.counts,Object.fromEntries(Object.entries(finalSnapshot.tables).map(([k,v])=>[k,v.length])));
- await stop();await start();
- assert.deepEqual(await(await request('/__migration/receipt',{headers:{Authorization:'Bearer '+migrationSecret}})).json(),finalReceipt);
  await request('/__migration/qualify',{body:{},expected:401});
  const qualification=await(await request('/__migration/qualify',{headers:{Authorization:'Bearer '+migrationSecret},body:{}})).json();
  assert.equal(qualification.status,'PASS');
@@ -58,6 +56,9 @@ try{
  assert.deepEqual(qualification.steps,['anonymous-private-denial','configured-operator-login','authenticated-session','imported-state-read','native-evaluation','report-en','report-fr','logout','revoked-session-denial','portable-snapshot-unchanged']);
  assert.equal(qualification.sourceCredentialParity,false);
  assert.equal(qualification.publicRouteVerified,false);
+ await request('/api/state',{expected:503});
+ assert.deepEqual(await(await request('/__migration/receipt',{headers:{Authorization:'Bearer '+migrationSecret}})).json(),finalReceipt);
+ await stop();await start();
  assert.deepEqual(await(await request('/__migration/receipt',{headers:{Authorization:'Bearer '+migrationSecret}})).json(),finalReceipt);
  await request('/api/tenant/cases',{headers:{Authorization:'Bearer '+second.token}});
  await request('/api/tenant/cases',{headers:{Authorization:'Bearer '+prior.token}});
