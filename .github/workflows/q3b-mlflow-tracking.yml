@@ -30,7 +30,8 @@ jobs:
           path: /tmp/frozen
       - run: |
           node scripts/compare-evidence-freshness.mjs /tmp/frozen/identity-refresh.json /tmp/freshness.json /tmp/cases.json
-          python -m pip install mlflow==3.1.4
+          python -m pip install mlflow==3.1.4 sqlalchemy==2.0.41 alembic==1.16.2
+          python -m pip freeze > /tmp/mlflow-environment.txt
       - name: Execute actual tracking server and native REST readback
         run: |
           set -euo pipefail
@@ -61,4 +62,5 @@ jobs:
             /tmp/cases.json
             /tmp/freshness.json
             /tmp/mlflow-reference.json
+            /tmp/mlflow-environment.txt
           retention-days: 90
