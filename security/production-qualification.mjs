@@ -63,6 +63,58 @@ export async function qualifyProduction({port,admin,persistence,dataDir,fetcher=
   const revocation=await tenantRequest(reviewer,'reviews',{...approval,decision:'REVOKE'});check(revocation.ok,'explicit-mapping-revoke');
   const readRevoked=await tenantRequest(v2,'interpretations?receipt='+encodeURIComponent(receipt));check(readRevoked.ok&&(await readRevoked.json()).approvalStatus==='REVOKED','explicit-mapping-revoke-readback');
   steps.push('frozen-agent03-eight-authorization-cases','frozen-authorization-journal-integrity','explicit-mapping-revocation');
+
+  // Extend the existing production startup drill to exercise the actual
+  // reviewer inbox and source-linked remediation lifecycle, not just API presence.
+  // Public captured passage, constructed metric and roles; no legal approval.
+  const publicPassage={sourceId:'DIRECTIVE_ADM',sourceDigest:'sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3',section:'5.1',locale:'en',kind:'DIRECTIVE_REQUIREMENT',text:'This directive applies to any automated decision system in production used to make an administrative decision or a related assessment about a client.'};
+  const newProposal=await tenantRequest(a2,'interpretations',publicPassage);check(newProposal.ok,'reviewer-source-proposal');
+  const p=(await newProposal.json()).proposal;check(p.disposition==='PROPOSED'&&p.candidateControlIds.length===1,'reviewer-source-candidate');
+  const candidate=p.candidateControlIds[0],linked=registerRoleFixture(),oldId=linked.replay.before.controls[0].id;
+  linked.scenarioId='production-reviewer-lab-v1';linked.replay.scenarioId=linked.scenarioId;
+  linked.policy.after.clauses[0]={...linked.policy.after.clauses[0],section:publicPassage.section,text:publicPassage.text};
+  linked.policy.after.sourceDigest=publicPassage.sourceDigest;
+  linked.policy.mappings[0].id=candidate;
+  for(const phase of ['before','after'])linked.replay[phase].controls[0].id=candidate;
+  for(const system of linked.replay.systems){system.controlIds=[candidate];system.evidence[candidate]=system.evidence[oldId];delete system.evidence[oldId]}
+  for(const system of linked.policy.systems)system.controlIds=[candidate];
+  for(const a of linked.replay.assessments)a.findings={[candidate]:a.findings[oldId]};
+  linked.interpretationReceipt=p.receiptHash;
+  const inbox=async key=>{const r=await tenantRequest(key,'cases');check(r.ok,'reviewer-inbox-read');return (await r.json()).reviewerInbox};
+  const row=(rows,id)=>rows?.find(x=>x.receiptHash===id);
+  check(row(await inbox(reviewer),p.receiptHash)?.pendingDecision===true&&await inbox(a2)===undefined&&await inbox(v2)===undefined&&!row(await inbox(otherReviewer),p.receiptHash),'reviewer-inbox-role-scope');
+  check((await tenantRequest(a2,'cases',{input:linked,retainInput:true})).status===400,'reviewer-unapproved-case-denial');
+  check((await tenantRequest(reviewer,'reviews',{caseReceiptHash:p.receiptHash,decision:'APPROVE',reason:'Automated technical-only qualification of the captured passage'})).ok,'reviewer-source-approval');
+  steps.push('reviewer-inbox-role-source-approval');
+  const linkedCase=await tenantRequest(a2,'cases',{input:linked,retainInput:true});check(linkedCase.ok,'reviewer-linked-case-recorded');
+  const c=await linkedCase.json(),id=c.case.receiptHash,target=c.case.remediationTargets.find(x=>x.originalFinding==='NOT_MET');
+  check(target&&c.case.interpretationReceipt===p.receiptHash&&row(await inbox(reviewer),id)?.pendingDecision===true&&!row(await inbox(otherReviewer),id),'reviewer-linked-case-inbox');
+  check((await tenantRequest(reviewer,'reviews',{caseReceiptHash:id,decision:'REQUEST_CHANGES',reason:'Automated reviewer requests correction of missing laboratory metadata'})).ok,'reviewer-linked-case-decision');
+  check(!row(await inbox(reviewer),id),'reviewer-initial-decision-clears');
+  steps.push('reviewer-linked-case-decision-and-inbox');
+  const remed=(key,action,extra={})=>tenantRequest(key,'remediations',{caseReceiptHash:id,targetId:target.id,action,reason:'Automated isolated technical remediation qualification',...extra});
+  check((await remed(otherReviewer,'ASSIGN',{assignee:namespace+'-analyst2'})).status===400,'reviewer-foreign-remediation-denial');
+  check((await remed(v2,'ASSIGN',{assignee:namespace+'-analyst2'})).status===403,'viewer-remediation-denial');
+  check((await remed(reviewer,'ASSIGN',{assignee:namespace+'-analyst2'})).ok,'reviewer-remediation-assignment');
+  check((await remed(reviewer,'CLOSE')).status===400,'reviewer-premature-close-denial');
+  const failed=await remed(a2,'RESOLVE',{fixture:{schema:{notification:'string'},records:[{notification:null}]}});
+  check(failed.ok&&(await failed.json()).event.status==='FAILED'&&!row(await inbox(reviewer),id),'reviewer-failed-resolution');
+  check((await remed(reviewer,'ESCALATE')).ok&&(await remed(reviewer,'ASSIGN',{assignee:namespace+'-analyst2'})).ok,'reviewer-escalation-reassignment');
+  steps.push('reviewer-remediation-denial-failure-escalation');
+  const resolved=await remed(a2,'RESOLVE',{fixture:{schema:{notification:'string'},records:[{notification:'Disclosed in constructed corrective evidence'}]}});
+  check(resolved.ok,'reviewer-remediation-resolution');const resolution=(await resolved.json()).event;
+  check(resolution.status==='RESOLVED'&&resolution.resolution.native.finding==='MET'&&row(await inbox(reviewer),id)?.pendingClosures===1,'reviewer-resolution-inbox');
+  check((await remed(a2,'CLOSE')).status===400,'reviewer-analyst-close-denied');
+  const closedResponse=await remed(reviewer,'CLOSE');check(closedResponse.ok,'reviewer-remediation-close');const closed=(await closedResponse.json()).event;
+  check(closed.status==='CLOSED'&&closed.closureResolutionHash===resolution.resolution.receiptHash&&!row(await inbox(reviewer),id),'reviewer-closure-inbox-cleared');
+  steps.push('reviewer-native-resolution-and-closure');
+  const reconstructedLinked=await tenantRequest(reviewer,'case-detail?receipt='+encodeURIComponent(id));
+  const readback=await reconstructedLinked.json();check(reconstructedLinked.ok&&readback.reconstructed&&readback.result.receiptHash===id&&readback.events.some(x=>x.eventHash===closed.eventHash),'reviewer-closure-historical-readback');
+  for(const lang of ['en','fr']){const report=await tenantRequest(reviewer,'report-detail',{receipt:id,lang});check(report.ok&&(await report.text()).includes(closed.eventHash),'reviewer-closure-report-'+lang);}
+  const finalJournal=persistence.journal({tenantId:namespace+'-a'},()=>({schema:1,cases:[],events:[]}));
+  check(verifyReviewJournal(finalJournal)&&finalJournal.events.some(x=>x.eventHash===closed.eventHash)&&!row(await inbox(otherReviewer),id),'reviewer-closure-integrity');
+  steps.push('reviewer-closure-bilingual-historical-integrity');
+
   persistence.cleanupQualification(namespace);namespace=null;steps.push('isolated-qa-cleanup');
   const logout=await post('/api/auth/logout',{});check(logout.ok,'logout');check((await request('/api/state',{headers:{Cookie:cookie}})).status===401,'revocation');cookie=null;steps.push('logout-revocation');
   const before={state:contentHash(persistence.read('internal','state')),journal:contentHash(persistence.read('internal','journal'))};
