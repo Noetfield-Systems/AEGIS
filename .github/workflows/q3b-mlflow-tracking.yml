@@ -34,10 +34,24 @@ jobs:
       - name: Execute actual tracking server and native REST readback
         run: |
           set -euo pipefail
-          mlflow server --backend-store-uri sqlite:////tmp/mlflow-q3b.db --default-artifact-root file:///tmp/mlflow-artifacts --host 127.0.0.1 --port 5019 >/tmp/mlflow-server.log 2>&1 &
+          # This is a metadata-only Tracking comparison, not artifact serving.
+          mkdir -p /tmp/mlflow-artifacts
+          python -m mlflow --version
+          python -m mlflow server --backend-store-uri sqlite:////tmp/mlflow-q3b.db --default-artifact-root file:///tmp/mlflow-artifacts --no-serve-artifacts --workers 1 --host 127.0.0.1 --port 5019 >/tmp/mlflow-server.log 2>&1 &
           pid=$!
-          trap 'kill "$pid" 2>/dev/null || true' EXIT
-          for i in $(seq 1 45); do curl -fsS http://127.0.0.1:5019/health >/dev/null && break; sleep 1; done
+          cleanup() {
+            rc=$?
+            if [ "$rc" -ne 0 ]; then tail -n 100 /tmp/mlflow-server.log >&2; fi
+            kill "$pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          ready=0
+          for i in $(seq 1 45); do
+            if curl -fsS --max-time 2 http://127.0.0.1:5019/health >/dev/null 2>&1; then ready=1; break; fi
+            if ! kill -0 "$pid" 2>/dev/null; then echo "MLflow exited before health check" >&2; exit 1; fi
+            sleep 1
+          done
+          test "$ready" = 1
           curl -fsS http://127.0.0.1:5019/health
           python scripts/compare-mlflow-tracking.py /tmp/cases.json /tmp/freshness.json /tmp/mlflow-reference.json http://127.0.0.1:5019
       - uses: actions/upload-artifact@v4
