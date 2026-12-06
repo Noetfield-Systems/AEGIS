@@ -1,9 +1,9 @@
 {
   "schema": "aegis.public-technical-evidence.v1",
-  "version": "2026-12-05.1",
+  "version": "2026-12-05.2",
   "classification": "PUBLIC_TECHNICAL_EVIDENCE",
   "product": "AEGIS Decision Assurance",
-  "sourceCommit": "ca77079606a9f29f3519f3497f8871ba75d85f6a",
+  "sourceCommit": "fc8afdbbe8dc477cbcbb3e4c373a6b12f444e6be",
   "privateEvidenceIncluded": false,
   "governmentApproval": false,
   "independentCertification": false,
@@ -2261,7 +2261,9 @@
         "rows": 150,
         "training": 105,
         "heldout": 45,
-        "source": "https://archive.ics.uci.edu/dataset/53/iris"
+        "source": "https://archive.ics.uci.edu/dataset/53/iris",
+        "labelDefinition": "Binary Iris versicolor versus the other two species (not three-class Iris classification).",
+        "modelFamily": "LogisticRegression (linear decision boundary)"
       },
       "predictions": {
         "exactLabelAgreement": 45,
@@ -2289,7 +2291,8 @@
       "limitations": [
         "Low model accuracy is a retained negative result; no model-quality or commercial comparator superiority claim.",
         "Open portable runtime exchange, not a hosted Canadian sovereign AI service or a federal system.",
-        "Actual model/data/output hashes and native computation, constructed policy threshold changes and simulated roles."
+        "Actual model/data/output hashes and native computation, constructed policy threshold changes and simulated roles.",
+        "On the 45-row stratified binary holdout, a majority-negative classifier would attain 30/45 (66.7%) accuracy; measured 27/45 (60%) is intentionally retained as an adverse model-quality result. This tests model interchange and correct assurance detection, not classifier superiority."
       ]
     },
     {
@@ -2401,6 +2404,187 @@
       "commit": "1f9166a3b9848748a4dfdeea8d979351fdcea16b",
       "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47571907624",
       "scope": "Named tenant Workbench, retained cases, review and reports; branch verification passed. No real institutional customer, independent study, production routing or Canadian residency established."
+    },
+    {
+      "id": "controlled-directive-diff-qualification",
+      "commit": "5b857200a4c7a70fcdcc6e960bc82261ccf252f8",
+      "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47580961508",
+      "schema": "aegis.directive-controlled-pair-qualification.v1",
+      "sourcePairFileSha256": "sha256:0497977d559c6a73138865524786fa50e49cfcb1f24cf7031216d2bd8f2d5532",
+      "lexicalAlignment": [
+        {
+          "locale": "en",
+          "side": "before",
+          "sourceDigest": "sha256:b7ffc2e90a0d46323a47bdc18d36596d759a88fc6a019e01f1bc1efffaa24e4e",
+          "clauses": 60,
+          "identicalChanges": 0,
+          "knownEditChanges": 1,
+          "knownEditStatus": "LEXICAL_CHANGE_CANDIDATE_SAME_ID"
+        },
+        {
+          "locale": "en",
+          "side": "after",
+          "sourceDigest": "sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3",
+          "clauses": 61,
+          "identicalChanges": 0,
+          "knownEditChanges": 1,
+          "knownEditStatus": "LEXICAL_CHANGE_CANDIDATE_SAME_ID"
+        },
+        {
+          "locale": "fr",
+          "side": "before",
+          "sourceDigest": "sha256:eb0e57e9e39f7d35a6416cc967ca7ceb10df7bfb1cae0ea6921eafe222206c0b",
+          "clauses": 60,
+          "identicalChanges": 0,
+          "knownEditChanges": 1,
+          "knownEditStatus": "LEXICAL_CHANGE_CANDIDATE_SAME_ID"
+        },
+        {
+          "locale": "fr",
+          "side": "after",
+          "sourceDigest": "sha256:156a0108786cb31fab3f5f1789d4fad926c6e769d207ea1044c3ab9a4fa2b287",
+          "clauses": 61,
+          "identicalChanges": 0,
+          "knownEditChanges": 1,
+          "knownEditStatus": "LEXICAL_CHANGE_CANDIDATE_SAME_ID"
+        }
+      ],
+      "nativeSameIdDiff": [
+        {
+          "locale": "en",
+          "side": "before",
+          "sourceDigest": "sha256:b7ffc2e90a0d46323a47bdc18d36596d759a88fc6a019e01f1bc1efffaa24e4e",
+          "clauses": 60,
+          "identicalChanges": 0,
+          "knownEditChanges": 1,
+          "identicalReceipt": "sha256:c802d4bf7283c50815a9d0ae5dbec8a250bee8db7cda9d58d7d5d07e20f40fee",
+          "knownEditReceipt": "sha256:d9b4adc020e874a0802c5946eec31a0b04fc810544b4fa6c18ff0c37760b773c"
+        },
+        {
+          "locale": "en",
+          "side": "after",
+          "sourceDigest": "sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3",
+          "clauses": 61,
+          "identicalChanges": 0,
+          "knownEditChanges": 1,
+          "identicalReceipt": "sha256:7dfb3ba43a2e21047b7d0ccb23bb72518822ade32d65da2da8d71ff50b3cd98e",
+          "knownEditReceipt": "sha256:d877e21a7fbca201a5a6b212f4faab1fa5fc9f75d83a394ec2536306667783d2"
+        },
+        {
+          "locale": "fr",
+          "side": "before",
+          "sourceDigest": "sha256:eb0e57e9e39f7d35a6416cc967ca7ceb10df7bfb1cae0ea6921eafe222206c0b",
+          "clauses": 60,
+          "identicalChanges": 0,
+          "knownEditChanges": 1,
+          "identicalReceipt": "sha256:53397beec49840e7df35dc6a671610748bbe938e603523d332e5a8c73f73aca6",
+          "knownEditReceipt": "sha256:dcf9755fc56bf71279f2f5c70090036bb7ed73ea275eb18826b57f8f28ae0015"
+        },
+        {
+          "locale": "fr",
+          "side": "after",
+          "sourceDigest": "sha256:156a0108786cb31fab3f5f1789d4fad926c6e769d207ea1044c3ab9a4fa2b287",
+          "clauses": 61,
+          "identicalChanges": 0,
+          "knownEditChanges": 1,
+          "identicalReceipt": "sha256:c1535d04e3e0067fcbf5b6d8580729aa6c869db9d659d522547c5c08702cd7b3",
+          "knownEditReceipt": "sha256:cd95bd756529b7a474fbae5be06ba2506ac8d65b4d6082abf46d1b24bd4021ef"
+        }
+      ],
+      "controlledChecks": 16,
+      "passed": 16,
+      "independentLabels": false,
+      "semanticLegalAccuracyEstablished": false,
+      "limitations": [
+        "Identical and single constructed text edits on preserved bilingual extracted clauses; not independent legal ground truth.",
+        "No conclusion about actual historical semantic changes, extraction completeness or bilingual equivalence.",
+        "The historical 81 candidate records remain textual same-ID records, not adjudicated changed obligations."
+      ],
+      "scope": "Controlled identical and single-edit variants of preserved EN/FR clause captures; not independent semantic or legal accuracy."
+    },
+    {
+      "id": "semantic-source-retrieval-comparison",
+      "commit": "280a69c40e1d6f904aad09457257f682f1f87a0a",
+      "run": "https://github.com/Noetfield-Systems/AEGIS/actions/runs/47581189084",
+      "schema": "aegis.semantic-retrieval-comparison.v1",
+      "queryHash": "71682cd6ad1185518a656d4c34a87cf14dfd885977f6008687a148e682480774",
+      "corpusHash": "743a49637fddd6bbd187956fa8982ed418262edb51b29f73a9a8a3424f13d814",
+      "model": "intfloat/multilingual-e5-small",
+      "revision": "fd1525a9fd15316a2d503bf26ab031a61d056e98",
+      "weightsSha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+      "runtime": {
+        "torch": "2.5.1+cpu",
+        "transformers": "4.48.3",
+        "numpy": "2.2.6"
+      },
+      "documents": 392,
+      "indexBuildSeconds": 5.714411374999997,
+      "methods": {
+        "hybrid": {
+          "queries": 26,
+          "positive": 22,
+          "negative": 4,
+          "top1Correct": 15,
+          "precisionAt3": 0.28787878787878785,
+          "recallAt3": 0.75,
+          "mrr": 0.7424242424242423,
+          "ndcgAt3": 0.7160688422573842,
+          "abstained": 4,
+          "negativeAbstentions": 4,
+          "incorrectSourceAttribution": 2,
+          "selectiveTop1Accuracy": 0.6818181818181818,
+          "medianQueryMs": 3.093769,
+          "outputHash": "b8130ce63109a4dd6f62ee457141e6548d0de99912696f78fa77bbd17d474f7f",
+          "reproducibility": 2,
+          "positiveCoverage": 1,
+          "answeredWrongSourceRate": 0.09090909090909091
+        },
+        "semantic": {
+          "queries": 26,
+          "positive": 22,
+          "negative": 4,
+          "top1Correct": 15,
+          "precisionAt3": 0.33333333333333326,
+          "recallAt3": 0.8181818181818182,
+          "mrr": 0.7727272727272727,
+          "ndcgAt3": 0.7633470401459767,
+          "abstained": 0,
+          "negativeAbstentions": 0,
+          "incorrectSourceAttribution": 2,
+          "selectiveTop1Accuracy": 0.5769230769230769,
+          "medianQueryMs": 11.441889,
+          "outputHash": "e18580105f34396aabd9d1ae6910b534dd6549f4a9de851309ce1cbf565cc7a7",
+          "reproducibility": 2,
+          "positiveCoverage": 1,
+          "answeredWrongSourceRate": 0.09090909090909091
+        },
+        "section-consensus": {
+          "queries": 26,
+          "positive": 22,
+          "negative": 4,
+          "top1Correct": 11,
+          "precisionAt3": 0.18181818181818182,
+          "recallAt3": 0.4772727272727273,
+          "mrr": 0.5,
+          "ndcgAt3": 0.4893345744085737,
+          "abstained": 15,
+          "negativeAbstentions": 4,
+          "incorrectSourceAttribution": 0,
+          "selectiveTop1Accuracy": 1,
+          "medianQueryMs": 15.053948,
+          "outputHash": "4557ef77b1aeb55e5bf4f11d9770264752e1e2ad3f82efa9e9451a0e4fb1a837",
+          "reproducibility": 2,
+          "positiveCoverage": 0.5,
+          "answeredWrongSourceRate": 0
+        }
+      },
+      "limitations": [
+        "Frozen historical internally authored query set, not independent prospective ground truth. No fine tuning or threshold fit. Results exploratory because earlier lexical scores were known.",
+        "Semantic arm always returns candidates; consensus abstains unless exact top section agrees. Report coverage and wrong-source errors together; abstention is not a correct positive.",
+        "Local pretrained model reads only already public captured text. Retrieval candidates are not legal interpretations or approved evidence. No production integration implied.",
+        "Model truncates at 512 tokens; no claim of complete instrument coverage."
+      ],
+      "scope": "392 captured public sections, 26 internally labelled frozen queries; local multilingual E5 baseline and conservative section consensus, exploratory."
     }
   ],
   "limitations": [
