@@ -1,0 +1,66 @@
+name: ISC public evidence freeze
+on:
+  pull_request:
+    paths: ['scripts/freeze-isc-public-evidence.py', '.github/workflows/isc-evidence-freeze.yml']
+  push:
+    branches: [main]
+    paths: ['scripts/freeze-isc-public-evidence.py', '.github/workflows/isc-evidence-freeze.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m py_compile scripts/freeze-isc-public-evidence.py
+          python3 - <<'PY'
+          import runpy
+          m=runpy.run_path('scripts/freeze-isc-public-evidence.py')
+          for p in ['/evidence/index.json','/evidence/archive/x.json.gz','/review.md','/.well-known/server.json']:assert m['allowed'](p)
+          for p in ['/api/tenant/session','/evidence/../private','/evidence//x','https://example.com','/evidence/%2e%2e/x','/evidence/x?secret=1']:assert not m['allowed'](p)
+          PY
+  freeze:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Capture exact already-public evidence at verified publisher
+        run: python3 scripts/freeze-isc-public-evidence.py "$RUNNER_TEMP/frozen-evidence" 331b95d3e4ff7ed2fdb0c602e2e1de20b7931087
+      - name: Publish immutable commit without changing product main or replacing previous snapshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/frozen-evidence"
+          hash="$(sha256sum evidence/index.json | cut -d' ' -f1)"
+          branch="evidence/isc-$hash"
+          git init -q
+          git config user.name 'AEGIS evidence publisher'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .
+          git commit -qm "Freeze indexed ISC public evidence $hash"
+          gh auth setup-git
+          remote="https://github.com/$GITHUB_REPOSITORY.git"
+          if git ls-remote --exit-code --heads "$remote" "$branch" >/dev/null; then
+            git fetch -q "$remote" "refs/heads/$branch"
+            test "$(git rev-parse FETCH_HEAD^{tree})" = "$(git rev-parse HEAD^{tree})"
+            commit="$(git rev-parse FETCH_HEAD)"
+          else
+            git push "$remote" "HEAD:refs/heads/$branch"
+            commit="$(git rev-parse HEAD)"
+          fi
+          test "$(git ls-remote "$remote" "refs/heads/$branch" | cut -f1)" = "$commit"
+          curl -fsS --retry 4 --retry-all-errors "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$commit/evidence/index.json" -o "$RUNNER_TEMP/frozen-index-readback.json"
+          cmp evidence/index.json "$RUNNER_TEMP/frozen-index-readback.json"
+          echo "AEGIS_FROZEN_COMMIT=$commit"
+          echo "Immutable evidence: https://github.com/$GITHUB_REPOSITORY/tree/$commit" >> "$GITHUB_STEP_SUMMARY"
+          cat SNAPSHOT.json >> "$GITHUB_STEP_SUMMARY"
