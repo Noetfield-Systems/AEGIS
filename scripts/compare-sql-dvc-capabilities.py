@@ -40,7 +40,9 @@ db.close()
 # only hashes input bytes. DVC determines whether dependency changes trigger execution.
 work=out/'dvc-example';work.mkdir();work=work.resolve()
 def run(args):
-    p=subprocess.run(args,cwd=work,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,check=True)
+    p=subprocess.run(args,cwd=work,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,check=False)
+    if p.returncode:
+        print(p.stdout,flush=True);p.check_returncode()
     return {'argv':args,'output':p.stdout}
 commands=[run(['dvc','--version']),run(['dvc','init','--no-scm'])]
 (work/'policy-a.txt').write_text('policy version 1\n');(work/'policy-b.txt').write_text('unrelated stable policy\n')
