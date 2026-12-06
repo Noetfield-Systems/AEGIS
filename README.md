@@ -1,6 +1,6 @@
 # Noetfield AEGIS — English/French Evidence Operations + Experimental AI Assurance
 
-**Official product source: `Noetfield-Systems/AEGIS`**. Official public product: https://aegis.noetfield.com/ · Public console: https://aegis.noetfield.com/tour · Private login: https://aegis-isc-web-production.up.railway.app/login · Assurance Workbench: https://aegis-isc-web-production.up.railway.app/workbench.
+**Official product source: `Noetfield-Systems/AEGIS`**. Official public product: https://aegis.noetfield.com/ · Public console: https://aegis.noetfield.com/tour · Private login: https://aegis.noetfield.com/login · Assurance Workbench: https://aegis.noetfield.com/workbench/tenant.
 
 Dedicated EN/FR premium, private, evidence-gated operational application for **EN578-24ISC4/100**, with a separate experimental native AI evaluation lab and venture Company OS operating context. It is an internal estimate, **not a federal ISC assessment**. Scenario values 43/102/120 are analytical hypotheticals and do not seed real evidence.
 
@@ -15,7 +15,7 @@ Canonical docs: [Product](docs/PRODUCT_SSOT.md), [Architecture](docs/ARCHITECTUR
 
 ## Run
 
-Node 22+; `npm install` loads the pinned MIT-licensed Tabler UI stylesheet (`@tabler/core@1.5.1`), served locally. No external CDN dependency. Set `ADMIN_PASSWORD` (12+ characters), `SESSION_SECRET` (32+ chars), and `DATA_DIR` (persistent, writable path). `npm start`; visit `http://localhost:3000`. For Railway, mount a **persistent volume at `/data`**, set `DATA_DIR=/data`, and use one replica. `GET /api/health` is public; all data endpoints require a signed, HttpOnly, SameSite=Strict session.
+Node 22+; `npm install` loads the pinned MIT-licensed Tabler UI stylesheet (`@tabler/core@1.5.1`), served locally. No external CDN dependency. Set `ADMIN_PASSWORD` (12+ characters), `SESSION_SECRET` (32+ chars), and `DATA_DIR` (persistent, writable path). `npm start`; visit `http://localhost:3000`. Production runs on the existing Cloudflare public Worker and private Durable Object runtime; deploy through the existing Founder OS Cloudflare release workflow. The local SQLite path is for development and isolated recovery only. `GET /api/health` is public; all data endpoints require a signed, HttpOnly, SameSite=Strict session.
 
 ## Evidence and score contract
 
@@ -47,7 +47,7 @@ The endpoint `GET /api/public/demo` returns **only** the fixed synthetic result 
 
 ## Premium Guided Assurance Workbench — pre-ISC submission update
 
-Access the private guided flow at `/workbench` after logging in via `/login`. The page preserves the deployed Obsidian/Champagne institutional style and is fully separate from the public fixed-input demonstration at `/tour`.
+Access the private tenant flow at `/workbench/tenant` and the single-operator cockpit at `/login` on the canonical Cloudflare domain. The page preserves the deployed Obsidian/Champagne institutional style and is fully separate from the public fixed-input demonstration at `/tour`.
 
 ### Working paths
 

@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
-      AEGIS_HEALTH_URL: https://aegis-isc-web-production.up.railway.app/api/health
+      AEGIS_HEALTH_URL: https://aegis.noetfield.com/api/auth/status
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       SINA_OS_DISPATCH_URL: ${{ secrets.SINA_OS_DISPATCH_URL }}
       SINA_OS_TOKEN: ${{ secrets.SINA_OS_TOKEN }}

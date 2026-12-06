@@ -7,9 +7,9 @@ const api='https://api.github.com/repos/'+repo;
 const headers={Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',Authorization:'Bearer '+token};
 try{
  const c=new AbortController();const t=setTimeout(()=>c.abort(),8000);
- const r=await fetch(process.env.AEGIS_HEALTH_URL||'https://aegis-isc-web-production.up.railway.app/api/health',{signal:c.signal});clearTimeout(t);
+ const r=await fetch(process.env.AEGIS_HEALTH_URL||'https://aegis.noetfield.com/api/auth/status',{signal:c.signal,redirect:'error'});clearTimeout(t);
  const data=await r.json().catch(()=>({}));
- report.health=r.ok&&data.ok===true?'HEALTHY':'UNHEALTHY '+r.status;
+ report.health=r.ok&&(data.ok===true||(data.authenticated===false&&data.identityMode==='SINGLE_OPERATOR'))?'HEALTHY':'UNHEALTHY '+r.status;
 }catch(e){report.health='UNAVAILABLE: '+e.message}
 if(token){
  try{
