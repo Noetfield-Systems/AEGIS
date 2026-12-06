@@ -91,6 +91,14 @@ export class AegisRuntime extends DurableObject{
   const migrationPath=new URL(request.url).pathname;
   const maintenance=this.env.AEGIS_MIGRATION_MAINTENANCE==='1';
   if(['/__migration/import','/__migration/receipt','/__migration/qualify'].includes(migrationPath)){
+   // The qualification request has no input. Drain its bounded body even on
+   // authorization/precondition failures, so workerd cannot reset a live object
+   // trying to consume a request stream after an early response.
+   if(migrationPath==='/__migration/qualify'&&request.body){
+    const reader=request.body.getReader();let size=0;
+    try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>1024){await reader.cancel();return new Response('Qualification has no input',{status:413})}}}
+    finally{reader.releaseLock()}
+   }
    const secret=this.env.MIGRATION_SECRET,expected=this.env.EXPECTED_SNAPSHOT_HASH;
    if(!secret||secret.length<32||!expected)return new Response('Not found',{status:404});
    const a=Buffer.from(request.headers.get('authorization')||''),b=Buffer.from('Bearer '+secret);
