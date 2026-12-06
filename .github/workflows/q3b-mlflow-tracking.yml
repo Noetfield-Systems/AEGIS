@@ -104,3 +104,79 @@ jobs:
             /tmp/dvc-environment.txt
             /tmp/cases.json
           retention-days: 90
+  archive-verified-observations:
+    needs: [compare, sql-dvc]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 47611613278
+          name: q3b-mlflow-tracking-reference
+          github-token: ${{ github.token }}
+          path: /tmp/q3b-archive/mlflow
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 47611613278
+          name: q3b-sql-dvc-capabilities
+          github-token: ${{ github.token }}
+          path: /tmp/q3b-archive/sql-dvc
+      - name: Verify exact allowlisted original observations
+        run: |
+          set -euo pipefail
+          cd /tmp/q3b-archive
+          cat > SHA256SUMS <<'HASHES'
+          f0af49288763bd3064aedec981732e58c8a4eb1747be0d1aa82b2da9b458dd3b  mlflow/cases.json
+          f4ccaf5154527f0a7dc2e670cb9be32377b92b427efb2e46382b253ed36cc34a  mlflow/mlflow-reference.json
+          df946e008c32d411e9396994517899baee3cb933f79def7c90f7f666b68c530a  mlflow/freshness.json
+          9c1892df1b2ebc171b0debc31207c55526e82eeccf0e5ac54f27c3da9721efc0  mlflow/mlflow-environment.txt
+          63692cd53e0d4577142aeed1a50aca337748c95d5852da41851c4ec93f4915ab  sql-dvc/sql-dvc/observations.json
+          37b80e1d53394157240388d6794a4d91e67bd4b9088cf87a28d7b538dd8fdf70  sql-dvc/sql-dvc/reference.sql
+          3d266bcc80677e73a78b230ced8701e97aed78e3772219ae4fe3a86a07456ace  sql-dvc/sql-dvc/reference.csv
+          1af7278e7d436d4b447dba08eac8aa73be4d215e70d5dd779f5ec15637b0d9eb  sql-dvc/sql-dvc/dvc-example/dvc.yaml
+          1ce78b0a88b1d7e84853a34b65705e78989c96246191bc3cd80edecbb54c3146  sql-dvc/sql-dvc/dvc-example/dvc.lock
+          5c7e1e55451b252b05df018d1f69ffefaf9bf1392a2f1c9b6e79408700e7987c  sql-dvc/sql-dvc/dvc-example/evaluate.py
+          2e3f8ee632ec1a5b0247c20680534f7f29a2dab58127a912f7047a74a9079a48  sql-dvc/sql-dvc/dvc-example/executions.log
+          5ac4b65801b7f18c761bff4b4b09da3df1c9804593136f90120627ab0929db60  sql-dvc/dvc-environment.txt
+          f0af49288763bd3064aedec981732e58c8a4eb1747be0d1aa82b2da9b458dd3b  sql-dvc/cases.json
+          HASHES
+          sha256sum -c SHA256SUMS
+          test "$(find mlflow sql-dvc -type f | wc -l)" = 13
+          cp "$GITHUB_WORKSPACE/docs/Q3B_CAPABILITY_BENCHMARK.md" README.md
+          sha256sum README.md >> SHA256SUMS
+          echo AEGIS_Q3B_ORIGINAL_BYTES_VERIFIED
+      - name: Publish immutable public evidence commit
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd /tmp/q3b-archive
+          hash="$(sha256sum SHA256SUMS | cut -d' ' -f1)"
+          branch="evidence/q3b-capability-$hash"
+          git init -q
+          git config user.name 'AEGIS evidence publisher'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .
+          git commit -qm "Archive verified original Q3b observations $hash"
+          gh auth setup-git
+          remote="https://github.com/$GITHUB_REPOSITORY.git"
+          if git ls-remote --exit-code --heads "$remote" "$branch" >/dev/null; then
+            git fetch -q "$remote" "refs/heads/$branch"
+            test "$(git rev-parse FETCH_HEAD^{tree})" = "$(git rev-parse HEAD^{tree})"
+            commit="$(git rev-parse FETCH_HEAD)"
+          else
+            git push "$remote" "HEAD:refs/heads/$branch"
+            commit="$(git rev-parse HEAD)"
+          fi
+          test "$(git ls-remote "$remote" "refs/heads/$branch" | cut -f1)" = "$commit"
+          curl -fsS --retry 4 --retry-all-errors "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$commit/SHA256SUMS" -o /tmp/archive-readback
+          cmp SHA256SUMS /tmp/archive-readback
+          echo "AEGIS_Q3B_PUBLIC_ARCHIVE_COMMIT=$commit"
+          echo "https://github.com/$GITHUB_REPOSITORY/tree/$commit" >> "$GITHUB_STEP_SUMMARY"
