@@ -13,6 +13,7 @@ import {runGovernedLifecycle} from './governed-lifecycle.mjs';
 import {evaluateDistributionShift,evaluateCalibration,evaluateGroundedClaims} from './advanced-native.mjs';
 import {evaluateImpactExperiment} from './impact-experiment.mjs';
 import {queryBitemporal} from './bitemporal.mjs';
+import {exportTechnicalImpact,exportOscalObservations} from './open-exchange.mjs';
 const maxRows=500;
 const fail=(msg)=>{throw new TypeError(msg)};
 const obj=(x,label)=>{if(!x||typeof x!=='object'||Array.isArray(x))fail(label+' must be an object');return x};
@@ -114,5 +115,7 @@ export function runNative(input,context={}){
  if(mode==='grounded-claims')return evaluateGroundedClaims(payload);
  if(mode==='impact-experiment')return evaluateImpactExperiment(payload);
  if(mode==='bitemporal-query')return queryBitemporal(payload);
- fail('mode must be data, classifier, output, replay, golden-replay, policy-impact integrated, impact-benchmark decision-what-if aia-scope governed-lifecycle, distribution-shift, binary-calibration grounded-claims, impact-experiment or bitemporal-query');
+ if(mode==='technical-impact-export')return exportTechnicalImpact(payload);
+ if(mode==='oscal-observation-export')return exportOscalObservations(payload);
+ fail('mode must be data, classifier, output, replay, golden-replay, policy-impact integrated, impact-benchmark decision-what-if aia-scope governed-lifecycle, distribution-shift, binary-calibration grounded-claims, impact-experiment, bitemporal-query, technical-impact-export or oscal-observation-export');
 }

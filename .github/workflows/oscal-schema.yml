@@ -1,0 +1,49 @@
+name: OSCAL schema qualification
+on:
+  pull_request:
+    paths:
+      - 'assurance/open-exchange.mjs'
+      - 'test/open-exchange.test.mjs'
+      - '.github/workflows/oscal-schema.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'assurance/open-exchange.mjs'
+      - 'test/open-exchange.test.mjs'
+      - '.github/workflows/oscal-schema.yml'
+permissions:
+  contents: read
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Execute real native export
+        run: AEGIS_OSCAL_TEST_OUTPUT=/tmp/aegis-oscal.json node --test test/open-exchange.test.mjs
+      - name: Verify official NIST release schema digest
+        run: |
+          curl --fail --location --retry 2 --max-time 60 -o /tmp/oscal-schema.json https://github.com/usnistgov/OSCAL/releases/download/v1.2.3/oscal_assessment-results_schema.json
+          echo '4034e2032332dbf597e59e0646ec16c2c31df992962490371e91f47b219ff42c  /tmp/oscal-schema.json' | sha256sum --check
+      - name: Validate generated assessment-results document against pinned schema
+        run: |
+          mkdir -p /tmp/oscal-validator
+          cd /tmp/oscal-validator
+          npm install --no-save --ignore-scripts --no-audit --no-fund ajv@8.17.1 ajv-formats@3.0.1
+          node <<'JS'
+          const fs = require('node:fs');
+          const Ajv = require('ajv');
+          const ajv = new Ajv({strict:false,allErrors:true,unicodeRegExp:true});
+          require('ajv-formats')(ajv);
+          const schema = JSON.parse(fs.readFileSync('/tmp/oscal-schema.json','utf8'));
+          const data = JSON.parse(fs.readFileSync('/tmp/aegis-oscal.json','utf8'));
+          const validate = ajv.compile(schema);
+          if (!validate(data)) { console.error(JSON.stringify(validate.errors,null,2)); process.exit(1); }
+          console.log('OSCAL v1.2.3 schema validation PASS; no external plan or semantic verification');
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oscal-synthetic-observation
+          path: /tmp/aegis-oscal.json
