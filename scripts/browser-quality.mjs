@@ -425,6 +425,51 @@ try{
  await screenshot('11-tenant-workbench-fr-light.png');
  await evaluate('window.AegisTheme.set("system");document.querySelector("#tenant-signout").click()');
  assert(await evaluate('document.querySelector("#tenant-workspace").hidden && !document.querySelector("#tenant-detail").textContent'),'Signout retained private display');
+
+ // Actual browser workflow: source-linked case through correction and reviewer closure.
+ // Controlled source passage and public inventory lab fixture; no external human claim.
+ const {registerRoleFixture}=await import('../fixtures/register-role-qualification.mjs');
+ const passage={sourceId:'DIRECTIVE_ADM',sourceDigest:'sha256:225f990673205a49cee216fb8fc124909e8eb917559e3e258a8dd7fb7c35a0e3',section:'5.1',locale:'en',kind:'DIRECTIVE_REQUIREMENT',text:'This directive applies to any automated decision system in production used to make an administrative decision or a related assessment about a client.'};
+ await evaluate('localStorage.setItem("aegis_workbench_language","en")');await navigate('/workbench/tenant');await signIn(analystKey);
+ await evaluate('document.querySelector("#tenant-proposal").value='+JSON.stringify(JSON.stringify(passage))+';document.querySelector("#tenant-propose").click()');
+ await wait(async()=>await evaluate('document.querySelector("#tenant-detail").textContent.includes("candidateControlIds")&&!document.querySelector("#tenant-propose").disabled'),'Source proposal not recorded');
+ const proposal=await evaluate('JSON.parse(document.querySelector("#tenant-detail").textContent).case.proposal');
+ await evaluate('document.querySelector("#tenant-signout").click()');await signIn(reviewerKey);
+ const openCase=async id=>{await evaluate('document.querySelector("#tenant-cases").value='+JSON.stringify(id)+';document.querySelector("#tenant-cases").dispatchEvent(new Event("change"));document.querySelector("#tenant-open").click()');await wait(async()=>await evaluate('document.querySelector("#tenant-detail").textContent.includes('+JSON.stringify(id)+')&&!document.querySelector("#tenant-open").disabled'),'Case open failed')};
+ await openCase(proposal.receiptHash);
+ await evaluate('document.querySelector("#tenant-decision").value="APPROVE";document.querySelector("#tenant-reason").value="Browser technical source review for controlled test";document.querySelector("#tenant-review").click()');
+ await wait(async()=>await evaluate('document.querySelector("#tenant-detail").textContent.includes("Browser technical source review")&&!document.querySelector("#tenant-review").disabled'),'Source approval failed');
+ const linked=registerRoleFixture(),oldId=linked.replay.before.controls[0].id,candidate=proposal.candidateControlIds[0];
+ linked.scenarioId='browser-remediation-v1';linked.replay.scenarioId=linked.scenarioId;linked.policy.after.clauses[0]={...linked.policy.after.clauses[0],section:passage.section,text:passage.text};linked.policy.after.sourceDigest=passage.sourceDigest;linked.policy.mappings[0].id=candidate;
+ for(const phase of ['before','after'])linked.replay[phase].controls[0].id=candidate;
+ for(const sys of linked.replay.systems){sys.controlIds=[candidate];sys.evidence[candidate]=sys.evidence[oldId];delete sys.evidence[oldId]}
+ for(const sys of linked.policy.systems)sys.controlIds=[candidate];for(const a of linked.replay.assessments)a.findings={[candidate]:a.findings[oldId]};linked.interpretationReceipt=proposal.receiptHash;
+ await evaluate('document.querySelector("#tenant-signout").click()');await signIn(analystKey);
+ await evaluate('document.querySelector("#tenant-input").value='+JSON.stringify(JSON.stringify(linked))+';document.querySelector("#tenant-record").click()');
+ await wait(async()=>await evaluate('document.querySelector("#tenant-detail").textContent.includes("browser-remediation-v1")&&!document.querySelector("#tenant-record").disabled'),'Source-linked case not stored');
+ const linkedReceipt=await evaluate('document.querySelector("#tenant-cases").value');
+ await evaluate('document.querySelector("#tenant-signout").click()');await signIn(reviewerKey);await openCase(linkedReceipt);
+ await evaluate('document.querySelector("#tenant-decision").value="REQUEST_CHANGES";document.querySelector("#tenant-reason").value="Browser reviewer requests technical remediation";document.querySelector("#tenant-review").click()');
+ await wait(async()=>await evaluate('document.querySelector("#tenant-detail").textContent.includes("Browser reviewer requests technical remediation")&&!document.querySelector("#tenant-review").disabled'),'Review decision not stored');
+ const targetId=await evaluate('Array.from(document.querySelector("#tenant-target").options).find(o=>o.value.startsWith('+JSON.stringify(linkedReceipt+'/')+'))?.value');
+ assert(targetId,'Guided remediation target missing');
+ const submit=async(next,extra={})=>{await evaluate('document.querySelector("#tenant-target").value='+JSON.stringify(targetId)+';document.querySelector("#tenant-target").dispatchEvent(new Event("change"));document.querySelector("#tenant-action").value='+JSON.stringify(next)+';document.querySelector("#tenant-action").dispatchEvent(new Event("change"));document.querySelector("#tenant-remediation-reason").value="Browser guided remediation workflow";'+Object.entries(extra).map(([id,v])=>'document.querySelector("#tenant-'+id+'").value='+JSON.stringify(v)+';').join('')+'document.querySelector("#tenant-remediation-action").requestSubmit()');await wait(async()=>await evaluate('!document.querySelector("#tenant-refresh").disabled&&!document.querySelector("#tenant-error").textContent.trim() || !document.querySelector("#tenant-refresh").disabled&&document.querySelector("#tenant-error").hidden'),'Guided remediation did not finish');assert(await evaluate('document.querySelector("#tenant-error").hidden'),'Guided remediation failed')};
+ await submit('ASSIGN',{assignee:'browser-named-analyst'});await wait(async()=>await evaluate('!!document.querySelector("[data-state=ASSIGNED]")'),'Assignment state missing');
+ await evaluate('document.querySelector("#tenant-signout").click()');await signIn(analystKey);
+ await submit('RESOLVE',{fixture:JSON.stringify({schema:{notification:'string'},records:[{notification:null}]})});
+ await wait(async()=>await evaluate('!!document.querySelector("[data-state=FAILED]")'),'Failed correction not visible');
+ await evaluate('document.querySelector("#tenant-signout").click()');await signIn(reviewerKey);await submit('ESCALATE');await wait(async()=>await evaluate('!!document.querySelector("[data-state=ESCALATED]")'),'Escalation missing');
+ await submit('ASSIGN',{assignee:'browser-named-analyst'});
+ await evaluate('document.querySelector("#tenant-signout").click()');await signIn(analystKey);await submit('RESOLVE',{fixture:JSON.stringify({schema:{notification:'string'},records:[{notification:'Disclosed in controlled browser test'}]})});
+ await wait(async()=>await evaluate('!!document.querySelector("[data-state=RESOLVED]")'),'Resolved state missing');
+ await evaluate('document.querySelector("#tenant-signout").click()');await signIn(reviewerKey);await openCase(linkedReceipt);
+ await screenshot('12-guided-remediation-awaiting-closure.png');await submit('CLOSE');await wait(async()=>await evaluate('!!document.querySelector("[data-state=CLOSED]")'),'Closure state missing');
+ await openCase(linkedReceipt);
+ assert(await evaluate('document.querySelector("#tenant-detail").textContent.includes("CLOSED")'),'Closure historical readback missing');
+ await evaluate('document.querySelector("#tenant-locale").click()');assert(await evaluate('document.querySelector("[data-state=CLOSED]").textContent==="Clos"'),'French remediation state missing');
+ for(const width of [320,390,768,1440]){await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<900});await sleep(100);assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+3'),'Guided remediation overflow '+width);await screenshot('12-guided-remediation-closed-'+width+'.png')}
+ await evaluate('document.querySelector("#tenant-signout").click()');assert(await evaluate('document.querySelector("#tenant-remediation-cards").children.length===0'),'Signout leaked remediation cards');
+ console.log('AEGIS_GUIDED_REMEDIATION_BROWSER_PASS source proposal, named approval, case, assignment, failure, escalation, corrected native evaluation, closure, history, EN/FR, mobile');
  console.log('AEGIS_NAMED_TENANT_BROWSER_PASS isolated analyst, stored case, reviewer, reconstruction, five viewport sizes, locale and theme');
  console.log('CHROMIUM_QA_PASS EN/FR legacy login, private auth, native evidence, interactive lineage, 390px mobile and public tour');
  console.log('Browser evidence screenshots saved to '+screenshots);
