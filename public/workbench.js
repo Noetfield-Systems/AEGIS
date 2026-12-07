@@ -371,7 +371,7 @@ async function refreshCases(){
  renderReview();renderReport();
 }
 async function runAssessment(){
- clearError();el('run').disabled=true;el('run').textContent=t('loading');
+ clearError();el('run').disabled=true;const runLabel=el('run').querySelector('[data-t]');runLabel.dataset.t='loading';runLabel.textContent=t('loading');
  const requestedFixture=fixture;
  try{
   const x=publicPreview
@@ -383,7 +383,7 @@ async function runAssessment(){
   result=x.result;
   caseEntry=history?.cases.find(c=>c.receiptHash===result.receiptHash)||null;
   renderContext();renderEvaluation();renderReview();renderReport();el('flow-status').textContent=t('workStatus');
- }catch(e){if(fixture===requestedFixture)fail(e.message)}finally{el('run').disabled=false;el('run').textContent=t('run')}
+ }catch(e){if(fixture===requestedFixture)fail(e.message)}finally{el('run').disabled=false;runLabel.dataset.t='run';runLabel.textContent=t('run')}
 }
 async function recordCase(){
  if(publicPreview){fail(t('previewOnly'));return}
