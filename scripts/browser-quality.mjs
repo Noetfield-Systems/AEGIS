@@ -508,6 +508,30 @@ try{
  await evaluate('document.querySelector("#tenant-signout").click()');assert(await evaluate('document.querySelector("#tenant-remediation-cards").children.length===0'),'Signout leaked remediation cards');
  console.log('AEGIS_GUIDED_REMEDIATION_BROWSER_PASS source proposal, named approval, case, assignment, failure, escalation, corrected native evaluation, closure, history, EN/FR, mobile');
  console.log('AEGIS_NAMED_TENANT_BROWSER_PASS isolated analyst, stored case, reviewer, reconstruction, five viewport sizes, locale and theme');
+
+ // Public information architecture: actual routes, bilingual navigation, keyboard-friendly menu and real content.
+ for(const width of [390,768,1440]){
+  await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<900});
+  for(const locale of ['en','fr']){
+   const suffix=locale==='fr'?'/fr':'';
+   for(const slug of ['platform','institutions','research','engagement']){
+    const route='/'+slug+suffix;
+    await navigate(locale==='fr'?'/commercial/fr':'/commercial');
+    if(width<1221)await evaluate('document.querySelector(".ae-mobile-menu summary").click()');
+    const selector=(width<1221?'.ae-mobile-links ':'.ae-global-links ')+'a[href="'+route+'"]';
+    assert(await evaluate('!!document.querySelector('+JSON.stringify(selector)+')'),'Navigation target missing '+route);
+    await evaluate('document.querySelector('+JSON.stringify(selector)+').click()');
+    await wait(async()=>await evaluate('location.pathname==='+JSON.stringify(route)+'&&!!document.querySelector(".ae-page-intro h1")'));
+    assert(await evaluate('document.documentElement.lang==='+JSON.stringify(locale+'-CA')),'Wrong locale '+route);
+    assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+3'),'Enterprise page overflow '+route+' '+width);
+    if(slug==='research')await wait(async()=>await evaluate('!document.querySelector("#ev-content").hidden&&document.querySelector("#ev-claim-title").textContent.length>0'));
+    if(slug==='platform')await wait(async()=>await evaluate('document.querySelector("#receipt-hash").textContent.length>8'));
+    if(slug==='engagement')assert(await evaluate('document.querySelector("#dossier-checkout").href.startsWith("https://buy.stripe.com/")'),'Missing checkout');
+    await screenshot('13-'+slug+'-'+locale+'-'+width+'.png');
+   }
+  }
+ }
+ console.log('AEGIS_ENTERPRISE_NAVIGATION_BROWSER_PASS 24 route/locale/viewport combinations');
  console.log('CHROMIUM_QA_PASS EN/FR legacy login, private auth, native evidence, interactive lineage, 390px mobile and public tour');
  console.log('Browser evidence screenshots saved to '+screenshots);
 }finally{
