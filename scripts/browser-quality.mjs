@@ -152,6 +152,15 @@ try{
  console.log('AEGIS_PUBLIC_LOCALE_DIAGNOSTIC',JSON.stringify({beforePreviewLocale,afterPreviewLocale}));
  assert(beforePreviewLocale.lang!==afterPreviewLocale.lang,'Public workbench language toggle did not change the document language');
  assert(['en-CA','fr-CA'].includes(afterPreviewLocale.lang),'Unsupported public workbench locale');
+ assert(await evaluate('document.querySelector("#run [data-t=run]").textContent===(document.documentElement.lang==="fr-CA"?"Exécuter l’évaluation native":"Run native evaluation")'),'Evaluation action did not retain its translation after execution');
+ await evaluate('window.AegisTheme.set("light")');
+ await wait(async()=>await evaluate('document.documentElement.dataset.aegisTheme==="light"'),'Public Workbench light theme unavailable');
+ const ratio=await evaluate(`(()=>{const style=getComputedStyle(document.querySelector("#run")),lum=s=>{const rgb=s.match(/\\d+(?:\\.\\d+)?/g).slice(0,3).map(v=>Number(v)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722};const a=lum(style.color),b=lum(style.backgroundColor);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)})()`);
+ assert(ratio>=4.5,'Light action text contrast below threshold: '+ratio);
+ await screenshot('00g-public-workbench-localized-action-light.png');
+ await evaluate('window.AegisTheme.set("dark")');
+ console.log('AEGIS_WORKBENCH_ACTION_REPAIR_PASS ratio='+ratio);
+
  assert(!(await evaluate('document.body.innerText')).match(/[\u0600-\u06FF]/),'Public preview rendered Persian');
  await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  await navigate('/workbench');
@@ -324,6 +333,23 @@ try{
   await wait(async()=>await evaluate('document.querySelector("#metric-3")?.textContent==="2"'),'Commercial live native findings did not render');
   assert(await evaluate('!!document.querySelector(\'#design-partner a[href="/product-evidence.json"]\')'),'Evidence pack link missing');
   assert(await evaluate('!!document.querySelector(\'#design-partner a[href^="/api/public/workbench-report"]\')'),'Sample report link missing');
+  await wait(async()=>await evaluate('!document.querySelector("#ev-content").hidden && document.querySelectorAll("#ev-list button").length>0'),'Scientific register failed to load');
+  const evidence=await evaluate('fetch("/technical-evidence-v1.json").then(r=>r.json()).then(m=>({count:m.claims.length,expected:m.claims.find(c=>c.id==="multi-event-continuous-assurance").arms.incremental.evaluationCalls}))');
+  assert(await evaluate('document.querySelectorAll("#ev-list button").length')===evidence.count,'Evidence record count mismatch');
+  await evaluate('document.querySelector("#ev-search").value="multi-event-continuous-assurance";document.querySelector("#ev-search").dispatchEvent(new Event("input"))');
+  assert(await evaluate('document.querySelectorAll("#ev-list button").length')===1,'Evidence search mismatch');
+  assert(await evaluate('document.querySelector("#ev-comparison tbody").rows.length')===3,'Comparator rows mismatch');
+  assert(await evaluate('document.querySelector("#ev-claim-title").textContent!=="multi-event-continuous-assurance"&&document.querySelector("#ev-claim-id").textContent==="multi-event-continuous-assurance"'),'Human-readable title or machine identity missing');
+  assert(await evaluate('document.querySelectorAll(".ae-evidence-comparison-mobile section").length')===3,'Mobile comparison rows missing');
+  assert(await evaluate('innerWidth<=600?getComputedStyle(document.querySelector(".ae-evidence-comparison-mobile")).display!=="none"&&getComputedStyle(document.querySelector(".ae-evidence-tablewrap")).display==="none":getComputedStyle(document.querySelector(".ae-evidence-comparison-mobile")).display==="none"'),'Incorrect responsive comparator view');
+  assert(await evaluate('innerWidth>600||document.querySelector(".ae-evidence-comparison-mobile").scrollWidth<=document.querySelector(".ae-evidence-comparison-mobile").clientWidth+1'),'Mobile comparator overflow');
+
+  assert(await evaluate('JSON.parse(document.querySelector("#ev-raw").textContent).arms.incremental.evaluationCalls')===evidence.expected,'Comparator raw value mismatch');
+  await evaluate('document.querySelector("#ev-search").value="no-such-claim-123";document.querySelector("#ev-search").dispatchEvent(new Event("input"))');
+  assert(await evaluate('document.querySelector(".ae-evidence-detail").hidden'),'No-result state missing');
+  await evaluate('document.querySelector("#ev-search").value="";document.querySelector("#ev-search").dispatchEvent(new Event("input"));document.querySelector("#evidence-explorer").scrollIntoView({behavior:"instant"})');
+  if([1440,768,390].includes(width))await screenshot('08-evidence-register-'+width+'.png');
+  await evaluate('scrollTo({top:0,left:0,behavior:"instant"})');
   const geom=await evaluate('({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth})');
   assert(geom.viewport<=width+3&&geom.document<=geom.viewport+3&&geom.body<=geom.viewport+3,'Commercial overflow at '+width+': '+JSON.stringify(geom));
   const headline=await evaluate('(()=>{const h=document.querySelector(".ae-hero h1"),p=document.querySelector(".ae-hero-copy").getBoundingClientRect(),r=document.createRange();r.selectNodeContents(h);return [...r.getClientRects()].every(x=>x.right<=p.right+2&&x.left>=p.left-2)})()');
@@ -344,6 +370,9 @@ try{
  await navigate('/commercial/fr');
  await wait(async()=>await evaluate('document.documentElement.lang==="fr-CA"&&document.querySelector("#metric-3")?.textContent==="2"'),'French commercial native preview unavailable');
  assert(!(await evaluate('document.body.innerText')).match(/[\u0600-\u06FF]/),'French commercial rendered Persian');
+ await wait(async()=>await evaluate('!document.querySelector("#ev-content").hidden'),'French evidence register unavailable');
+ assert(await evaluate('document.querySelector("#ev-count").textContent.includes("preuves affichées")'),'French evidence register label missing');
+ await evaluate('document.querySelector("#evidence-explorer").scrollIntoView({behavior:"instant"})');await screenshot('08-evidence-register-320-fr.png');await evaluate('scrollTo({top:0,left:0,behavior:"instant"})');
  await screenshot('08-commercial-320-fr.png');
  await command('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
  await navigate('/tour#evaluation');
@@ -396,8 +425,25 @@ try{
  await evaluate('document.querySelector("#tenant-input").value='+JSON.stringify(JSON.stringify(integratedFixture()))+';document.querySelector("#tenant-record").click()');
  await wait(async()=>await evaluate('document.querySelector("#tenant-cases").options.length===2 && !document.querySelector("#tenant-record").disabled'),'Named case not persisted');
  const receipt=await evaluate('document.querySelector("#tenant-cases").value');
+ // Named role temporal UI, actual native observations and same-date historical reconstruction.
+ const {contentHash:temporalContentHash}=await import('../assurance/replay.mjs');
+ const dataTemporal={schema:{x:'string'},records:[{x:'ok'}]};
+ const temporalInput={streamId:'browser-temporal',revision:1,snapshot:{id:'source-v1',asOf:'2026-12-01',policyVersion:'v1',controls:[{id:'C',kind:'data',metric:'missingRate',field:'x',operator:'<=',threshold:0}],systems:[{id:'S',versions:{data:'v1'},inputs:{data:dataTemporal},reviewerAuthorized:true,evidence:{C:{status:'VALID',fixtureHash:temporalContentHash(dataTemporal),validUntil:'2026-12-30'}}}]}};
+ assert(await evaluate('!document.querySelector("#tenant-temporal-record").hidden'),'Analyst temporal controls missing');
+ const recordTemporal=async input=>{await evaluate('document.querySelector("#tenant-temporal-input").value='+JSON.stringify(JSON.stringify(input))+';document.querySelector("#tenant-temporal-record").requestSubmit()');await wait(async()=>await evaluate('!document.querySelector("#tenant-temporal-save").disabled && document.querySelector("#tenant-temporal-known").value.length>0 && document.querySelector("#tenant-error").hidden'),'Temporal record failed');return await evaluate('document.querySelector("#tenant-temporal-known").value')};
+ const firstTemporal=await recordTemporal(temporalInput);
+ await sleep(35);const revisedTemporal=structuredClone(temporalInput);revisedTemporal.revision=2;revisedTemporal.snapshot.systems[0].evidence.C.status='REVOKED';
+ const secondTemporal=await recordTemporal(revisedTemporal);assert(firstTemporal!==secondTemporal,'Temporal revision time did not advance');
+
  await evaluate('document.querySelector("#tenant-signout").click()');
  await signIn(reviewerKey);
+ assert(await evaluate('document.querySelector("#tenant-temporal-record").hidden'),'Reviewer observation write form exposed');
+ const reconstructTemporal=async cutoff=>{await evaluate('document.querySelector("#tenant-temporal-stream").value="browser-temporal";document.querySelector("#tenant-temporal-valid").value="2026-12-02";document.querySelector("#tenant-temporal-known").value='+JSON.stringify(cutoff)+';document.querySelector("#tenant-temporal-query").requestSubmit()');await wait(async()=>await evaluate('!document.querySelector("#tenant-temporal-result").hidden && !document.querySelector("#tenant-temporal-run").disabled'),'Temporal reconstruction failed');return await evaluate('JSON.parse(document.querySelector("#tenant-temporal-raw").textContent).result.history.at(-1).rows[0].finding')};
+ assert(await reconstructTemporal(firstTemporal)==='MET','Historical finding mismatch');
+ assert(await reconstructTemporal(secondTemporal)==='UNABLE_TO_DETERMINE','Revoked finding mismatch');
+ assert(await evaluate('document.querySelector("#tenant-temporal-findings").textContent.includes("UNABLE_TO_DETERMINE")'),'Finding not visible');
+ await evaluate('document.querySelector("#tenant-temporal").scrollIntoView({behavior:"instant"})');await screenshot('11-temporal-reconstruction.png');await evaluate('scrollTo({top:0,behavior:"instant"})');
+ console.log('AEGIS_TEMPORAL_WORKBENCH_PASS two actual native observation revisions, named reviewer readback, prior/current findings');
  assert(await evaluate('!document.querySelector("#tenant-inbox").hidden && document.querySelector("#tenant-inbox-count").textContent.startsWith("1")'),'Pending case missing from reviewer inbox');
  await evaluate('document.querySelector("#tenant-cases").value='+JSON.stringify(receipt)+';document.querySelector("#tenant-cases").dispatchEvent(new Event("change"));document.querySelector("#tenant-open").click()');
  await wait(async()=>await evaluate('document.querySelector("#tenant-detail").textContent.includes("receiptHash") && !document.querySelector("#tenant-open").disabled'),'Historical reconstruction unavailable');
@@ -424,7 +470,7 @@ try{
  await evaluate('window.AegisTheme.set("light")');
  await screenshot('11-tenant-workbench-fr-light.png');
  await evaluate('window.AegisTheme.set("system");document.querySelector("#tenant-signout").click()');
- assert(await evaluate('document.querySelector("#tenant-workspace").hidden && !document.querySelector("#tenant-detail").textContent'),'Signout retained private display');
+ assert(await evaluate('document.querySelector("#tenant-workspace").hidden && !document.querySelector("#tenant-detail").textContent && !document.querySelector("#tenant-temporal-raw").textContent'),'Signout retained private display');
 
  // Actual browser workflow: source-linked case through correction and reviewer closure.
  // Controlled source passage and public inventory lab fixture; no external human claim.
@@ -471,6 +517,30 @@ try{
  await evaluate('document.querySelector("#tenant-signout").click()');assert(await evaluate('document.querySelector("#tenant-remediation-cards").children.length===0'),'Signout leaked remediation cards');
  console.log('AEGIS_GUIDED_REMEDIATION_BROWSER_PASS source proposal, named approval, case, assignment, failure, escalation, corrected native evaluation, closure, history, EN/FR, mobile');
  console.log('AEGIS_NAMED_TENANT_BROWSER_PASS isolated analyst, stored case, reviewer, reconstruction, five viewport sizes, locale and theme');
+
+ // Public information architecture: actual routes, bilingual navigation, keyboard-friendly menu and real content.
+ for(const width of [390,768,1440]){
+  await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<900});
+  for(const locale of ['en','fr']){
+   const suffix=locale==='fr'?'/fr':'';
+   for(const slug of ['platform','institutions','research','engagement']){
+    const route='/'+slug+suffix;
+    await navigate(locale==='fr'?'/commercial/fr':'/commercial');
+    if(width<1221)await evaluate('document.querySelector(".ae-mobile-menu summary").click()');
+    const selector=(width<1221?'.ae-mobile-links ':'.ae-global-links ')+'a[href="'+route+'"]';
+    assert(await evaluate('!!document.querySelector('+JSON.stringify(selector)+')'),'Navigation target missing '+route);
+    await evaluate('document.querySelector('+JSON.stringify(selector)+').click()');
+    await wait(async()=>await evaluate('location.pathname==='+JSON.stringify(route)+'&&!!document.querySelector(".ae-page-intro h1")'));
+    assert(await evaluate('document.documentElement.lang==='+JSON.stringify(locale+'-CA')),'Wrong locale '+route);
+    assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+3'),'Enterprise page overflow '+route+' '+width);
+    if(slug==='research')await wait(async()=>await evaluate('!document.querySelector("#ev-content").hidden&&document.querySelector("#ev-claim-title").textContent.length>0'));
+    if(slug==='platform')await wait(async()=>await evaluate('document.querySelector("#receipt-hash").textContent.length>8'));
+    if(slug==='engagement')assert(await evaluate('document.querySelector("#dossier-checkout").href.startsWith("https://buy.stripe.com/")'),'Missing checkout');
+    await screenshot('13-'+slug+'-'+locale+'-'+width+'.png');
+   }
+  }
+ }
+ console.log('AEGIS_ENTERPRISE_NAVIGATION_BROWSER_PASS 24 route/locale/viewport combinations');
  console.log('CHROMIUM_QA_PASS EN/FR legacy login, private auth, native evidence, interactive lineage, 390px mobile and public tour');
  console.log('Browser evidence screenshots saved to '+screenshots);
 }finally{

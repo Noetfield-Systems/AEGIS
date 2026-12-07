@@ -23,6 +23,7 @@ The app remains the existing small HTML/JavaScript/Node native assurance service
 | `text` | `#f3f4f4` | `#19212a` |
 | `secondary` | `#b3bac3` | `#475569` |
 | `accent` | `#d5b777` | `#9e7740` |
+| `action` (Workbench filled controls) | `#d5b777` | `#79572b` |
 | `success` | `#76c7aa` | `#257b62` |
 | `failure` | `#e89a98` | `#ac3f48` |
 
