@@ -152,6 +152,15 @@ try{
  console.log('AEGIS_PUBLIC_LOCALE_DIAGNOSTIC',JSON.stringify({beforePreviewLocale,afterPreviewLocale}));
  assert(beforePreviewLocale.lang!==afterPreviewLocale.lang,'Public workbench language toggle did not change the document language');
  assert(['en-CA','fr-CA'].includes(afterPreviewLocale.lang),'Unsupported public workbench locale');
+ assert(await evaluate('document.querySelector("#run [data-t=run]").textContent===(document.documentElement.lang==="fr-CA"?"Exécuter l’évaluation native":"Run native evaluation")'),'Evaluation action did not retain its translation after execution');
+ await evaluate('window.AegisTheme.set("light")');
+ await wait(async()=>await evaluate('document.documentElement.dataset.aegisTheme==="light"'),'Public Workbench light theme unavailable');
+ const ratio=await evaluate(`(()=>{const style=getComputedStyle(document.querySelector("#run")),lum=s=>{const rgb=s.match(/\\d+(?:\\.\\d+)?/g).slice(0,3).map(v=>Number(v)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722};const a=lum(style.color),b=lum(style.backgroundColor);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)})()`);
+ assert(ratio>=4.5,'Light action text contrast below threshold: '+ratio);
+ await screenshot('00g-public-workbench-localized-action-light.png');
+ await evaluate('window.AegisTheme.set("dark")');
+ console.log('AEGIS_WORKBENCH_ACTION_REPAIR_PASS ratio='+ratio);
+
  assert(!(await evaluate('document.body.innerText')).match(/[\u0600-\u06FF]/),'Public preview rendered Persian');
  await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  await navigate('/workbench');
