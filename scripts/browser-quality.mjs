@@ -541,6 +541,21 @@ try{
   }
  }
  console.log('AEGIS_ENTERPRISE_NAVIGATION_BROWSER_PASS 24 route/locale/viewport combinations');
+ for(const width of [390,768,1440]){
+  await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<900});
+  for(const lang of ['en','fr']){
+   const root=lang==='fr'?'/fr':'/',suffix=lang==='fr'?'/fr':'';
+   await navigate(root);
+   await wait(async()=>await evaluate('document.querySelector("#receipt-hash")?.textContent.length>8'));
+   assert(await evaluate('document.querySelector("body").classList.contains("ae-compact-home")&&document.querySelector("html").lang==='+JSON.stringify(lang+'-CA')),'Compact front door missing '+root);
+   assert(await evaluate('!document.querySelector("#evidence-explorer")&&!document.querySelector("#pilot")'),'Homepage duplicated specialized pages');
+   assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+3'),'Homepage overflow '+width);
+   assert(await evaluate('Array.from(document.querySelectorAll(".ae-hero .ae-actions a")).some(a=>a.getAttribute("href")==='+JSON.stringify('/engagement'+suffix)+')'),'Homepage engagement route missing');
+   await screenshot('14-home-'+lang+'-'+width+'.png');
+  }
+ }
+ console.log('AEGIS_COMPACT_HOME_BROWSER_PASS 6 viewport/locale combinations');
+
  console.log('CHROMIUM_QA_PASS EN/FR legacy login, private auth, native evidence, interactive lineage, 390px mobile and public tour');
  console.log('Browser evidence screenshots saved to '+screenshots);
 }finally{
