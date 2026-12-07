@@ -330,6 +330,11 @@ try{
   await evaluate('document.querySelector("#ev-search").value="multi-event-continuous-assurance";document.querySelector("#ev-search").dispatchEvent(new Event("input"))');
   assert(await evaluate('document.querySelectorAll("#ev-list button").length')===1,'Evidence search mismatch');
   assert(await evaluate('document.querySelector("#ev-comparison tbody").rows.length')===3,'Comparator rows mismatch');
+  assert(await evaluate('document.querySelector("#ev-claim-title").textContent!=="multi-event-continuous-assurance"&&document.querySelector("#ev-claim-id").textContent==="multi-event-continuous-assurance"'),'Human-readable title or machine identity missing');
+  assert(await evaluate('document.querySelectorAll(".ae-evidence-comparison-mobile section").length')===3,'Mobile comparison rows missing');
+  assert(await evaluate('innerWidth<=600?getComputedStyle(document.querySelector(".ae-evidence-comparison-mobile")).display!=="none"&&getComputedStyle(document.querySelector(".ae-evidence-tablewrap")).display==="none":getComputedStyle(document.querySelector(".ae-evidence-comparison-mobile")).display==="none"'),'Incorrect responsive comparator view');
+  assert(await evaluate('innerWidth>600||document.querySelector(".ae-evidence-comparison-mobile").scrollWidth<=document.querySelector(".ae-evidence-comparison-mobile").clientWidth+1'),'Mobile comparator overflow');
+
   assert(await evaluate('JSON.parse(document.querySelector("#ev-raw").textContent).arms.incremental.evaluationCalls')===evidence.expected,'Comparator raw value mismatch');
   await evaluate('document.querySelector("#ev-search").value="no-such-claim-123";document.querySelector("#ev-search").dispatchEvent(new Event("input"))');
   assert(await evaluate('document.querySelector(".ae-evidence-detail").hidden'),'No-result state missing');
