@@ -1,6 +1,6 @@
 # AEGIS Venture Company OS v1.0 — supervised autonomy contract
 
-**Canonical chain:** Founder -> Sina Founder OS (portfolio goals, priorities, budgets, policy) -> existing Company OS (venture manager & work queue) -> Paperclip/Agent Fabric specialized workers -> existing Runway execution -> independent verification -> GitHub PR/CI -> Railway release -> Receipt -> Founder/Company Floor.
+**Canonical chain:** Founder -> Sina Founder OS (portfolio goals, priorities, budgets, policy) -> existing Company OS (venture manager & work queue) -> Paperclip/Agent Fabric specialized workers -> existing Runway execution -> independent verification -> GitHub PR/CI -> existing Founder OS Cloudflare release -> Receipt -> Founder/Company Floor.
 
 AEGIS Company OS is a **tenant/context** of the existing multi-venture operating system, not another runtime implementation and not a legally separate company. Its scoped repository is Noetfield-Systems/AEGIS. No unauthorized access to secrets, contracts or other company tenants.
 
@@ -16,7 +16,7 @@ WorkReceipt schema: workpacket_id, source_commit, pr_url, ci_run_url, test_resul
 2. Pick one P0/P1 unblocked issue. Prioritize customer proof, critical ISC gaps and actual implementation before cosmetic backlog.
 3. Dispatch to appropriate role with resource budget and acceptance tests.
 4. Implement in a scoped branch/PR, run unit/integration/accessibility/i18n/negative tests.
-5. Independent QA reads source/results; after approval deploy via Railway; verify actual URL and state; write receipt; sync to Sina OS.
+5. Independent QA reads source/results; release via the existing Founder OS Cloudflare workflow; verify canonical URL and state; write receipt; sync to Sina OS.
 6. If blocked, log exact cause, alternative owner and next timestamp. Do not infer autonomous success from a schedule or an issue alone.
 
 ## Current integration status
@@ -24,3 +24,6 @@ Automated context + task specification can be stored here. On 2026-11-13 Railway
 
 ## AEGIS v3.2 work and evidence continuity (19 Nov 2026)
 The single-source design contract is [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). AEGIS public and private website surfaces are EN/FR only; internal Founder communications and planning notes can remain Persian without introducing Persian website routes. The execution of security remediation and officer evidence conversion is tracked in [PR #24](https://github.com/Noetfield-Systems/AEGIS/pull/24) and [Issue #23](https://github.com/Noetfield-Systems/AEGIS/issues/23). Generated Officer Evidence Packs contain actual bounded synthetic computations but **no** independent reviewer, federal applicability approval, TRL5 evidence or commercial receipts. Worker scheduling is not proof of autonomous coding; actual work requires its own GitHub+CI+production receipt.
+
+## Current deployment authority — 6 Dec 2026
+Cloudflare is the canonical production target for AEGIS, including the ISC Readiness Studio. Reuse `aegis-public`, `aegis-private-runtime`, the existing Durable Object and the central Founder OS release workflow with its existing GitHub secret references. Never print or copy the master token or recreate the retired Railway service from historical receipts. Railway project inspection returned zero services; old health URL returned 404. Canonical home, login, tour and public demo API returned 200; canonical `/api/health` returned 404. Private authenticated state and browser interactivity were not retested in this review. Continue migration issue #839 and ISC workstream #834; preserve private R2 archives, evidence hashes, existing bindings and application records. Historical Railway evidence remains historical. Cloudflare hosting alone does not establish Canadian sovereign execution or ISC TRL.
