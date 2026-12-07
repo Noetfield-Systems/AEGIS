@@ -411,8 +411,25 @@ try{
  await evaluate('document.querySelector("#tenant-input").value='+JSON.stringify(JSON.stringify(integratedFixture()))+';document.querySelector("#tenant-record").click()');
  await wait(async()=>await evaluate('document.querySelector("#tenant-cases").options.length===2 && !document.querySelector("#tenant-record").disabled'),'Named case not persisted');
  const receipt=await evaluate('document.querySelector("#tenant-cases").value');
+ // Named role temporal UI, actual native observations and same-date historical reconstruction.
+ const {contentHash:temporalContentHash}=await import('../assurance/replay.mjs');
+ const dataTemporal={schema:{x:'string'},records:[{x:'ok'}]};
+ const temporalInput={streamId:'browser-temporal',revision:1,snapshot:{id:'source-v1',asOf:'2026-12-01',policyVersion:'v1',controls:[{id:'C',kind:'data',metric:'missingRate',field:'x',operator:'<=',threshold:0}],systems:[{id:'S',versions:{data:'v1'},inputs:{data:dataTemporal},reviewerAuthorized:true,evidence:{C:{status:'VALID',fixtureHash:temporalContentHash(dataTemporal),validUntil:'2026-12-30'}}}]}};
+ assert(await evaluate('!document.querySelector("#tenant-temporal-record").hidden'),'Analyst temporal controls missing');
+ const recordTemporal=async input=>{await evaluate('document.querySelector("#tenant-temporal-input").value='+JSON.stringify(JSON.stringify(input))+';document.querySelector("#tenant-temporal-record").requestSubmit()');await wait(async()=>await evaluate('!document.querySelector("#tenant-temporal-save").disabled && document.querySelector("#tenant-temporal-known").value.length>0 && document.querySelector("#tenant-error").hidden'),'Temporal record failed');return await evaluate('document.querySelector("#tenant-temporal-known").value')};
+ const firstTemporal=await recordTemporal(temporalInput);
+ await sleep(35);const revisedTemporal=structuredClone(temporalInput);revisedTemporal.revision=2;revisedTemporal.snapshot.systems[0].evidence.C.status='REVOKED';
+ const secondTemporal=await recordTemporal(revisedTemporal);assert(firstTemporal!==secondTemporal,'Temporal revision time did not advance');
+
  await evaluate('document.querySelector("#tenant-signout").click()');
  await signIn(reviewerKey);
+ assert(await evaluate('document.querySelector("#tenant-temporal-record").hidden'),'Reviewer observation write form exposed');
+ const reconstructTemporal=async cutoff=>{await evaluate('document.querySelector("#tenant-temporal-stream").value="browser-temporal";document.querySelector("#tenant-temporal-valid").value="2026-12-02";document.querySelector("#tenant-temporal-known").value='+JSON.stringify(cutoff)+';document.querySelector("#tenant-temporal-query").requestSubmit()');await wait(async()=>await evaluate('!document.querySelector("#tenant-temporal-result").hidden && !document.querySelector("#tenant-temporal-run").disabled'),'Temporal reconstruction failed');return await evaluate('JSON.parse(document.querySelector("#tenant-temporal-raw").textContent).result.history.at(-1).rows[0].finding')};
+ assert(await reconstructTemporal(firstTemporal)==='MET','Historical finding mismatch');
+ assert(await reconstructTemporal(secondTemporal)==='UNABLE_TO_DETERMINE','Revoked finding mismatch');
+ assert(await evaluate('document.querySelector("#tenant-temporal-findings").textContent.includes("UNABLE_TO_DETERMINE")'),'Finding not visible');
+ await evaluate('document.querySelector("#tenant-temporal").scrollIntoView({behavior:"instant"})');await screenshot('11-temporal-reconstruction.png');await evaluate('scrollTo({top:0,behavior:"instant"})');
+ console.log('AEGIS_TEMPORAL_WORKBENCH_PASS two actual native observation revisions, named reviewer readback, prior/current findings');
  assert(await evaluate('!document.querySelector("#tenant-inbox").hidden && document.querySelector("#tenant-inbox-count").textContent.startsWith("1")'),'Pending case missing from reviewer inbox');
  await evaluate('document.querySelector("#tenant-cases").value='+JSON.stringify(receipt)+';document.querySelector("#tenant-cases").dispatchEvent(new Event("change"));document.querySelector("#tenant-open").click()');
  await wait(async()=>await evaluate('document.querySelector("#tenant-detail").textContent.includes("receiptHash") && !document.querySelector("#tenant-open").disabled'),'Historical reconstruction unavailable');
@@ -439,7 +456,7 @@ try{
  await evaluate('window.AegisTheme.set("light")');
  await screenshot('11-tenant-workbench-fr-light.png');
  await evaluate('window.AegisTheme.set("system");document.querySelector("#tenant-signout").click()');
- assert(await evaluate('document.querySelector("#tenant-workspace").hidden && !document.querySelector("#tenant-detail").textContent'),'Signout retained private display');
+ assert(await evaluate('document.querySelector("#tenant-workspace").hidden && !document.querySelector("#tenant-detail").textContent && !document.querySelector("#tenant-temporal-raw").textContent'),'Signout retained private display');
 
  // Actual browser workflow: source-linked case through correction and reviewer closure.
  // Controlled source passage and public inventory lab fixture; no external human claim.
