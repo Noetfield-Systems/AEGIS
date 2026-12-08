@@ -556,6 +556,49 @@ try{
  }
  console.log('AEGIS_COMPACT_HOME_BROWSER_PASS 6 viewport/locale combinations');
 
+ // Full public information surface, not only the four marketing routes.
+ const audit=[];
+ for(const width of [320,390,768,1440]){
+  await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<900});
+  for(const lang of ['en','fr']){
+   const suffix=lang==='fr'?'/fr':'';
+   for(const slug of ['','platform','institutions','research','engagement','trust','developers','privacy','terms']){
+    const route=slug?'/'+slug+suffix:(suffix||'/');
+    await navigate(route);
+    await wait(async()=>await evaluate('document.documentElement.lang==='+JSON.stringify(lang+'-CA')+'&&!!document.querySelector(".ae-global-nav")'),'Wrong public route '+route);
+    if(slug==='research')await wait(async()=>await evaluate('!document.querySelector("#ev-content").hidden&&!!document.querySelector(".ae-evidence-viz")'),'Scientific chart unavailable');
+    if(['trust','developers','privacy','terms'].includes(slug))assert(await evaluate('document.querySelectorAll(".ae-policy-toc a").length>=2'),'Documentation navigation missing '+route);
+    for(const theme of ['dark','light']){
+     await evaluate('window.AegisTheme.set('+JSON.stringify(theme)+')');
+     await wait(async()=>await evaluate('document.documentElement.dataset.aegisTheme==='+JSON.stringify(theme)),'Theme unavailable');
+     const state=await evaluate('({width:innerWidth,scroll:document.documentElement.scrollWidth,headings:document.querySelectorAll("main h1").length,broken:[...document.querySelectorAll("main a[href^=\\\"#\\\"]")].filter(a=>a.hash.length>1&&!document.getElementById(decodeURIComponent(a.hash.slice(1)))).map(a=>a.hash)})');
+     assert(state.width<=width+3&&state.scroll<=state.width+3&&state.headings===1&&!state.broken.length,'Public layout/link defect '+route+' '+width+' '+theme+' '+JSON.stringify(state));
+     const menu=width<1221;
+     if(menu){
+      await evaluate('document.querySelector(".ae-mobile-menu summary").click()');
+      await wait(async()=>await evaluate('document.querySelector(".ae-mobile-menu").open'),'Mobile menu did not open');
+      assert(await evaluate('(()=>{const r=document.querySelector(".ae-mobile-links").getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1})()'),'Mobile menu clipped '+route+' '+width);
+      await evaluate('document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}))');
+      assert(await evaluate('!document.querySelector(".ae-mobile-menu").open&&document.activeElement===document.querySelector(".ae-mobile-menu summary")'),'Escape/focus return failed');
+     }
+     await evaluate('document.querySelector(".appearance-select summary").click()');
+     assert(await evaluate('document.querySelector(".appearance-select").open'),'Appearance menu unavailable');
+     await evaluate('document.querySelector(".appearance-select button[data-theme-choice=\\\"'+theme+'\\\"]").click()');
+     assert(await evaluate('!document.querySelector(".appearance-select").open'),'Appearance menu did not close');
+     if(slug==='research'){
+      const chart=await evaluate('(()=>{const b=document.querySelector(".ae-evidence-viz [data-metric=medianMs]");b.click();return {active:b.getAttribute("aria-pressed"),rows:[...document.querySelectorAll(".ae-evidence-viz-row")].map(r=>({arm:r.dataset.arm,width:Number(r.querySelector("rect:last-child").getAttribute("width"))}))}})()');
+      assert(chart.active==='true'&&chart.rows.length===3&&chart.rows.every(r=>r.width>=0&&r.width<=1000),'Scientific metric switch failed '+JSON.stringify(chart));
+     }
+     if(width===390||width===1440)await screenshot('15-premium-'+(slug||'home')+'-'+lang+'-'+width+'-'+theme+'.png');
+     audit.push({route,width,theme,headings:state.headings,overflow:state.scroll-state.width});
+    }
+   }
+  }
+ }
+ await writeFile(path.join(screenshots,'premium-public-audit.json'),JSON.stringify({scope:'source-isolated Chromium; public routes and themes, not external visual certification',count:audit.length,results:audit},null,2));
+ console.log('AEGIS_PREMIUM_PUBLIC_AUDIT_PASS '+audit.length+' route/locale/viewport/theme combinations');
+
+
  console.log('CHROMIUM_QA_PASS EN/FR legacy login, private auth, native evidence, interactive lineage, 390px mobile and public tour');
  console.log('Browser evidence screenshots saved to '+screenshots);
 }finally{
