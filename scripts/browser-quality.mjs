@@ -554,9 +554,9 @@ try{
 
    const cinematic=await evaluate(`(async()=>{const art=document.querySelector(".ae-cinema-art"),r=art.getBoundingClientRect(),bg=getComputedStyle(art).backgroundImage,img=new Image();img.src=bg.slice(4,-1).replace(/^"|"$/g,"");await img.decode();return {width:img.naturalWidth,height:img.naturalHeight,visible:r.width>100&&r.height>100,rail:document.querySelectorAll(".ae-console-rail nav a").length,metrics:[...document.querySelectorAll(".ae-cinema-console .ae-mini-metrics strong")].map(e=>e.textContent),heading:getComputedStyle(document.querySelector(".ae-cinema-scene h1")).fontFamily,cta:document.querySelector(".ae-cinema-scene .ae-primary").getAttribute("href")}})()`);
    assert(cinematic.width===972&&cinematic.height===304&&cinematic.visible&&cinematic.rail===6&&cinematic.metrics.length===4&&cinematic.metrics.every(v=>/^\d+$/.test(v))&&cinematic.heading.includes('Georgia')&&cinematic.cta==='/workbench','Approved cinematic composition not realized '+JSON.stringify(cinematic));
-   await evaluate('document.querySelector(".ae-cinema-console [data-graph-step=2]").click()');
+   await evaluate('document.querySelectorAll(".ae-cinema-console [data-graph-step]")[2].click()');
    assert(await evaluate('document.querySelector("#preview-link").getAttribute("href")==="/tour#evaluation"'),'Cinematic console actual scenario interaction failed');
-   await evaluate('document.querySelector(".ae-cinema-console [data-graph-step=0]").click()');
+   await evaluate('document.querySelectorAll(".ae-cinema-console [data-graph-step]")[0].click()');
    console.log('AEGIS_APPROVED_ART_CONSOLE_PASS '+lang+' '+width);
    await screenshot('14-home-'+lang+'-'+width+'.png');
   }
