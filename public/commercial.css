@@ -145,3 +145,33 @@ html[data-aegis-theme] .ae-cinema-scene .ae-actions .ae-primary:hover{background
 html[data-aegis-theme] .ae-cinema-scene .ae-actions .ae-outline:hover{background:#28313a;color:#fff}
 html[data-aegis-theme] .ae-cinema-scene .ae-actions a:focus-visible{outline:2px solid #f2d3a1;outline-offset:3px}
 @media(min-width:761px){.ae-cinema-art{mask-image:linear-gradient(to right,transparent,#000 22%);-webkit-mask-image:linear-gradient(to right,transparent,#000 22%)}}
+
+/* Native artwork clarity: retain the approved pixels, remove excessive cover zoom
+   and double darkening. Copy is compact so the whole architectural scene reads. */
+.ae-cinematic-hero .ae-cinema-scene{background:#10171f}
+.ae-cinematic-hero .ae-cinema-art{mask-image:none;-webkit-mask-image:none;filter:none;image-rendering:auto}
+@media(min-width:1051px){
+ .ae-cinematic-hero.ae-hero{padding-top:16px}
+ .ae-cinematic-hero .ae-cinema-scene{min-height:350px}
+ .ae-cinematic-hero .ae-cinema-art{inset:0 0 0 17%;background-position:right center;background-size:cover}
+ .ae-cinematic-hero .ae-cinema-scene:after{background:linear-gradient(90deg,#10171f 0%,#10171f 24%,#10171fe8 34%,#10171f70 44%,#10171f0c 55%,transparent 64%)}
+ .ae-cinematic-hero .ae-cinema-scene .ae-hero-copy{width:min(46%,630px);padding:24px 0 20px clamp(28px,3vw,46px)}
+ .ae-cinematic-hero .ae-cinema-scene h1{font-size:clamp(42px,3.65vw,56px);line-height:1.04;letter-spacing:-.038em;margin:12px 0 12px;text-wrap:initial}
+ .ae-cinematic-hero .ae-cinema-scene .ae-lead{font-size:16px;line-height:1.48;max-width:43ch}
+ .ae-cinematic-hero .ae-cinema-scene .ae-actions{margin-top:15px;gap:8px}
+ .ae-cinematic-hero .ae-cinema-scene .ae-hero-meta{margin-top:9px}
+ .ae-cinematic-hero .ae-cinema-scene .ae-agent-entry{margin-top:0;min-height:44px}
+}
+@media(max-width:1050px){
+ .ae-cinematic-hero .ae-cinema-scene{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:0}
+ .ae-cinematic-hero .ae-cinema-art{position:relative;inset:auto;z-index:auto;width:100%;height:auto;aspect-ratio:3.197368421;flex:none;background-position:center;background-size:contain}
+ .ae-cinematic-hero .ae-cinema-scene:after{display:none}
+ .ae-cinematic-hero .ae-cinema-scene .ae-hero-copy{width:100%;padding:18px clamp(16px,3vw,30px) 22px}
+ .ae-cinematic-hero .ae-cinema-scene h1{max-width:22ch;font-size:clamp(34px,5.8vw,49px);line-height:1.07;margin:10px 0 12px;text-wrap:initial}
+ .ae-cinematic-hero .ae-cinema-scene .ae-lead{max-width:55ch}
+ .ae-cinematic-hero .ae-cinema-scene .ae-agent-entry{margin-top:5px;min-height:44px}
+}
+.ae-cinematic-hero .ae-cinema-console{border-color:#bda47791}
+html[data-aegis-theme=dark] .ae-cinematic-hero .ae-cinema-console .ae-mini-metrics>div{background:#20262e;border-color:#3c454e}
+html[data-aegis-theme=dark] .ae-cinematic-hero .ae-cinema-console .ae-preview-header{background:#1b2027}
+.ae-cinematic-hero .ae-cinema-console .ae-mini-metrics span{font-size:13px}
