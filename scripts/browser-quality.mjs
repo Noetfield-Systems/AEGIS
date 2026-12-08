@@ -572,7 +572,7 @@ try{
      await evaluate('window.AegisTheme.set('+JSON.stringify(theme)+')');
      await wait(async()=>await evaluate('document.documentElement.dataset.aegisTheme==='+JSON.stringify(theme)),'Theme unavailable');
      const state=await evaluate('({width:innerWidth,scroll:document.documentElement.scrollWidth,headings:document.querySelectorAll("main h1").length,broken:[...document.querySelectorAll("main a[href^=\\\"#\\\"]")].filter(a=>a.hash.length>1&&!document.getElementById(decodeURIComponent(a.hash.slice(1)))).map(a=>a.hash)})');
-     assert(state.scroll<=state.width+3&&state.headings===1&&!state.broken.length,'Public layout/link defect '+route+' '+width+' '+theme+' '+JSON.stringify(state));
+     assert(state.width<=width+3&&state.scroll<=state.width+3&&state.headings===1&&!state.broken.length,'Public layout/link defect '+route+' '+width+' '+theme+' '+JSON.stringify(state));
      const menu=width<1221;
      if(menu){
       await evaluate('document.querySelector(".ae-mobile-menu summary").click()');
