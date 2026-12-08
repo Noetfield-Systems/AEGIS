@@ -587,7 +587,7 @@ try{
      assert(await evaluate('!document.querySelector(".appearance-select").open'),'Appearance menu did not close');
      if(slug==='research'){
       const chart=await evaluate('(()=>{const b=document.querySelector(".ae-evidence-viz [data-metric=medianMs]");b.click();return {active:b.getAttribute("aria-pressed"),rows:[...document.querySelectorAll(".ae-evidence-viz-row")].map(r=>({arm:r.dataset.arm,width:Number(r.querySelector("rect:last-child").getAttribute("width"))}))}})()');
-      assert(chart.active==='true'&&chart.rows.length===3&&chart.rows.every(r=>r.width>=0&&r.width<=1000),'Scientific metric switch failed');
+      assert(chart.active==='true'&&chart.rows.length===3&&chart.rows.every(r=>r.width>=0&&r.width<=1000),'Scientific metric switch failed '+JSON.stringify(chart));
      }
      if(width===390||width===1440)await screenshot('15-premium-'+(slug||'home')+'-'+lang+'-'+width+'-'+theme+'.png');
      audit.push({route,width,theme,headings:state.headings,overflow:state.scroll-state.width});
