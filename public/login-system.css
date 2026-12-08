@@ -101,3 +101,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 
 /* Flagship-to-workspace continuity without changing authentication. */
 .login-story .brand strong{letter-spacing:.10em}.login-story .logo-mark{border-radius:8px}.login-evidence-preview{box-shadow:0 14px 35px #00000010}.login-card .btn:focus-visible{outline-offset:3px!important}.login-card .btn.login-link{min-height:44px}.login-side-top .theme-toggle{min-height:44px;min-width:44px}
+
+/* Consistent editorial identity, original authentication untouched. */
+.login-story h1{font-family:Georgia,"Times New Roman",serif!important;font-weight:400!important;letter-spacing:-.035em!important}.login-story .logo-mark{border-color:transparent;background:transparent!important;font-size:30px}.login-card.card,.login-evidence-preview{border-radius:9px}.login-evidence-preview{box-shadow:none}.login-card .btn,.login-card input{min-height:44px}html[data-aegis-theme=light] .login-card .btn-primary{background:#79572b!important;color:#fff!important;border-color:#79572b!important}

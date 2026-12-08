@@ -60,3 +60,6 @@ Before any future redesign, read this canonical contract and the Tabler source d
 - Former AEGIS Obsidian/Champagne is superseded by **AEGIS DS 1.0**, a Tabler-backed institutional Graphite/Porcelain system.
 
 **Noetfield legal/product boundary:** AEGIS is a Noetfield product; this design system is not assigned to other independent founder ventures automatically.
+
+## Founder-approved cinematic frontage (December 7, 2026)
+The selected AEGIS architectural image is a **visual reference**, not a screenshot of operating results. A text-free 972 × 304 WebP crop of the original artwork is embedded in commercial.css; no regenerated art, external image host, or mock figures. Public hero uses Georgia editorial display type and a dark photographic stage in both themes, with independent accessible content/controls, followed by a live native-synthetic console. Light mode remains Porcelain outside the explicitly photographic stage. Operational surfaces keep Inter, Graphite/Porcelain materials, restrained champagne action accents and real state only. Subtle material gradients in the public stage and operational metric panels are specifically approved by this revision; no generic decorative gradients or invented scores. All evidence, routes, auth, payment and engine contracts unchanged. The visual target is not a claim of scientific performance or award likelihood.
