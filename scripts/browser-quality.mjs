@@ -557,6 +557,14 @@ try{
    await evaluate('document.querySelectorAll(".ae-cinema-console [data-graph-step]")[2].click()');
    assert(await evaluate('document.querySelector("#preview-link").getAttribute("href")==="/tour#evaluation"'),'Cinematic console actual scenario interaction failed');
    await evaluate('document.querySelectorAll(".ae-cinema-console [data-graph-step]")[0].click()');
+
+   await wait(async()=>await evaluate('document.querySelector("#home-comparison").dataset.loaded==="true"'),'Measured homepage comparison did not load');
+   const evidence=await evaluate('({lines:document.querySelectorAll("#home-comparison .ae-chart-series").length,points:document.querySelectorAll("#home-comparison .ae-chart-dot").length,medians:[...document.querySelectorAll(".ae-home-chart-legend strong")].map(e=>e.textContent),stages:document.querySelectorAll(".ae-console-stages [data-step]").length,hero:document.querySelector(".ae-cinematic-hero").getBoundingClientRect().width,viewport:document.querySelector("main").getBoundingClientRect().width})');
+   assert(evidence.lines===3&&evidence.points===9&&evidence.medians.length===3&&evidence.stages===4&&Math.abs(evidence.hero-evidence.viewport)<=3,'Reference composition or measured plot missing '+JSON.stringify(evidence));
+   await evaluate('document.querySelectorAll(".ae-console-stages [data-step]")[3].click()');
+   assert(await evaluate('document.querySelector("#preview-link").getAttribute("href")==="/tour#evidence"'),'Timeline interaction failed');
+   await evaluate('document.querySelectorAll(".ae-console-stages [data-step]")[0].click()');
+   console.log('AEGIS_REFERENCE_NATIVE_COMPOSITION_PASS '+lang+' '+width);
    console.log('AEGIS_APPROVED_ART_CONSOLE_PASS '+lang+' '+width);
    await screenshot('14-home-'+lang+'-'+width+'.png');
   }
