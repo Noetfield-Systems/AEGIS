@@ -571,6 +571,41 @@ try{
  }
  console.log('AEGIS_COMPACT_HOME_BROWSER_PASS 6 viewport/locale combinations');
 
+ // System is a preference, not a third palette. Verify the real media query and
+ // preference persistence rather than hardcoding light as the result.
+ await command('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ for(const lang of ['en','fr']){
+  await navigate(lang==='fr'?'/fr':'/');
+  await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'light'}]});
+  await evaluate('document.querySelector(".appearance-select summary").click();document.querySelector("[data-theme-choice=system]").click()');
+  const readMode=()=>evaluate('({mode:document.documentElement.dataset.aegisMode,theme:document.documentElement.dataset.aegisTheme,selected:document.querySelector("[data-theme-choice=system]").getAttribute("aria-pressed"),label:document.querySelector(".appearance-select summary").getAttribute("aria-label"),status:document.querySelector(".ae-theme-status").textContent})');
+  let mode=await readMode();
+  assert(mode.mode==='system'&&mode.theme==='light'&&mode.selected==='true'&&mode.label.includes(lang==='fr'?'Système':'System'),'System selection light failed '+JSON.stringify(mode));
+  await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'dark'}]});
+  await wait(async()=>(await readMode()).theme==='dark','System did not follow device dark');
+  mode=await readMode();
+  assert(mode.status.includes(lang==='fr'?'Sombre':'Dark'),'Device-resolved state not visible');
+  await navigate(lang==='fr'?'/fr':'/');
+  mode=await readMode();
+  assert(mode.mode==='system'&&mode.theme==='dark','System preference lost on reload');
+  await evaluate('document.querySelector(".appearance-select summary").click()');
+  await screenshot('16-system-'+lang+'-dark.png');
+  await evaluate('document.querySelector("[data-theme-choice=light]").click()');
+  await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'light'}]});
+  await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'dark'}]});
+  mode=await readMode();
+  assert(mode.mode==='light'&&mode.theme==='light'&&mode.selected==='false','Manual theme override failed');
+  await evaluate('document.querySelector(".appearance-select summary").click();document.querySelector("[data-theme-choice=system]").click()');
+  await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'light'}]});
+  await wait(async()=>(await readMode()).theme==='light','System did not follow device light');
+  await evaluate('document.querySelector(".appearance-select summary").click()');
+  await screenshot('16-system-'+lang+'-light.png');
+  await evaluate('window.AegisTheme.set("dark")');
+ }
+ await command('Emulation.setEmulatedMedia',{features:[]});
+ console.log('AEGIS_SYSTEM_THEME_PERSISTENCE_PASS EN/FR device changes and explicit override');
+
+
  // Full public information surface, not only the four marketing routes.
  const audit=[];
  for(const width of [320,390,768,1440]){

@@ -270,3 +270,85 @@ html[data-aegis-theme=light] .ae-home-comparison-chart{--chart-full:#745a93;--ch
 @media(max-width:1200px){.ae-cinematic-hero .ae-cinema-console{grid-template-columns:166px minmax(0,1fr)}.ae-cinematic-hero .ae-console-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto}.ae-console-comparison{grid-column:1;grid-row:1}.ae-console-lineage{grid-column:2;grid-row:1}.ae-console-inspect{grid-column:1;grid-row:2}.ae-console-stages{grid-column:2;grid-row:2}}
 @media(max-width:1050px){.ae-cinematic-hero .ae-cinema-pillars,.ae-cinematic-hero .ae-cinema-console{width:calc(100% - 40px)}.ae-cinematic-hero .ae-cinema-art{aspect-ratio:3.197368421}.ae-cinematic-hero .ae-cinema-scene .ae-hero-copy{padding-inline:24px}.ae-cinematic-hero .ae-cinema-pillars{margin-top:0}}
 @media(max-width:760px){.ae-cinematic-hero .ae-cinema-pillars,.ae-cinematic-hero .ae-cinema-console{width:calc(100% - 24px)}.ae-cinematic-hero .ae-cinema-console{display:flex;flex-direction:column;border-radius:10px}.ae-cinematic-hero .ae-console-layout{display:flex;flex-direction:column}.ae-cinematic-hero .ae-cinema-scene .ae-hero-copy{padding-inline:18px}.ae-cinema-console .ae-preview-body{padding:10px}.ae-cinema-console .ae-mini-metrics{gap:6px}.ae-cinema-console .ae-mini-metrics>div{min-height:72px;padding:9px}.ae-console-lineage .ae-network{height:124px}.ae-cinema-console .ae-console-timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ae-receipt-banner{flex-wrap:wrap;gap:7px}.ae-receipt-banner strong{font-size:13px;flex:1}.ae-receipt-banner a{margin-left:32px;min-height:44px}.ae-home-chart-legend strong{font-size:12px}}
+
+/* Final institutional polish: concise editorial spacing, coherent material surfaces,
+   visible appearance mode, real interaction hierarchy. No new photographic assets. */
+.ae-header .ae-global-nav{gap:clamp(8px,1.4vw,22px)}
+.ae-global-links a{position:relative;min-height:44px;display:inline-flex;align-items:center;padding:0 3px;font-weight:550}
+.ae-global-links a[aria-current=page]::after{content:"";position:absolute;inset:auto 3px 3px;height:1px;background:var(--ae-accent)}
+.ae-global-nav .appearance-select summary{border:1px solid transparent;border-radius:7px}
+.ae-global-nav .appearance-select[open] summary,.ae-global-nav .appearance-select summary:hover{border-color:var(--ae-line);background:var(--ae-raised);color:var(--ae-text)}
+.ae-global-nav .ae-theme-menu{min-width:174px;padding:6px;top:calc(100% + 7px);z-index:30;border-radius:10px;box-shadow:0 18px 48px #0004}
+.ae-global-nav .ae-theme-menu button{position:relative;padding-inline:12px 31px;font-size:13px;min-height:44px;font-weight:550}
+.ae-global-nav .ae-theme-menu button:hover{background:var(--ae-raised)}
+.ae-global-nav .ae-theme-menu button[aria-pressed=true]::after{content:"";position:absolute;right:14px;top:17px;width:10px;height:6px;border:solid var(--ae-accent);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.ae-theme-status{padding:10px 9px 5px;margin:5px 0 0;border-top:1px solid var(--ae-line);font-size:11px;line-height:1.4;color:var(--ae-muted)}
+.ae-global-nav .ae-workspace{min-height:44px;border-radius:7px}
+.ae-page-intro{padding-block:clamp(28px,4vw,58px)}
+.ae-page-intro-split{align-items:center;gap:clamp(24px,4vw,64px)}
+.ae-page-intro-split .ae-page-heading{align-self:center}
+.ae-page-intro h1,.ae-policy h1{letter-spacing:-.04em;line-height:1.07}
+.ae-page-intro .ae-lead{font-size:clamp(16px,1.35vw,19px);line-height:1.65}
+.ae-page-intro .ae-actions .btn,.ae-section .ae-actions .btn{border-radius:7px}
+.ae-story-panel{border:1px solid var(--ae-line);border-top:1px solid var(--ae-accent);padding:clamp(20px,2.5vw,34px);border-radius:10px}
+.ae-story-panel .ae-kicker{font-size:10px}
+.ae-story-steps li{padding-block:15px}
+.ae-section-head{gap:24px;margin-bottom:24px}
+.ae-section-head h2{margin-block:0 12px}
+.ae-section{padding-block:clamp(34px,4.5vw,68px)}
+.ae-policy section{padding-block:24px}
+.ae-policy-toc{gap:4px 18px}
+.ae-evidence-list button{min-height:44px}
+.ae-evidence-detail{padding:clamp(16px,2.2vw,28px)}
+.ae-evidence-detail h3{letter-spacing:-.025em}
+.ae-footer{padding-block:28px 38px}
+.ae-cinematic-hero .ae-cinema-console{border-radius:19px}
+.ae-cinema-console .ae-console-timeline .ae-stage{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:8px 10px}
+.ae-cinema-console .ae-console-timeline .ae-stage span:last-child{min-width:0;overflow-wrap:anywhere}
+.ae-cinema-console .ae-console-timeline .ae-stage:hover{background:var(--ae-raised);border-color:var(--ae-line);color:var(--ae-text)}
+.ae-cinema-console .ae-console-timeline .ae-stage[aria-pressed=true]{border-color:var(--ae-accent);color:var(--ae-text)}
+.ae-cinema-console .ae-console-lineage,.ae-cinema-console .ae-console-inspect,.ae-cinema-console .ae-console-comparison,.ae-cinema-console .ae-console-stages{padding:14px}
+.ae-cinema-console .ae-console-section-title{flex-wrap:wrap;gap:5px}
+.ae-cinema-console .ae-console-section-title a{min-height:30px}
+.ae-cinema-console .ae-console-section-title h3{font-size:15px;line-height:1.25}
+.ae-cinema-console .ae-console-section-title p{font-size:12px;line-height:1.5}
+.ae-cinema-console .ae-home-comparison-chart svg{max-height:210px}
+.ae-cinema-console .ae-home-chart-legend{margin-top:12px;gap:8px}
+.ae-cinema-console .ae-chart-source{margin-top:auto;padding-top:6px}
+.ae-cinema-console .ae-receipt{gap:6px 12px}
+.ae-cinema-console .ae-receipt code{font-size:11px}
+.ae-cinema-console .ae-console-brand{font-weight:700}
+.ae-cinema-console .ae-console-rail nav a:first-child{border-color:var(--ae-accent)}
+.ae-cinema-console .ae-console-rail nav a{gap:9px;min-height:43px}
+.ae-cinema-console .ae-mini-metrics>div{border:1px solid var(--ae-line);padding:12px 14px}
+.ae-cinema-console .ae-mini-metrics strong{font-weight:650;font-size:31px}
+.ae-cinema-console .ae-mini-metrics span{font-size:12px}
+html[data-aegis-theme=dark] .ae-cinematic-hero .ae-cinema-console{background:linear-gradient(150deg,#222a34 0%,#151c24 42%,#10151b 100%);border-color:#bfa67e;box-shadow:0 0 0 1px #cbb68c18,0 22px 70px #0008}
+html[data-aegis-theme=dark] .ae-cinema-console .ae-console-timeline .ae-stage[aria-pressed=true]{background:#d5b77712}
+html[data-aegis-theme=dark] .ae-cinema-console .ae-mini-metrics>div{border-color:color-mix(in srgb,var(--metric-accent) 35%,#37404b)}
+html[data-aegis-theme=dark] .ae-story-panel{background:linear-gradient(150deg,#1c232d,#161b22);border-color:#41454a;border-top-color:#bca77c}
+html[data-aegis-theme=light] .ae-story-panel{background:#fff;box-shadow:0 10px 32px #18212b09;border-color:#d8dce0;border-top-color:#957444}
+html[data-aegis-theme=light] .ae-cinematic-hero .ae-cinema-console{background:#f9fafb;border-color:#c8bca9;box-shadow:0 18px 45px #30282012}
+html[data-aegis-theme=light] .ae-cinema-console .ae-mini-metrics>div{background:color-mix(in srgb,var(--metric-accent) 8%,white)}
+html[data-aegis-theme=light] .ae-cinematic-hero .ae-cinema-pillars{background:#f3f0ea;border-bottom:1px solid #d8d2c7}
+@media(min-width:1051px){
+ .ae-cinematic-hero .ae-cinema-scene{min-height:300px}
+ .ae-cinematic-hero .ae-cinema-scene .ae-hero-copy{padding-block:19px 10px}
+ .ae-cinematic-hero .ae-cinema-scene h1{max-width:18ch;font-size:clamp(40px,3.45vw,58px)}
+ .ae-cinematic-hero .ae-cinema-art{inset:0 0 -66px 23%}
+ .ae-cinematic-hero .ae-cinema-scene:after{background:linear-gradient(90deg,#10171f 0%,#10171ff0 24%,#10171fd0 32%,#10171f55 44%,transparent 60%),linear-gradient(180deg,transparent 76%,#10171f99 100%)}
+ .ae-cinematic-hero .ae-cinema-console{margin-top:8px}
+ .ae-cinema-console .ae-preview-body{padding:14px 18px 18px}
+ .ae-cinema-console .ae-console-timeline .ae-stage{min-height:46px}
+}
+@media(max-width:760px){
+ .ae-global-nav .ae-theme-menu{min-width:154px;right:0}
+ .ae-cinema-console .ae-console-timeline .ae-stage{padding:7px;font-size:11px;gap:6px}
+ .ae-cinema-console .ae-console-timeline .ae-step-index{width:22px;height:22px}
+ .ae-cinema-console .ae-console-lineage,.ae-cinema-console .ae-console-inspect,.ae-cinema-console .ae-console-comparison,.ae-cinema-console .ae-console-stages{padding:12px}
+ .ae-cinema-console .ae-console-rail nav a{font-size:11px;gap:5px}
+ .ae-cinema-console .ae-mini-metrics>div{padding:10px}
+ .ae-cinema-console .ae-mini-metrics strong{font-size:26px}
+ .ae-page-intro{padding-block:25px 30px}
+ .ae-section-head{margin-bottom:18px}
+}

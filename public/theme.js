@@ -5,6 +5,8 @@
 'use strict';
 const storage='aegis_color_mode_v1';
 const modes=['dark','light','system'];
+const fr=document.documentElement.lang==='fr-CA';
+const labels=fr?{dark:'Sombre',light:'Clair',system:'Système',appearance:'Apparence',following:'Suit le système',choose:'Choisir le thème'}:{dark:'Dark',light:'Light',system:'System',appearance:'Appearance',following:'Follows device',choose:'Choose appearance'};
 let mode='dark';
 try{const saved=localStorage.getItem(storage);if(modes.includes(saved))mode=saved}catch{}
 const media=typeof window.matchMedia==='function'?window.matchMedia('(prefers-color-scheme: dark)'):null;
@@ -15,13 +17,26 @@ function paint(){
  html.setAttribute('data-aegis-theme',value);
  html.setAttribute('data-aegis-mode',mode);
  html.style.colorScheme=value;
+ document.querySelectorAll('.appearance-select').forEach(menu=>{
+  const summary=menu.querySelector('summary');if(!summary)return;
+  const glyph=mode==='system'?'ti-device-desktop':value==='dark'?'ti-moon':'ti-sun';
+  const icon=summary.querySelector('use');if(icon)icon.setAttribute('href','/tabler-icons.svg#'+glyph);
+  const description=labels.appearance+': '+labels[mode]+(mode==='system'?' ('+labels[value]+')':'');
+  summary.setAttribute('aria-label',description);summary.setAttribute('title',description);
+  let status=menu.querySelector('.ae-theme-status');
+  if(!status&&menu.querySelector('.ae-theme-menu')){
+   status=document.createElement('p');status.className='ae-theme-status';status.setAttribute('role','status');menu.querySelector('.ae-theme-menu').append(status);
+  }
+  if(status)status.textContent=mode==='system'?labels.following+' · '+labels[value]:labels.appearance+' · '+labels[mode];
+ });
  document.querySelectorAll('[data-theme-choice]').forEach(button=>{
   const selected=button.dataset.themeChoice===mode;
   button.setAttribute('aria-pressed',String(selected));
   button.classList.toggle('active',selected);
+  if(button.dataset.themeChoice==='system')button.title=labels.following+' · '+labels[value];
  });
  document.querySelectorAll('[data-theme-toggle]').forEach(button=>{
-  button.setAttribute('aria-label',value==='dark'?'Switch to light appearance':'Switch to dark appearance');
+  button.setAttribute('aria-label',fr?(value==='dark'?'Activer le thème clair':'Activer le thème sombre'):(value==='dark'?'Switch to light appearance':'Switch to dark appearance'));
   button.setAttribute('title',value==='dark'?'Switch to light appearance':'Switch to dark appearance');
  });
  document.dispatchEvent(new CustomEvent('aegis:theme',{detail:{mode,effective:value}}));
@@ -36,12 +51,13 @@ document.documentElement.style.colorScheme=effective();
 document.addEventListener('DOMContentLoaded',()=>{
  document.addEventListener('click',event=>{
   const choice=event.target.closest('[data-theme-choice]'),toggle=event.target.closest('[data-theme-toggle]');
-  if(choice){event.preventDefault();set(choice.dataset.themeChoice);choice.closest('.appearance-select')?.removeAttribute('open')}
+  if(choice){event.preventDefault();set(choice.dataset.themeChoice);const menu=choice.closest('.appearance-select');if(menu){menu.open=false;menu.querySelector('summary')?.focus()}}
   else if(toggle){event.preventDefault();cycle()}
  });
  paint();
 });
-media?.addEventListener?.('change',()=>{if(mode==='system')paint()});
+const systemChange=()=>{if(mode==='system')paint()};
+if(media?.addEventListener)media.addEventListener('change',systemChange);else media?.addListener?.(systemChange);
 window.addEventListener('storage',event=>{
  if(event.key===storage&&modes.includes(event.newValue)){mode=event.newValue;paint()}
 });
