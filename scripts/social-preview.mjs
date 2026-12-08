@@ -16,8 +16,9 @@ export function applyMetadata(html,kind){
  const props={"og:type":"website","og:site_name":site,"og:title":title,"og:description":desc,"og:url":canon,"og:image":img,"og:image:secure_url":img,"og:image:type":"image/png","og:image:width":"1200","og:image:height":"630","og:image:alt":alt,"og:locale":mcp?"en_US":fr?"fr_CA":"en_CA"};
  if(!mcp)props["og:locale:alternate"]=fr?"en_CA":"fr_CA";
  const tw={"twitter:card":"summary_large_image","twitter:title":title,"twitter:description":desc,"twitter:image":img,"twitter:image:alt":alt};
- const tags=[meta("description",desc,false),...Object.entries(props).map(([k,v])=>meta(k,v)),...Object.entries(tw).map(([k,v])=>meta(k,v,false))];
- const clean=html.replace(/<meta\b[^>]*(?:name|property)="(?:description|og:[^"]+|twitter:[^"]+)"[^>]*>\s*/gi,"");
+ // Date of the verified December 7 public social-preview edition (Pacific time).
+ const tags=[meta("author","Noetfield Systems Inc.",false),meta("publisher","Noetfield Systems Inc.",false),meta("publish_date","2026-12-07",false),meta("article:published_time","2026-12-07"),meta("article:publisher","https://noetfield.com/"),meta("description",desc,false),...Object.entries(props).map(([k,v])=>meta(k,v)),...Object.entries(tw).map(([k,v])=>meta(k,v,false))];
+ const clean=html.replace(/<meta\b[^>]*(?:name|property)="(?:description|author|publisher|publish_date|article:published_time|article:publisher|og:[^"]+|twitter:[^"]+)"[^>]*>\s*/gi,"");
  return clean.replace("</head>","\n"+tags.join("\n")+"\n</head>");
 }
 // Apply only metadata to the exact public UI that the publisher has already selected.
