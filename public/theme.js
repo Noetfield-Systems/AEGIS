@@ -46,3 +46,28 @@ window.addEventListener('storage',event=>{
  if(event.key===storage&&modes.includes(event.newValue)){mode=event.newValue;paint()}
 });
 })();
+// Public institutional navigation: one disclosure at a time, Escape and outside click,
+// and a source-derived section index on the original policy/developer pages.
+document.addEventListener('DOMContentLoaded',()=>{
+ const nav=document.querySelector('.ae-global-nav');
+ if(nav){
+  const menus=[...nav.querySelectorAll('details.appearance-select,details.ae-mobile-menu')];
+  const close=(menu,restore=false)=>{if(!menu.open)return;menu.open=false;if(restore)menu.querySelector('summary')?.focus()};
+  for(const menu of menus){
+   menu.addEventListener('toggle',()=>{if(menu.open)for(const other of menus)if(other!==menu)close(other)});
+   menu.addEventListener('click',event=>{if(event.target.closest('a[href]'))close(menu)});
+  }
+  document.addEventListener('pointerdown',event=>{for(const menu of menus)if(!menu.contains(event.target))close(menu)});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'){const menu=menus.find(m=>m.open);if(menu){event.preventDefault();close(menu,true)}}});
+  const mq=matchMedia('(min-width:1221px)');mq.addEventListener('change',()=>menus.forEach(m=>close(m)));
+ }
+ const main=document.querySelector('main.ae-policy');
+ if(main&&!main.querySelector('.ae-policy-toc')){
+  const sections=[...main.querySelectorAll(':scope > section')].filter(s=>s.querySelector('h2'));
+  if(sections.length>1){
+   const toc=document.createElement('nav');toc.className='ae-policy-toc';toc.setAttribute('aria-label',document.documentElement.lang==='fr-CA'?'Dans cette page':'On this page');
+   sections.forEach((s,i)=>{if(!s.id)s.id='section-'+(i+1);const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.querySelector('h2').textContent;toc.append(a)});
+   sections[0].before(toc);
+  }
+ }
+});
