@@ -18,6 +18,28 @@ const endpoint=new URL('/api/public/demo',location.origin).href;set('agent-endpo
 $('copy-endpoint').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(endpoint);set('copy-status',t.copied)}catch{set('copy-status',t.copyFail)}});
 async function load(){try{const r=await fetch('/api/public/demo',{credentials:'omit',headers:{Accept:'application/json'},cache:'no-store'});if(!r.ok)throw Error('HTTP');const p=await r.json();if(p.synthetic!==true||p.evidenceCredited!==false||p.readOnly!==true||p.result?.kind!=='integrated-ai-assurance-simulation')throw Error('unexpected envelope');const d=p.result,s=d.summary;if(!d.sourceVersions||!Array.isArray(d.affectedSystemIds)||!Array.isArray(d.unaffectedSystemIds)||typeof d.receiptHash!=='string'||!s)throw Error('unexpected result');const vals=[s.changedClauses,s.affectedSystems,s.historicalAssessmentsReexecuted,s.changedTechnicalFindings];if(vals.some(v=>!Number.isInteger(v)||v<0))throw Error('invalid metrics');data=d;[s.changedClauses,s.affectedSystems,s.historicalAssessmentsReexecuted,d.receiptHash.slice(0,8)+'…'].forEach((v,i)=>set('graph-'+i,v));vals.forEach((v,i)=>set('metric-'+i,v));set('receipt-hash',d.receiptHash);set('preview-status',t.ready);render()}catch{set('preview-label',t.error);set('preview-status',t.error)}}
 load();
+
+async function loadHomeComparison(){
+ const root=$('home-comparison');if(!root)return;
+ const labels=fr?{full:'Intégrale',incremental:'Incrémentale',trial:'Répétition',error:'Mesures indisponibles. Consultez le registre.',description:'Temps d’exécution de trois répétitions, en millisecondes; les médianes sont indiquées ci-dessous.',unit:'ms'}:{full:'Full',incremental:'Incremental',trial:'Repetition',error:'Measurements unavailable. Inspect the register.',description:'Elapsed time across three repetitions, in milliseconds; medians are shown below.',unit:'ms'};
+ try{
+  const r=await fetch('/technical-evidence-v1.json',{credentials:'omit',cache:'no-store'});if(!r.ok)throw Error('manifest');
+  const m=await r.json(),c=m.claims?.find(v=>v.id==='native-workload-continuous-assurance');
+  const ids=['full','incremental','aegis'];if(!c||!Array.isArray(c.rawMeasurements))throw Error('missing measurements');
+  const series=ids.map(id=>({id,label:id==='aegis'?'AEGIS':labels[id],median:c.arms?.[id]?.medianMs,points:c.rawMeasurements.filter(v=>v.name===id).sort((a,b)=>a.iteration-b.iteration)}));
+  if(series.some(s=>!Number.isFinite(s.median)||s.points.length!==3||s.points.some((p,i)=>p.iteration!==i+1||!Number.isFinite(p.elapsedMs)||p.elapsedMs<0)))throw Error('invalid measurement');
+  const ns='http://www.w3.org/2000/svg',make=(tag,attrs={},txt)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(txt!==undefined)n.textContent=txt;return n};
+  const svg=make('svg',{viewBox:'0 0 390 152',role:'img','aria-label':labels.description});svg.append(make('title',{},labels.description));const max=Math.max(50,Math.ceil(Math.max(...series.flatMap(s=>s.points.map(p=>p.elapsedMs)))/50)*50),x=i=>46+i*160,y=v=>123-v/max*106;
+  for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);svg.append(make('path',{d:'M46 '+yy+'H374',class:'ae-chart-grid'}),make('text',{x:36,y:yy+3,'text-anchor':'end',class:'ae-chart-label'},String(Math.round(v))))}
+  for(let i=0;i<3;i++)svg.append(make('text',{x:x(i),y:144,'text-anchor':'middle',class:'ae-chart-label'},String(i+1)));
+  svg.append(make('text',{x:46,y:10,class:'ae-chart-label'},'ms'));
+  for(const s of series){const path=s.points.map((p,i)=>(i?'L':'M')+x(i)+' '+y(p.elapsedMs)).join(' ');svg.append(make('path',{d:path,class:'ae-chart-series ae-chart-'+s.id}));s.points.forEach((p,i)=>{const dot=make('circle',{cx:x(i),cy:y(p.elapsedMs),r:3.5,class:'ae-chart-dot ae-chart-'+s.id});dot.append(make('title',{},s.label+' · '+labels.trial+' '+p.iteration+': '+p.elapsedMs.toFixed(2)+' ms'));svg.append(dot)})}
+  const legend=document.createElement('div');legend.className='ae-home-chart-legend';
+  for(const s of series){const entry=document.createElement('span');entry.className='ae-chart-legend-'+s.id;const label=document.createElement('small');label.textContent=s.label;const val=document.createElement('strong');val.textContent=s.median.toLocaleString(fr?'fr-CA':'en-CA',{maximumFractionDigits:2})+' ms';entry.append(label,val);legend.append(entry)}
+  root.replaceChildren(svg,legend);root.dataset.loaded='true';
+ }catch{root.textContent=labels.error;root.dataset.loaded='false'}
+}
+loadHomeComparison();
 })();
 
 /* Scientific register: public manifest only; preserve negative results and unknowns. */
