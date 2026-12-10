@@ -67,8 +67,11 @@ try:
                 assert report.is_visible()
                 assert ("lang="+lang) in report.get_attribute("href")
                 assert section.locator('a[href="/product-evidence.json"]').is_visible()
-                assert section.locator('a[href*="founding-design-partner"]').is_visible()
-                assert page.locator('#pilot a[href*="reliability-pilot"]').is_visible()
+                assert section.locator('a[href^="mailto:"]').is_visible()
+                research=page.locator('#research-program')
+                assert research.is_visible()
+                assert page.locator('#dossier-checkout').count()==0
+                assert page.locator('a[href^="https://buy.stripe.com/"]').count()==0
                 assert page.locator('#technical-proof a[href="/technical-evidence-v1.json"]').is_visible()
                 checkout=page.locator('#dossier-checkout')
                 assert checkout.is_visible()
@@ -85,7 +88,7 @@ try:
                 assert hashlib.sha256(raw).hexdigest()==expected,"Downloaded report differs from public readback"
                 receipt["browser_journeys"].append({"locale":lang,"width":width,
                     "report_download_observed":True,"report_sha256":expected,"commercial_ctas_visible":True,
-                    "booking_submission_verified":False,"dossier_checkout_link_verified":True,"technical_proof_link_verified":True})
+                    "booking_submission_verified":False,"dossier_checkout_link_verified":False,"research_only_verified":True,"technical_proof_link_verified":True})
             page.goto(ORIGIN+"/tour",wait_until="domcontentloaded",timeout=20000)
             page.locator('#stat-findings').wait_for(state="visible",timeout=15000)
             if width<900:
