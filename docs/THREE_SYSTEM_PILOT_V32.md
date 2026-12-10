@@ -1,19 +1,19 @@
-# AEGIS Three-System Assurance Pilot — commercial activation v3.2
+# AEGIS — three-system research validation plan
 
-**Status:** commercial offer specification; **not** proof of actual customer contract, invoices or payments. Deliver using the existing company sales, contract, payment and delivery workflows; do not build a duplicate checkout platform just for AEGIS.
+**Status:** internal research and technical-validation plan during the active ISC application. This is not a customer offer, saleable pilot, proposal or delivery commitment.
 
-## Qualified buyer
-Canadian AI builder, regulated mid-market organization or public-sector-adjacent team with at least three inventoried AI/agent systems, a named authorized data owner and a current policy-change/reassessment burden. Legal/permitted access to test data and a customer-designated reviewer are prerequisites for handling *their* data, not barriers to beginning the conversation or selling discovery work.
+## Research evaluation scope
+Use controlled synthetic fixtures for public demonstrations. Any external research evaluation requires a willing participant, an explicitly agreed non-commercial research purpose, participant consent, a named data owner and expressly authorized non-sensitive inputs. Do not request private ISC materials or production credentials.
 
-## Offer / deliverables
-**Pilot package:** 3 customer-controlled AI systems, one jointly agreed policy instrument/version difference, an intake and provenance snapshot, first-party native data/model/output suitability checks, affected-system and lifecycle reassessment, a named customer-review checkpoint, a before/after technical dossier and a delivery acceptance call.
+## Research protocol and technical outputs
+**Research protocol:** compare policy/control versions across up to three controlled or expressly authorized test systems; record source provenance, native data/model/output suitability, affected-system rationale, bounded reassessment, before/after evidence and limitations. No paid delivery or customer acceptance is promised.
 
 **Work boundaries:** no official compliance sign-off; no guarantee of legal applicability; no federal TRL certification or Canada-resident deployment unless contracted and actually verified. Avoid processing unapproved customer secrets. AEGIS current public demo uses synthetic records.
 
-**Commercial price hypotheses, not approved invoices:** preliminary CAD 3,000–7,500 for a fixed-scope readiness diagnostic; a 3-system impact pilot should be individually scoped/quoted after discovery, with acceptance, timeline, fees, access constraints and any necessary independent reviewer costs written in the proposal. Annual licence assumptions are separate and unvalidated.
+**Commercialization status:** AEGIS is not priced or offered for sale while its ISC application is active. No price hypotheses, quotes, proposals, paid pilots, subscriptions, licences, invoices, checkout or payment links are authorized during this stage.
 
-## Buyer qualification form fields
-Organization; buyer title and authority; business/regulatory problem; systems/count and types; exact policy source; available test data and authorization; location and residency requirements; reviewer responsibilities; decision deadline; budget range; procurement requirements; approved communication channel; sales owner; next action and due date.
+## Research participant intake fields
+Organization or research affiliation; participant role; research question; systems and test types; policy source; non-sensitive inputs and authorization; data owner; reviewer responsibilities; consent and approved communication channel; schedule and next research action.
 
 ## Delivery acceptance
 1. Exactly three authorized systems imported into an inventory with owner/source/date and validation receipts.
