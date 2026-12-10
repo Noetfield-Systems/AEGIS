@@ -10,7 +10,7 @@
 | Independent human technical reviewer | Review gateway, trust page, evidence archive, optional tour and source | Private application, customer records, unsupported maturity claims |
 | Independent policy/legal labeler | Custodian-controlled secure folder: frozen EN/FR sources, answer-free tasks, reviewer instructions, COI/consent | Product links, public review pages, AEGIS predictions, prior labels or queries |
 | Independent data custodian | Approved protocol, sealed datasets and hashes, access/retention instructions, signed role agreement | Developer access to sealed labels, unnecessary private records |
-| Prospective customer | Product homepage, tour, trust page and relevant approved commercial scope | Internal engineering links, raw benchmark dumps unless specifically requested, unsupported guarantees |
+| Research/evaluation participant | Public research homepage, synthetic tour, trust page and published technical evidence | Commercial proposals, prices, quotes, invoices, payment links, internal engineering links, private benchmark material and unsupported guarantees |
 | Developer/integration partner | Developer guide, OpenAPI, MCP discovery, public demo, public source | Credentials, authenticated tenant records, internal endpoints |
 | ISC evaluator | Actual measured numbers, sample sizes, uncertainty, limitations and evidence in required answer fields | Reliance on external links to establish essential results |
 
@@ -61,14 +61,14 @@ No product links. Supply only the authorized answer-free packet from an independ
 
 Provide approved preregistration, source/data digests, sampling and split records, restricted-access sealed labels and query sets, receipt and access logs, consent and retention/deletion rules. Developers may access only the development partition before authorized unsealing. No implementation access is needed for the custodian. Transfer only after role acceptance and necessary authorization.
 
-## 5. Customer — sharing block
+## 5. Research and evaluation participant — sharing block
 
 AEGIS:
 - https://aegis.noetfield.com/
 - https://aegis.noetfield.com/tour
 - https://aegis.noetfield.com/trust
 
-The public demonstration uses controlled synthetic scenarios. Share only a relevant, authorized commercial offer. The existing Policy-Change Impact & Replay Dossier reference price is US$3,500, subject to agreed scope and terms. No certification, residency or outcome guarantee implied. Do not infer customer interest or consent from prior outbound messages.
+The public demonstration uses controlled synthetic scenarios. AEGIS is in its ISC application and research/evaluation stage. Share only public research materials, published technical evidence and the complimentary guided research-evaluation invitation. AEGIS is not currently priced or offered for sale: do not issue or circulate commercial prices, quotes, proposals, statements of work, invoices, paid-pilot invitations, subscriptions, licences or payment links. Do not conduct sales solicitation for AEGIS during this stage. No certification, government endorsement, funding award, residency or outcome guarantee is implied. Do not infer participant interest or consent from prior outbound messages.
 
 ## 6. Developer / integration partner — sharing block
 
