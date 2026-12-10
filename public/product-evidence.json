@@ -61,15 +61,9 @@
     },
     {
       "id": "design-partner",
-      "kind": "commercial",
+      "kind": "research_evaluation",
       "path": "/commercial#design-partner",
-      "claim": "Complimentary guided evaluation enquiry, not confirmed booking"
-    },
-    {
-      "id": "paid-pilot",
-      "kind": "commercial",
-      "path": "/commercial#pilot",
-      "claim": "Fixed US$3,500 scoped Dossier with live Stripe checkout after accepted written scope; no payment or contract claimed"
+      "claim": "Complimentary guided research evaluation enquiry; no purchase or commercial engagement offered during the ISC application stage."
     },
     {
       "id": "technical-evidence-v1",
@@ -87,5 +81,6 @@
     "version": "2026-12-05.2",
     "path": "/technical-evidence-v1.json",
     "classification": "PUBLIC_TECHNICAL_EVIDENCE"
-  }
+  },
+  "status": "public_research_demo_isc_application"
 }
