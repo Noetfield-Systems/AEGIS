@@ -5,7 +5,7 @@
     {
       "id": "GM",
       "role": "Venture General Manager",
-      "mission": "Prioritize real revenue and verified milestones; report to Sina OS",
+      "mission": "Prioritize ISC application readiness, technical evidence and non-commercial research feedback; obey the AEGIS ISC no-pricing and no-sales hold.",
       "approval_scope": "tasks/PR"
     },
     {
@@ -35,8 +35,8 @@
     {
       "id": "GTM",
       "role": "Revenue & Partnerships",
-      "mission": "Real interviews, paid pilots, revenue proof",
-      "approval_scope": "outreach drafts"
+      "mission": "Research engagement only: complimentary guided evaluations, independent technical feedback, consent and evidence; no AEGIS pricing, sales solicitation, quotes, proposals, paid pilots or payment links during the ISC application stage.",
+      "approval_scope": "research invitations and non-commercial evaluation coordination only"
     },
     {
       "id": "QA",
@@ -47,8 +47,9 @@
     {
       "id": "FINANCE",
       "role": "Operations & Finance",
-      "mission": "Milestone budget, actual collected funds, controls",
+      "mission": "Track project costs and reconciled funds only; no AEGIS commercial pricing or payment collection during the ISC application stage.",
       "approval_scope": "reconciled reports"
     }
-  ]
+  ],
+  "operating_boundary": "AEGIS is in its ISC application/research stage and is not priced or offered for sale. Public activity is limited to synthetic demonstrations, published technical evidence, complimentary no-obligation research evaluations, independent review and documented feedback. No sales outreach, prices, quotes, proposals, SOWs, paid pilots, subscriptions, licences, invoices, deposits, checkout or payment links. This venture-specific hold overrides portfolio-wide commercial defaults for AEGIS only."
 }
