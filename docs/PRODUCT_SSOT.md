@@ -10,7 +10,7 @@ AEGIS transforms policy, AI-model and assurance changes into versioned impact an
 
 ## Original Founder goals
 Excellent bilingual EN/FR premium workflow, practical revenue, defensible benchmarked technical differentiation, low-friction operation, preserve reusable Noetfield IP, independence of other ventures, frequent autonomous supervised development by AEGIS Company OS under Sina Founder OS.
-Target customer sequence: Canadian AI firms and regulated mid-market proof pilots; federal departments through official processes; then financial services and international AI governance buyers. Neither an ISC award nor a customer contract is assumed.
+Research/evaluation sequence during the active ISC application: synthetic public demonstration, independent technical review, complimentary guided research evaluations and documented feedback. Any buyer or institutional discovery remains non-commercial; no purchase intent is inferred. Revisit commercial targeting only after the application stage concludes and a separate Founder decision is recorded.
 
 ## Operational data truth
 Evidence must have HTTPS reference, observed date, claim, limitation, reviewer and review time before scoring. Hypothetical evidence is excluded. Uncommitted people remain conditional/unverified. Customer interest is not revenue. Signed authorizations and receipts are not native data/model quality test proof.
@@ -20,11 +20,11 @@ ISC deadline per official ISED page modified 2026-11-24, checked 2026-12-03 (Can
 ## Non-goals
 Not an AI foundation model, not generic document GRC, not a competitor clone, not a guaranteed compliance certification, not a replacement for Company OS/Runway, not a public multitenant customer portal until tenancy, encryption/backups and access controls are tested.
 
-## Commercial wedge
-Fixed-fee AI Assurance Readiness followed by paid 3–5-system Policy Change Impact Pilot, then enterprise annual license, integration and support after customer validation. Prices and ARR are hypotheses until agreements and payments exist.
+## ISC-stage commercialization hold
+AEGIS is not priced and is not offered for sale while its ISC application is active. No price or price range, quote, proposal, statement of work, invoice, paid pilot, paid assessment, subscription, licence, deposit, checkout, payment link or sales solicitation is authorized. Permitted activity is limited to the public synthetic demonstration, published technical evidence, complimentary no-obligation guided research evaluation, independent review and documented feedback. Reconsider commercialization only after the application stage concludes and a separate Founder decision is recorded.
 
 ## Binding AEGIS website language decision — 2026-11-18
 All AEGIS web routes, including the private ISC cockpit, login, and customer assurance workspace, must use only English (en-CA, default) and French (fr-CA). Do not offer FA, RTL, or Persian site strings. The previous internal FA/EN interface choice is superseded. UI localization does not translate or overwrite user-entered evidence values. Federal EN/FR evidence requires end-to-end workflow and report QA beyond a language selector.
 
 ## v3.2 approved sequencing — no redesign
-Safety/operational correctness → Officer Evidence Pack with native execution and synthetic caveats → actual external policy, benchmark and TRL verification → identity, lifecycle and real adapters → three-system paid pilot. Canonical design remains [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). Live status is recorded in [CURRENT_STATUS.md](CURRENT_STATUS.md); no automatic E1–E6 or Q2 credit is granted by passing tests. The linked [Issue #23](https://github.com/Noetfield-Systems/AEGIS/issues/23) remains the original risk/audit backlog, not a substitute for executed receipts.
+Safety/operational correctness → Officer Evidence Pack with native execution and synthetic caveats → actual external policy, benchmark and TRL verification → identity, lifecycle and real adapters → three-system research validation (non-commercial during the ISC application). Canonical design remains [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). Live status is recorded in [CURRENT_STATUS.md](CURRENT_STATUS.md); no automatic E1–E6 or Q2 credit is granted by passing tests. The linked [Issue #23](https://github.com/Noetfield-Systems/AEGIS/issues/23) remains the original risk/audit backlog, not a substitute for executed receipts.
