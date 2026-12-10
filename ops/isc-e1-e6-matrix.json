@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedOn": "2026-12-05",
+  "updatedOn": "2026-12-10",
   "challenge": "EN578-24ISC4/100",
   "source": "https://www.ised-isde.canada.ca/site/innovative-solutions-canada/en/artificial-intelligence-ai-decision-making-process-visibility-traceability-and-compliance-governance",
   "deadline": "2026-12-08T14:00:00-05:00",
@@ -217,7 +217,8 @@
     "buyerCallsVerified": 0,
     "paidPilotsVerified": 0,
     "revenueCollectedVerified": false,
-    "nextAction": "5–8 actual buyer conversations and pilot SOW for AEGIS only; do not transfer MCP Foundry leads"
+    "status": "ISC_APPLICATION_RESEARCH_ONLY",
+    "nextAction": "Non-commercial research interviews and complimentary guided evaluations only; document consent, feedback, provenance and limitations. No pricing, proposals, SOWs, paid pilots, subscriptions, invoices, checkout or sales solicitation for AEGIS while the ISC application stage is underway."
   },
   "sitePreSubmission": {
     "stage": "PHASED_PRODUCT_DELIVERY_NOT_GOVERNMENT_ACCEPTANCE",
