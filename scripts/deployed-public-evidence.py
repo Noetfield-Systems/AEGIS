@@ -73,9 +73,6 @@ try:
                 assert page.locator('#dossier-checkout').count()==0
                 assert page.locator('a[href^="https://buy.stripe.com/"]').count()==0
                 assert page.locator('#technical-proof a[href="/technical-evidence-v1.json"]').is_visible()
-                checkout=page.locator('#dossier-checkout')
-                assert checkout.is_visible()
-                assert checkout.get_attribute('href')=='https://buy.stripe.com/3cIeVebPq95W9Cy0UA1Nu0o'
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),"horizontal overflow"
                 page.screenshot(path=OUT/f"commercial-{lang}-{width}.png")
                 with page.expect_download(timeout=20000) as pending:
