@@ -15,15 +15,17 @@ Use controlled synthetic fixtures for public demonstrations. Any external resear
 ## Research participant intake fields
 Organization or research affiliation; participant role; research question; systems and test types; policy source; non-sensitive inputs and authorization; data owner; reviewer responsibilities; consent and approved communication channel; schedule and next research action.
 
-## Delivery acceptance
-1. Exactly three authorized systems imported into an inventory with owner/source/date and validation receipts.
-2. Input policy source IDs and evidence snapshots are versioned; unresolved applicability prominently marked.
-3. Bounded native run plus policy impact and replay yields source-bound metrics and before/after findings.
-4. Client reviewer can approve/reject technical record with traceable identity (requires later independent reviewer work, not currently implemented).
-5. Report export and checksum match reproducible run, with limitations attached.
-6. Customer records acceptance in writing; invoice state, collected payment receipt and delivery handoff are tracked separately and never inferred.
+## Research validation acceptance
 
-## CRM / finance stages
-`DISCOVERED → QUALIFIED → SCOPED → PROPOSAL_SENT → CONTRACTED → INVOICED → PAYMENT_CONFIRMED → DELIVERED → ACCEPTED`; each stage must have date, owner, evidence and next action. Never mark money collected because a Checkout page or Stripe/USDC integration exists.
+1. Each test system is identified with owner, source, date and input-validation receipt.
+2. Policy source IDs and evidence snapshots are versioned; unresolved applicability is explicitly marked.
+3. Bounded native runs record reproducible metrics, before/after findings, execution failures and limitations.
+4. Reviewer observations and disagreements are preserved with role, consent and provenance; no independent review is implied before it occurs.
+5. Exported reports and integrity checks reproduce the recorded run, with evidence limitations attached.
+6. Research participant feedback is recorded only with consent. No customer acceptance, invoice, payment or commercial delivery state is created.
 
-**Near-term saleable service:** offer a paid readiness diagnostic first using a limited, authorized scope; an advanced multi-tenant deployment must not be sold as already live. Government ISC R&D application and commercial sales remain separate revenue/proof streams.
+## Research activity stages
+
+`IDENTIFIED → RESEARCH_CONTACTED → CONSENTED → EVALUATION_SCOPED → EVALUATION_RUN → FEEDBACK_RECORDED → CLOSED`; each transition records date, owner, evidence/consent reference and next research action. No sales or finance stages apply during the active ISC application.
+
+**Commercialization:** AEGIS remains not priced and not for sale during the active ISC application. Do not circulate an offer, quote, proposal, paid pilot, subscription, licence, invoice, deposit, checkout or payment link. Reconsider only after the application stage concludes and a separate Founder decision is recorded.
