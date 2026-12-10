@@ -535,7 +535,7 @@ try{
     assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+3'),'Enterprise page overflow '+route+' '+width);
     if(slug==='research')await wait(async()=>await evaluate('!document.querySelector("#ev-content").hidden&&document.querySelector("#ev-claim-title").textContent.length>0'));
     if(slug==='platform')await wait(async()=>await evaluate('document.querySelector("#receipt-hash").textContent.length>8'));
-    if(slug==='engagement')assert(await evaluate('document.querySelector("#dossier-checkout").href.startsWith("https://buy.stripe.com/")'),'Missing checkout');
+    if(slug==='engagement')assert(await evaluate('!!document.querySelector("#research-program")&&!document.querySelector("#dossier-checkout")&&!Array.from(document.querySelectorAll("a[href]")).some(a=>a.href.startsWith("https://buy.stripe.com/"))'),'ISC research-only engagement page failed');
     await screenshot('13-'+slug+'-'+locale+'-'+width+'.png');
    }
   }
@@ -548,7 +548,7 @@ try{
    await navigate(root);
    await wait(async()=>await evaluate('document.querySelector("#receipt-hash")?.textContent.length>8'));
    assert(await evaluate('document.querySelector("body").classList.contains("ae-compact-home")&&document.querySelector("html").lang==='+JSON.stringify(lang+'-CA')),'Compact front door missing '+root);
-   assert(await evaluate('!document.querySelector("#evidence-explorer")&&!document.querySelector("#pilot")'),'Homepage duplicated specialized pages');
+   assert(await evaluate('!document.querySelector("#evidence-explorer")&&!document.querySelector("#research-program")'),'Homepage duplicated specialized pages');
    assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+3'),'Homepage overflow '+width);
    assert(await evaluate('Array.from(document.querySelectorAll(".ae-hero .ae-actions a")).some(a=>a.getAttribute("href")==='+JSON.stringify('/engagement'+suffix)+')'),'Homepage engagement route missing');
 
